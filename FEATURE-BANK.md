@@ -130,6 +130,9 @@ Gym Jodi replaced these. Their screens still work in `App/Gym Companion.html` (G
 | 6 | Rest timer between sets; running workout clock | Timer only on cardio | A timer between sets "is not helpful, makes no sense" (user, 25 Nov) | GC 17 |
 | 7 | Long onboarding: weight ruler, goal, experience & schedule, limits | 3 steps: Body (with body-scan upload), Goal & schedule, Health check | Less user fatigue; focus on goals and availability (user, 25 Nov) | GC 04–07 |
 | 8 | Trainer fills in every weight (PRD rule) | Jod.ai sets the weights; the trainer approves the plan | Jodi decision (user, 25 Nov). Gym Companion keeps the PRD rule | GC 36 |
+| 16 | Invites that expire after 48 hours, and the "Invite expired" screen (call the front desk for a new one) | A trainer, the owner or a manager adds the member's name and number; it stays valid until the member signs in or someone removes it. The invite shows who added them | "No need to expire it and their number is in the system once the manager or trainer puts it" (user, 27 Nov). Jodi frame 06 removed | GC 01, 03 |
+
+**#16, to bring it back:** expiry matters again if invites become links sent by SMS or WhatsApp that anyone could forward. Then the invited member sheet in the trainer app needs Renew, and the expired screen should point to the person who added them, not "the front desk".
 
 ## Not in Gym Jodi yet
 

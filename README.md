@@ -49,15 +49,23 @@ Phones scale to your window height; the owner console frames scale to its width.
 
 ## Gym Jodi (beginner member app)
 
-`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 56 screens (42 member, 14 trainer) and one interactive prototype phone. Jump between the member and trainer sides and the state carries over. It doesn't include the owner console.
+`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 74 screens (48 member, 26 trainer app, 7 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
 
-- **Sign in with a phone number.** Enter the number the gym has on file, then a 6-digit code. A new number with a gym invite continues to Invite & verify; a returning member goes straight to Home; a number no gym has added gets "This number isn't linked to a gym" with Try another number. The prototype panel's Phone number switch shows all three.
+- **Sign in with a phone number.** Enter the number the gym has on file, then a 6-digit code. A new number the gym has added continues to Invite & verify (the invite shows who added them and doesn't expire, so frame 06 "Invite expired" is gone; user, 27 Nov); a returning member goes straight to Home; a number no gym has added gets "This number isn't linked to a gym" with Try another number. The prototype panel's Phone number switch shows all three.
 - **3-step onboarding:** Body → Goal & schedule → Health check.
   - **Body** is one screen: an "Upload body scan" row (DEXA or InBody, PDF or photo), then Height & weight, then Body composition (optional: body fat, lean mass, fat mass, visceral fat). A report fills every tile; without one, the member types height and weight. Every value stays editable.
   - **Goal & schedule** is one screen: goal, training so far, days per week, session length and diet (Veg / Eggetarian / Non-veg / Vegan).
   - **Health check** keeps the severe-symptom hold.
 - **Body scans instead of progress photos.** Photos are gone for privacy: nobody, our team included, should hold members' photos. The scan report file is kept for the member and their trainer. Engineering: encrypt it at rest, serve it only to those two, and build no admin or support view of it. Progress shows the latest scan and the change since the first scan of the same type (DEXA and InBody read differently, so they aren't compared). Members can upload a scan any time, and the 4-week check-in asks for one (optional). A scan's weight counts as that day's weigh-in.
 - **No QR check-in.** The phone's location is checked once, when the member taps Start workout, against the gym's location from the admin, a Google Maps link (100 m radius). Inside: straight to the body check. Outside or location off: "Are you at Iron Temple?" Yes counts the visit and logs the mismatch as a location issue; No means the session isn't a visit and trainer help is hidden. Opening the app at the gym offers today's workout. No background tracking.
+- **Other days on the week strip (27 Nov 2026).** Tap a day on Home's week strip and the day card switches to it. The picked day is filled; today keeps an accent outline. Start workout exists only on today's card.
+  - **A done day** shows the time, exercises done and how many were rated. View summary opens that workout read-only: reps and weights from that day's plan, and how each exercise felt.
+  - **A rest day** shows the plan's note for the day (easy walk, full rest, mobility) and the next workout, which opens that day.
+  - **An upcoming day** shows what's planned. View workout lists the muscles, exercises and weights, with no Start.
+  - **A missed workout** is tagged Missed, with a ring instead of a dot on the strip; its figure is dimmed. View workout shows what was planned. The schedule doesn't shift.
+  - **Swipe for the previous 7 days.** The strip follows the finger: drag right and last week slides in, drag left for next week; a short drag snaps back. A trackpad swipe works too. Above the strip, a week label (This week / Last week / Next week, with dates) has ‹ › arrows, which give mouse and screen-reader users the same paging (a swipe can't be the only way, per WCAG 2.5.1). There's no Today button: the arrows or a swipe bring you back, and today keeps its outline on the strip. The label hides when the header collapses on scroll.
+  - History goes back through the previous 4-week program (from Mon 12 Oct, Mon/Wed/Fri, a step lighter) and forward to the end of this one (Sun 6 Dec, the check-in); past either end the strip rubber-bands. In the sample data Thu 12 Nov was missed, which matches the 4-week check-in's "4/5 workouts" and the Progress visits.
+  - The new frames are numbered 14a–14g (14d shows a swipe mid-drag) so existing frame numbers, and the Figma mapping, stay the same.
 - **No logging.** Jod.ai's plan sets sets, reps and weight (weights can differ per set), and the trainer approves the plan. The exercise screen shows the current set's reps and weight in large type and lists every set; members tap a set when it's done (with an explicit Undo).
 - **Couldn't complete, set by set.** "Couldn't complete" sits next to "Set N done" and opens a number scroller: the selected number sits large on a lens and its neighbours fade; drag or tap (0 = not done). The exercise carries on.
   - **Beginner rule:** missed by 1–2 reps keeps the weight; missed by 3 or more drops the remaining sets about 10% (shown as "35 kg · was 40"). Undo restores the plan.
@@ -73,7 +81,7 @@ Phones scale to your window height; the owner console frames scale to its width.
 - **Summary and progress** show time, exercises done, cardio minutes and how each exercise felt, plus the plan's weights over time. There's no volume or "best lifts", since members don't log weights.
 - **Log weight** sits in the Body section header on Progress. The sheet is prefilled with the last weigh-in, with −/+ 0.1 kg or typing. It's one entry a day (logging again replaces today's), and the number, change since Aug and chart update straight away.
 
-### Gym Jodi trainer app (frames 43–56)
+### Gym Jodi trainer app (frames 43–68)
 
 The trainer's three jobs, one tab each:
 
@@ -92,7 +100,7 @@ The trainer's three jobs, one tab each:
   - Accept, On my way and Resolve are on the card and on the request screen. The member's phone shows each step.
   - Resolving asks for an outcome. For pain, "Cleared in person" lifts the exercise hold; "Keep on hold today" and "Advised medical help" keep it.
 - **Members:** every member of the gym.
-  - Search, plus filters with counts: All, Mine, In the gym, Review.
+  - Search, plus filters with counts: All, Mine, In the gym, Review, and Invited when anyone is waiting to sign in.
   - Each row shows the last visit, or the station if the member is in the gym, the trainer when it isn't you, and flags (Review, Rebuilding, Help, On hold).
   - The member record shows:
     - live status, visits and workouts this week
@@ -101,6 +109,19 @@ The trainer's three jobs, one tab each:
     - the latest body scan with its change and the report files
     - recent workouts
     - help history
+  - **Add member (27 Nov 2026).** Trainers, the owner and managers register new members here: name and phone number (+91, 10 digits). The number stays in the system until the member signs in or someone removes it; there's no expiry.
+    - **Who becomes the trainer:** a trainer who adds a member becomes their trainer. The owner or a manager picks one (a Trainer field appears for them) and can change it later.
+    - A number that already belongs to a member, or is already invited, is caught before saving ("Already a member · Arjun Reddy" with View).
+    - The confirmation shows the number the member signs in with and their trainer; Add another serves a queue at the desk.
+    - The member then signs in with that number and a 6-digit code, which is the existing "new number with an invite → Invite & verify" path. Until then they sit at the top of Members as Invited, with who added them.
+    - Tapping an invited row shows the phone, when and by whom it was added, and the trainer. Edit fixes a typo; Remove deletes the invite.
+    - Frames 57–61.
+  - **Attendance (27 Nov 2026).** The member record shows the November calendar of visits, the same one the member sees in Progress.
+- **Owner & manager (27 Nov 2026, frames 62–68).** The owner or a manager signs in to the same trainer app and gets two tabs:
+  - **Members:** every member, each row naming the trainer, with Add member (including the Trainer field). Filters: All, In the gym, Review, Invited (no Mine).
+  - **Trainers:** every trainer with their member count and plans waiting for their review; a green dot means in the gym. A trainer opens to their stats and their members.
+  - **The member record** adds a Trainer card with Change. The plan opens read-only, since approving stays with the trainer. The attendance calendar is there too.
+  - Sample owner: Suresh Menon, Iron Temple's point of contact in the admin. Trainers: Ravi Kumar, Imran Khan, Sana Qureshi.
 
 Not carried over from the Gym Companion trainer app: the Today queue, logging check-ins (attention coverage), and transfer or escalate on requests. They're recorded in the [Feature Bank](FEATURE-BANK.md).
 

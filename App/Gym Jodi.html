@@ -1285,6 +1285,77 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .tr-tabs .tbadge{background:var(--accent);color:var(--accent-ink)}
 .tr-hc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .tr-hc .ic{color:var(--text-2)}
+
+/* ---------- calendar: Home week strip days ---------- */
+.wd{cursor:pointer}
+.wd.on:not(.today){background:var(--raised-2)}
+.wd.on:not(.today) .l,.wd.on:not(.today) .n{color:var(--text)}
+.theme-light .wd.on:not(.today){background:var(--card);box-shadow:0 0 0 1px var(--line-2),0 4px 12px rgba(16,16,24,.06)}
+.wd.today:not(.on){background:none;box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.wd.today:not(.on) .l,.wd.today:not(.on) .n{color:var(--accent)}
+.theme-light .wd.today:not(.on) .l,.theme-light .wd.today:not(.on) .n{color:color-mix(in srgb,var(--accent) 85%,#000)}
+.wd.today:not(.on) .dt{background:var(--accent)}
+.wd.ms .n{color:var(--text)}
+.wd.ms .dt{width:6px;height:6px;background:none;box-shadow:inset 0 0 0 1.5px var(--text-2)}
+.home-top.compact .wd.ms .dt{width:5px;height:5px}
+/* week label + arrows; the strip is a 3-week track that follows the finger */
+.calbar{display:flex;align-items:center;gap:8px;padding:16px 16px 0;max-height:60px;overflow:hidden;transition:all .32s cubic-bezier(.2,.8,.2,1)}
+.calbar .cb-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.calbar .cb-t b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.calbar .cb-t span{font-size:13px;font-weight:500;color:var(--text-2)}
+.cb-arrow{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--btn-ic);border:1px solid var(--line-2);color:var(--text)}
+.cb-arrow:disabled{opacity:.3;cursor:default}
+.home-top.compact .calbar:not(.away){max-height:0;padding-top:0;opacity:0}
+.home-top.compact .calbar.away{padding-top:4px}
+.wk-vp{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.wk-vp:active{cursor:grabbing}
+.wk-track{display:flex;transform:translateX(-100%);will-change:transform}
+.wk-track>.week{flex:0 0 100%;min-width:0;padding-top:10px}
+.home-top.compact .wk-track>.week{padding-top:8px}
+.rest-art{position:relative;width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-items:center;margin:0 2px 0 8px;color:var(--accent);background:radial-gradient(circle at 50% 50%,var(--accent-soft-2),var(--accent-soft) 58%,transparent 71%)}
+.rest-art i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.75}
+.theme-light .rest-art{color:color-mix(in srgb,var(--accent) 88%,#000)}
+.dc-next{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;margin-top:20px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--card-2);position:relative;z-index:1}
+.theme-light .dc-next{background:var(--raised)}
+.dc-next .datebox{background:var(--card)}
+.dc-next .mn{flex:1;min-width:0}
+.dc-next .ey{font-size:11px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.05em}
+.dc-next .t{font-weight:600;font-size:16px;margin-top:2px}
+.dc-next .s{font-size:13px;color:var(--text-2);margin-top:1px}
+.fig-dim{opacity:.45}
+
+/* ---------- trainer: add a member (name + phone) ---------- */
+.tr-add{height:40px;padding:0 14px 0 11px;gap:6px;font-size:14px;font-weight:600}
+.am-l{font-size:13px;font-weight:600;color:var(--text-2);margin:0 4px 8px}
+.am-f{height:56px;padding:0 16px;gap:12px;color:var(--text);cursor:text}
+.am-f input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;font:inherit;font-size:17px;font-weight:500;color:var(--text)}
+.am-f input::placeholder{color:var(--text-3);font-weight:400}
+.am-f .cc{font-size:17px;font-weight:500;color:var(--text-2);padding-right:12px;border-right:1px solid var(--line-2);line-height:24px}
+.am-f.err{border-color:var(--orange)}
+.theme-light .am-f.err{border-color:#B85E00}
+.am-err{display:flex;align-items:center;gap:6px;margin:8px 4px 0;font-size:13px;font-weight:500;color:var(--orange)}
+.theme-light .am-err{color:#B85E00}
+.am-err .lnk{margin-left:auto;font-size:13px}
+.okico{width:76px;height:76px;margin:0 auto;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);display:grid;place-items:center}
+.am-foot{position:absolute;left:24px;right:24px;bottom:34px}
+.am-foot .btn{height:56px;font-size:16px}
+.am-kv{padding:4px 16px;border-radius:16px;background:var(--card-2)}
+.theme-light .am-kv{background:var(--raised)}
+.theme-light .am-foot .btn.sec{background:var(--card);box-shadow:0 0 0 1px var(--line-2)}
+
+/* ---------- owner/manager: trainer picker ---------- */
+.am-pick{width:100%;text-align:left}
+.am-pick .ph,.am-pick .v{flex:1;min-width:0;font-size:17px}
+.am-pick .ph{color:var(--text-3)}
+.am-pick .v{font-weight:500;color:var(--text)}
+.am-pick>.ic{color:var(--text-2)}
+.tr-co{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;text-align:left;color:inherit}
+.tr-co+.tr-co{border-top:1px solid var(--line-2)}
+.tr-co .mn{flex:1;min-width:0}
+.tr-co .t{font-size:15px;font-weight:600}
+.tr-co .s{font-size:13px;color:var(--text-2);margin-top:2px}
+.tr-co-ck{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.pill .av,.pill .ini{flex:none}
 </style>
 </head>
 <body class="theme-dark">
@@ -1346,7 +1417,7 @@ const EX = [
     cues:['Seat at hip height; a slight bend in the knee at the bottom.','Keep a steady pace for the whole time.','Slow down in the last minute to cool down.'] },
 ];
 const MUSCLES = [
-  { k:'Legs', mus:['quads','glutes'], view:'front', crop:'lower' },
+  { k:'Legs', mus:['quads','glutes','hamstrings'], view:'front', crop:'lower' },
   { k:'Back', mus:['back','traps'], view:'back', crop:'upper' },
   { k:'Chest', mus:['chest'], view:'front', crop:'upper' },
   { k:'Shoulders', mus:['shoulders'], view:'front', crop:'upper' },
@@ -1369,14 +1440,40 @@ const SWAPS = {
   6:[{ name:'Rowing Machine', station:'Rower 1', kind:'cardio', mins:10, target:'Steady · 20–24 strokes a minute' }, { name:'Cross-trainer', station:'Cross-trainer 2', kind:'cardio', mins:10, target:'Level 4–5 · a pace you can talk at' }],
 };
 const WEEK = [ // week 2: 16–22 Nov 2026
-  { d:'Mon', n:16, t:'Full Body B', tags:['Legs','Back'], st:'done' },
+  { d:'Mon', n:16, t:'Full Body B', tags:['Legs','Back','Chest'], st:'done' },
   { d:'Tue', n:17, t:'Rest day', sub:'Easy walk if you feel like it', st:'rest' },
   { d:'Wed', n:18, t:'Rest day', sub:'Full rest', st:'rest' },
   { d:'Thu', n:19, t:'Full Body A', tags:['Legs','Chest','Back'], st:'today' },
   { d:'Fri', n:20, t:'Rest day', sub:'Mobility · 10 min (optional)', st:'rest' },
-  { d:'Sat', n:21, t:'Full Body B', tags:['Legs','Back','Core'], st:'next' },
+  { d:'Sat', n:21, t:'Full Body B', tags:['Legs','Back','Chest'], st:'next' },
   { d:'Sun', n:22, t:'Rest day', sub:'Full rest', st:'rest' },
 ];
+// The Home week strip. Day 0 = Mon 9 Nov 2026, the start of the current 4-week program (to Sun 6 Dec).
+// Workouts on Mon, Thu and Sat, alternating Full Body A and B. Today is day 10 (Thu 19 Nov).
+// Mon 9, Sat 14 and Mon 16 were done; Thu 12 was missed. Past workouts ran on plan v1.
+// Negative days are the previous program (Mon 12 Oct – Sun 8 Nov): Mon, Wed and Fri, all done, lighter weights.
+const CAL = { start:[2026, 10, 9], today:10, min:-28, days:28, slots:[0, 3, 5], prevSlots:[0, 2, 4], missed:[3] };
+const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const REST_SUB = { 1:'Easy walk if you feel like it', 2:'Full rest', 4:'Mobility · 10 min (optional)', 6:'Full rest' }; // by weekday, Mon = 0
+const REST_PREV = { 1:'Easy walk if you feel like it', 3:'Easy walk if you feel like it', 5:'Mobility · 10 min (optional)', 6:'Full rest' };
+const EX_B = [
+  { kind:'cardio', name:'Cross-trainer', mus:['quads','calves'], view:'front', tags:'Warm-up', station:'Cross-trainer 2', mins:5, target:'Level 3–4 · easy pace', plan:[] },
+  { kind:'strength', name:'Leg Press', mus:['quads','glutes'], view:'front', tags:'Legs', station:'Leg press', sets:3, reps:'12', load:'35–40 kg', unit:'kg', plan:[[35,12],[40,12],[40,12]] },
+  { kind:'strength', name:'Seated Leg Curl', mus:['hamstrings'], view:'back', tags:'Legs', station:'Leg curl', sets:3, reps:'12', load:'15–20 kg', unit:'kg', plan:[[15,12],[20,12],[20,12]] },
+  { kind:'strength', name:'Pec Deck', mus:['chest'], view:'front', tags:'Chest', station:'Pec deck', sets:3, reps:'12', load:'15–20 kg', unit:'kg', plan:[[15,12],[20,12],[20,12]] },
+  { kind:'strength', name:'Seated Row Machine', mus:['back','traps','biceps'], view:'back', tags:'Back', station:'Row machine', sets:3, reps:'12', load:'15–20 kg', unit:'kg', plan:[[15,12],[20,12],[20,12]] },
+  { kind:'strength', name:'Shoulder Press Machine', mus:['shoulders','triceps'], view:'front', tags:'Shoulders', station:'Shoulder press 1', sets:2, reps:'10', load:'10–12.5 kg', unit:'kg', plan:[[10,10],[12.5,10]] },
+];
+const WORKOUT = {
+  A:{ title:'Full Body A', sub:'Machines & cardio', mins:40, ex:EX, front:['chest','shoulders','quads'], back:['back','traps','glutes'] },
+  B:{ title:'Full Body B', sub:'Machines & cardio', mins:40, ex:EX_B, front:['chest','shoulders','quads'], back:['back','hamstrings','glutes'] },
+};
+const V1_LOAD = { 'Leg Press':{ load:'30–35 kg', plan:[[30,12],[35,12],[35,12]] } }; // plan v2 (16 Nov) raised it after two "too easy"
+const DONE_DAYS = { // past workouts: time, and how each exercise felt (exercise index → FEEL key; unrated ones left out)
+  0:{ time:'42:05', fb:{ 1:'right', 2:'right', 3:'hard', 4:'right' } },
+  5:{ time:'40:20', fb:{ 0:'right', 1:'easy', 2:'right', 3:'right', 4:'right', 5:'right' } },
+  7:{ time:'38:12', fb:{ 1:'easy', 2:'right', 3:'right', 4:'right', 5:'hard' } },
+};
 const WEIGHTS = [88.2,88.0,87.6,87.7,87.1,86.8,86.9,86.2,85.9,85.6,85.4,85.0]; // weekly weigh-ins, Sun 31 Aug → Sun 16 Nov
 // Body scans (DEXA or InBody). The report file is kept, encrypted; only the member and their trainer can open it.
 // Change is only compared between scans of the same type (DEXA and InBody read differently).
@@ -1396,7 +1493,7 @@ const SET_WEIGHTS = [ // weights from the approved plan, week by week
   { k:'Chest Press', v:'20 kg', d:'Up from 15 kg', data:[15,15,17.5,20,20] },
   { k:'Lat Pulldown', v:'25 kg', d:'Up from 20 kg', data:[20,20,22.5,22.5,25] },
 ];
-const VISITS = [2,4,6,9,11,13,16,19]; // November check-ins
+const VISITS = [2,4,6,9,14,16,19]; // November visits (Start at the gym); this program's workouts are Mon, Thu, Sat and Thu 12 was missed
 const FEEL = [['easy','Too easy','Could do a lot more'],['right','Just right','Last reps were hard'],['hard','Hard','Barely got there']];
 const CHAT_DEFAULT = [
   { who:'sep', t:'Sunday' },
@@ -1733,9 +1830,14 @@ function freshState(){
     scanStage:null, scanDraft:null, scans:SCANS.map(x => ({ ...x })), areas:['shoulder'], symptom:'none',
     consent:{ terms:true, assess:true, location:false },
     planStatus:'approved', planVer:2, planEx:null, approvedAt:null,
+    calDate:null, calDrag:null, // day picked on the Home week strip (program day, see CAL; null = today); calDrag poses a frame mid-swipe
     // trainer side: plan review (notes → Jod.ai rebuilds → approve), help, members
     trn:'plans', trnSheet:null, trnFor:null, exPick:null, exNote:'', draftNotes:{}, trnNote:'', sent:null, drafts:null, verNotes:null,
     planFilter:'review', memFilter:'all', resolveOutcome:null,
+    // trainer or manager adds a member by name and phone; the member then signs in with that number (an Invited row until then)
+    invited:INVITED.map(x => ({ ...x })), newMem:null, memErr:null, invFor:null, amEdit:null, addedLast:null,
+    // who is signed in to the trainer app: a trainer (Coach Ravi) or the owner/manager (sees every trainer and member, assigns trainers)
+    staff:'trainer', arjunCoach:'Ravi', coachFor:null, coachView:null, memFrom:null,
     loc:'in', where:null, locIssue:false, readiness:null,
     running:false, elapsed:0, ex:0, log:planLog(), exDone:{}, fb:{}, fbFor:null, shortFor:null, shortVal:null, cardioDone:{}, weighToday:null, weighVal:null,
     cardio:{ left:null, total:0, paused:false },
@@ -1797,21 +1899,13 @@ S.invite = (s) => ({ pb:130, body:`
     <div class="logo">${BRAND.logo(32)}</div>
     <div class="h2" style="margin-top:16px">${BRAND.name}</div>
     <div class="t13 muted" style="margin-top:2px">${BRANCH} · ${BRAND.city}</div>
-    <div class="row gap8" style="justify-content:center;margin-top:16px"><span class="pill">${icon('user',13)}From the front desk</span><span class="pill">${icon('clock',13)}Expires in 47 h</span></div>
+    <div class="row gap8" style="justify-content:center;margin-top:16px"><span class="pill">${icon('user',13)}Added by Coach ${COACH.first}</span></div>
   </div></div>
   <div class="px mt32"><div class="h2">Verify it’s you</div><p class="t13 muted" style="margin-top:6px">Enter the 6-digit code we sent to ${ME.phone}.</p>
     <div class="otp mt16">${['4','8','2','9','',''].map((d, i) => `<i class="${i === 4 ? 'on' : ''}">${d}</i>`).join('')}</div>
     <div class="row between t13 mt16"><span class="muted">Didn’t get it?</span><span style="font-weight:600">Resend in 0:24</span></div></div>
   <div class="px mt24">${C.info('shield', `This invite only works for <b>${BRAND.name}</b>. If you train at another gym on ${APP}, your data there stays separate.`)}</div>`,
   fixed:`<button class="cta" data-act="onbNext">Verify &amp; join</button>` });
-
-S.inviteBad = () => ({ pb:130, body:`
-  <div class="onb-head"><span style="width:44px"></span><span class="t13 muted" style="font-weight:600">Gym invite</span><span style="width:44px"></span></div>
-  <div style="text-align:center;padding:48px 28px 0"><div class="badico">${icon('clock',32)}</div>
-    <div class="h1" style="margin-top:28px">This invite has expired</div>
-    <p class="muted" style="margin-top:12px;line-height:22px">Invites to ${BRAND.name} work once and last 48 hours. Ask the front desk to send you a new one.</p></div>
-  <div class="px mt32"><div class="card row gap12" style="padding:14px 16px"><span class="logo" style="width:44px;height:44px">${BRAND.logo(20)}</span><div style="flex:1"><div style="font-weight:600">${BRAND.name} front desk</div><div class="t13 muted">Open 6 AM – 10 PM · ${BRANCH}</div></div><button class="btn-ic">${icon('phone',18)}</button></div></div>`,
-  fixed:`<button class="cta" data-act="noop">${icon('phone',18)}Call the front desk</button>` });
 
 S.consent = (s) => {
   const rows = [
@@ -1926,7 +2020,7 @@ S.pending = (s) => {
 /* ---------- Home / today (MEM-06) ---------- */
 S.home = (s) => {
   if (s.planStatus !== 'approved') return S.pending(s);
-  const days = [['Mon',16,'dn'],['Tue',17,''],['Wed',18,''],['Thu',19,'today'],['Fri',20,''],['Sat',21,'tr'],['Sun',22,'']];
+  const sel = s.calDate ?? CAL.today, wk = Math.floor(sel / 7);
   const done = 1 + (s.completed ? 1 : 0), m = metrics(s);
   const status = s.completed ? `<span class="tag good">${icon('check',12,'stroke-width="2.6"')}Done</span>` : s.running ? `<span class="tag acc">In progress</span>` : '';
   const cta = s.running ? `<button class="btn pri" style="flex:1.15" data-act="resume">${icon('play',16)}Resume</button>`
@@ -1940,10 +2034,10 @@ S.home = (s) => {
     <div class="home-head">
       <div class="row gap12"><div class="logo">${BRAND.logo(22)}</div><div><div class="eyebrow">${BRAND.name}</div><div class="greet">Good evening, ${ME.first}</div></div></div>
       <button class="btn-ic">${icon('bell')}<span class="dot"></span></button></div>
-    <div class="week">${days.map(([l, n, c]) => `<div class="wd ${c}"><span class="l">${l}</span><span class="n">${n}</span><i class="dt"></i></div>`).join('')}</div>
+    ${calStrip(s, sel, wk)}
     </div>
 
-    <div class="card today-card" style="margin:12px 16px 0">
+    ${sel !== CAL.today ? dayCard(s, calDay(sel)) : `<div class="card today-card" style="margin:12px 16px 0">
       <div class="row" style="justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
         <div>
           <div class="row gap8" style="flex-wrap:wrap"><span class="pill"><i class="d" style="background:var(--green)"></i>Today</span>${status}</div>
@@ -1956,7 +2050,7 @@ S.home = (s) => {
         </div>
         <div class="row" style="gap:2px;margin-top:4px;margin-right:-4px">${bodyFig({ view:'front', on:['chest','shoulders','quads'], h:150 })}${bodyFig({ view:'back', on:['back','traps','glutes'], h:150 })}</div>
       </div>${todayBlock}
-    </div>
+    </div>`}
 
     <div class="card" style="margin:12px 16px 0" data-act="go" data-arg="plan">
       <div class="row between"><span class="eyebrow">Training program</span><span class="pill"><i class="d"></i>Week ${PROGRAM.week} of ${PROGRAM.weeks}</span></div>
@@ -1993,6 +2087,113 @@ S.home = (s) => {
       <span class="tag acc">Saturday</span></div>`,
     fixed:`${s.running && !s.completed ? C.miniBar(s) : ''}${C.tabBar('workout')}`,
     pb: s.running ? 200 : 128 };
+};
+
+/* ---------- Calendar: the Home week strip. Tap a day to see it; swipe for the other weeks of the program ---------- */
+const calDay = (i) => {
+  const dt = new Date(CAL.start[0], CAL.start[1], CAL.start[2] + i), wd = ((i % 7) + 7) % 7, slot = (i < 0 ? CAL.prevSlots : CAL.slots).indexOf(wd);
+  const d = { i, wd, wk:Math.floor(i / 7), n:dt.getDate(), dow:DOW[wd], mon:MON[dt.getMonth()] };
+  d.label = `${d.dow}, ${d.n} ${d.mon}`;
+  if (slot < 0){ d.rest = true; d.sub = i === CAL.days - 1 ? '4-week check-in' : (i < 0 ? REST_PREV : REST_SUB)[wd]; }
+  else d.w = WORKOUT['AB'[((i < 0 ? d.wk + 4 : d.wk) * 3 + slot) % 2]];
+  d.st = i === CAL.today ? 'today' : i > CAL.today ? 'next' : d.rest ? 'past' : CAL.missed.includes(i) ? 'missed' : 'done';
+  return d;
+};
+const TODAY_WK = Math.floor(CAL.today / 7);
+const MIN_WK = Math.floor(CAL.min / 7), MAX_WK = Math.floor((CAL.days - 1) / 7);
+const weekName = (wk) => wk === TODAY_WK ? 'This week' : wk === TODAY_WK - 1 ? 'Last week' : wk === TODAY_WK + 1 ? 'Next week' : '';
+// Week label with arrows, then three weeks side by side (previous, shown, next) so a swipe slides the next one in.
+// s.calDrag (0–1) only poses a static frame mid-swipe.
+function calStrip(s, sel, wk){
+  const grid = (w) => w < MIN_WK || w > MAX_WK ? '<div class="week"></div>'
+    : `<div class="week">${Array.from({ length:7 }, (_, j) => calDay(w * 7 + j)).map(d => `<div class="wd ${wdCls(d, sel)}" data-act="calDay" data-arg="${d.i}"><span class="l">${d.dow}</span><span class="n">${d.n}</span><i class="dt"></i></div>`).join('')}</div>`;
+  const nm = weekName(wk), away = wk !== TODAY_WK;
+  return `<div class="calbar${away ? ' away' : ''}"><div class="cb-t">${nm ? `<b>${nm}</b><span>${weekRange(wk)}</span>` : `<b>${weekRange(wk)}</b>`}</div>
+      <button class="cb-arrow" data-calpage="-1" aria-label="Previous week" ${wk > MIN_WK ? '' : 'disabled'}>${icon('chev-l',16)}</button>
+      <button class="cb-arrow" data-calpage="1" aria-label="Next week" ${wk < MAX_WK ? '' : 'disabled'}>${icon('chev-r',16)}</button></div>
+    <div class="wk-vp" data-swipe="cal"><div class="wk-track"${s.calDrag ? ` style="transform:translateX(${(-1 + s.calDrag) * 100}%)"` : ''}>${grid(wk - 1)}${grid(wk)}${grid(wk + 1)}</div></div>`;
+}
+const weekRange = (wk) => { const a = calDay(wk * 7), b = calDay(wk * 7 + 6); return a.mon === b.mon ? `${a.n}–${b.n} ${a.mon}` : `${a.n} ${a.mon} – ${b.n} ${b.mon}`; };
+// strip dots: done = accent, planned = grey, missed = ring; the picked day is filled
+const wdCls = (d, sel) => [d.st === 'done' ? 'dn' : d.st === 'missed' ? 'ms' : d.w && d.st === 'next' ? 'tr' : '', d.st === 'today' ? 'today' : '', d.i === sel ? 'on' : ''].join(' ');
+const inDays = (i) => i - CAL.today === 1 ? 'Tomorrow' : `In ${i - CAL.today} days`;
+const dayTag = (d) => d.st === 'done' ? `<span class="tag good">${icon('check',12,'stroke-width="2.6"')}Done</span>` : d.st === 'missed' ? `<span class="tag warn">Missed</span>`
+  : d.st === 'today' ? `<span class="tag acc">Today</span>` : `<span class="tag">${inDays(d.i)}</span>`;
+const nextWorkout = (i) => { for (let j = i + 1; j < CAL.days; j++){ const d = calDay(j); if (d.w) return d; } return null; };
+// a day's exercises: past days ran on plan v1, the previous program a step lighter; today and later use the approved plan
+const prevLoad = (e) => { if (e.kind === 'cardio') return e; const plan = e.plan.map(([w, r]) => [lighter(w), r]), ws = plan.map(p => p[0]), lo = Math.min(...ws), hi = Math.max(...ws);
+  return { ...e, plan, load:`${lo === hi ? lo : `${lo}–${hi}`} ${e.unit || 'kg'}` }; };
+const dayEx = (s, d) => d.i < CAL.today ? d.w.ex.map(e => V1_LOAD[e.name] ? { ...e, ...V1_LOAD[e.name] } : e).map(e => d.i < 0 ? prevLoad(e) : e)
+  : d.w.ex === EX ? EX.map((_, i) => baseEx(s, i)) : d.w.ex;
+// a done day: its time and ratings (sample data for the current program; earlier days get steady numbers)
+const doneInfo = (d) => DONE_DAYS[d.i] || { time:`${37 + (-d.i % 6)}:${String((-d.i * 13) % 60).padStart(2, '0')}`,
+  fb:Object.fromEntries(d.w.ex.map((_, k) => [k, 'right']).filter(([k]) => k > 0 && k < d.w.ex.length - 1)) };
+const daySets = (list, m) => list.reduce((a, e) => e.kind !== 'cardio' && e.mus.some(x => m.mus.includes(x)) ? a + e.plan.length : a, 0);
+const bigTitle = (t, sub) => `<div style="font-size:26px;font-weight:700;letter-spacing:-.025em;margin-top:12px;line-height:30px">${t}</div><div style="font-size:15px;color:var(--text-2);margin-top:2px">${sub}</div>`;
+
+// Home card for a day other than today: rest, done, missed or upcoming. Start only exists on today's card.
+function dayCard(s, d){
+  const date = `<span class="pill">${icon('cal',13)}${d.label}</span>`;
+  if (d.rest){
+    const nx = nextWorkout(d.i);
+    return `<div class="card today-card" style="margin:12px 16px 0">
+      <div class="row" style="justify-content:space-between;align-items:center;position:relative;z-index:1">
+        <div style="min-width:0">${date}${bigTitle('Rest day', d.sub)}</div>
+        <div class="rest-art">${icon('moon',40)}<i style="left:20px;top:30px"></i><i style="right:26px;top:16px;width:3px;height:3px"></i><i style="right:16px;bottom:34px"></i><i style="left:34px;bottom:18px;width:3px;height:3px"></i></div></div>
+      ${nx ? `<button class="dc-next" data-act="calDay" data-arg="${nx.i}"><div class="datebox"><span>${nx.dow}</span><b>${nx.n}</b></div>
+        <div class="mn"><div class="ey">Next workout</div><div class="t">${nx.w.title}</div><div class="s">${nx.w.mins} min · ${nx.w.ex.length} exercises</div></div>${dayTag(nx)}</button>` : ''}
+    </div>`;
+  }
+  const w = d.w, n = w.ex.length, r = d.st === 'done' ? doneInfo(d) : null;
+  const block = d.st === 'done' ? `
+      <div class="row gap8 mt16"><span class="st-done" style="width:32px;height:32px">${icon('check',16,'stroke-width="2.5"')}</span><div><div style="font-weight:600">Completed · ${r.time}</div><div class="t13 muted">${n} of ${n} exercises · ${Object.keys(r.fb).length} rated</div></div></div>
+      <button class="btn sec block mt16" data-act="go" data-arg="day">View summary</button>`
+    : `<button class="btn sec block mt24" style="position:relative;z-index:1" data-act="go" data-arg="day">View workout</button>`;
+  return `<div class="card today-card" style="margin:12px 16px 0">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
+        <div>
+          <div class="row gap8">${date}${d.st === 'missed' ? dayTag(d) : ''}</div>${bigTitle(w.title, w.sub)}
+          <div class="meta-list">
+            <div>${icon('clock',17)}<b>${w.mins} min</b></div>
+            <div>${icon('list',17)}<b>${n} exercises</b></div>
+            <div>${icon('building',17)}<b>${BRAND.short} stations</b></div></div>
+        </div>
+        <div class="row${d.st === 'missed' ? ' fig-dim' : ''}" style="gap:2px;margin-top:4px;margin-right:-4px">${bodyFig({ view:'front', on:w.front, h:150 })}${bodyFig({ view:'back', on:w.back, h:150 })}</div>
+      </div>${block}
+    </div>`;
+}
+
+// View summary (a done day) or View workout (upcoming or missed) from the Home card. Read-only; no Start.
+S.day = (s) => {
+  const d = calDay(s.calDate ?? CAL.today);
+  if (!d.w || d.st === 'today') return S.detail(s);
+  const list = dayEx(s, d), n = list.length, total = list.reduce((a, e) => a + e.plan.length, 0);
+  const nav = C.nav({ title:d.w.title, sub:d.st === 'missed' ? `${d.label} · Missed` : d.label, right:null });
+  if (d.st === 'done'){
+    const r = doneInfo(d), rated = Object.keys(r.fb).length, cardio = list.reduce((a, e) => e.kind === 'cardio' ? a + e.mins : a, 0);
+    const rows = list.map((e, i) => { const f = r.fb[i], reps = e.plan.reduce((a, p) => a + p[1], 0);
+      const sub = e.kind === 'cardio' ? exMeta(e) : `<span class="rp-full">${reps}/${reps} reps</span> · ${e.load}`;
+      return `<div class="lrow2"><div class="mn"><div class="t" style="font-size:14px">${e.name}</div><div class="s">${sub}</div></div>${f ? `<span class="tag ${feelTag(f)}">${feelLabel(f)}</span>` : ''}</div>`; }).join('');
+    return { pb:48, body:`${nav}
+      <div class="sum3 px mt8">
+        <div><span>${icon('clock',14)}Time</span><b>${r.time}</b></div>
+        <div><span>${icon('check',14)}Exercises</span><b>${n}<small> / ${n}</small></b></div>
+        <div><span>${icon('activity',14)}Cardio</span><b>${cardio}<small> min</small></b></div></div>
+      <div class="card row" style="margin:12px 16px 0;padding:12px 16px;gap:12px">
+        <div class="row" style="gap:0">${bodyFig({ view:'front', on:d.w.front, h:84 })}${bodyFig({ view:'back', on:d.w.back, h:84 })}</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:15px">Muscles worked</div><div class="chips mt8" style="gap:4px">${MUSCLES.filter(m => daySets(list, m)).map(m => `<span class="tag acc">${m.k} · ${daySets(list, m)} sets</span>`).join('')}</div></div></div>
+      <div class="sec-title" style="margin-top:24px"><h3>Exercises</h3><a>${rated} rated</a></div>
+      <div class="card" style="margin:0 16px;padding:4px 18px">${rows}</div>` };
+  }
+  return { pb:48, body:`${nav}
+    <div class="stats3"><div><span>EXERCISES</span><b>${n}</b></div><div><span>TARGET</span><b>${d.w.mins} <small>min</small></b></div><div><span>PLAN</span><b>v${d.i < CAL.today ? 1 : s.planVer}</b></div></div>
+    <div class="sec-title" style="margin-top:28px"><h3>Target muscles</h3><a>Share of ${total} sets</a></div>
+    <div class="rings px">${MUSCLES.map(m => { const k = daySets(list, m); return C.muscleRing({ ...m, pct:k / total * 100, label:`${k} sets` }, 76); }).join('')}</div>
+    <div class="sec-title"><h3>${n} exercises</h3><a style="color:var(--green)">${icon('badge',15)}Approved</a></div>
+    <div class="px">${list.map((e, i) => `<div class="ex-card">${C.thumb(e.mus, e.view)}<div style="flex:1;min-width:0">
+      <div class="row gap8" style="min-width:0"><span style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.name}</span>${e.kind === 'cardio' ? `<span class="tag">${icon('timer',11)}${e.tags}</span>` : ''}</div>
+      <div class="t13 muted" style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exMeta(e)}</div>
+      <div class="t12 muted row gap4" style="margin-top:3px">${icon('pin',12)}${e.station}</div></div><span class="ex-idx">${i + 1}</span></div>`).join('')}</div>` };
 };
 
 /* ---------- Before you start (MEM-04). Reached from Start; replaces QR check-in ---------- */
@@ -2323,6 +2524,10 @@ const scanUpSheet = (s) => { const reading = s.scanStage === 'reading';
     ${fileCard(s.scanDraft, { reading })}
     ${reading ? '' : `<div class="qlabel">From the report</div>${valTiles(s.scanDraft, SCAN_FIELDS, { edit:true })}`}
     <button class="btn pri block mt24" data-act="scanSave" ${reading ? 'disabled' : ''}>Save</button>`); };
+// November visits: the member's Progress calendar; the trainer and owner see the same one in the member record
+const visitCal = () => { let cal = ['M','T','W','T','F','S','S'].map(d => `<span class="cl">${d}</span>`).join('') + '<span></span>'.repeat(6);
+  for (let d = 1; d <= 30; d++) cal += `<span class="cd ${VISITS.includes(d) ? 'v' : ''} ${d === 19 ? 't' : ''} ${d > 19 ? 'f' : ''}">${d}</span>`;
+  return `<div class="cal">${cal}</div>`; };
 S.profile = (s) => {
   const wi = weighIns(s), cur = wi[wi.length - 1], vs = wi.map(p => p.v);
   const W = 326, H = 120, mn = Math.min(79.5, Math.min(...vs) - 1), mx = Math.max(89, Math.max(...vs) + 1), st = W / cur.d;
@@ -2341,8 +2546,6 @@ S.profile = (s) => {
     ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="var(--accent)"/>`).join('')}
     <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="3"/>
     ${[0, 28, 56, cur.d].map(d => `<text x="${d * st}" y="${H + 18}" text-anchor="${d === 0 ? 'start' : d === cur.d ? 'end' : 'middle'}" font-size="11" fill="var(--text-2)">${dayLabel(d)}</text>`).join('')}</svg>`;
-  let cal = ['M','T','W','T','F','S','S'].map(d => `<span class="cl">${d}</span>`).join('') + '<span></span>'.repeat(6);
-  for (let d = 1; d <= 30; d++) cal += `<span class="cd ${VISITS.includes(d) ? 'v' : ''} ${d === 19 ? 't' : ''} ${d > 19 ? 'f' : ''}">${d}</span>`;
   const sc = s.scans, ls = sc[sc.length - 1], fs = ls && sc.find(x => x.type === ls.type);
   const delta = (k, dp) => { if (!fs || fs === ls || ls[k] == null || fs[k] == null) return ''; const v = Math.round((ls[k] - fs[k]) * 10 ** dp) / 10 ** dp; return `<small>${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.abs(v).toFixed(dp)} since ${fs.d.split(' ')[1]}</small>`; };
   const scanCard = ls ? `<div class="card" style="margin:8px 16px 0;padding:16px 18px">
@@ -2360,7 +2563,7 @@ S.profile = (s) => {
       <div class="row gap12"><span class="tile-ic acc">${icon('clipboard',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:700">4-week check-in</div><div class="t13 muted" style="margin-top:2px">Due Sun 6 Dec · reviewed by ${COACH.first}</div></div><span class="tag acc">Open</span></div></div>
 
     <div class="sec-title"><h3>November</h3><a>${VISITS.length} visits · 7 workouts</a></div>
-    <div class="card" style="margin:0 16px;padding:16px">${`<div class="cal">${cal}</div>`}</div>
+    <div class="card" style="margin:0 16px;padding:16px">${visitCal()}</div>
     <div class="grid2" style="margin:8px 16px 0">
       <div class="stat"><span>${icon('dumbbell',15)}Workouts</span><b>34</b></div>
       <div class="stat"><span>${icon('clipboard',15)}Plan done</span><b>91<small>%</small></b></div>
@@ -2404,7 +2607,7 @@ S.evaluation = (s) => {
   return { pb:130, body:`${C.nav({ title:'4-week check-in', sub:'Due Sun 6 Dec', right:null })}
     <div class="px mt8"><div class="h2">How’s it going?</div><p class="t13 muted" style="margin-top:6px">About a minute. Everything except how you feel is optional.</p></div>
     <div class="card" style="margin:16px 16px 0;padding:16px 18px"><div class="eyebrow">From your workouts · 9–19 Nov</div>
-      <div class="grid3 mt12" style="gap:12px"><div><b style="font-size:20px">4/5</b><div class="t12 muted">workouts</div></div><div><b style="font-size:20px">23</b><div class="t12 muted">exercises rated</div></div><div><b style="font-size:20px">${VISITS.length}</b><div class="t12 muted">visits</div></div></div></div>
+      <div class="grid3 mt12" style="gap:12px"><div><b style="font-size:20px">4/5</b><div class="t12 muted">workouts</div></div><div><b style="font-size:20px">23</b><div class="t12 muted">exercises rated</div></div><div><b style="font-size:20px">${VISITS.filter(d => d >= 9).length}</b><div class="t12 muted">visits</div></div></div></div>
     <div class="px">
       <div class="qlabel">Weight today <span style="font-weight:500">Optional</span></div>
       ${ev.weight == null ? `<button class="hrow" style="width:100%;text-align:left" data-act="evAddW"><span class="hi">${icon('scale',20)}</span><span class="mid"><div class="ht">Add your weight</div><div class="hs">For your progress chart only</div></span>${icon('plus',18)}</button>`
@@ -2427,8 +2630,11 @@ S.evaluation = (s) => {
       The trainer never edits weights; every version comes from Jod.ai.
    2. Help: requests from the floor (spotting, form, equipment, pain holds).
    3. Members: everyone at the gym, with their profile, plan, body scans and history.
+      Trainers and managers add new members here (name + phone); the member signs in with that number and a code.
+   The owner/manager signs in to the same app: Members (everyone, with trainer assignment) and Trainers (each with their members).
    ========================================================= */
 const T = {};
+ICONS['user-plus'] = '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>';
 const GOAL_L = { strong:'Get stronger', muscle:'Build muscle', lose:'Lose weight', fit:'General fitness' };
 const EXP_L = { new:'New · under 3 months', some:'Some · 3–12 months', exp:'Experienced · 1 year +' };
 const AREA_L = { shoulder:'Shoulder', back:'Lower back', knee:'Knee', hip:'Hip', wrist:'Wrist', neck:'Neck' };
@@ -2502,6 +2708,23 @@ const ROSTER = [
   { n:'Tanvi Shah', c:'#8C7E4A', coach:'Ravi', last:15 },
   { n:'Yash Thakur', c:'#4A8C5E', coach:'Sana', last:20 },
 ];
+// added by name and phone, not signed in yet (invites last 48 hours, see Invite & verify)
+const INVITED = [{ n:'Rhea Kapoor', c:'#5B7DB5', phone:'98765 10442', at:'yesterday, 7:05 PM', by:'Imran', coach:'Imran' }];
+const NEW_MEM = { n:'Rohit Saxena', c:'#3E8C8C', phone:'98661 20457', at:'today, 6:20 PM', by:'Ravi', coach:'Ravi' };
+// the gym's trainers and its owner (owner from the admin: Iron Temple's point of contact)
+const TRAINERS = [
+  { k:'Ravi', n:COACH.name, role:COACH.role, shift:`On shift ${COACH.shift}`, on:true },
+  { k:'Imran', n:'Imran Khan', c:'#5E7A4A', role:'Personal trainer', shift:'On shift until 9 PM', on:true },
+  { k:'Sana', n:'Sana Qureshi', c:'#8C4A7A', role:'Personal trainer', shift:'Off today', on:false },
+];
+const MGR = { n:'Suresh Menon', first:'Suresh', c:'#C0743A' };
+const trPerson = (t, size) => t.k === COACH.first ? C.avatar('coach', size) : C.ini(t.n, t.c, size);
+const shiftS = (t) => t.on ? t.shift.replace('On shift ', '') : t.shift.toLowerCase(); // '13 members · until 10 PM'
+const trainerOf = (k) => TRAINERS.find(t => t.k === k) || TRAINERS[0];
+const INV_COLORS = ['#3E8C8C', '#8C6B3E', '#5E4A8C', '#4A8C6B'];
+const ARJUN_PHONE = '9848012214';
+const phoneDigits = (v) => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); return d; };
+const fmtPhone = (d) => d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d;
 const OTHER_REQ = [{ n:'Sneha Iyer', c:'#8E5BB5', station:'Cable stack 2', type:'spotting', status:'accepted', by:'Imran', t:'6:18 PM' }];
 const RESOLVED_TODAY = [['Priya Sharma','#7A5BB5','Smith machine · spotting','5:48 PM · 3 min'],['Rahul Verma','#9C4F6B','Treadmill 2 · equipment','4:32 PM · 6 min']];
 const OUTS = {
@@ -2510,7 +2733,7 @@ const OUTS = {
   equipment:[['fixed','wrench','Fixed it',''],['out','ban','Marked out of order','Plans skip it'],['other','pencil','Something else','']],
 };
 const OUT_L = Object.fromEntries(Object.values(OUTS).flat().map(([k, , t]) => [k, t]));
-const WORKOUTS_PAST = [['Mon 16 Nov','Full Body B','7 of 7 exercises · 38 min · leg press too easy'],['Sat 14 Nov','Full Body B','7 of 7 exercises · 40 min'],['Thu 12 Nov','Full Body A','6 of 7 exercises · 35 min']];
+const WORKOUTS_PAST = [['Mon 16 Nov','Full Body B','6 of 6 exercises · 38 min · leg press too easy'],['Sat 14 Nov','Full Body A','7 of 7 exercises · 40 min · leg press too easy'],['Thu 12 Nov','Full Body B','Missed']];
 const HELP_PAST = [['12 Nov','Spotting · Leg press','Resolved · 3 min'],['3 Nov','Equipment · Cable stack 1','Resolved · 9 min']];
 
 /* ---------- derived state ---------- */
@@ -2523,17 +2746,23 @@ const reqOpen = (s) => s.req && s.req.status !== 'resolved' ? s.req : null;
 const helpOpen = (s) => [...(reqOpen(s) ? [{ me:true, ...s.req }] : []), ...OTHER_REQ];
 const holdOn = (s) => Object.keys(s.holds).find(k => s.holds[k]);
 const inGym = (s) => s.running && s.where === 'gym';
-const arjunRow = (s) => ({ me:true, n:ME.name, coach:'Ravi', last:inGym(s) || s.completed ? 0 : 3, gym:inGym(s) ? liveEx(s).station : null,
+const arjunRow = (s) => ({ me:true, n:ME.name, coach:s.arjunCoach || 'Ravi', last:inGym(s) || s.completed ? 0 : 3, gym:inGym(s) ? liveEx(s).station : null,
   flag:s.planStatus === 'pending' ? 'review' : s.planStatus === 'redo' ? 'redo' : holdOn(s) ? 'hold' : reqOpen(s) ? 'help' : null });
-const roster = (s) => [arjunRow(s), ...ROSTER].sort((a, b) => (b.gym ? 1 : 0) - (a.gym ? 1 : 0) || a.last - b.last || (b.me ? 1 : 0) - (a.me ? 1 : 0));
+// invited members (newest first) sit on top until they sign in
+const roster = (s) => [...s.invited.map((x, i) => ({ ...x, inv:i })), ...[arjunRow(s), ...ROSTER].sort((a, b) => (b.gym ? 1 : 0) - (a.gym ? 1 : 0) || a.last - b.last || (b.me ? 1 : 0) - (a.me ? 1 : 0))];
+const isMgr = (s) => s.staff === 'manager';
+const meK = (s) => isMgr(s) ? MGR.first : COACH.first;
+const byWho = (s, by) => by === meK(s) ? 'you' : by;
+const mgrAv = () => C.ini(MGR.n, MGR.c, 40);
 
 /* ---------- shared pieces ---------- */
 const trSheet = (content) => `<div class="backdrop" data-act="trnCloseSheet"></div><div class="sheet"><div class="grabber"></div>${content}</div>`;
 const trTabs = (active, s) => {
   const t = (k, ic, lb, n) => `<button class="tab ${active === k ? 'on' : ''}" data-act="trnGo" data-arg="${k}">${icon(ic, 21)}${lb}${n ? `<i class="tbadge">${n}</i>` : ''}</button>`;
+  if (isMgr(s)) return `<nav class="tabbar tr-tabs">${t('members','users','Members')}${t('trainers','dumbbell','Trainers')}</nav>`;
   return `<nav class="tabbar tr-tabs">${t('plans','clipboard','Plans', planCount(s, 'review'))}${t('help','headset','Help', reqOpen(s) && s.req.status === 'sent' ? 1 : 0)}${t('members','users','Members')}</nav>`;
 };
-const trHead = (title, right) => `<div class="tr-head"><div><div class="eyebrow">${BRAND.short} · Trainer</div><div class="h1">${title}</div></div>${right || C.avatarDot('coach', 40)}</div>`;
+const trHead = (title, right, role = 'Trainer') => `<div class="tr-head"><div><div class="eyebrow">${BRAND.short} · ${role}</div><div class="h1">${title}</div></div>${right || C.avatarDot('coach', 40)}</div>`;
 const fchips = (act, cur, list) => `<div class="tr-chips">${list.map(([k, lb, n]) => `<button class="tr-fc ${cur === k ? 'on' : ''}" data-act="${act}" data-arg="${k}">${lb}<b>${n}</b></button>`).join('')}</div>`;
 const flagTag = (f) => ({ review:'<span class="tag acc">Review</span>', redo:`<span class="tag">${icon('sparkles',11)}Rebuilding</span>`, help:`<span class="tag acc">${icon('headset',11)}Help</span>`, hold:'<span class="tag bad">On hold</span>' }[f] || '');
 
@@ -2556,14 +2785,15 @@ T.review = (s) => {
   const b = s.body.h ? s.body : SCANS[0], sc = s.onbScan || SCANS[0], lim = (s.areas || []).map(a => AREA_L[a]);
   const changed = (i) => made && made.notes[i] && made.notes[i].k;
   const wasTxt = (i) => { const p = prev[i], e = plan[i]; return p.name !== e.name ? p.name : e.kind === 'cardio' ? `${p.mins} min` : p.plan[0][1] !== e.plan[0][1] ? `${p.plan.length} × ${p.plan[0][1]}` : `${wsOf(p)} ${unitS(p)}`; };
-  const row = (e, i) => { const n = notes[i], tap = !view && !redo;
+  const ro = isMgr(s); // the owner sees the plan; approving stays with the trainer
+  const row = (e, i) => { const n = notes[i], tap = !view && !redo && !ro;
     return `<button class="tr-x" ${tap ? `data-act="trnEx" data-arg="${i}"` : ''}>${C.thumb(e.mus, e.view, 44)}<div class="mn"><div class="t">${e.name}</div><div class="s">${exMetaT(e)}</div>${changed(i) ? `<div class="tr-was">was ${wasTxt(i)}</div>` : ''}</div>${n ? `<span class="tag acc">${chShort(n.k)}</span>` : ''}${tap ? icon('chev-r', 18) : ''}</button>`; };
   const diffs = made ? Object.entries(made.notes).filter(([, n]) => n.k) : [];
   const status = view ? `Approved ${s.approvedAt || '9 Nov'} · week ${PROGRAM.week} of ${PROGRAM.weeks}` : ver === 1 ? 'New member · today 9:13 AM' : 'Rebuilt today 9:41 AM';
-  const bar = view || redo ? '' : `<div class="fade-b"></div><div class="actbar">${nN
+  const bar = view || redo || ro ? '' : `<div class="fade-b"></div><div class="actbar">${nN
     ? `<button class="btn pri" data-act="trnChanges">Request changes · ${nN}</button>`
     : `<button class="btn sec" data-act="trnChanges">Request changes</button><button class="btn pri" data-act="trnApprove">${icon('check',18,'stroke-width="2.6"')}Approve v${ver}</button>`}</div>`;
-  return { pb:view || redo ? 48 : 130, body:`${C.nav({ leftAct:'trnBackPlans', title:view ? `Plan v${ver}` : 'Review plan', sub:`${ME.name} · v${redo ? ver + 1 : ver}`, right:null })}
+  return { pb:view || redo || ro ? 48 : 130, body:`${C.nav({ leftAct:ro ? 'trnMember' : 'trnBackPlans', title:view || ro ? `Plan v${ver}` : 'Review plan', sub:`${ME.name} · v${redo ? ver + 1 : ver}`, right:null })}
     ${redo ? `<div class="card tr-rebuild"><span class="tr-spin"></span><div style="min-width:0"><div style="font-weight:700">${AI_NAME} is rebuilding the plan</div><div class="t13 muted" style="margin-top:2px">Plan v${ver + 1} · from your notes at 9:40 AM</div></div></div>` : ''}
     <div class="card tr-mcard">
       <div class="row gap12">${C.avatar('me', 48)}<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">${ME.name}</div><div class="t13 muted" style="margin-top:2px">${status}</div></div><button class="btn-ic" data-act="trnMember">${icon('user',18)}</button></div>
@@ -2669,14 +2899,19 @@ const trnResolveSheet = (s) => {
 };
 
 /* ---------- 3 · Members ---------- */
+// one row per member; invited ones (added, not signed in yet) open their sheet
+const memRow = (s, m, coach) => m.inv != null
+  ? `<button class="mrow2" data-name="${m.n.toLowerCase()}" data-act="trnInvited" data-arg="${m.inv}">${C.person(m, 44)}<div class="mn"><div class="t">${m.n}</div><div class="s">Invited ${m.at.split(',')[0]} · by ${byWho(s, m.by)}</div></div><span class="tag">Invited</span>${icon('chev-r',18)}</button>`
+  : `<button class="mrow2" data-name="${m.n.toLowerCase()}" ${m.me ? 'data-act="trnMember"' : ''}>${C.person(m, 44)}<div class="mn"><div class="t">${m.n}</div><div class="s">${m.gym ? `<i class="tr-in"></i>In the gym · ${m.gym}` : `Last visit ${dayLbl(m.last)}${coach && m.coach !== coach ? ` · Coach ${m.coach}` : ''}`}</div></div>${flagTag(m.flag)}${icon('chev-r',18)}</button>`;
 T.members = (s) => {
+  const mgr = isMgr(s);
   const f = s.memFilter || 'all', list = roster(s);
-  const cnt = { all:list.length, mine:list.filter(m => m.coach === 'Ravi').length, gym:list.filter(m => m.gym).length, review:list.filter(m => m.flag === 'review').length };
-  const rows = list.filter(m => f === 'all' || (f === 'mine' ? m.coach === 'Ravi' : f === 'gym' ? m.gym : m.flag === 'review'));
-  const row = (m) => `<button class="mrow2" data-name="${m.n.toLowerCase()}" ${m.me ? 'data-act="trnMember"' : ''}>${C.person(m, 44)}<div class="mn"><div class="t">${m.n}</div><div class="s">${m.gym ? `<i class="tr-in"></i>In the gym · ${m.gym}` : `Last visit ${dayLbl(m.last)}${m.coach !== 'Ravi' ? ` · Coach ${m.coach}` : ''}`}</div></div>${flagTag(m.flag)}${icon('chev-r',18)}</button>`;
-  return { pb:128, body:`${trHead('Members')}
+  const cnt = { all:list.length, mine:list.filter(m => m.coach === 'Ravi').length, gym:list.filter(m => m.gym).length, review:list.filter(m => m.flag === 'review').length, invited:s.invited.length };
+  const rows = list.filter(m => f === 'all' || (f === 'mine' ? m.coach === 'Ravi' : f === 'gym' ? m.gym : f === 'invited' ? m.inv != null : m.flag === 'review'));
+  const row = (m) => memRow(s, m, mgr ? '-' : COACH.first);
+  return { pb:128, body:`${trHead('Members', `<div class="row gap8"><button class="btn pri tr-add" data-act="amOpen">${icon('user-plus',17)}Add member</button>${mgr ? mgrAv() : C.avatarDot('coach', 40)}</div>`, mgr ? 'Owner' : 'Trainer')}
     <div class="px" style="margin-top:14px"><label class="field tr-search">${icon('search',18)}<input data-msearch placeholder="Search ${list.length} members" autocomplete="off"></label></div>
-    ${fchips('memFilter', f, [['all','All',cnt.all],['mine','Mine',cnt.mine],['gym','In the gym',cnt.gym],['review','Review',cnt.review]])}
+    ${fchips('memFilter', f, [['all','All',cnt.all], ...(mgr ? [] : [['mine','Mine',cnt.mine]]),['gym','In the gym',cnt.gym],['review','Review',cnt.review], ...(cnt.invited ? [['invited','Invited',cnt.invited]] : [])])}
     <div class="tr-sort">${f === 'gym' ? 'Name' : 'Last visit'}${icon('chev-d',14)}</div>
     <div class="card tr-list">${rows.map(row).join('')}</div>`,
     fixed:trTabs('members', s) };
@@ -2690,16 +2925,21 @@ T.member = (s) => {
     ? `<div class="row gap12"><span class="tile-ic">${icon('clipboard',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:700">Plan v${s.planVer} · ${PROGRAM.name}</div><div class="t13 muted" style="margin-top:2px">Approved ${s.approvedAt || '9 Nov'} · week ${PROGRAM.week} of ${PROGRAM.weeks}</div></div></div>
        <div class="kv mt12"><span>Next ${AI_NAME} update</span><b>6 Dec</b></div>
        <button class="btn sec block mt12" data-act="trnOpenPlan">View plan</button>`
-    : `<div class="row gap12"><span class="tile-ic">${icon('clipboard',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:700">Plan v${s.planStatus === 'redo' ? s.planVer + 1 : s.planVer}</div><div class="t13 muted" style="margin-top:2px">${s.planStatus === 'redo' ? `${AI_NAME} is rebuilding it` : 'Waiting for your review'}</div></div></div>
-       ${s.planStatus === 'pending' ? '<button class="btn pri block mt12" data-act="trnOpenPlan">Review</button>' : ''}`;
+    : `<div class="row gap12"><span class="tile-ic">${icon('clipboard',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:700">Plan v${s.planStatus === 'redo' ? s.planVer + 1 : s.planVer}</div><div class="t13 muted" style="margin-top:2px">${s.planStatus === 'redo' ? `${AI_NAME} is rebuilding it` : isMgr(s) ? `Waiting for Coach ${trainerOf(s.arjunCoach).k}` : 'Waiting for your review'}</div></div></div>
+       ${s.planStatus === 'pending' ? (isMgr(s) ? '<button class="btn sec block mt12" data-act="trnOpenPlan">View plan</button>' : '<button class="btn pri block mt12" data-act="trnOpenPlan">Review</button>') : ''}`;
   const today = g ? `In progress · exercise ${s.ex + 1} of ${EX.length}` : s.completed ? `Done · ${fmt(s.elapsed || 2480).replace(/:\d\d$/, '')} min` : 'Not started';
-  return { pb:48, body:`${C.nav({ leftAct:'trnBackMembers', title:'Member', right:null })}
+  const mgr = isMgr(s), tr = trainerOf(s.arjunCoach);
+  return { pb:48, body:`${C.nav({ leftAct:'memBack', title:'Member', right:null })}
     <div style="text-align:center;margin-top:4px"><div style="display:inline-block">${C.avatar('me', 72)}</div>
-      <div class="h2" style="margin-top:10px">${ME.name}</div><div class="t13 muted" style="margin-top:2px">Member since ${ME.since} · Coach ${COACH.first}</div>
+      <div class="h2" style="margin-top:10px">${ME.name}</div><div class="t13 muted" style="margin-top:2px">Member since ${ME.since} · Coach ${tr.k}</div>
       <div class="row gap8 mt12" style="justify-content:center;flex-wrap:wrap">${g ? `<span class="tag good"><i class="tr-in"></i>In the gym · ${ex.station}</span>` : ''}${r ? `<span class="tag acc">${icon('headset',11)}Help request</span>` : ''}${hold ? '<span class="tag bad">Exercise on hold</span>' : ''}</div></div>
     <div class="grid3 px mt16"><div class="stat sm"><span>Visits · Nov</span><b>${VISITS.length}</b></div><div class="stat sm"><span>This week</span><b>${wk}<small>/${PROGRAM.perWeek}</small></b></div><div class="stat sm"><span>Last visit</span><b style="font-size:18px">${g || s.completed ? 'Today' : '16 Nov'}</b></div></div>
+    ${mgr ? `<div class="sec-title"><h3>Trainer</h3></div>
+    <div class="card row gap12" style="margin:0 16px;padding:14px 16px">${trPerson(tr, 40)}<div style="flex:1;min-width:0"><div style="font-weight:700">${tr.n}</div><div class="t13 muted" style="margin-top:2px">${tr.shift}</div></div><button class="btn sec sm" data-act="coachPick" data-arg="arjun">Change</button></div>` : ''}
     <div class="sec-title"><h3>Plan</h3></div>
     <div class="card" style="margin:0 16px;padding:16px 18px">${plan}</div>
+    <div class="sec-title"><h3>Attendance</h3><a>November · ${VISITS.length} visits</a></div>
+    <div class="card" style="margin:0 16px;padding:16px">${visitCal()}</div>
     <div class="sec-title"><h3>Profile</h3><a>From onboarding</a></div>
     <div class="card" style="margin:0 16px;padding:4px 18px">
       <div class="kv"><span>Goal</span><b>${GOAL_L[s.goal]}</b></div>
@@ -2724,12 +2964,83 @@ T.member = (s) => {
       ${HELP_PAST.map(([d, t, o]) => `<div class="lrow2"><span class="tr-d">${d}</span><div class="mn"><div class="t" style="font-size:14px">${t}</div><div class="s">${o}</div></div></div>`).join('')}</div>` };
 };
 
+/* ---------- 3b · Add a member (trainers and managers): name + phone. The member signs in with that number and a code. ---------- */
+const amErrLine = (e) => {
+  const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', member:`Already a member · ${e.who}`, invited:`Already invited · ${e.who}`, coach:'Choose a trainer' }[e.k];
+  return `<div class="am-err">${icon('alert',15)}<span>${t}</span>${e.k === 'member' ? '<button class="lnk" data-act="trnMember">View</button>' : ''}</div>`;
+};
+T.addMember = (s) => {
+  const m = s.newMem || { name:'', phone:'' }, e = s.memErr, edit = s.amEdit != null, pe = e && ['phone','member','invited'].includes(e.k);
+  const mgr = isMgr(s), ct = m.coach ? trainerOf(m.coach) : null;
+  return { pb:150, body:`${C.nav({ leftAct:'trnBackMembers', title:edit ? 'Edit member' : 'Add member', right:null })}
+    <div class="px" style="margin-top:20px">
+      <div class="am-l">Name</div>
+      <label class="field am-f${e && e.k === 'name' ? ' err' : ''}"><input data-am="name" value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words"></label>
+      ${e && e.k === 'name' ? amErrLine(e) : ''}
+      <div class="am-l" style="margin-top:20px">Phone number</div>
+      <label class="field am-f${pe ? ' err' : ''}"><span class="cc">+91</span><input data-am="phone" value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off"></label>
+      ${pe ? amErrLine(e) : ''}
+      ${mgr ? `<div class="am-l" style="margin-top:20px">Trainer</div>
+      <button class="field am-f am-pick${e && e.k === 'coach' ? ' err' : ''}" data-act="coachPick" data-arg="new">${ct ? `${trPerson(ct, 28)}<span class="v">${ct.n}</span>` : '<span class="ph">Choose</span>'}${icon('chev-d',18)}</button>
+      ${e && e.k === 'coach' ? amErrLine(e) : ''}` : ''}
+    </div>`,
+    fixed:`<button class="cta" data-act="amSave">${edit ? 'Save' : 'Add member'}</button>` };
+};
+T.added = (s) => {
+  const m = s.invited[s.addedLast || 0] || NEW_MEM;
+  return { pb:150, body:`
+    <div style="text-align:center;padding:96px 28px 0"><div class="okico">${icon('check',34,'stroke-width="2.4"')}</div>
+      <div class="h1" style="margin-top:28px">${m.n} added</div>
+      <p class="muted" style="margin-top:10px">Signs in with <span style="white-space:nowrap">+91 ${m.phone}</span></p>
+      <div class="row" style="justify-content:center;margin-top:16px"><span class="pill">${trPerson(trainerOf(m.coach), 18)}Coach ${m.coach}</span></div></div>`,
+    fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="amOpen">Add another</button><button class="btn pri" data-act="trnBackMembers">Done</button></div>` };
+};
+function trnInvitedSheet(s){
+  const m = s.invited[s.invFor]; if (!m) return '';
+  return trSheet(`<div class="row gap12">${C.ini(m.n, m.c, 52)}<div style="min-width:0"><div class="h2">${m.n}</div><div class="t13 muted" style="margin-top:2px">Not signed in yet</div></div></div>
+    <div class="am-kv mt16">
+      <div class="kv"><span>Phone</span><b>+91 ${m.phone}</b></div>
+      <div class="kv"><span>Added</span><b>${m.at[0].toUpperCase() + m.at.slice(1)}</b></div>
+      <div class="kv"><span>Added by</span><b>${m.by === meK(s) ? 'You' : m.by === MGR.first ? MGR.n : `Coach ${m.by}`}</b></div>
+      <div class="kv"><span>Trainer</span><b>Coach ${m.coach}</b></div></div>
+    <div class="btnrow mt16"><button class="btn sec" data-act="invRemove">Remove</button><button class="btn sec" data-act="invEdit">Edit</button></div>`);
+}
+
+/* ---------- owner/manager: trainers, each with their members ---------- */
+T.trainers = (s) => {
+  const list = roster(s), on = TRAINERS.filter(t => t.on).length;
+  const row = (t) => { const mine = list.filter(m => m.coach === t.k), rv = mine.filter(m => m.flag === 'review').length;
+    return `<button class="mrow2" data-act="mgrTrainer" data-arg="${t.k}">${trPerson(t, 44)}<div class="mn"><div class="t">${t.n}</div><div class="s">${t.on ? '<i class="tr-in"></i>' : ''}${mine.length} members${rv ? ` · ${rv} to review` : ''}${t.on ? '' : ' · off today'}</div></div>${icon('chev-r',18)}</button>`; };
+  return { pb:128, body:`${trHead('Trainers', mgrAv(), 'Owner')}
+    <div class="tr-sort" style="margin-top:14px">${TRAINERS.length} trainers · ${on} on shift</div>
+    <div class="card tr-list">${TRAINERS.map(row).join('')}</div>`,
+    fixed:trTabs('trainers', s) };
+};
+T.trainer = (s) => {
+  const t = trainerOf(s.coachView), mine = roster(s).filter(m => m.coach === t.k);
+  return { pb:48, body:`${C.nav({ leftAct:'mgrBackTrainers', title:'Trainer', right:null })}
+    <div style="text-align:center;margin-top:4px"><div style="display:inline-block">${trPerson(t, 72)}</div>
+      <div class="h2" style="margin-top:10px">${t.n}</div><div class="t13 muted" style="margin-top:2px">${t.role} · ${t.shift}</div></div>
+    <div class="grid3 px mt16"><div class="stat sm"><span>Members</span><b>${mine.length}</b></div><div class="stat sm"><span>In the gym</span><b>${mine.filter(m => m.gym).length}</b></div><div class="stat sm"><span>To review</span><b>${mine.filter(m => m.flag === 'review').length}</b></div></div>
+    <div class="sec-title"><h3>Members</h3><a>Last visit</a></div>
+    <div class="card tr-list">${mine.length ? mine.map(m => memRow(s, m, t.k)).join('') : '<div class="tr-empty">No members yet</div>'}</div>`,
+    fixed:'' };
+};
+function trnCoachSheet(s){
+  const arj = s.coachFor === 'arjun', cur = arj ? s.arjunCoach : (s.newMem || {}).coach, list = roster(s);
+  const who = arj ? ME.name : ((s.newMem || {}).name || '').trim() || 'New member';
+  return trSheet(`<div class="h2">Trainer</div><div class="t13 muted" style="margin-top:2px">${esc(who)}</div>
+    <div class="am-kv mt16">${TRAINERS.map(t => `<button class="tr-co" data-act="coachSet" data-arg="${t.k}">${trPerson(t, 40)}<div class="mn"><div class="t">${t.n}</div><div class="s">${list.filter(m => m.coach === t.k).length} members · ${shiftS(t)}</div></div>${cur === t.k ? `<span class="tr-co-ck">${icon('check',14,'stroke-width="2.8"')}</span>` : ''}</button>`).join('')}</div>`);
+}
+
 function buildTrainer(s){
-  const scr = { plans:T.plans, review:T.review, help:T.help, request:T.request, members:T.members, member:T.member }[s.trn] || T.plans;
+  const scr = { plans:T.plans, review:T.review, help:T.help, request:T.request, members:T.members, member:T.member, add:T.addMember, added:T.added, trainers:T.trainers, trainer:T.trainer }[s.trn] || (isMgr(s) ? T.members : T.plans);
   const base = scr(s);
   if (s.trnSheet === 'ex') base.fixed += trnExSheet(s);
   if (s.trnSheet === 'changes') base.fixed += trnChangesSheet(s);
   if (s.trnSheet === 'resolve' && s.req) base.fixed += trnResolveSheet(s);
+  if (s.trnSheet === 'invited') base.fixed += trnInvitedSheet(s);
+  if (s.trnSheet === 'coach') base.fixed += trnCoachSheet(s);
   if (s.toast) base.fixed += `<div class="toast">${icon('check',16,'stroke-width="2.4"')}${s.toast}</div>`;
   return base;
 }
@@ -2740,11 +3051,36 @@ const TRN_ACTIONS = {
   trnGo(k){ P.role = 'trainer'; P.trn = k; P.trnSheet = null; },
   trnBackPlans(){ P.trn = 'plans'; P.trnSheet = null; },
   trnBackHelp(){ P.trn = 'help'; P.trnSheet = null; },
-  trnBackMembers(){ P.trn = 'members'; P.trnSheet = null; },
+  trnBackMembers(){ Object.assign(P, { trn:'members', trnSheet:null, memErr:null, amEdit:null }); },
   trnCloseSheet(){ P.trnSheet = null; },
   planFilter(k){ P.planFilter = k; }, memFilter(k){ P.memFilter = k; },
   trnOpenPlan(){ P.trn = 'review'; P.trnSheet = null; },
-  trnMember(){ P.trn = 'member'; P.trnSheet = null; },
+  trnMember(){ if (P.trn === 'trainer' || P.trn === 'members') P.memFrom = P.trn; P.trn = 'member'; P.trnSheet = null; P.memErr = null; },
+  memBack(){ P.trn = P.memFrom === 'trainer' ? 'trainer' : 'members'; P.trnSheet = null; },
+  mgrTrainer(k){ P.coachView = k; P.trn = 'trainer'; P.trnSheet = null; },
+  mgrBackTrainers(){ P.trn = 'trainers'; P.trnSheet = null; },
+  coachPick(k){ P.coachFor = k; P.trnSheet = 'coach'; },
+  coachSet(k){ if (P.coachFor === 'new'){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), coach:k }; if (P.memErr && P.memErr.k === 'coach') P.memErr = null; }
+    else if (P.coachFor === 'arjun' && P.arjunCoach !== k){ P.arjunCoach = k; toast('Trainer changed'); }
+    P.trnSheet = null; },
+  amOpen(){ Object.assign(P, { trn:'add', newMem:{ name:'', phone:'', coach:null }, memErr:null, amEdit:null, trnSheet:null }); },
+  amSave(){
+    const m = P.newMem || {}, name = (m.name || '').trim().replace(/\s+/g, ' '), d = phoneDigits(m.phone);
+    if (!name){ P.memErr = { k:'name' }; return; }
+    if (!/^[6-9]\d{9}$/.test(d)){ P.memErr = { k:'phone' }; return; }
+    if (d === ARJUN_PHONE){ P.memErr = { k:'member', who:ME.name }; return; }
+    const dup = P.invited.findIndex((x, i) => phoneDigits(x.phone) === d && i !== P.amEdit);
+    if (dup >= 0){ P.memErr = { k:'invited', who:P.invited[dup].n }; return; }
+    // a trainer who adds a member becomes their trainer; the owner picks one
+    const mgr = isMgr(P), coach = mgr ? m.coach : null;
+    if (mgr && !coach){ P.memErr = { k:'coach' }; return; }
+    P.memErr = null;
+    if (P.amEdit != null){ const x = P.invited[P.amEdit]; Object.assign(x, { n:name, phone:fmtPhone(d), coach:coach || x.coach }); P.amEdit = null; P.trn = 'members'; toast('Saved'); return; }
+    P.invited.unshift({ ...NEW_MEM, n:name, phone:fmtPhone(d), c:INV_COLORS[P.invited.length % INV_COLORS.length], by:meK(P), coach:coach || COACH.first });
+    P.addedLast = 0; P.trn = 'added'; },
+  trnInvited(i){ P.invFor = +i; P.trnSheet = 'invited'; },
+  invEdit(){ const m = P.invited[P.invFor]; if (!m) return; Object.assign(P, { trn:'add', amEdit:P.invFor, newMem:{ name:m.n, phone:m.phone, coach:m.coach }, memErr:null, trnSheet:null }); },
+  invRemove(){ P.invited.splice(P.invFor, 1); P.invFor = null; P.trnSheet = null; toast('Invite removed'); },
   trnEx(i){ i = +i; const n = (P.draftNotes || {})[i]; P.trnFor = i; P.exPick = n ? n.k : null; P.exNote = n ? n.note : ''; P.trnSheet = 'ex'; },
   exPick(k){ P.exPick = P.exPick === k ? null : k; },
   exSave(){ const note = (P.exNote || '').trim(); if (!P.exPick && !note){ toast('Pick a change or add a note'); return; }
@@ -2771,6 +3107,7 @@ const TRN_ACTIONS = {
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return;
   if (t.hasAttribute('data-exnote')) P.exNote = t.value;
   if (t.hasAttribute('data-trnote')) P.trnNote = t.value;
+  if (t.hasAttribute('data-am')){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
   if (t.hasAttribute('data-msearch')){ const q = t.value.trim().toLowerCase(); t.closest('.scroll').querySelectorAll('.tr-list .mrow2[data-name]').forEach(r => { r.style.display = !q || r.dataset.name.includes(q) ? '' : 'none'; }); }
 });
 
@@ -2783,7 +3120,6 @@ const IDX_FEAT = {
   '03':'No gym has added this number: ask the front desk, try another number',
   '04':'After Get code for a new number with a gym invite: gym-bound invite, 6-digit code, data kept separate per gym',
   '05':'Required vs optional consent (location), changeable later',
-  '06':'Error state with front-desk contact',
   '07':'One screen: Upload body scan (DEXA or InBody, PDF or photo) or type height and weight; body composition optional',
   '08':'The report fills height, weight, body fat, lean mass, fat mass and visceral fat; every value editable; file kept encrypted, visible to the member and their trainer',
   '09':'One screen: goal, training so far, days per week, session length, diet (Veg / Eggetarian / Non-veg / Vegan)',
@@ -2792,6 +3128,13 @@ const IDX_FEAT = {
   '12':'Review timeline, no workouts until the trainer approves',
   '13':'Today’s workout, Start, program progress, weekly muscle rings, trainer card',
   '14':'Collapsing sticky header with week strip',
+  '14a':'Tap a past day on the week strip: Done, time, exercises and ratings; View summary',
+  '14b':'Rest day: the plan’s suggestion for the day and the next workout (tap it to open that day)',
+  '14c':'Upcoming workout: what’s planned and View workout; Start only on the day itself',
+  '14d':'Week label (This week / Last week + dates) with arrows; drag the strip and the previous 7 days slide in',
+  '14e':'A missed workout: Missed tag, ring on the strip, dimmed figure; Today jumps back',
+  '14f':'A past workout, read-only: time, exercises with reps and weights from that day’s plan, how each felt',
+  '14g':'Preview of another day’s workout (upcoming or missed): muscles, exercises and weights; no Start',
   '15':'Opening the app inside the gym (location matches) offers today’s workout',
   '16':'Start tapped but location doesn’t match: Yes → visit counted, mismatch logged for review; No → not counted, trainer help hidden',
   '17':'Body check right after Start',
@@ -2831,22 +3174,35 @@ const IDX_FEAT = {
   '51':`Member, station, exercise and current set; timeline sent → accepted → on the way → resolved`,
   '52':`Pain: the exercise is on hold until a trainer checks in person`,
   '53':`Outcomes per request type; "Checked in person · cleared" lifts the hold on the member's phone`,
-  '54':`Every member at the gym: search, filters with counts (All, Mine, In the gym, Plan to review), last visit, who trains them, flags`,
+  '54':`Every member at the gym: search, filters with counts (All, Mine, In the gym, Plan to review, Invited), last visit, who trains them, flags; Add member`,
   '55':`Member record: status, visits, plan and next ${AI_NAME} update, onboarding profile`,
   '56':`Body scans (reports open for the member's trainer), workouts this week and before, help requests`,
+  '57':`Trainers and managers add a member with name and phone number only; the member signs in with that number and a 6-digit code`,
+  '58':`A number that's already a member (or already invited) is caught before saving`,
+  '59':`Confirmation with the number to sign in with and the member's trainer (whoever added them); no expiry; Add another for a queue at the desk`,
+  '60':`Invited members sit on top with who added them, until they sign in`,
+  '61':`Invited member: phone, added when and by whom, trainer; Edit fixes a typo, Remove deletes the invite`,
+  '62':`The owner or a manager signs in to the trainer app: Members (everyone, each with their trainer) and Trainers tabs`,
+  '63':`Add member for the owner: name, phone and the trainer to assign`,
+  '64':`Trainer picker with members per trainer and who's on shift`,
+  '65':`Every trainer with their member count and plans waiting for their review; green dot = in the gym (on shift)`,
+  '66':`One trainer: members, in the gym now, plans to review, and the list of their members`,
+  '67':`Member record for the owner: trainer with Change, the plan (read-only), and the November attendance calendar the member sees in Progress`,
+  '68':`Reassign a member to another trainer`,
 };
 const MODULES = [
-  ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','03','04','05','06','12']],
+  ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','03','04','05','12']],
   ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or type height and weight); goal, experience, schedule and diet on one screen; limits and symptoms',['07','08','09','10']],
   ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or sends notes and ${AI_NAME} rebuilds it`,['11','12','19','42','43','44','45','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16']],
-  ['M06','Today’s workout','Only approved plans start; readiness check and holds',['13','14','17','18','20']],
+  ['M06','Today’s workout','Only approved plans start; readiness check and holds',['13','14','14a','14b','14c','14d','14e','14f','14g','17','18','20']],
   ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','33','34']],
   ['New','Exercise feedback',`Optional rating after each exercise, reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
   ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','29','30','31','32','50','51','52','53']],
-  ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history',['54','55','56']],
+  ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name and phone',['54','55','56','57','58','59','60','61']],
   ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','39','40','41','42']],
+  ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','66','67','68']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
 ];
 function renderIndex(){
@@ -2885,7 +3241,6 @@ function build(s){
   let base;
   if (s.route === 'signin') base = S.signin(s);
   else if (s.route === 'onb') base = ONB[s.onb](s);
-  else if (s.route === 'inviteBad') base = S.inviteBad(s);
   else if (s.tab === 'ai') base = S.ai(s);
   else if (s.tab === 'coach') base = S.coach(s);
   else if (s.tab === 'profile') base = S.profile(s);
@@ -2908,6 +3263,7 @@ const shortState = () => activeState({ sheet:'short', shortFor:1, shortVal:8 });
 // trainer frames: same prototype state, seen from Coach Ravi's phone
 const tr = (o = {}) => () => Object.assign(freshState(), { role:'trainer', trn:'plans' }, o);
 const trA = (o = {}) => () => Object.assign(activeState(), { role:'trainer' }, o);
+const mg = (o = {}) => () => Object.assign(activeState(), { role:'trainer', staff:'manager', trn:'members' }, o);
 const sentState = (o = {}) => Object.assign(freshState(), { planStatus:'redo', planVer:1, sent:{ notes:{ ...SAMPLE_NOTES }, text:SAMPLE_TEXT } }, o);
 const v2State = () => { const s = sentState({ role:'trainer', trn:'review' }); rebuild(s); return s; };
 const lighterState = () => { const s = activeState(); Object.assign(s.log[1][1], { done:true, got:8 }); replan(s.log[1]); return s; };
@@ -2918,7 +3274,6 @@ const FRAMES = [
     ['03','Number not linked','MEM-01', ph({ route:'signin', signinStep:'none' }), 'no gym has added this number'],
     ['04','Invite & verify','MEM-01', ph({ route:'onb', onb:0 }), 'new number with a gym invite'],
     ['05','Consent','MEM-01', ph({ route:'onb', onb:1 })],
-    ['06','Invite expired','MEM-01', ph({ route:'inviteBad' }), 'error state'],
     ['07','Your body','MEM-02', ph({ route:'onb', onb:2 }), 'upload or type'],
     ['08','Your body · from a scan','MEM-02', ph({ route:'onb', onb:2, onbScan:{ ...SCANS[0] }, scanStage:'done', body:{ h:178, w:88, bf:28.9, lean:59.6, fat:25.4, vat:1.31 } }), 'after the file picker · editable'],
     ['09','Goal & schedule','MEM-02', ph({ route:'onb', onb:3, diet:'veg' }), 'scroll ↓'],
@@ -2929,6 +3284,13 @@ const FRAMES = [
     ['12','Plan in review','MEM-05', ph({ planStatus:'pending', planVer:1 }), 'no workouts yet'],
     ['13','Home / today','MEM-06', ph(), 'scroll ↓'],
     ['14','Home · scrolled','MEM-06', ph(), 'sticky header', 560],
+    ['14a','Home · past day','MEM-06', ph({ calDate:7 }), 'tap Mon 16 · done'],
+    ['14b','Home · rest day','MEM-06', ph({ calDate:8 }), 'tap Tue 17'],
+    ['14c','Home · next workout','MEM-06', ph({ calDate:12 }), 'tap Sat 21 · no Start'],
+    ['14d','Home · swiping back','MEM-06', ph({ calDrag:.42 }), 'drag right → previous 7 days'],
+    ['14e','Home · missed workout','MEM-06', ph({ calDate:3 }), 'last week'],
+    ['14f','Past workout','MEM-06', ph({ route:'day', calDate:7 }), 'View summary on Mon 16'],
+    ['14g','Workout · another day','MEM-09', ph({ route:'day', calDate:12 }), 'View workout · no Start'],
     ['15','At the gym','MEM-07', ph({ sheet:'atgym' }), 'app opened inside the gym'],
     ['16','Are you at the gym?','MEM-07', ph({ sheet:'where', loc:'out' }), 'location doesn’t match'],
     ['17','Before you start','MEM-04', ph({ route:'ready', where:'gym', readiness:'ready' })],
@@ -2976,7 +3338,21 @@ const FRAMES = [
     ['53','Resolve · pain','TRN-04', trA({ trn:'request', holds:{ 1:true }, req:{ ...PAIN, status:'onway' }, trnSheet:'resolve', resolveOutcome:'release' }), 'clearing lifts the hold'],
     ['54','Members','TRN-02', trA({ trn:'members' }), 'scroll ↓'],
     ['55','Member','TRN-02', trA({ trn:'member' }), 'scroll ↓'],
-    ['56','Member · scrolled','TRN-02', trA({ trn:'member' }), 'body, workouts, help', 700],
+    ['56','Member · scrolled','TRN-02', trA({ trn:'member' }), 'body, workouts, help', 1030],
+    ['57','Add member','TRN-02', trA({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone } }), 'you become the trainer'],
+    ['58','Add member · number in use','TRN-02', trA({ trn:'add', newMem:{ name:NEW_MEM.n, phone:'98480 12214' }, memErr:{ k:'member', who:ME.name } }), 'already a member'],
+    ['59','Member added','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'added', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))], addedLast:0 }), 'no expiry'],
+    ['60','Members · invited','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'members', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))] }), 'not signed in yet'],
+    ['61','Invited member','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'members', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))], trnSheet:'invited', invFor:0 }), 'fix a typo or remove'],
+  ]},
+  { section:'Owner & manager (trainer app)', items:[
+    ['62','Members · owner','OWN-05', mg(), 'every member and their trainer'],
+    ['63','Add member · owner','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:'Imran' } }), 'the owner picks the trainer'],
+    ['64','Choose a trainer','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:null }, trnSheet:'coach', coachFor:'new' }), 'members per trainer'],
+    ['65','Trainers','OWN-02', mg({ trn:'trainers' }), 'green dot · in the gym'],
+    ['66','Trainer','OWN-02', mg({ trn:'trainer', coachView:'Ravi' }), 'their members'],
+    ['67','Member · owner','OWN-05', mg({ trn:'member' }), 'trainer, plan, attendance', 330],
+    ['68','Change trainer','OWN-05', mg({ trn:'member', trnSheet:'coach', coachFor:'arjun' }), 'reassign'],
   ]},
 ];
 
@@ -2984,7 +3360,7 @@ function renderCanvas(){
   const n = FRAMES.reduce((a, s) => a + s.items.length, 0);
   let html = `
   <header class="cv-head"><div class="cv-title"><div class="lg">${BRAND.logo(24)}</div><div><h1>${BRAND.name} · ${APP}</h1><p>Beginner member app + trainer app · ${n} screens + interactive prototype</p></div></div></header>
-  <p class="cv-sub">Beginner version of the member app. ${AI_NAME}, the AI coach, builds the plan (sets, reps and weights) on day one and restructures it every 4 weeks; the trainer approves each version. Members don’t log weights or reps. Timer only on cardio. The trainer app approves plans (or sends notes so ${AI_NAME} rebuilds them), answers help requests and looks up members. Optional feedback after each exercise. Sample data. <a href="#index" class="ix-jump">See all screens and features ↓</a></p>
+  <p class="cv-sub">Beginner version of the member app. ${AI_NAME}, the AI coach, builds the plan (sets, reps and weights) on day one and restructures it every 4 weeks; the trainer approves each version. Members don’t log weights or reps. Timer only on cardio. The trainer app approves plans (or sends notes so ${AI_NAME} rebuilds them), answers help requests, looks up members and adds new ones (name and phone; the member signs in with that number). Optional feedback after each exercise. Sample data. <a href="#index" class="ix-jump">See all screens and features ↓</a></p>
   <section class="cv-section"><h2>00 · Prototype</h2>
     <div class="proto-wrap">
       <div class="frame is-proto"><div class="frame-label" style="justify-content:center;padding:0"><span class="n">00</span>Interactive prototype</div><div id="protoDevice"></div></div>
@@ -2994,6 +3370,8 @@ function renderCanvas(){
           <div class="jump"><button data-jump="signin">Sign in</button><button data-jump="onb">Join</button><button data-jump="pending">Plan in review</button><button data-jump="home">Home</button><button data-jump="atgym">Open app at gym</button><button data-jump="active">Active workout</button><button data-jump="complete">Complete</button><button data-jump="ai">${AI_NAME}</button><button data-jump="coach">Trainer chat</button><button data-jump="profile">Progress</button><button data-jump="evaluation">4-week check-in</button></div>
           <div class="jump-h">Trainer</div>
           <div class="jump"><button data-jump="trn-plans">Plans</button><button data-jump="trn-help">Help</button><button data-jump="trn-members">Members</button></div>
+          <div class="jump-h">Owner</div>
+          <div class="jump"><button data-jump="mgr-members">Members</button><button data-jump="mgr-trainers">Trainers</button></div>
           <div class="jump-h">Phone number</div>
           <div class="jump" id="numJump"><button data-jump="num-new" class="on">New, invited</button><button data-jump="num-member">Member</button><button data-jump="num-none">Not linked</button></div>
           <div class="jump-h">Phone location</div>
@@ -3003,6 +3381,7 @@ function renderCanvas(){
           <ul class="tips">
             <li><span>Tap <b>Sign in</b>, then <b>Get code</b>. Switch the phone number below to see a new member, a returning member and an unknown number.</span></li>
             <li><span>Tap <b>Start workout</b>. Switch the phone location below to see the at-gym and not-at-gym cases.</span></li>
+            <li><span>Tap a day on the Home <b>week strip</b>: a done day, a rest day or the next workout. <b>Drag the strip</b> right (or swipe on a trackpad, or use the arrows) for the previous 7 days: Thu 12 was missed.</span></li>
             <li><span>The warm-up walk has a <b>timer</b>. Pause it, or tap Done to finish early.</span></li>
             <li><span>On strength exercises, tap each <b>set</b> when it’s done. Try <b>Couldn’t complete</b> on set 2 with 8 reps: set 3 gets lighter.</span></li>
             <li><span>After a fully completed exercise, say <b>how it felt</b>, or skip.</span></li>
@@ -3046,8 +3425,8 @@ function renderSwatches(){
    PROTOTYPE ENGINE
    ========================================================= */
 let P = freshState();
-let lastKey = '', lastSheet = null, toastTimer = null;
-const protoKey = () => `${P.role}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}`;
+let lastKey = '', lastSheet = null, toastTimer = null, lastCal = null;
+const protoKey = () => `${P.role}|${P.staff}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}`;
 function renderProto(){
   const host = document.getElementById('protoDevice');
   if (!host.firstChild) host.innerHTML = C.device('', { proto:true });
@@ -3064,6 +3443,9 @@ function renderProto(){
   lastKey = key; lastSheet = sheetKey;
   P.log.forEach(l => l.forEach(x => delete x.pop));
   bindRepRuler(screen);
+  bindCalSwipe(screen);
+  if (same && P.calDate !== lastCal){ const c = screen.querySelector('.today-card'); if (c && c.animate) c.animate([{ opacity:.3, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:240, easing:'cubic-bezier(.2,.8,.2,1)' }); }
+  lastCal = P.calDate;
   if (sc) syncSticky(sc);
 }
 function toast(msg){ P.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { P.toast = null; renderProto(); }, 2200); }
@@ -3076,6 +3458,9 @@ const A = {
   /* navigation */
   tab(t){ P.tab = t; P.sheet = null; if (t === 'workout' && ['active','evaluation'].includes(P.route)) P.route = 'home'; },
   go(r){ P.tab = 'workout'; P.route = r; P.sheet = null; },
+  /* Home week strip: pick a day; swipe for the previous or next week of the program */
+  calDay(i){ P.calDate = +i === CAL.today ? null : +i; },
+  calWeek(dir){ const n = (P.calDate ?? CAL.today) + 7 * dir; if (n < CAL.min || n >= CAL.days) return 'noRender'; P.calDate = n === CAL.today ? null : n; },
   back(){ P.route = 'home'; P.sheet = null; },
   /* onboarding */
   onbNext(){
@@ -3199,7 +3584,8 @@ function scrollChat(){ const sc = document.querySelector('#protoDevice .scroll')
 
 function jump(r){
   P.fbFor = null;
-  if (r.startsWith('trn-')){ Object.assign(P, { role:'trainer', trn:r.slice(4), trnSheet:null }); renderProto(); return; }
+  if (r.startsWith('trn-')){ Object.assign(P, { role:'trainer', staff:'trainer', trn:r.slice(4), trnSheet:null }); renderProto(); return; }
+  if (r.startsWith('mgr-')){ Object.assign(P, { role:'trainer', staff:'manager', trn:r.slice(4), trnSheet:null, memFilter:'all' }); renderProto(); return; }
   if (!r.startsWith('loc-') && !r.startsWith('num-')) P.role = 'member';
   if (r.startsWith('num-')){ P.signinCase = r.slice(4); if (P.route === 'signin') P.signinStep = 'phone'; document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === r)); renderProto(); return; }
   if (r.startsWith('loc-')){ P.loc = r.slice(4); document.querySelectorAll('#locJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === r)); renderProto(); return; }
@@ -3247,7 +3633,7 @@ document.addEventListener('click', e => {
   const op = e.target.closest('[data-open]'); if (op){ openFrame(op.dataset.open); return; }
   const tg = e.target.closest('[data-theme]'); if (tg){ setTheme(tg.dataset.theme); return; }
   const proto = e.target.closest('#protoDevice');
-  if (!proto) return;
+  if (!proto || Date.now() - swipedAt < 400) return;
   const t = e.target.closest('[data-act]'); if (!t) return;
   const fn = A[t.dataset.act]; if (!fn) return;
   if (fn(t.dataset.arg) === 'noRender') return;
@@ -3256,7 +3642,33 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.matches('#protoDevice [data-wlog]')) P.weighVal = e.target.value; });
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return; if (t.dataset.scanv && P.scanDraft) P.scanDraft[t.dataset.scanv] = t.value; if (t.dataset.bind) P.body[t.dataset.bind] = t.value; });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-wlog]')){ A.weighSave(); renderProto(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amSave(); renderProto(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-input]')){ if (P.tab === 'ai' && P.role === 'member') A.aiSend(); else A.send(); renderProto(); scrollChat(); } });
+
+/* Home week strip: drag (or swipe on a trackpad) and the weeks slide; right = previous 7 days, left = next.
+   Arrows do the same for a mouse or a screen reader. Rubber-band at the ends of the history. */
+let swipedAt = 0;
+function bindCalSwipe(screen){
+  const vp = screen.querySelector('[data-swipe="cal"]'); if (!vp) return;
+  const tr = vp.firstElementChild, can = { '-1':!!tr.children[0].children.length, '1':!!tr.children[2].children.length };
+  const set = (px, anim) => { tr.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none'; tr.style.transform = `translateX(calc(-100% + ${px}px))`; };
+  let busy = false;
+  const page = (dir) => { if (busy) return; if (!can[dir]){ set(-dir * 24, true); setTimeout(() => set(0, true), 160); return; }
+    busy = true; set(-dir * vp.offsetWidth, true); setTimeout(() => { A.calWeek(dir); renderProto(); }, 300); };
+  let x0 = null, t0 = 0, dx = 0, moved = false;
+  vp.addEventListener('pointerdown', e => { if (busy) return; x0 = e.clientX; t0 = performance.now(); dx = 0; moved = false; });
+  vp.addEventListener('pointermove', e => { if (x0 == null) return; dx = (e.clientX - x0) / DZ;
+    if (!moved && Math.abs(dx) > 6){ moved = true; try { vp.setPointerCapture(e.pointerId); } catch(_){} }
+    if (moved) set(can[dx > 0 ? '-1' : '1'] ? dx : dx * .25); });
+  const end = () => { if (x0 == null) return; x0 = null; if (!moved) return; swipedAt = Date.now();
+    const fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, performance.now() - t0) > .45, dir = dx > 0 ? -1 : 1;
+    if ((Math.abs(dx) > vp.offsetWidth * .22 || fast) && can[dir]) page(dir); else set(0, true); };
+  vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+  let acc = 0, quiet = 0;
+  vp.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+    if (Date.now() < quiet) return; acc += e.deltaX; if (Math.abs(acc) > 40){ const dir = acc > 0 ? 1 : -1; acc = 0; quiet = Date.now() + 700; page(dir); } }, { passive:false });
+  screen.querySelectorAll('[data-calpage]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); page(+b.dataset.calpage); }));
+}
 
 /* live ticking: elapsed + cardio countdown without full re-render */
 setInterval(() => {

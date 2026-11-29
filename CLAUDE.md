@@ -12,7 +12,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 56 frames (42 member, 14 trainer) and one prototype phone that switches between the two | **Current app.** Most work happens here |
+| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 74 frames (48 member, 26 trainer app incl. 7 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 10 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
@@ -136,9 +136,21 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - a new number with an invite → Invite & verify
   - a member's number → Home
   - an unknown number → "This number isn't linked to a gym"
+  - **Invites don't expire (user, 27 Nov):** "No need to expire it and their number is in the system once the manager or trainer puts it." Frame 06 (Invite expired) was removed; the invite shows "Added by Coach Ravi". Recorded in `FEATURE-BANK.md` #16.
 - **Before launch:** a certified coach or physio must review every rule table. Devpixel has no fitness staff.
+- **Other days on the Home week strip (27 Nov):** the user asked for rest day, previous day and next day views, then a missed workout day.
+  - Tapping a day switches Home's day card. Today's card is unchanged and is the only one with Start.
+  - Done day: Completed time, exercises and ratings, plus View summary, a read-only past workout.
+  - Rest day: the plan's note and the next workout, which you can tap.
+  - Upcoming: what's planned, plus View workout, with no Start.
+  - Missed: a Missed tag, a ring dot on the strip and a dimmed figure, plus View workout.
+  - Swipe (user, 27 Nov: "swipe option needs to be there to go to previous 7 days"): the strip follows the finger and the previous or next week slides in; a short drag snaps back; trackpad swipes work.
+  - The week label (This week / Last week / Next week + dates) has ‹ › arrows as the non-swipe alternative. No Today button: the user had it removed (27 Nov), so the arrows or a swipe lead back.
+  - History: the previous program (from Mon 12 Oct, Mon/Wed/Fri) through Sun 6 Dec; the strip rubber-bands past the ends.
+  - Frames are 14a–14g (14d is mid-swipe); the suffixes keep the existing numbers.
+  - Sample data: Thu 12 Nov was missed, past workouts ran on plan v1, and Full Body B has a real 6-exercise list (`EX_B`). Data fixed to match: the Progress visits, the trainer's workout list, and Full Body B's tags (Core → Chest, since B has no core exercise).
 
-### Gym Jodi trainer app (26 Nov 2026, frames 43–56)
+### Gym Jodi trainer app (26 Nov 2026, frames 43–68)
 
 The user named the trainer's main jobs for this iteration:
 1. Approve AI plans. If the trainer doesn't approve, they give instructions and inputs, and the AI redoes the plan.
@@ -161,6 +173,20 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - Every member of the gym, not just the trainer's own. There's a Mine filter.
   - Search and filters, with counts derived from the list.
   - The member record covers the profile, plan, body scans with report files, workouts and help history.
+- **Add member (user, 27 Nov):** "the trainer app will also have owner/manager login"; trainers and managers register a new member's basic info so the member can sign in with that number by OTP.
+  - Fields: name and phone (+91) only, plus Trainer for the owner/manager. Don't add fields without the user's say-so.
+  - **Trainer (user, 27 Nov):** "could be whoever added them, and manager could assign one." A trainer who adds becomes the trainer; the owner/manager picks one and can change it from the member record.
+  - **No expiry (user, 27 Nov):** the number stays in the system once added.
+  - The Add member button is in the Members header. A number that's already a member or already invited is caught on save.
+  - The confirmation shows the sign-in number and the trainer, with Add another and Done.
+  - The member's sign-in follows the existing invite path (Invite & verify). Until then they're an Invited row at the top of Members, with an Invited filter.
+  - The invited sheet shows phone, added (when, by whom) and trainer, with Edit and Remove.
+  - Frames 57–61.
+- **Owner & manager (user, 27 Nov, frames 62–68):** they sign in to the trainer app. The user: "They can see their plan and their calendar attendance. They can see all trainers and then all the members under them and of course they can see all members."
+  - I read "their plan and their calendar attendance" as each member's plan and attendance calendar. If the user meant trainer attendance, this needs changing.
+  - Tabs: Members (all, each with their trainer; no Mine filter) and Trainers (each trainer → their members). No Plans or Help tabs: approving plans and help requests stay with trainers.
+  - Member record: Trainer card with Change, the plan read-only, the November attendance calendar (the member's Progress calendar). Trainers see the attendance calendar too.
+  - The on-screen role word is "Owner" for the sample (Suresh Menon, Iron Temple's admin contact); managers get the same view.
 - **Not carried over from Gym Companion's trainer app:** Today queue, check-in logging (attention coverage), transfer/escalate. See `FEATURE-BANK.md` #9.
 - **Prototype limits:** only Arjun's rows open; the other members are sample rows.
 
@@ -191,10 +217,14 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 | Admin input focus colour | HTML uses the orange accent ring; Figma uses green. Ask before syncing |
 | Port Jodi changes to Gym Companion? | Instant swaps, no photos, the calmer red |
 | Finish workout flow and ••• menu | The user wants to rethink both |
+| After a missed workout | The prototype keeps the schedule: no make-up and no rescheduling. Should a member be able to do it on a rest day, or tell the trainer why? |
 | PRD gaps: cut or deferred? | The PRD leaves out nutrition, gamification, payments/UPI renewals, WhatsApp, shop and referrals, which were P0/P1 in `ROADMAP.md`. The mockups leave them out |
 | Pricing | Stays out until PRD decision D-01 is signed off |
 | Who can open a member's body scan reports? | Earlier rule: the member and *their* trainer. The trainer app lists every member, so decide whether any trainer on shift can open reports, or only the assigned one |
 | Can a trainer ask Jod.ai for changes between 4-week updates? | Not built (the member record only has View plan). Ties to the plan-weight question above |
+| Staff accounts | How do owner, manager and trainer numbers get into the system (our team in the admin, or the owner adds trainers)? Can a manager be told apart from the owner on screen? |
+| "Their plan and their calendar attendance" | Built as each member's plan and attendance calendar. Confirm the user didn't mean trainer attendance |
+| Should the owner see Plans and Help? | Left out: approving plans and help requests stay with trainers. A manager who also coaches might want them |
 | Trainer chat on the trainer side | Members have a Trainer chat tab; the trainer app has no chat or Message button yet |
 
 ---
@@ -206,9 +236,10 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - Screens and prototype are already kept in `App/Feature Bank.html`.
   - In Figma, Gym Jodi frames 19–22 and 31 move to Exploration.
 - Coach/physio review of the rule tables before launch.
+- Figma sync for the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
-  - 2 admin screens. Admin HTML frames were renumbered on 26 Nov for brands (now 01–13); Figma's 8 admin screens have neither the sign-in nor the brand screens
+  - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
   - The user said "no need right away".
 - Icons: we use **Lucide** (open source, ISC licence, 24 px grid, 1.75 stroke), plus custom icons for the dumbbell and filled play/pause. The user will add the Lucide library to Figma by hand.
 
@@ -280,9 +311,9 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026.
 | Foundations | Colour, type, spacing, radius and effects |
 | Icons | 71 icon components |
 | Components · Mobile | 55 components; the 7 trainer ones are in Docs · Trainer (Tab bar · Trainer, Filter chip, Member row, Plan exercise row, Check row, Detail row, Text area) |
-| Components · Desktop | 17 components |
+| Components · Desktop | 20 components, including Tab, Brand row and Table header · Brands. Gym row has a Setup variant (Done / 2 of 3 / 1 of 3) |
 | Gym Jodi · Member & trainer app | Sections 1–4: 39 member screens. Section 5: 14 trainer screens (43–56, same numbers as the HTML). Dark row on top, Light row below |
-| Platform Admin · Pilot | 8 screens, 1280 wide, Light mode |
+| Platform Admin · Pilot | 12 screens, 1280 wide, Light mode. Frame numbers match the HTML (03–14), including the Brands tab, brand page and existing-brand form steps; sign-in (01–02) isn't in Figma yet |
 | Exploration · Gym Companion | Locked capture |
 | Exploration · Admin after pilot | Locked capture |
 
@@ -299,5 +330,5 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026.
 - Calling `findAll` on a TEXT node throws.
 - Re-binding a paint to the variable it's already bound to leaves the raw colour (often white). Clear `fills` first, and give the base paint the variable's resolved colour.
 - `setBoundVariableForPaint` drops `opacity`; spread it back on (`{ ...paint, opacity }`). Instances may still ignore it, so prefer solid tokens.
-- A nested instance inside an instance can't be resized. Size it in the main component.
+- Sizes inside an instance can't be overridden: a nested instance throws, and a nested frame or rectangle is silently ignored. Use a variant (e.g. Gym row Setup) or size it in the main component.
 - Radius variables are named `radius/card`, `radius/sheet`, `radius/lg` (no numbers).
