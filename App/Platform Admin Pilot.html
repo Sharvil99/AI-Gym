@@ -1777,7 +1777,7 @@ O.pBrand = () => {
     <div class="dgrid" style="grid-template-columns:repeat(3,1fr)">${k('Branches', B.length, `${B.length - live} setting up`)}${k('Members using the app', 23, `${live} live`)}${k('Owner', 'Suresh Menon', '+91 98490 ••• 220', false)}</div>
     <div class="row gap12"><span class="dfilt" style="margin:0"><span style="width:290px;color:var(--text-3);font-weight:500">${icon('search',14)}Search branch, city or contact</span></span>
       <div class="fchips"><span class="on">All <b>${B.length}</b></span><span>Live <b>${live}</b></span><span>Setting up <b>${B.length - live}</b></span><span>Needs action <b>1</b></span></div></div>
-    <div class="dcard" style="padding:14px 10px 6px"><table class="dtable"><tr><th>Branch</th><th>Status</th><th>Go-live</th><th>Members</th><th>Setup</th><th>Point of contact</th><th>Next step</th><th></th></tr>
+    <div class="dcard" style="padding:14px 10px 6px"><table class="dtable"><tr><th>Branch</th><th>Status</th><th>Go-live</th><th>Members</th><th>Setup</th><th>Contact</th><th>Next step</th><th></th></tr>
       ${B.map(g => `<tr><td><div class="nm">${C.ini(g.n, g.c, 30)}<div><div>${g.branch}</div><div class="t12 mut" style="font-weight:500">Hyderabad</div></div></div></td>
         <td><span class="tag ${g.live ? 'good' : 'warn'}">${g.live ? 'Live' : 'Setting up'}</span></td><td class="mut">${g.date}</td><td class="num">${g.live ? g.mem : '<span class="mut">—</span>'}</td>
         <td>${g.live ? `<span class="row gap6 mut">${icon('check',14,'stroke-width="2.4"')}Complete</span>` : `<div class="row gap8"><div class="meter warn" style="width:56px"><i style="width:${g.steps / SETUP_STEPS * 100}%"></i></div><span class="num t12" style="font-weight:700">${g.steps} of ${SETUP_STEPS}</span></div>`}</td>
@@ -2137,7 +2137,7 @@ const PT = (() => {
       <div class="dgrid" style="grid-template-columns:repeat(3,1fr)">${k('Branches', G.length, `${G.length - live} setting up`)}${k('Members using the app', G.reduce((a, g) => a + g.mem, 0), `${live} live`)}${k('Owner', esc(b.owner.name), `+91 ${tel(b.owner.mob)}`, false)}</div>
       <div class="row gap12"><div class="fi tabox" style="width:290px">${icon('search', 15)}<input data-bsearch placeholder="Search branch, city or contact" value="${esc(S.bq)}" autocomplete="off"></div>
         <div class="fchips">${chip('all', 'All', G.length)}${chip('live', 'Live', live)}${chip('setup', 'Setting up', G.length - live)}${chip('action', 'Needs action', need)}</div></div>
-      <div class="dcard" style="padding:14px 10px 6px"><table class="dtable"><tr><th>Branch</th><th>Status</th><th>Go-live</th><th>Members</th><th>Setup</th><th>Point of contact</th><th>Next step</th><th></th></tr><tbody id="pt-brows">${listRows(b.id)}</tbody></table></div>`;
+      <div class="dcard" style="padding:14px 10px 6px"><table class="dtable"><tr><th>Branch</th><th>Status</th><th>Go-live</th><th>Members</th><th>Setup</th><th>Contact</th><th>Next step</th><th></th></tr><tbody id="pt-brows">${listRows(b.id)}</tbody></table></div>`;
   };
 
   /* ---------- form fields ---------- */
