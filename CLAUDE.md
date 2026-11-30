@@ -12,7 +12,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 116 frames (78 member, 38 trainer app incl. 10 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
+| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 120 frames (78 member, 42 trainer app incl. 14 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 10 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
@@ -110,7 +110,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - orange for short reps ("32/36")
   - green for full reps ("36/36"), so there's something to chase
   - weights and feelings stay neutral
-- **Red is for pain only:** #E5534B dark, #CF222E light, used as an accent. Hold boxes are neutral cards with a red icon. The user disliked the old pink-red and the "too red" pain screens. "Cancel request" on the help sheet was red and is now grey (30 Nov). **Log out stays red (user, 30 Nov)**: it's the one exception.
+- **Red is for pain only:** #E5534B dark, #CF222E light, used as an accent. Hold boxes are neutral cards with a red icon. The user disliked the old pink-red and the "too red" pain screens. "Cancel request" on the help sheet was red and is now grey (30 Nov). **Log out stays red (user, 30 Nov)**: it's the exception, along with the account-level destructive actions next to it (Delete account, Remove trainer).
 - **Exercise card action row:** How to · Swap · Trainer.
   - Trainer is the accent item with a ripple and shows the live request status.
   - There's no floating button; it crowded the ••• button.
@@ -195,6 +195,13 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - Tabs: Members (all, each with their trainer; no Mine filter) and Trainers (each trainer → their members). No Plans or Help tabs: approving plans and help requests stay with trainers.
   - Member record: Trainer card with Change, the plan read-only, the November attendance calendar (the member's Progress calendar). Trainers see the attendance calendar too.
   - **Moving members (user, 30 Nov):** "select multiple members and move to a trainer; right now it's shifting all members or one at a time." Move members on a trainer's page turns the list into a selection (check circles, Select all / Clear, "N of M"); the bar "Move N members" opens the trainer picker; only the selected move. Frames 66b, 66c. Change in the member record still moves one.
+  - **Adding members (user, 30 Nov):** "add member from the owner view of the trainer… we can select from all the members… categorize by trainers." Add members sits next to Move members (side by side; a trainer with no members shows only Add). The list holds every other trainer's members, grouped by current trainer (name, count, Select all per group), with a search. The bar shows "From Ravi 2 · Imran 1" and adds in one tap, because the destination is the page's trainer. Frame 66d. Desk research found the usual pattern starts from one member; grouping by trainer is untested, so test it with owners (research: research/2026-11-30-assigning-members-to-trainers.md).
+  - **Removing a trainer (user, 30 Nov):** "The owner has to move them… no member without trainer at any point… if you delete the trainer with members we will show a popup… move members first… from there itself we can start the same move member flow, minimising new screens."
+    - **The rule:** every member always has a trainer.
+    - **The flow:** Remove trainer (red row at the bottom of the trainer page) → if the trainer has members, "Move members first" with Move N members → the same Move members screen with everyone selected (subtitle "then remove Sana"). Moving some to one trainer keeps the rest selected for the next move. When none are left, "Remove Sana Qureshi?" opens.
+    - **No members:** a trainer with no members goes straight to the confirmation.
+    - **Afterwards:** removed trainers leave the Trainers list and every trainer picker.
+    - Frames 66e–66g.
   - The on-screen role word is "Owner" for the sample (Suresh Menon, Iron Temple's admin contact); managers get the same view.
 - **Not carried over from Gym Companion's trainer app:** Today queue, check-in logging (attention coverage), transfer/escalate. See `FEATURE-BANK.md` #9.
 - **Prototype limits:** only Arjun's rows open; the other members are sample rows.
@@ -258,7 +265,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Group 2, done 30 Nov** (user: "do group 2 next", then "if everything goes well in 2 do 3 as well; we'll address blockers together in the end"): sign-in code errors (02a, 02b), unreadable scan (07b, 40b), plan ready (13a), rest day as today (14h), no trainer on shift (28a), not accepted after 3 min (29b), pain outcomes on the member's phone (32a, 32b), finished early (34b), Settings rows (38c–38h). README lists what each does.
   - **Group 3, done 30 Nov:** staff sign-in in the prototype (Trainer and Owner number cases) and the account sheet with Log out (43b), the new-request banner (54b), a request another trainer took (51a), help history (50b), member record with a plan to review or a hold (55a, 55b), an off-today trainer (66a), Move members (66b).
   - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
-- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 66a, 66b, 66c; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
+- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)

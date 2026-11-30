@@ -1420,6 +1420,16 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .ms-row.on .ms-ck{background:var(--accent);box-shadow:none}
 .ms-all{font-size:14px;font-weight:600;color:var(--accent);padding:4px 0 4px 8px}
 .theme-light .ms-all{color:color-mix(in srgb,var(--accent) 85%,#000)}
+
+/* owner trainer page: Add members and Move members side by side */
+.tr-acts{display:flex;gap:8px}
+.tr-acts .btn{flex:1}
+/* Add members: group header count, and where the selection comes from */
+.ad-cnt{margin-left:8px;font-size:13px;font-weight:600;color:var(--text-2)}
+.ad-bar{flex-direction:column;gap:8px}
+.ad-from{align-self:center;padding:6px 12px;border-radius:999px;background:var(--raised);font-size:13px;font-weight:600;color:var(--text-2);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.theme-light .ad-from{background:var(--card);box-shadow:0 0 0 1px var(--line-2),0 4px 14px rgba(16,16,24,.08)}
+.ad-bar .btn{flex:none;width:100%}
 </style>
 </head>
 <body class="theme-dark">
@@ -2856,6 +2866,7 @@ const MGR = { n:'Suresh Menon', first:'Suresh', c:'#4F6B8C' };
 const trPerson = (t, size) => t.k === COACH.first ? C.avatar('coach', size) : C.ini(t.n, t.c, size);
 const shiftS = (t) => t.on ? t.shift.replace('On shift ', '') : t.shift.toLowerCase(); // '13 members · until 10 PM'
 const trainerOf = (k) => TRAINERS.find(t => t.k === k) || TRAINERS[0];
+const activeTr = (s) => TRAINERS.filter(t => !(s.removedTr || []).includes(t.k));
 const INV_COLORS = ['#3E8C8C', '#8C6B3E', '#5E4A8C', '#4A8C6B'];
 const ARJUN_PHONE = '9848012214';
 const phoneDigits = (v) => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); return d; };
@@ -2892,6 +2903,8 @@ const inGym = (s) => s.running && s.where === 'gym';
 const arjunRow = (s) => ({ me:true, n:ME.name, coach:s.arjunCoach || 'Ravi', last:inGym(s) || s.completed ? 0 : 3, gym:inGym(s) ? liveEx(s).station : null,
   flag:s.planStatus === 'pending' ? 'review' : s.planStatus === 'redo' ? 'redo' : holdOn(s) ? 'hold' : reqOpen(s) ? 'help' : null });
 // invited members (newest first) sit on top until they sign in
+// one place that changes trainers: Arjun, invited members and the sample roster each store it differently
+const assignTo = (keys, to) => keys.forEach(k => { if (k === 'me') P.arjunCoach = to; else if (/^i\d+$/.test(k)) P.invited[+k.slice(1)].coach = to; else P.coachOf = { ...(P.coachOf || {}), [k]:to }; });
 const selKey = (m) => m.inv != null ? `i${m.inv}` : m.me ? 'me' : m.n;
 const roster = (s) => [...s.invited.map((x, i) => ({ ...x, inv:i })), ...[arjunRow(s), ...ROSTER.map(m => ({ ...m, coach:(s.coachOf || {})[m.n] || m.coach }))].sort((a, b) => (b.gym ? 1 : 0) - (a.gym ? 1 : 0) || a.last - b.last || (b.me ? 1 : 0) - (a.me ? 1 : 0))];
 const isMgr = (s) => s.staff === 'manager';
@@ -3157,21 +3170,35 @@ function trnInvitedSheet(s){
 
 /* ---------- owner/manager: trainers, each with their members ---------- */
 T.trainers = (s) => {
-  const list = roster(s), on = TRAINERS.filter(t => t.on).length;
+  const list = roster(s), act = activeTr(s), on = act.filter(t => t.on).length;
   const row = (t) => { const mine = list.filter(m => m.coach === t.k), rv = mine.filter(m => m.flag === 'review').length;
     return `<button class="mrow2" data-act="mgrTrainer" data-arg="${t.k}">${trPerson(t, 44)}<div class="mn"><div class="t">${t.n}</div><div class="s">${t.on ? '<i class="tr-in"></i>' : ''}${mine.length} members${rv ? ` · ${rv} to review` : ''}${t.on ? '' : ' · off today'}</div></div>${icon('chev-r',18)}</button>`; };
   return { pb:128, body:`${trHead('Trainers', meBtn(mgrAv()), 'Owner')}
-    <div class="tr-sort" style="margin-top:14px">${TRAINERS.length} trainers · ${on} on shift</div>
-    <div class="card tr-list">${TRAINERS.map(row).join('')}</div>`,
+    <div class="tr-sort" style="margin-top:14px">${act.length} trainers · ${on} on shift</div>
+    <div class="card tr-list">${act.map(row).join('')}</div>`,
     fixed:trTabs('trainers', s) };
 };
-// Owner: Move members turns the list into a selection (Select all for someone leaving); the bar moves the selected ones
+// Owner on a trainer's page: Add members pulls members from other trainers (grouped by their current trainer, with search);
+// Move members turns this trainer's list into a selection (Select all for someone leaving); the bar moves the selected ones
 T.trainer = (s) => {
   const t = trainerOf(s.coachView), mine = roster(s).filter(m => m.coach === t.k), sel = s.moveSel, picking = Array.isArray(sel);
+  if (Array.isArray(s.addSel)){ const list = roster(s), asel = s.addSel, n = asel.length, q = (s.addQ || '').trim().toLowerCase();
+    const nm = (m) => m.me ? ME.name : m.n, hit = (m) => !q || nm(m).toLowerCase().includes(q), others = activeTr(s).filter(x => x.k !== t.k);
+    const from = others.map(x => [x.k, list.filter(m => m.coach === x.k && asel.includes(selKey(m))).length]).filter(([, c]) => c);
+    const row = (m) => { const on = asel.includes(selKey(m));
+      return `<button class="mrow2 ms-row${on ? ' on' : ''}" data-act="addSel" data-arg="${selKey(m)}" data-name="${nm(m).toLowerCase()}" ${hit(m) ? '' : 'style="display:none"'}><span class="ms-ck">${on ? icon('check',14,'stroke-width="2.8"') : ''}</span>${C.person(m, 40)}<div class="mn"><div class="t">${nm(m)}</div><div class="s">${m.inv != null ? 'Invited' : m.gym ? `<i class="tr-in"></i>In the gym · ${m.gym}` : `Last visit ${dayLbl(m.last)}`}</div></div></button>`; };
+    const group = (x) => { const g = list.filter(m => m.coach === x.k); if (!g.length) return ''; const all = g.every(m => asel.includes(selKey(m)));
+      return `<div class="ad-grp" data-grp ${g.some(hit) ? '' : 'style="display:none"'}><div class="sec-title"><h3>${x.n}<span class="ad-cnt">${g.length}</span></h3><button class="ms-all" data-act="addSelGroup" data-arg="${x.k}">${all ? 'Clear' : 'Select all'}</button></div><div class="card tr-list">${g.map(row).join('')}</div></div>`; };
+    const pool = list.filter(m => m.coach !== t.k), any = pool.some(hit);
+    return { pb:150, body:`${C.nav({ left:'x', leftAct:'addCancel', title:'Add members', sub:`To ${t.n} · ${n} selected`, right:null })}
+    <div class="px" style="margin-top:8px"><label class="field tr-search">${icon('search',18)}<input data-asearch placeholder="Search ${pool.length} members" autocomplete="off" value="${esc(s.addQ || '').replace(/"/g, '&quot;')}"></label></div>
+    ${others.map(group).join('')}
+    <div class="card tr-list" data-aempty style="margin-top:14px${any ? ';display:none' : ''}"><div class="tr-empty">${q ? `No members match “${esc(s.addQ.trim())}”` : 'No members with other trainers'}</div></div>`,
+      fixed:`<div class="fade-b" style="height:170px"></div><div class="actbar ad-bar">${n ? `<div class="ad-from">From ${from.map(([k, c]) => `${k} ${c}`).join(' · ')}</div>` : ''}<button class="btn pri block" data-act="addGo" ${n ? '' : 'disabled'}>${n ? `Add ${n} member${n === 1 ? '' : 's'} to ${t.k}` : 'Select members'}</button></div>` }; }
   if (picking){ const n = sel.length, all = mine.length && mine.every(m => sel.includes(selKey(m)));
     const row = (m) => { const on = sel.includes(selKey(m));
       return `<button class="mrow2 ms-row${on ? ' on' : ''}" data-act="moveSel" data-arg="${selKey(m)}"><span class="ms-ck">${on ? icon('check',14,'stroke-width="2.8"') : ''}</span>${C.person(m, 40)}<div class="mn"><div class="t">${m.me ? ME.name : m.n}</div><div class="s">${m.inv != null ? 'Invited' : m.gym ? `<i class="tr-in"></i>In the gym · ${m.gym}` : `Last visit ${dayLbl(m.last)}`}</div></div></button>`; };
-    return { pb:130, body:`${C.nav({ left:'x', leftAct:'moveCancel', title:'Select members', sub:`${n} of ${mine.length} · ${t.n}`, right:null })}
+    return { pb:130, body:`${C.nav({ left:'x', leftAct:'moveCancel', title:s.removing ? 'Move members' : 'Select members', sub:s.removing ? `${n} of ${mine.length} · then remove ${t.k}` : `${n} of ${mine.length} · ${t.n}`, right:null })}
     <div class="sec-title" style="margin-top:8px"><h3>Members</h3><button class="ms-all" data-act="moveSelAll">${all ? 'Clear' : 'Select all'}</button></div>
     <div class="card tr-list">${mine.map(row).join('')}</div>`,
       fixed:`<div class="fade-b"></div><div class="actbar"><button class="btn pri" style="flex:1" data-act="moveOpen" ${n ? '' : 'disabled'}>${n ? `Move ${n} member${n === 1 ? '' : 's'}` : 'Select members'}</button></div>` }; }
@@ -3179,9 +3206,10 @@ T.trainer = (s) => {
     <div style="text-align:center;margin-top:4px"><div style="display:inline-block">${trPerson(t, 72)}</div>
       <div class="h2" style="margin-top:10px">${t.n}</div><div class="t13 muted" style="margin-top:2px">${t.role} · ${t.shift}</div></div>
     <div class="grid3 px mt16"><div class="stat sm"><span>Members</span><b>${mine.length}</b></div><div class="stat sm"><span>In the gym</span><b>${mine.filter(m => m.gym).length}</b></div><div class="stat sm"><span>To review</span><b>${mine.filter(m => m.flag === 'review').length}</b></div></div>
-    ${mine.length ? `<div class="px mt12 tr-move"><button class="btn sec block" data-act="moveStart">${icon('users',18)}Move members</button></div>` : ''}
+    <div class="px mt12 tr-move tr-acts"><button class="btn sec" data-act="addStart">${icon('user-plus',18)}Add members</button>${mine.length ? `<button class="btn sec" data-act="moveStart">${icon('swap',18)}Move members</button>` : ''}</div>
     <div class="sec-title"><h3>Members</h3><a>Last visit</a></div>
-    <div class="card tr-list">${mine.length ? mine.map(m => memRow(s, m, t.k)).join('') : '<div class="tr-empty">No members yet</div>'}</div>`,
+    <div class="card tr-list">${mine.length ? mine.map(m => memRow(s, m, t.k)).join('') : '<div class="tr-empty">No members yet</div>'}</div>
+    <div class="card" style="margin:16px 16px 0;padding:2px 20px"><button class="setrow2" style="width:100%;text-align:left;border-top:0" data-act="rmTrainerAsk"><span class="si" style="color:var(--red)">${icon('trash',18)}</span><span class="st" style="color:var(--red)">Remove trainer</span></button></div>`,
     fixed:'' };
 };
 // Help history: every resolved request, grouped by day, with who resolved it and how long it took
@@ -3208,18 +3236,30 @@ function trnLogoutSheet(s){ const mgr = isMgr(s);
 // Owner: move all of a trainer's members to another trainer (someone leaving, on leave, or rebalancing)
 function trnMoveSheet(s){ const from = trainerOf(s.coachView), list = roster(s), n = (s.moveSel || []).length, to = s.moveTo;
   return trSheet(`<div class="h2">Move ${n} member${n === 1 ? '' : 's'}</div><div class="t13 muted" style="margin-top:2px">From ${from.n}</div>
-    <div class="am-kv mt16">${TRAINERS.filter(t => t.k !== from.k).map(t => `<button class="tr-co" data-act="moveTo" data-arg="${t.k}">${trPerson(t, 40)}<div class="mn"><div class="t">${t.n}</div><div class="s">${list.filter(m => m.coach === t.k).length} members · ${shiftS(t)}</div></div>${to === t.k ? `<span class="tr-co-ck">${icon('check',14,'stroke-width="2.8"')}</span>` : ''}</button>`).join('')}</div>
+    <div class="am-kv mt16">${activeTr(s).filter(t => t.k !== from.k).map(t => `<button class="tr-co" data-act="moveTo" data-arg="${t.k}">${trPerson(t, 40)}<div class="mn"><div class="t">${t.n}</div><div class="s">${list.filter(m => m.coach === t.k).length} members · ${shiftS(t)}</div></div>${to === t.k ? `<span class="tr-co-ck">${icon('check',14,'stroke-width="2.8"')}</span>` : ''}</button>`).join('')}</div>
     <button class="btn pri block mt16" data-act="moveGo" ${to ? '' : 'disabled'}>${to ? `Move to ${to}` : 'Choose a trainer'}</button>`);
 }
 // A new help request while the trainer is on another tab: a banner until it's seen
 const alertOn = (s) => !isMgr(s) && s.req && s.req.status === 'sent' && !s.req.by && !s.req.seen && !['help','request'].includes(s.trn);
 const trnAlert = (s) => { const r = s.req, pain = r.type === 'discomfort';
   return `<div class="tr-alert"><button class="tr-al-main" data-act="trnAlertOpen">${C.avatar('me', 40)}<div class="mn"><div class="t">${ME.name}</div><div class="s">${r.station} · ${REQ_SHORT[r.type].toLowerCase()} · now</div></div>${pain ? `<span class="tag bad">${icon('alert',11)}Pain</span>` : `<span class="tag acc">${icon('headset',11)}Help</span>`}</button><button class="tr-al-x" data-act="trnAlertX" aria-label="Dismiss">${icon('x',16)}</button></div>`; };
+// Remove trainer: members are never left without a trainer, so a trainer with members can't be removed until they're moved.
+// "Move N members" starts the same Move members flow with everyone selected; when the last one moves, the confirmation opens.
+function trnRmFirstSheet(s){ const t = trainerOf(s.coachView), n = roster(s).filter(m => m.coach === t.k).length, others = activeTr(s).filter(x => x.k !== t.k).length;
+  return trSheet(`<div class="atgym"><div class="ag-ic">${icon('users',26)}</div><div class="h2" style="margin-top:14px">Move members first</div><div class="t13 muted" style="margin-top:4px">${t.n} has ${n} member${n === 1 ? '' : 's'}</div></div>
+    ${others ? `<button class="btn pri block mt24" data-act="rmMoveStart">${icon('swap',18)}Move ${n} member${n === 1 ? '' : 's'}</button>` : '<div class="t13 muted" style="text-align:center;margin-top:20px">No other trainer to move them to</div>'}
+    <button class="btn sec block mt8" data-act="trnCloseSheet">Cancel</button>`);
+}
+function trnRmSheet(s){ const t = trainerOf(s.coachView);
+  return trSheet(`<div class="atgym"><div class="ag-ic out">${icon('trash',26)}</div><div class="h2" style="margin-top:14px">Remove ${t.n}?</div><div class="t13 muted" style="margin-top:4px">No members · their trainer app sign-in stops</div></div>
+    <button class="btn sec block mt24 btn-out" data-act="rmTrainerGo">Remove trainer</button>
+    <button class="btn sec block mt8" data-act="trnCloseSheet">Cancel</button>`);
+}
 function trnCoachSheet(s){
   const arj = s.coachFor === 'arjun', cur = arj ? s.arjunCoach : (s.newMem || {}).coach, list = roster(s);
   const who = arj ? ME.name : ((s.newMem || {}).name || '').trim() || 'New member';
   return trSheet(`<div class="h2">Trainer</div><div class="t13 muted" style="margin-top:2px">${esc(who)}</div>
-    <div class="am-kv mt16">${TRAINERS.map(t => `<button class="tr-co" data-act="coachSet" data-arg="${t.k}">${trPerson(t, 40)}<div class="mn"><div class="t">${t.n}</div><div class="s">${list.filter(m => m.coach === t.k).length} members · ${shiftS(t)}</div></div>${cur === t.k ? `<span class="tr-co-ck">${icon('check',14,'stroke-width="2.8"')}</span>` : ''}</button>`).join('')}</div>`);
+    <div class="am-kv mt16">${activeTr(s).map(t => `<button class="tr-co" data-act="coachSet" data-arg="${t.k}">${trPerson(t, 40)}<div class="mn"><div class="t">${t.n}</div><div class="s">${list.filter(m => m.coach === t.k).length} members · ${shiftS(t)}</div></div>${cur === t.k ? `<span class="tr-co-ck">${icon('check',14,'stroke-width="2.8"')}</span>` : ''}</button>`).join('')}</div>`);
 }
 
 function buildTrainer(s){
@@ -3233,6 +3273,8 @@ function buildTrainer(s){
   if (s.trnSheet === 'account') base.fixed += trnAccountSheet(s);
   if (s.trnSheet === 'logout') base.fixed += trnLogoutSheet(s);
   if (s.trnSheet === 'move') base.fixed += trnMoveSheet(s);
+  if (s.trnSheet === 'rmFirst') base.fixed += trnRmFirstSheet(s);
+  if (s.trnSheet === 'rmTrainer') base.fixed += trnRmSheet(s);
   if (alertOn(s)) base.fixed += trnAlert(s);
   if (s.toast) base.fixed += `<div class="toast">${icon('check',16,'stroke-width="2.4"')}${s.toast}</div>`;
   return base;
@@ -3249,15 +3291,28 @@ const TRN_ACTIONS = {
   trnLogoutAsk(){ P.trnSheet = 'logout'; },
   trnLogoutGo(){ const c = isMgr(P) ? 'owner' : 'trainer'; Object.assign(P, { role:'member', route:'signin', signinStep:'phone', signinCase:c, tab:'workout', sheet:null, trnSheet:null });
     document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === 'num-' + c)); toast('Logged out'); },
-  moveStart(){ P.moveSel = []; P.trnSheet = null; },
-  moveCancel(){ P.moveSel = null; P.trnSheet = null; },
+  moveStart(){ P.moveSel = []; P.addSel = null; P.trnSheet = null; },
+  moveCancel(){ P.moveSel = null; P.trnSheet = null; P.removing = false; },
   moveSel(k){ const s = P.moveSel || []; P.moveSel = s.includes(k) ? s.filter(x => x !== k) : [...s, k]; },
   moveSelAll(){ const keys = roster(P).filter(m => m.coach === P.coachView).map(selKey); P.moveSel = keys.every(k => (P.moveSel || []).includes(k)) ? [] : keys; },
   moveOpen(){ if (!(P.moveSel || []).length) return 'noRender'; P.trnSheet = 'move'; P.moveTo = null; },
   moveTo(k){ P.moveTo = k; },
   moveGo(){ const to = P.moveTo, sel = P.moveSel || []; if (!to || !sel.length) return 'noRender';
-    sel.forEach(k => { if (k === 'me') P.arjunCoach = to; else if (k[0] === 'i' && /^i\d+$/.test(k)) P.invited[+k.slice(1)].coach = to; else P.coachOf = { ...(P.coachOf || {}), [k]:to }; });
-    toast(`${sel.length} member${sel.length === 1 ? '' : 's'} moved to ${to}`); Object.assign(P, { moveSel:null, moveTo:null, trnSheet:null }); },
+    assignTo(sel, to); toast(`${sel.length} member${sel.length === 1 ? '' : 's'} moved to ${to}`);
+    if (P.removing){ const left = roster(P).filter(m => m.coach === P.coachView).map(selKey);
+      if (left.length){ Object.assign(P, { moveSel:left, moveTo:null, trnSheet:null }); return; } // split across trainers: the rest stay selected
+      Object.assign(P, { moveSel:null, moveTo:null, trnSheet:'rmTrainer', removing:false }); return; }
+    Object.assign(P, { moveSel:null, moveTo:null, trnSheet:null }); },
+  rmTrainerAsk(){ P.trnSheet = roster(P).some(m => m.coach === P.coachView) ? 'rmFirst' : 'rmTrainer'; },
+  rmMoveStart(){ Object.assign(P, { removing:true, moveSel:roster(P).filter(m => m.coach === P.coachView).map(selKey), addSel:null, trnSheet:null }); },
+  rmTrainerGo(){ const k = P.coachView; if (roster(P).some(m => m.coach === k)){ P.trnSheet = 'rmFirst'; return; }
+    const n = trainerOf(k).n; P.removedTr = [...(P.removedTr || []), k]; Object.assign(P, { trn:'trainers', trnSheet:null, removing:false, moveSel:null, coachView:null }); toast(`${n} removed`); },
+  addStart(){ Object.assign(P, { addSel:[], addQ:'', moveSel:null, trnSheet:null }); },
+  addCancel(){ Object.assign(P, { addSel:null, addQ:'' }); },
+  addSel(k){ const s = P.addSel || []; P.addSel = s.includes(k) ? s.filter(x => x !== k) : [...s, k]; },
+  addSelGroup(c){ const keys = roster(P).filter(m => m.coach === c).map(selKey), s = P.addSel || []; P.addSel = keys.every(k => s.includes(k)) ? s.filter(k => !keys.includes(k)) : [...new Set([...s, ...keys])]; },
+  addGo(){ const sel = P.addSel || [], to = P.coachView; if (!sel.length) return 'noRender';
+    assignTo(sel, to); toast(`${sel.length} member${sel.length === 1 ? '' : 's'} added to ${to}`); Object.assign(P, { addSel:null, addQ:'' }); },
   trnBackPlans(){ P.trn = 'plans'; P.trnSheet = null; },
   trnBackHelp(){ P.trn = 'help'; P.trnSheet = null; },
   trnBackMembers(){ Object.assign(P, { trn:'members', trnSheet:null, memErr:null, amEdit:null }); },
@@ -3266,8 +3321,8 @@ const TRN_ACTIONS = {
   trnOpenPlan(){ P.trn = 'review'; P.trnSheet = null; },
   trnMember(){ if (P.trn === 'trainer' || P.trn === 'members') P.memFrom = P.trn; P.trn = 'member'; P.trnSheet = null; P.memErr = null; },
   memBack(){ P.trn = P.memFrom === 'trainer' ? 'trainer' : 'members'; P.trnSheet = null; },
-  mgrTrainer(k){ P.coachView = k; P.trn = 'trainer'; P.trnSheet = null; P.moveSel = null; },
-  mgrBackTrainers(){ P.trn = 'trainers'; P.trnSheet = null; P.moveSel = null; },
+  mgrTrainer(k){ P.coachView = k; P.trn = 'trainer'; P.trnSheet = null; P.moveSel = null; P.addSel = null; P.removing = false; },
+  mgrBackTrainers(){ P.trn = 'trainers'; P.trnSheet = null; P.moveSel = null; P.addSel = null; P.removing = false; },
   coachPick(k){ P.coachFor = k; P.trnSheet = 'coach'; },
   coachSet(k){ if (P.coachFor === 'new'){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), coach:k }; if (P.memErr && P.memErr.k === 'coach') P.memErr = null; }
     else if (P.coachFor === 'arjun' && P.arjunCoach !== k){ P.arjunCoach = k; toast('Trainer changed'); }
@@ -3317,6 +3372,9 @@ document.addEventListener('input', e => { const t = e.target; if (!t.closest || 
   if (t.hasAttribute('data-exnote')) P.exNote = t.value;
   if (t.hasAttribute('data-trnote')) P.trnNote = t.value;
   if (t.hasAttribute('data-am')){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
+  if (t.hasAttribute('data-asearch')){ P.addQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let any = false;
+    sc.querySelectorAll('[data-grp]').forEach(g => { let n = 0; g.querySelectorAll('.ms-row[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; }); g.style.display = n ? '' : 'none'; any = any || n > 0; });
+    const e = sc.querySelector('[data-aempty]'); if (e){ e.style.display = any ? 'none' : ''; e.querySelector('.tr-empty').textContent = q ? `No members match “${t.value.trim()}”` : 'No members with other trainers'; } }
   if (t.hasAttribute('data-msearch')){ P.memQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let n = 0;
     sc.querySelectorAll('.tr-list .mrow2[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; });
     const o = sc.querySelector('[data-msort]'); if (o) o.style.visibility = n ? '' : 'hidden';
@@ -3441,6 +3499,10 @@ const IDX_FEAT = {
   '66a':'A trainer who is off today: their members and stats',
   '66b':'Move members turns the list into a selection: tap members or Select all; the bar shows how many',
   '66c':'Pick the trainer, then Move to Imran; only the selected members move',
+  '66e':'Remove trainer with members: Move members first, with Move N members; no member is ever left without a trainer',
+  '66f':'The same Move members screen, everyone selected; split across trainers and the rest stay selected',
+  '66g':'When the last member has moved (or the trainer had none): Remove Sana Qureshi? Remove trainer / Cancel',
+  '66d':'Add members: every other trainer’s members, grouped by current trainer with counts, search and Select all per group; the bar says where they come from',
   '67':`Member record for the owner: trainer with Change, the plan (read-only), and the November attendance calendar the member sees in Progress`,
   '68':`Reassign a member to another trainer`,
 };
@@ -3456,7 +3518,7 @@ const MODULES = [
   ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','28a','29','29a','29b','30','30a','31','32','32a','32b','50','50a','50b','51','51a','52','53','54b']],
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name and phone',['43b','54','54a','55','55a','55b','56','57','58','59','60','61']],
   ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','38e','38f','38g','38h','39','40','40a','40b','41','42']],
-  ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','66','66a','66b','66c','67','68']],
+  ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','66','66a','66b','66c','66d','66e','66f','66g','67','68']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
 ];
 function renderIndex(){
@@ -3651,6 +3713,10 @@ const FRAMES = [
     ['66a','Trainer · off today','OWN-02', mg({ trn:'trainer', coachView:'Sana' }), 'Sana'],
     ['66b','Select members','OWN-02', mg({ trn:'trainer', coachView:'Sana', moveSel:['Rohan Mehta','Pooja Patel'] }), 'pick some or all'],
     ['66c','Move members','OWN-02', mg({ trn:'trainer', coachView:'Sana', moveSel:['Rohan Mehta','Pooja Patel'], trnSheet:'move', moveTo:'Imran' }), 'to another trainer'],
+    ['66d','Add members','OWN-02', mg({ trn:'trainer', coachView:'Sana', addSel:['me','Sneha Iyer','Rahul Verma'] }), 'grouped by current trainer'],
+    ['66e','Move members first','OWN-02', mg({ trn:'trainer', coachView:'Sana', trnSheet:'rmFirst' }), 'on Remove trainer'],
+    ['66f','Moving to remove','OWN-02', mg({ trn:'trainer', coachView:'Sana', removing:true, moveSel:['Rohan Mehta','Divya Menon','Manoj Kumar','Pooja Patel','Yash Thakur'] }), 'all selected'],
+    ['66g','Remove trainer','OWN-02', mg({ trn:'trainer', coachView:'Sana', coachOf:{ 'Rohan Mehta':'Imran', 'Divya Menon':'Imran', 'Manoj Kumar':'Imran', 'Pooja Patel':'Imran', 'Yash Thakur':'Imran' }, trnSheet:'rmTrainer' }), 'none left'],
     ['67','Member · owner','OWN-05', mg({ trn:'member' }), 'trainer, plan, attendance', 330],
     ['68','Change trainer','OWN-05', mg({ trn:'member', trnSheet:'coach', coachFor:'arjun' }), 'reassign'],
   ]},
