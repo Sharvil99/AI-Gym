@@ -49,7 +49,7 @@ Phones scale to your window height; the owner console frames scale to its width.
 
 ## Gym Jodi (beginner member app)
 
-`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 90 screens (61 member, 29 trainer app, 7 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
+`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 116 screens (78 member, 38 trainer app, 10 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
 
 - **Sign in with a phone number.** Enter the number the gym has on file, then a 6-digit code. A new number the gym has added continues to Invite & verify (the invite shows who added them and doesn't expire, so frame 06 "Invite expired" is gone; user, 27 Nov); a returning member goes straight to Home; a number no gym has added gets "This number isn't linked to a gym" with Try another number. The prototype panel's Phone number switch shows all three.
 - **3-step onboarding:** Body → Goal & schedule → Health check.
@@ -97,6 +97,17 @@ Phones scale to your window height; the owner console frames scale to its width.
   - ✕ on the exercise doesn't ask: it only minimises the workout, which keeps running with a bar back to it (22a).
 - **Log weight** sits in the Body section header on Progress. The sheet is prefilled with the last weigh-in, with −/+ 0.1 kg or typing. It's one entry a day (logging again replaces today's), and the number, change since Aug and chart update straight away.
 
+- **Error, waiting and edge states (30 Nov 2026).** Designed after the missing-states audit (group 2):
+  - **Sign-in code errors (02a, 02b).** A wrong code turns the boxes orange and says how many tries are left, with Resend code. Three wrong codes lock the code step for 15 minutes; Change (number) still works. Errors are orange, not red.
+  - **Unreadable body scan (07b, 40b).** "Couldn't read this report" with Try another. In onboarding the member can still type height and weight; the unreadable file isn't kept.
+  - **Plan ready (13a).** Once, after the trainer approves the plan a new member was waiting for: "Your plan is ready · approved by Coach Ravi · today", View plan, dismiss.
+  - **Today is a rest day (14h).** Today's card shows the plan's note and the next workout. No Start, and no workout dot on the strip.
+  - **No trainer on shift (28a).** Get help turns the call options off and leads with Message Coach Ravi. Reporting pain still holds the exercise and tells the trainer.
+  - **Not accepted after 3 minutes (29b).** The request says "Not accepted yet" with Send again, Message and Cancel.
+  - **Pain outcomes on the member's phone (32a, 32b).** Cleared in person: the hold lifts and the card says "Cleared by Coach Ravi · 6:27 PM". Kept on hold today, or medical help advised: the exercise stays on hold and the sheet says so. Other outcomes are named ("Coach Ravi · Spotted the set").
+  - **Finished early (34b).** Workout saved; an exercise with some sets done shows "1 of 3 sets", untouched ones Skipped.
+  - **Settings (38c–38h).** Every row opens. Privacy & consent: the required consents with the date agreed (locked; withdrawing them means deleting the account), the location toggle, how many body scan reports there are and who can open them, and Delete account (red, asks first). Notifications: help requests, plan updates, trainer messages. Units: kg or lb, cm or ft. Diet: the four options. My gym: gym, branch, trainer, member since, sign-in number, Directions.
+
 ### Gym Jodi trainer app (frames 43–68)
 
 The trainer's three jobs, one tab each:
@@ -116,6 +127,13 @@ The trainer's three jobs, one tab each:
   - Accept, On my way and Resolve are on the card and on the request screen. The member's phone shows each step.
   - Resolving asks for an outcome. For pain, "Cleared in person" lifts the exercise hold; "Keep on hold today" and "Advised medical help" keep it.
 - **Empty lists (30 Nov 2026).** No plans to review (43a), No open requests (50a, Resolved today stays) and a member search with no matches (54a) each say so; the sort label keeps its space but hides.
+- **Trainer and owner states (30 Nov 2026, group 3 of the audit):**
+  - **Staff sign-in and account (43b).** In the prototype a trainer's or owner's number signs in with the same phone and code and opens the trainer app (Plans) or the owner view (Members). Tapping your own photo opens the account: name, role, sign-in number, branch, today's shift, and Log out (red, asks first).
+  - **New request on another tab (54b).** A banner shows the member, station and type (pain is marked) until it's seen; tapping it opens the request. Owners don't get it.
+  - **Taken by another trainer (51a).** If someone else accepts first, the request shows "Imran accepted this · 6:22 PM" with no actions, and the member's phone names Imran.
+  - **Help history (50b).** Under Resolved today, History lists every resolved request by day, with who resolved it and how long it took; filters All, Mine and Pain count from the list.
+  - **Member record states (55a, 55b).** A plan waiting for review has Review in the record; with an exercise on hold, the Help request tag opens the request.
+  - **Owner: a trainer who's off today (66a), and moving members (66b, 66c).** Move members on a trainer's page turns the list into a selection: tap members, or Select all when someone is leaving. The bar shows "Move N members" and opens the trainer picker; only the selected members move. One member can still be changed from their record.
 - **Members:** every member of the gym.
   - Search, plus filters with counts: All, Mine, In the gym, Review, and Invited when anyone is waiting to sign in.
   - Each row shows the last visit, or the station if the member is in the gym, the trainer when it isn't you, and flags (Review, Rebuilding, Help, On hold).
@@ -126,7 +144,7 @@ The trainer's three jobs, one tab each:
     - the latest body scan with its change and the report files
     - recent workouts
     - help history
-  - **Add member (27 Nov 2026).** Trainers, the owner and managers register new members here: name and phone number (+91, 10 digits). The number stays in the system until the member signs in or someone removes it; there's no expiry.
+  - **Add member (27 Nov 2026).** Trainers, the owner and managers register new members here, from the icon button (user-plus) next to their photo in the Members header: name and phone number (+91, 10 digits). The number stays in the system until the member signs in or someone removes it; there's no expiry.
     - **Who becomes the trainer:** a trainer who adds a member becomes their trainer. The owner or a manager picks one (a Trainer field appears for them) and can change it later.
     - A number that already belongs to a member, or is already invited, is caught before saving ("Already a member · Arjun Reddy" with View).
     - The confirmation shows the number the member signs in with and their trainer; Add another serves a queue at the desk.
@@ -245,6 +263,8 @@ App/
   Platform Admin Pilot.html # our team's console, pilot version we build now (self-contained)
   Platform Admin.html       # our team's console, full version for after the pilot (self-contained)
   Feature Bank.html         # parked features: screens and working prototype, kept for later (self-contained)
+CASE-STUDY.md               # source pack for a UX case study, report or portfolio piece: problem, decisions and reasons, features, gaps to fill
+research/                   # research log: one dated findings file per study (written with the ux-research skill in .claude/skills/)
 CLAUDE.md                   # shared context: decisions, working rules, open questions, plans (read first)
 FEATURE-BANK.md             # every feature we cut or changed, with the reasoning and where its screens live
 README.md

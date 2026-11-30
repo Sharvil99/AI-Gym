@@ -2,7 +2,7 @@
 
 We work on this repo from different Claude accounts, so nothing carries over between sessions except what is written here. Read this file and `README.md` before changing anything.
 
-**Keep it current.** When the user makes a product decision, settles an open question or plans a feature, update this file in the same turn. Add the date and the reason.
+**Keep it current.** When the user makes a product decision, settles an open question or plans a feature, update this file in the same turn. Add the date and the reason. Add new features and decisions to `CASE-STUDY.md` too.
 
 ---
 
@@ -12,10 +12,12 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 90 frames (61 member, 29 trainer app incl. 7 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
+| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 116 frames (78 member, 38 trainer app incl. 10 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 10 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
+| `research/` + `.claude/skills/ux-research/` | Research log (one dated findings file per study) and the skill that writes it: market and competitor research, plans for interviews, surveys and prototype tests, and synthesis of notes the team brings back | Add to it whenever research is run (added 30 Nov). Findings recommend; the user decides |
+| `CASE-STUDY.md` | Source pack for a UX case study, report or portfolio piece: the problem, people, process, timeline, every key decision against the brief, feature inventory, states audit, cuts, outcomes and gaps to fill before publishing | Update it when a feature or decision lands (added 30 Nov at the user's request) |
 | `FEATURE-BANK.md` + `App/Feature Bank.html` | Features we built and then cut or changed: the reasoning, plus screens and a working prototype | Add to it whenever a feature is cut (§2, rule 10) |
 | `ROADMAP.md`, `Roadmap Presentation.html` | Feature roadmap from 19 Nov 2026 (P0–P2) | Older than the PRD; see §6 |
 
@@ -183,7 +185,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - Fields: name and phone (+91) only, plus Trainer for the owner/manager. Don't add fields without the user's say-so.
   - **Trainer (user, 27 Nov):** "could be whoever added them, and manager could assign one." A trainer who adds becomes the trainer; the owner/manager picks one and can change it from the member record.
   - **No expiry (user, 27 Nov):** the number stays in the system once added.
-  - The Add member button is in the Members header. A number that's already a member or already invited is caught on save.
+  - The Add member button is in the Members header: icon only (user-plus), next to your photo (user, 30 Nov: the labelled button was too big). A number that's already a member or already invited is caught on save.
   - The confirmation shows the sign-in number and the trainer, with Add another and Done.
   - The member's sign-in follows the existing invite path (Invite & verify). Until then they're an Invited row at the top of Members, with an Invited filter.
   - The invited sheet shows phone, added (when, by whom) and trainer, with Edit and Remove.
@@ -192,6 +194,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - I read "their plan and their calendar attendance" as each member's plan and attendance calendar. If the user meant trainer attendance, this needs changing.
   - Tabs: Members (all, each with their trainer; no Mine filter) and Trainers (each trainer → their members). No Plans or Help tabs: approving plans and help requests stay with trainers.
   - Member record: Trainer card with Change, the plan read-only, the November attendance calendar (the member's Progress calendar). Trainers see the attendance calendar too.
+  - **Moving members (user, 30 Nov):** "select multiple members and move to a trainer; right now it's shifting all members or one at a time." Move members on a trainer's page turns the list into a selection (check circles, Select all / Clear, "N of M"); the bar "Move N members" opens the trainer picker; only the selected move. Frames 66b, 66c. Change in the member record still moves one.
   - The on-screen role word is "Owner" for the sample (Suresh Menon, Iron Temple's admin contact); managers get the same view.
 - **Not carried over from Gym Companion's trainer app:** Today queue, check-in logging (attention coverage), transfer/escalate. See `FEATURE-BANK.md` #9.
 - **Prototype limits:** only Arjun's rows open; the other members are sample rows.
@@ -229,6 +232,14 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 | Who can open a member's body scan reports? | Earlier rule: the member and *their* trainer. The trainer app lists every member, so decide whether any trainer on shift can open reports, or only the assigned one |
 | Can a trainer ask Jod.ai for changes between 4-week updates? | Not built (the member record only has View plan). Ties to the plan-weight question above |
 | Staff accounts | How do owner, manager and trainer numbers get into the system (our team in the admin, or the owner adds trainers)? Can a manager be told apart from the owner on screen? |
+| Occupancy: when has a member left? | The user's rule: 1–1.5 h after Start when there's no Finish. Use session length plus a buffer, capped at 90 min? Since members see a level, not a count, the exact rule matters less |
+| A member who leaves the gym | Not built. Today only invited members can be removed. Proposed: Remove member in the member record (owner and manager), sign-in stops, the record moves to a Former filter and is kept for a set time. Who can do it, and how long is history kept? |
+| One app or two for staff? | 30 Nov default: one app; the role comes from the number (Trainer and Owner number cases in the prototype). If the trainer app ships separately, a member number there needs its own message |
+| Who sets shifts? | "On shift until 10 PM" shows in Help, the help sheet and the account, but nobody sets it yet (fixed sample data). Owner schedule, trainer toggle, or the admin? |
+| Help timings | 30 Nov default: "Not accepted yet" after 3 min with Send again. What happens if still nobody comes (front desk, owner)? |
+| Delete account | 30 Nov default: in Privacy & consent, red like Log out, deletes plan, workouts and body scans; signing in again with the number goes through the invite. Legal check (DPDP); what the gym's member list shows afterwards |
+| Units | 30 Nov default: kg/lb and cm/ft; the prototype changes only the label. Do Indian gyms need lb and ft at all? |
+| Workout left running | If the member closes the app mid-workout and never finishes, it stays In progress. Auto-save after a few hours? |
 | "Their plan and their calendar attendance" | Built as each member's plan and attendance calendar. Confirm the user didn't mean trainer attendance |
 | Should the owner see Plans and Help? | Left out: approving plans and help requests stay with trainers. A manager who also coaches might want them |
 | Trainer chat on the trainer side | Members have a Trainer chat tab; the trainer app has no chat or Message button yet |
@@ -244,14 +255,20 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 - Coach/physio review of the rule tables before launch.
 - **Missing states (audit, 30 Nov).** The user asked which states and screens are missing and chose group 1 first.
   - **Group 1, done 30 Nov:** frames for states the prototype already had: 07a, 10a, 16a, 22a, 29a, 30a, 30b, 33a, 34a, 40a, and trainer empty lists 43a, 50a, 54a. Letter suffixes keep the existing numbers. The user's review added 30c, 38a and 38b (the confirmations above).
-  - **Group 2, member states not designed yet**, in the order recommended: help nobody answers (no trainer on shift, long wait, cancel); sign-in code errors (wrong code, resend, too many tries); today is a rest day on Home; finishing or leaving early (waits on the Finish / ••• rethink); plan updated to v2; pain hold cleared; scan upload failed or unreadable; Settings rows that lead nowhere (Privacy & consent matters most: India's DPDP Act gives the right to withdraw consent and ask for erasure; check with legal).
-  - **Group 3, trainer and owner:** trainer sign-in (waits on staff accounts); a request another trainer takes while it's open; a new-request alert on another tab; help history; member record with a pending plan or a hold; a member who leaves the gym (needs the user's decision: only invited members can be removed today); a trainer who leaves (moving their members); an off-today trainer page.
-- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
+  - **Group 2, done 30 Nov** (user: "do group 2 next", then "if everything goes well in 2 do 3 as well; we'll address blockers together in the end"): sign-in code errors (02a, 02b), unreadable scan (07b, 40b), plan ready (13a), rest day as today (14h), no trainer on shift (28a), not accepted after 3 min (29b), pain outcomes on the member's phone (32a, 32b), finished early (34b), Settings rows (38c–38h). README lists what each does.
+  - **Group 3, done 30 Nov:** staff sign-in in the prototype (Trainer and Owner number cases) and the account sheet with Log out (43b), the new-request banner (54b), a request another trainer took (51a), help history (50b), member record with a plan to review or a hold (55a, 55b), an off-today trainer (66a), Move members (66b).
+  - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
+- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 66a, 66b, 66c; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
   - The user said "no need right away".
 - Icons: we use **Lucide** (open source, ISC licence, 24 px grid, 1.75 stroke), plus custom icons for the dumbbell and filled play/pause. The user will add the Lucide library to Figma by hand.
+
+- **Live gym occupancy (user, 30 Nov):** "give all users that number so they know how busy or empty the gym is… useful for spreading the people across the whole day." Arrivals come from the Start-workout location check; departures from Finish, or assumed 1–1.5 h after starting when there's no Finish. **Show a level, not a number (user, 30 Nov):** "with level we can get away with approx." Quiet / Usual / Busy against the gym's own usual pattern; members never see a headcount. Not designed yet. Full notes in `ROADMAP.md` #21.
+- **Health device and nutrition integrations (user, 30 Nov):** Amazfit, Fitbit, Garmin and similar, then nutrition apps, "so that our app doesn't spread too thin and focus is on training." Integrate rather than build food or wearable features. Apple Health and Google Health Connect come first. Not designed yet. Full notes in `ROADMAP.md` #17.
+  - **Nutrition on the roadmap (user, 30 Nov):** keep the nutrition tracker (#7), AI food photo logging (#13) and recipes (#18), but at lower priority. #7 and #13 moved to P2 (#18 was already there). If the integrations are built with nutrition apps, those 3 features are dropped.
+- **UX research skill (user, 30 Nov):** `.claude/skills/ux-research/` does market and competitor research and helps plan primary research. Its findings feed feature decisions and `CASE-STUDY.md`.
 
 **Maybe / later**
 - Equipment entry from the owner and trainer apps (typed on the gym floor, photos taken there).
@@ -301,11 +318,11 @@ The HTML files are design references, not production code; developers choose the
 | `FRAMES` | Canvas frames: `[id, label, ref, state, hint, scrollTo]` |
 
 - Put demo notes in frame hints, never in the screens.
-- Before naming a new CSS class, grep for it: `.wt`, `.wk` and `.live` already exist in the base CSS and once clashed.
+- Before naming a new CSS class, grep for it: `.wt`, `.wk`, `.live` and `.ph` (a 150px photo placeholder) already exist in the base CSS and once clashed. `.ph` broke the empty Trainer field in Add member (30 Nov); it's now `.am-ph`.
 
 **Checking screens**
 - Use headless Chrome, run outside the sandbox, with `--screenshot` or `--dump-dom`. The Claude-in-Chrome extension couldn't reach localhost here.
-- Canvas URLs take `#f=<frame>&t=dark|light`.
+- The app has no URL parameters. For screenshots of single frames, append a small viewer script to a scratch copy (not committed) that hides every frame except the ones you want and sets the theme class on `body`.
 - Images in `Inspiration/` are `.webp`. Convert them with `sips` before viewing.
 
 ---
