@@ -6,7 +6,7 @@ Findings recommend; the product designer decides. Accepted decisions go to `CLAU
 
 | Date | Study | Type | Feeds | Headline |
 |---|---|---|---|---|
-| — | No studies yet | — | — | — |
+| 2026-11-30 | [Assigning members to trainers](2026-11-30-assigning-members-to-trainers.md) | Secondary | Owner's trainer page: Add members (66d), Move members (66b–66c), Change (68) | Platforms start from one member, one at a time; some offer a checkbox bulk action. None of those read start from the trainer's page or show the current trainer in the list, so our grouping is unproven: test it with owners |
 
 **Good first studies** (open questions in `CLAUDE.md` and planned features in `ROADMAP.md`):
 - **Live gym occupancy:** how other gyms and apps show busyness (count or level), where their data comes from, and what members say about it. Desk research.
