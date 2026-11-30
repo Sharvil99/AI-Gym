@@ -328,6 +328,7 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
     - **At setup:** the whole catalog is now shown (grouped by type) and filtered as you type, so our team ticks what they saw on the site visit and adds it in one go.
     - **Later additions:** they come through an Add equipment pop-up and land at the top.
     - **Gaps in the catalog:** anything missing is created as New equipment with name, form cues, primary muscles and an AI description. It joins the global catalog, so the next gym finds it. The catalog gets better with every gym onboarded.
+    - **Photos:** a bulk Upload photos button gave photos to machines in list order, so a photo could land on the wrong machine. File names can't fix that, because the team takes photos on a phone. It was removed. Each machine now takes up to 3 photos on its own row, and the card header shows the item count and how many have no photo.
 
 ---
 
@@ -407,7 +408,7 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 - **Sign in:** team email and a 6-digit code.
 - **Gyms:** the Gyms tab (every gym, filters, search) and the Brands tab (each brand, its branches, owner, members); a brand page.
 - **Add a gym:** a 3-step wizard (details including the Google Maps link, contacts, setup). Brand and branch are always asked.
-- **Equipment:** the whole catalog to tick at setup (search filters it), an Add equipment pop-up later, new items at the top, and New equipment for items not in the catalog (name, form cues, primary muscles, AI description).
+- **Equipment:** the whole catalog to tick at setup (search filters it), an Add equipment pop-up later, new items at the top, and New equipment for items not in the catalog (name, form cues, primary muscles, AI description). Up to 3 photos per machine, added on its row.
 - **Gym setup:** done by Devpixel in one go after a site visit (details and logo, equipment, trainers). Equipment is picked from the whole catalog list.
 - **After-pilot features:** shown locked (leads, billing, agreements, usage, support access).
 - **Developer rules:** every component state, validation message and token.

@@ -191,9 +191,9 @@ Our dev, IT and ops team's console for onboarding gyms, in two files:
     - Step 2: when adding to an existing brand, the owner is **Same as brand owner** by default. Untick it for a franchisee who owns that branch. For a new brand, the owner entered becomes the brand owner.
     - **Brand page:** the brand's branches with the same filters and search, **Add a gym** (the form opens with the brand filled in) and **Edit brand** (name and owner for every branch).
     - Each gym page has a Brand row that links to its brand page. One logo per brand.
-    - Members belong to one home branch: they join with its QR, their plan uses its equipment, and Start workout checks its location. Trainers belong to a branch.
+    - Members belong to one home branch: their plan uses its equipment, and Start workout checks its location. Trainers belong to a branch.
   - **Gym setup:** 3 steps, all done by our team: gym details and logo, equipment, trainers. The gym opens to members on its go-live date once setup is done.
-  - **Equipment:** a standalone page from Gym setup, using the same editor as wizard step 3. Changed on 30 Nov 2026 (frames 10, 10a, 12, 13, 13a, 13b):
+  - **Equipment:** a standalone page from the gym page, using the same editor as wizard step 3. The gym page says **Add equipment** while the gym has none and **Edit** once it has some. Changed on 30 Nov 2026 (frames 10, 10a, 12, 13, 13a, 13b, 13c):
     - **No equipment yet** (a new gym at step 3, or a gym that skipped it): the whole equipment catalog shows in the card, grouped by type with counts. The search filters that list as you type; there's no dropdown. Tick items, then **Add N items**.
     - **With equipment:** the table, with **Add equipment** opening the same list in a pop-up. Items already in the gym show "Added". New items go to the **top** of the table.
     - **New equipment** (not in the catalog), from the pop-up, the card, or "Add "…" as new equipment" when a search has no exact match. The form:
@@ -203,7 +203,9 @@ Our dev, IT and ops team's console for onboarding gyms, in two files:
       - AI description: a paragraph, optional
 
       It joins the global catalog for every gym, listed first under New and ticked, ready to add. Its type starts as Other.
-    - **Removed (30 Nov):** the Bars & plates card and Paste a list (Feature Bank #18, #19). Photos stay optional.
+    - **Removed (30 Nov):** the Bars & plates card and Paste a list (Feature Bank #18, #19), and the bulk Upload photos button.
+    - **Card header:** "Equipment" with the item count, and "N without a photo" under it (hidden when every item has one). The count used to sit in a row under the table.
+    - **Photos (optional), up to 3 per machine,** added on the machine's row. With none, the camera opens the file picker (several files at once; anything past 3 is skipped with a note). With photos, the thumb shows the first one and +N, and opens Photos (13c): 3 slots, × removes, an empty slot adds. No bulk upload: photos taken on a phone can't be matched to machines by file name.
     - **The list is part of the card,** like the equipment table: rows edge to edge with dividers and no inner box.
     - **Only the list scrolls:** the page stays put and the Equipment card fits the screen. The list (or, once equipment is added, the table) scrolls inside the card. The card's header, the search with "N selected · Add N items", and Back / Do later / Create gym (or Cancel / Save equipment) never move.
   - **Locked page:** an example of how later features appear.

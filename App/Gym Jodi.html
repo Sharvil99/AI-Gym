@@ -45,7 +45,7 @@
 .theme-light{
   --bg:#F5F5F7; --bg-glow:rgba(255,255,255,.9);
   --card:#FFFFFF; --card-2:#F4F4F6; --raised:#EEEEF1; --raised-2:#E6E6EA;
-  --text:#111113; --text-2:#6E6E76; --text-3:#AEAEB5;
+  --text:#111113; --text-2:#5E5E66; --text-3:#76767E;
   --line:rgba(0,0,0,.05); --line-2:rgba(0,0,0,.08);
   --accent:var(--brand-accent-light); --accent-ink:var(--brand-accent-ink-light);
   --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent);
@@ -3837,7 +3837,7 @@ function renderSwatches(){
   const dark = document.body.classList.contains('theme-dark');
   const list = dark
     ? [['Background','#121212'],['Card','#1E1E1E'],['Raised','#2C2C2C'],['Accent',BRAND.accent.dark],['Text 2','#9A9A9A'],['Success','#3DDC84'],['Warning','#FF9F43'],['Stop · pain','#E5534B']]
-    : [['Background','#F5F5F7'],['Card','#FFFFFF'],['Raised','#EEEEF1'],['Accent',BRAND.accent.light],['Text 2','#6E6E76'],['Success','#3DDC84'],['Warning','#FF9F43'],['Stop · pain','#CF222E']];
+    : [['Background','#F5F5F7'],['Card','#FFFFFF'],['Raised','#EEEEF1'],['Accent',BRAND.accent.light],['Text 2','#5E5E66'],['Success','#3DDC84'],['Warning','#FF9F43'],['Stop · pain','#CF222E']];
   document.getElementById('swatches').innerHTML = list.map(([n, v]) => `<div class="sw"><i style="background:${v}"></i><b>${n}</b><span>${v}</span></div>`).join('');
 }
 
