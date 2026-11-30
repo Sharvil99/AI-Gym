@@ -2858,15 +2858,18 @@ const INVITED = [{ n:'Rhea Kapoor', c:'#5B7DB5', phone:'98765 10442', at:'yester
 const NEW_MEM = { n:'Rohit Saxena', c:'#3E8C8C', phone:'98661 20457', at:'today, 6:20 PM', by:'Ravi', coach:'Ravi' };
 // the gym's trainers and its owner (owner from the admin: Iron Temple's point of contact)
 const TRAINERS = [
-  { k:'Ravi', n:COACH.name, role:COACH.role, shift:`On shift ${COACH.shift}`, on:true },
-  { k:'Imran', n:'Imran Khan', c:'#5E7A4A', role:'Personal trainer', shift:'On shift until 9 PM', on:true },
-  { k:'Sana', n:'Sana Qureshi', c:'#8C4A7A', role:'Personal trainer', shift:'Off today', on:false },
+  { k:'Ravi', n:COACH.name, role:COACH.role, shift:`On shift ${COACH.shift}`, on:true, phone:'98485 66021' },
+  { k:'Imran', n:'Imran Khan', c:'#5E7A4A', role:'Personal trainer', shift:'On shift until 9 PM', on:true, phone:'98490 11734' },
+  { k:'Sana', n:'Sana Qureshi', c:'#8C4A7A', role:'Personal trainer', shift:'Off today', on:false, phone:'98660 45218' },
 ];
 const MGR = { n:'Suresh Menon', first:'Suresh', c:'#4F6B8C' };
 const trPerson = (t, size) => t.k === COACH.first ? C.avatar('coach', size) : C.ini(t.n, t.c, size);
-const shiftS = (t) => t.on ? t.shift.replace('On shift ', '') : t.shift.toLowerCase(); // '13 members · until 10 PM'
-const trainerOf = (k) => TRAINERS.find(t => t.k === k) || TRAINERS[0];
-const activeTr = (s) => TRAINERS.filter(t => !(s.removedTr || []).includes(t.k));
+// no shifts for a trainer the owner adds (user, 30 Nov): their rows say "added today"
+const shiftS = (t) => t.fresh ? 'added today' : t.on ? t.shift.replace('On shift ', '') : t.shift.toLowerCase(); // '13 members · until 10 PM'
+let TR_S = null; // the state being rendered (set in build), so trainers the owner added are found too
+const allTr = (s) => [...TRAINERS, ...((s && s.addedTr) || [])];
+const trainerOf = (k, s = TR_S || P) => allTr(s).find(t => t.k === k) || TRAINERS[0];
+const activeTr = (s) => allTr(s).filter(t => !(s.removedTr || []).includes(t.k));
 const INV_COLORS = ['#3E8C8C', '#8C6B3E', '#5E4A8C', '#4A8C6B'];
 const ARJUN_PHONE = '9848012214';
 const phoneDigits = (v) => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); return d; };
@@ -3157,6 +3160,33 @@ T.added = (s) => {
       <div class="row" style="justify-content:center;margin-top:16px"><span class="pill">${trPerson(trainerOf(m.coach), 18)}Coach ${m.coach}</span></div></div>`,
     fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="amOpen">Add another</button><button class="btn pri" data-act="trnBackMembers">Done</button></div>` };
 };
+/* ---------- Add a trainer (owner): name + phone, like Add member. No shift yet; managers are added by our team in the admin ---------- */
+const atErrLine = (e) => {
+  const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', trainer:`Already a trainer · ${e.who}`, owner:'This is the owner’s number', member:`Already a member · ${e.who}`, invited:`Already invited as a member · ${e.who}` }[e.k];
+  return `<div class="am-err">${icon('alert',15)}<span>${t}</span></div>`;
+};
+T.addTrainer = (s) => {
+  const m = s.newTr || { name:'', phone:'' }, e = s.trErr, pe = e && e.k !== 'name';
+  return { pb:150, body:`${C.nav({ leftAct:'atBack', title:'Add trainer', right:null })}
+    <div class="px" style="margin-top:20px">
+      <div class="am-l">Name</div>
+      <label class="field am-f${e && e.k === 'name' ? ' err' : ''}"><input data-at="name" value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words"></label>
+      ${e && e.k === 'name' ? atErrLine(e) : ''}
+      <div class="am-l" style="margin-top:20px">Phone number</div>
+      <label class="field am-f${pe ? ' err' : ''}"><span class="cc">+91</span><input data-at="phone" value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off"></label>
+      ${pe ? atErrLine(e) : ''}
+    </div>`,
+    fixed:`<button class="cta" data-act="atSave">Add trainer</button>` };
+};
+T.trAdded = (s) => {
+  const list = s.addedTr || [], t = list[list.length - 1]; if (!t) return T.trainers(s);
+  return { pb:150, body:`
+    <div style="text-align:center;padding:96px 28px 0"><div class="okico">${icon('check',34,'stroke-width="2.4"')}</div>
+      <div class="h1" style="margin-top:28px">${t.n} added</div>
+      <p class="muted" style="margin-top:10px">Signs in to the trainer app with <span style="white-space:nowrap">+91 ${t.phone}</span></p>
+      <div class="row" style="justify-content:center;margin-top:16px"><span class="pill">${trPerson(t, 18)}0 members</span></div></div>`,
+    fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="atDone">Done</button><button class="btn pri" data-act="atAddMembers">Add members</button></div>` };
+};
 function trnInvitedSheet(s){
   const m = s.invited[s.invFor]; if (!m) return '';
   return trSheet(`<div class="row gap12">${C.ini(m.n, m.c, 52)}<div style="min-width:0"><div class="h2">${m.n}</div><div class="t13 muted" style="margin-top:2px">Not signed in yet</div></div></div>
@@ -3172,8 +3202,8 @@ function trnInvitedSheet(s){
 T.trainers = (s) => {
   const list = roster(s), act = activeTr(s), on = act.filter(t => t.on).length;
   const row = (t) => { const mine = list.filter(m => m.coach === t.k), rv = mine.filter(m => m.flag === 'review').length;
-    return `<button class="mrow2" data-act="mgrTrainer" data-arg="${t.k}">${trPerson(t, 44)}<div class="mn"><div class="t">${t.n}</div><div class="s">${t.on ? '<i class="tr-in"></i>' : ''}${mine.length} members${rv ? ` · ${rv} to review` : ''}${t.on ? '' : ' · off today'}</div></div>${icon('chev-r',18)}</button>`; };
-  return { pb:128, body:`${trHead('Trainers', meBtn(mgrAv()), 'Owner')}
+    return `<button class="mrow2" data-act="mgrTrainer" data-arg="${t.k}">${trPerson(t, 44)}<div class="mn"><div class="t">${t.n}</div><div class="s">${t.on ? '<i class="tr-in"></i>' : ''}${mine.length} members${rv ? ` · ${rv} to review` : ''}${t.on ? '' : t.fresh ? ' · added today' : ' · off today'}</div></div>${icon('chev-r',18)}</button>`; };
+  return { pb:128, body:`${trHead('Trainers', `<div class="row gap8"><button class="btn pri tr-add" data-act="atOpen" aria-label="Add trainer" title="Add trainer">${icon('user-plus',20)}</button>${meBtn(mgrAv())}</div>`, 'Owner')}
     <div class="tr-sort" style="margin-top:14px">${act.length} trainers · ${on} on shift</div>
     <div class="card tr-list">${act.map(row).join('')}</div>`,
     fixed:trTabs('trainers', s) };
@@ -3263,7 +3293,7 @@ function trnCoachSheet(s){
 }
 
 function buildTrainer(s){
-  const scr = { plans:T.plans, review:T.review, help:T.help, request:T.request, members:T.members, member:T.member, add:T.addMember, added:T.added, trainers:T.trainers, trainer:T.trainer, history:T.history }[s.trn] || (isMgr(s) ? T.members : T.plans);
+  const scr = { plans:T.plans, review:T.review, help:T.help, request:T.request, members:T.members, member:T.member, add:T.addMember, added:T.added, trainers:T.trainers, trainer:T.trainer, history:T.history, addTr:T.addTrainer, trAdded:T.trAdded }[s.trn] || (isMgr(s) ? T.members : T.plans);
   const base = scr(s);
   if (s.trnSheet === 'ex') base.fixed += trnExSheet(s);
   if (s.trnSheet === 'changes') base.fixed += trnChangesSheet(s);
@@ -3303,10 +3333,25 @@ const TRN_ACTIONS = {
       if (left.length){ Object.assign(P, { moveSel:left, moveTo:null, trnSheet:null }); return; } // split across trainers: the rest stay selected
       Object.assign(P, { moveSel:null, moveTo:null, trnSheet:'rmTrainer', removing:false }); return; }
     Object.assign(P, { moveSel:null, moveTo:null, trnSheet:null }); },
+  atOpen(){ Object.assign(P, { trn:'addTr', newTr:{ name:'', phone:'' }, trErr:null, trnSheet:null }); },
+  atBack(){ Object.assign(P, { trn:'trainers', trErr:null }); },
+  atSave(){
+    const m = P.newTr || {}, name = (m.name || '').trim().replace(/\s+/g, ' '), d = phoneDigits(m.phone);
+    if (!name){ P.trErr = { k:'name' }; return; }
+    if (!/^[6-9]\d{9}$/.test(d)){ P.trErr = { k:'phone' }; return; }
+    const tr = activeTr(P).find(t => phoneDigits(t.phone) === d); if (tr){ P.trErr = { k:'trainer', who:tr.n }; return; }
+    if (d === phoneDigits(STAFF_PHONE.owner)){ P.trErr = { k:'owner' }; return; }
+    if (d === ARJUN_PHONE){ P.trErr = { k:'member', who:ME.name }; return; }
+    const inv = P.invited.find(x => phoneDigits(x.phone) === d); if (inv){ P.trErr = { k:'invited', who:inv.n }; return; }
+    const first = name.split(' ')[0], k = allTr(P).some(t => t.k === first) ? name : first, c = INV_COLORS[(P.addedTr || []).length % INV_COLORS.length];
+    P.addedTr = [...(P.addedTr || []), { k, n:name, c, role:'Trainer', shift:'Added today', on:false, fresh:true, phone:fmtPhone(d) }];
+    Object.assign(P, { trn:'trAdded', trErr:null, newTr:null }); },
+  atDone(){ P.trn = 'trainers'; },
+  atAddMembers(){ const t = (P.addedTr || []).slice(-1)[0]; if (!t) return; Object.assign(P, { coachView:t.k, trn:'trainer', addSel:[], addQ:'', moveSel:null, removing:false, trnSheet:null }); },
   rmTrainerAsk(){ P.trnSheet = roster(P).some(m => m.coach === P.coachView) ? 'rmFirst' : 'rmTrainer'; },
   rmMoveStart(){ Object.assign(P, { removing:true, moveSel:roster(P).filter(m => m.coach === P.coachView).map(selKey), addSel:null, trnSheet:null }); },
   rmTrainerGo(){ const k = P.coachView; if (roster(P).some(m => m.coach === k)){ P.trnSheet = 'rmFirst'; return; }
-    const n = trainerOf(k).n; P.removedTr = [...(P.removedTr || []), k]; Object.assign(P, { trn:'trainers', trnSheet:null, removing:false, moveSel:null, coachView:null }); toast(`${n} removed`); },
+    const n = trainerOf(k, P).n; P.removedTr = [...(P.removedTr || []), k]; Object.assign(P, { trn:'trainers', trnSheet:null, removing:false, moveSel:null, coachView:null }); toast(`${n} removed`); },
   addStart(){ Object.assign(P, { addSel:[], addQ:'', moveSel:null, trnSheet:null }); },
   addCancel(){ Object.assign(P, { addSel:null, addQ:'' }); },
   addSel(k){ const s = P.addSel || []; P.addSel = s.includes(k) ? s.filter(x => x !== k) : [...s, k]; },
@@ -3372,6 +3417,7 @@ document.addEventListener('input', e => { const t = e.target; if (!t.closest || 
   if (t.hasAttribute('data-exnote')) P.exNote = t.value;
   if (t.hasAttribute('data-trnote')) P.trnNote = t.value;
   if (t.hasAttribute('data-am')){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
+  if (t.hasAttribute('data-at')){ P.newTr = { ...(P.newTr || { name:'', phone:'' }), [t.dataset.at]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
   if (t.hasAttribute('data-asearch')){ P.addQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let any = false;
     sc.querySelectorAll('[data-grp]').forEach(g => { let n = 0; g.querySelectorAll('.ms-row[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; }); g.style.display = n ? '' : 'none'; any = any || n > 0; });
     const e = sc.querySelector('[data-aempty]'); if (e){ e.style.display = any ? 'none' : ''; e.querySelector('.tr-empty').textContent = q ? `No members match “${t.value.trim()}”` : 'No members with other trainers'; } }
@@ -3496,6 +3542,9 @@ const IDX_FEAT = {
   '64':`Trainer picker with members per trainer and who's on shift`,
   '65':`Every trainer with their member count and plans waiting for their review; green dot = in the gym (on shift)`,
   '66':`One trainer: members, in the gym now, plans to review, and the list of their members`,
+  '65a':'Add trainer from the Trainers header: name and phone only (no shift yet); the trainer signs in to the trainer app with that number',
+  '65b':'A number that’s already a trainer, the owner, a member or invited is caught on save',
+  '65c':'Trainer added: their sign-in number and 0 members; Add members opens the Add members flow for them',
   '66a':'A trainer who is off today: their members and stats',
   '66b':'Move members turns the list into a selection: tap members or Select all; the bar shows how many',
   '66c':'Pick the trainer, then Move to Imran; only the selected members move',
@@ -3518,7 +3567,7 @@ const MODULES = [
   ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','28a','29','29a','29b','30','30a','31','32','32a','32b','50','50a','50b','51','51a','52','53','54b']],
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name and phone',['43b','54','54a','55','55a','55b','56','57','58','59','60','61']],
   ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','38e','38f','38g','38h','39','40','40a','40b','41','42']],
-  ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','66','66a','66b','66c','66d','66e','66f','66g','67','68']],
+  ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','65a','65b','65c','66','66a','66b','66c','66d','66e','66f','66g','67','68']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
 ];
 function renderIndex(){
@@ -3555,6 +3604,7 @@ const SHEETS = { help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet,
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
   if (s.asOf != null){ const t = CAL.today; CAL.today = s.asOf; try { return build({ ...s, asOf:null }); } finally { CAL.today = t; } }
+  TR_S = s;
   if (s.role === 'trainer') return buildTrainer(s);
   let base;
   if (s.route === 'signin') base = S.signin(s);
@@ -3709,6 +3759,9 @@ const FRAMES = [
     ['63','Add member · owner','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:'Imran' } }), 'the owner picks the trainer'],
     ['64','Choose a trainer','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:null }, trnSheet:'coach', coachFor:'new' }), 'members per trainer'],
     ['65','Trainers','OWN-02', mg({ trn:'trainers' }), 'green dot · in the gym'],
+    ['65a','Add trainer','OWN-02', mg({ trn:'addTr', newTr:{ name:'Rakesh Nair', phone:'98853 20761' } }), 'name and phone only'],
+    ['65b','Add trainer · in use','OWN-02', mg({ trn:'addTr', newTr:{ name:'Rakesh Nair', phone:'98490 11734' }, trErr:{ k:'trainer', who:'Imran Khan' } }), 'already a trainer'],
+    ['65c','Trainer added','OWN-02', mg({ trn:'trAdded', addedTr:[{ k:'Rakesh', n:'Rakesh Nair', c:'#3E8C8C', role:'Trainer', shift:'Added today', on:false, fresh:true, phone:'98853 20761' }] }), 'Add members next'],
     ['66','Trainer','OWN-02', mg({ trn:'trainer', coachView:'Ravi' }), 'their members'],
     ['66a','Trainer · off today','OWN-02', mg({ trn:'trainer', coachView:'Sana' }), 'Sana'],
     ['66b','Select members','OWN-02', mg({ trn:'trainer', coachView:'Sana', moveSel:['Rohan Mehta','Pooja Patel'] }), 'pick some or all'],
@@ -4030,7 +4083,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.matches('#protoDevice [data-wlog]')) P.weighVal = e.target.value; });
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return; if (t.dataset.scanv && P.scanDraft) P.scanDraft[t.dataset.scanv] = t.value; if (t.dataset.bind) P.body[t.dataset.bind] = t.value; });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-wlog]')){ A.weighSave(); renderProto(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amSave(); renderProto(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amSave(); renderProto(); } if (e.key === 'Enter' && e.target.matches('#protoDevice [data-at]')){ A.atSave(); renderProto(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-input]')){ if (P.tab === 'ai' && P.role === 'member') A.aiSend(); else A.send(); renderProto(); scrollChat(); } });
 
 /* Home week strip: drag (or swipe on a trackpad) and the weeks slide; right = previous 7 days, left = next.

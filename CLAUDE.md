@@ -12,7 +12,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 120 frames (78 member, 42 trainer app incl. 14 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
+| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 123 frames (78 member, 45 trainer app incl. 17 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 10 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
@@ -76,6 +76,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
     - Keep its screens. Add a section to `App/Feature Bank.html` (prototype included), or link to where they already live.
     - In Figma, move its screens to Exploration.
     - Do this before removing anything from the live file.
+11. **A brief to share means a short message.** When the user asks for a brief for Slack or for developers, write a short paragraph or a few bullets in the reply, ready to paste. Don't create a doc or a page (30 Nov: "Not doc, I said small brief, a small paragraph or a set of bullet points to share on Slack").
 
 ---
 
@@ -202,6 +203,14 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
     - **No members:** a trainer with no members goes straight to the confirmation.
     - **Afterwards:** removed trainers leave the Trainers list and every trainer picker.
     - Frames 66e–66g.
+  - **Adding a trainer (user, 30 Nov):** "Go ahead with add trainer." It works like Add member:
+    - **Entry:** an icon-only add button in the Trainers header.
+    - **Fields:** name and phone (+91) only. **No shifts for now** (user: "No need to add shifts now"), so a new trainer's rows say "added today" instead of a shift.
+    - **Duplicates:** a number that's already a trainer, the owner, a member or invited is caught on save.
+    - **Confirmation:** the sign-in number and 0 members, with Done and **Add members**, which opens the Add members flow for the new trainer.
+    - **Sign-in:** the trainer signs in to the trainer app with that number and a code.
+    - **Managers are added only by our team in the admin** (user, 30 Nov: "No need to have that manager thing, only admin").
+    - Frames 65a–65c.
   - The on-screen role word is "Owner" for the sample (Suresh Menon, Iron Temple's admin contact); managers get the same view.
 - **Not carried over from Gym Companion's trainer app:** Today queue, check-in logging (attention coverage), transfer/escalate. See `FEATURE-BANK.md` #9.
 - **Prototype limits:** only Arjun's rows open; the other members are sample rows.
@@ -238,7 +247,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 | Pricing | Stays out until PRD decision D-01 is signed off |
 | Who can open a member's body scan reports? | Earlier rule: the member and *their* trainer. The trainer app lists every member, so decide whether any trainer on shift can open reports, or only the assigned one |
 | Can a trainer ask Jod.ai for changes between 4-week updates? | Not built (the member record only has View plan). Ties to the plan-weight question above |
-| Staff accounts | How do owner, manager and trainer numbers get into the system (our team in the admin, or the owner adds trainers)? Can a manager be told apart from the owner on screen? |
+| Staff accounts | Mostly settled 30 Nov: our team adds the owner, managers and the first trainers in the admin; the owner adds trainers afterwards (Add trainer). Still open: can a manager be told apart from the owner on screen? |
 | Occupancy: when has a member left? | The user's rule: 1–1.5 h after Start when there's no Finish. Use session length plus a buffer, capped at 90 min? Since members see a level, not a count, the exact rule matters less |
 | A member who leaves the gym | Not built. Today only invited members can be removed. Proposed: Remove member in the member record (owner and manager), sign-in stops, the record moves to a Former filter and is kept for a set time. Who can do it, and how long is history kept? |
 | One app or two for staff? | 30 Nov default: one app; the role comes from the number (Trainer and Owner number cases in the prototype). If the trainer app ships separately, a member number there needs its own message |
@@ -265,7 +274,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Group 2, done 30 Nov** (user: "do group 2 next", then "if everything goes well in 2 do 3 as well; we'll address blockers together in the end"): sign-in code errors (02a, 02b), unreadable scan (07b, 40b), plan ready (13a), rest day as today (14h), no trainer on shift (28a), not accepted after 3 min (29b), pain outcomes on the member's phone (32a, 32b), finished early (34b), Settings rows (38c–38h). README lists what each does.
   - **Group 3, done 30 Nov:** staff sign-in in the prototype (Trainer and Owner number cases) and the account sheet with Log out (43b), the new-request banner (54b), a request another trainer took (51a), help history (50b), member record with a plan to review or a hold (55a, 55b), an off-today trainer (66a), Move members (66b).
   - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
-- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
+- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 65a–65c, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)

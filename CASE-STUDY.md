@@ -22,7 +22,7 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
 | Dates | 19–30 Nov 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | Gym Jodi: 120 screens (78 member, 42 trainer and owner) plus a working prototype phone and 134 automated checks. Admin pilot: 10 screens, prototype and developer rules. Earlier PRD version: 43 screens. Figma: 153 tokens, 80+ components, 71 icons |
+| Size of work | Gym Jodi: 123 screens (78 member, 45 trainer and owner) plus a working prototype phone and 134 automated checks. Admin pilot: 10 screens, prototype and developer rules. Earlier PRD version: 43 screens. Figma: 153 tokens, 80+ components, 71 icons |
 
 ---
 
@@ -284,6 +284,8 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
   - **Adding members:** next to it, Add members pulls members from other trainers into this one (66d). The list is grouped by current trainer, each group showing its count, with Select all per group and a search. The bar says where the selection comes from ("From Ravi 2 · Imran 1").
     - **What the research found:** desk research showed platforms usually start from one member at a time. None of the pages read start from the trainer, or show the current trainer in the selection list. So Gym Jodi offers all three paths (member, source trainer, destination trainer), and the grouping is flagged for a test with owners (research/2026-11-30-assigning-members-to-trainers.md).
   - **Removing a trainer:** the product designer set one rule: no member is ever without a trainer. Remove trainer on a trainer with members opens "Move members first", which starts the same Move members screen with everyone selected. When the last member has moved, the removal confirmation opens. One rule, and no new screens: the removal reuses a flow owners already know (66e–66g).
+  - **Adding a trainer:** once owners could remove trainers, they needed to add them too. Add trainer copies Add member: name and phone only, duplicates caught. The confirmation offers Add members, so a new trainer gets members in the next tap (65a–65c).
+    - **Kept out on purpose:** shifts (not decided yet) and adding managers, which stays with Devpixel's team in the admin.
   - **Sample avatar colour:** changed so it doesn't sit orange-on-orange next to the Add button.
 
 ### 14. Protecting what can be lost
@@ -391,9 +393,9 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
   - Add member, number in use, member added, invited member (edit, remove), no-results state
 - **Account:** your photo opens the account (sign-in number, branch, shift) with Log out.
 
-### Owner and manager view (14 frames)
+### Owner and manager view (17 frames)
 - **Members:** every member with their trainer; Add member with a trainer picker.
-- **Trainers:** each trainer with member count and plans to review; a trainer's page (including one who's off today).
+- **Trainers:** each trainer with member count and plans to review; a trainer's page (including one who's off today); Add trainer (name and phone, then Add members).
 - **Member record:** trainer with Change, plan read-only, attendance calendar.
 - **Moving members:** on a trainer's page, Move members (select some or all, pick a trainer) and Add members (members from other trainers, grouped by their current trainer, with search). Remove trainer only once they have no members: Move members first starts the same move flow.
 
@@ -476,7 +478,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 
 | File | What it is |
 |---|---|
-| `App/Gym Jodi.html` | The member app, trainer app and owner view: 120 frames plus the working prototype phone, dark and light |
+| `App/Gym Jodi.html` | The member app, trainer app and owner view: 123 frames plus the working prototype phone, dark and light |
 | `App/Platform Admin Pilot.html` | Admin console for the pilot: prototype, developer rules, reference screens |
 | `App/Platform Admin.html` | Admin after the pilot (reference) |
 | `App/Gym Companion.html` | The PRD version (reference) |
@@ -492,7 +494,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 **Nothing has been measured yet.** The product is at prototype stage and hasn't been piloted, so this is no place for invented numbers.
 
 **What can be said today:**
-- **Scope:** 120 screens in Gym Jodi, covering every role. Each screen exists in dark and light mode and has its error, waiting, empty and confirmation states.
+- **Scope:** 123 screens in Gym Jodi, covering every role. Each screen exists in dark and light mode and has its error, waiting, empty and confirmation states.
 - **Fewer steps:** removed for each role, compared with the brief:
   - the trainer never types a weight
   - the member never logs
@@ -598,7 +600,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 3. Five decisions that shaped the product, told as thought process (question, options, choice, trade-off): the AI builds and the trainer approves; no logging for beginners; instant swaps; body scans instead of photos; location instead of QR
 4. Designing for the floor: help, pain and honest status
 5. Owners and staffing: oversight without approval
-6. Rigor: 120 screens, every state, dark and light, a working prototype
+6. Rigor: 123 screens, every state, dark and light, a working prototype
 7. What we cut, and why it's kept
 8. What's next (occupancy, integrations instead of in-house features), and what the pilot will measure
 

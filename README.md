@@ -49,7 +49,7 @@ Phones scale to your window height; the owner console frames scale to its width.
 
 ## Gym Jodi (beginner member app)
 
-`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 120 screens (78 member, 42 trainer app, 14 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
+`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 123 screens (78 member, 45 trainer app, 17 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
 
 - **Sign in with a phone number.** Enter the number the gym has on file, then a 6-digit code. A new number the gym has added continues to Invite & verify (the invite shows who added them and doesn't expire, so frame 06 "Invite expired" is gone; user, 27 Nov); a returning member goes straight to Home; a number no gym has added gets "This number isn't linked to a gym" with Try another number. The prototype panel's Phone number switch shows all three.
 - **3-step onboarding:** Body → Goal & schedule → Health check.
@@ -135,6 +135,12 @@ The trainer's three jobs, one tab each:
   - **Member record states (55a, 55b).** A plan waiting for review has Review in the record; with an exercise on hold, the Help request tag opens the request.
   - **Owner: a trainer who's off today (66a), and moving members (66b, 66c).** Move members on a trainer's page turns the list into a selection: tap members, or Select all when someone is leaving. The bar shows "Move N members" and opens the trainer picker; only the selected members move. One member can still be changed from their record.
   - **Adding members (66d).** Next to Move members, Add members pulls members from other trainers into this one. The list is grouped by current trainer (with each trainer's count and Select all), with a search. The bar says where the selection comes from ("From Ravi 2 · Imran 1") and adds them in one tap. Background: `research/2026-11-30-assigning-members-to-trainers.md`.
+  - **Adding a trainer (65a–65c).**
+    - **Entry:** an icon-only add button in the Trainers header.
+    - **Fields:** name and phone number only (no shift yet).
+    - **Duplicates:** a number that's already a trainer, the owner, a member or invited is caught.
+    - **Confirmation:** the number the trainer signs in with, plus **Add members** to give them members straight away.
+    - **Managers:** added by our team in the admin, not by the owner.
   - **Removing a trainer (66e–66g).** A member is never left without a trainer.
     - **Where:** Remove trainer is a red row at the bottom of the trainer page.
     - **If the trainer has members:** "Move members first" opens, and Move N members starts the same Move members screen with everyone selected. Members can be split across trainers; the rest stay selected.
