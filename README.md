@@ -193,7 +193,19 @@ Our dev, IT and ops team's console for onboarding gyms, in two files:
     - Each gym page has a Brand row that links to its brand page. One logo per brand.
     - Members belong to one home branch: they join with its QR, their plan uses its equipment, and Start workout checks its location. Trainers belong to a branch.
   - **Gym setup:** 3 steps, all done by our team: gym details and logo, equipment, trainers. The gym opens to members on its go-live date once setup is done.
-  - **Equipment:** a standalone page from Gym setup, using the same editor as wizard step 3. Search suggests equipment as you type, Paste a list matches each line, and photos are optional.
+  - **Equipment:** a standalone page from Gym setup, using the same editor as wizard step 3. Changed on 30 Nov 2026 (frames 10, 10a, 12, 13, 13a, 13b):
+    - **No equipment yet** (a new gym at step 3, or a gym that skipped it): the whole equipment catalog shows in the card, grouped by type with counts. The search filters that list as you type; there's no dropdown. Tick items, then **Add N items**.
+    - **With equipment:** the table, with **Add equipment** opening the same list in a pop-up. Items already in the gym show "Added". New items go to the **top** of the table.
+    - **New equipment** (not in the catalog), from the pop-up, the card, or "Add "…" as new equipment" when a search has no exact match. The form:
+      - Name: required, must be new
+      - Form cues: a list, optional
+      - Primary muscles: one or more
+      - AI description: a paragraph, optional
+
+      It joins the global catalog for every gym, listed first under New and ticked, ready to add. Its type starts as Other.
+    - **Removed (30 Nov):** the Bars & plates card and Paste a list (Feature Bank #18, #19). Photos stay optional.
+    - **The list is part of the card,** like the equipment table: rows edge to edge with dividers and no inner box.
+    - **Only the list scrolls:** the page stays put and the Equipment card fits the screen. The list (or, once equipment is added, the table) scrolls inside the card. The card's header, the search with "N selected · Add N items", and Back / Do later / Create gym (or Cancel / Save equipment) never move.
   - **Locked page:** an example of how later features appear.
 - **`App/Platform Admin.html`, after the pilot:** gym pipeline, a detailed onboarding wizard (legal and tax details, plans, agreements), and provisioning. Kept as a reference.
 
@@ -205,7 +217,7 @@ It uses the neutral Gym Companion brand and never shows member health data.
 
 Open `App/Platform Admin Pilot.html` in a browser. It's one self-contained file with no build step.
 
-1. **Working prototype** (top): click through the real flow: gym list, the Add a gym wizard with validation, Gym setup, equipment, trainers. **Fill sample data** and **Reset** sit above it.
+1. **Working prototype** (top): click through the real flow: gym list, the Add a gym wizard with validation, Gym setup, equipment, trainers. **Fill sample data**, **Reset** and **Check required fields** sit above it. Check required fields is off by default, so Next and Save never stop at an empty or badly formatted field while you click through. Turn it on to see the validation.
 2. **Developer rules**: every component state (default, hover, focus, filled, error, disabled; checked; selected), behaviour, validation messages and tokens with exact values.
 3. **Reference screens**: static frames OPS-01 to OPS-05.
 

@@ -1054,8 +1054,6 @@ html{scroll-behavior:smooth}
 .ethumb.add{background:transparent;border:1px dashed var(--line-2);color:var(--text-3)}
 .eqadd{display:flex;align-items:center;gap:8px;padding:12px 10px 14px;margin-top:auto;border-top:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--text-2)}
 .pchip{height:28px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
-.eqscroll{flex:1;min-height:0;overflow:hidden;position:relative}
-.eqscroll::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(transparent,var(--card));pointer-events:none}
 .eqtable{table-layout:fixed}
 .eqtable .ein{width:100%}
 .eqtable td.go{text-align:right;padding-right:6px}
@@ -1182,7 +1180,6 @@ button.ethumb.has{background-size:cover;background-position:center}
 .mcard{width:560px;max-height:680px;overflow:auto;background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:22px 24px;box-shadow:0 24px 64px rgba(0,0,0,.4)}
 .mcard h3{font-size:16px;font-weight:700;margin-bottom:14px}
 .mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.pastepv{margin-top:10px;max-height:200px;overflow:auto}
 .pvrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line-2);font-size:13px}
 .pvrow .pvl{color:var(--text-2)} .pvrow .pvr{font-weight:600} .pvrow .pvr.cust{color:var(--orange)}
 .trow{display:grid;grid-template-columns:1fr 1fr 26px;gap:12px;margin-bottom:12px;align-items:start}
@@ -1192,6 +1189,9 @@ button.ethumb.has{background-size:cover;background-position:center}
 .ptbar{display:flex;align-items:center;gap:8px;margin:-8px 0 18px}
 .ptbar button{height:32px;padding:0 12px;border-radius:8px;border:1px solid #D9DCE1;background:#fff;font:600 12px var(--font);color:#111;cursor:pointer}
 .ptbar button:hover{background:#F3F4F6}
+.ptbar .ptchk{display:inline-flex;align-items:center;gap:7px;margin-left:6px}
+.ptbar .ptchk .box{width:14px;height:14px;border-radius:4px;border:1.5px solid #9CA3AF;box-sizing:border-box}
+.ptbar .ptchk.on .box{background:#111;border-color:#111;box-shadow:inset 0 0 0 2px #fff}
 /* developer rules board */
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1282px}
 .scard{background:var(--bg);color:var(--text);border:1px solid var(--line-2);border-radius:18px;padding:22px 24px}
@@ -1258,6 +1258,72 @@ span.bmeta{display:flex}
 .ptabs b{font-weight:700;color:var(--text-3)}
 .ptabs .on{color:var(--text);border-bottom-color:var(--accent)}
 .ptabs .on b{color:var(--text)}
+</style>
+<style>
+/* equipment: catalog list, Add equipment pop-up, New equipment form.
+   The list is part of the card, like the equipment table: rows edge to edge with dividers, no inner box. */
+.desk{position:relative}
+.cb{display:flex;flex-direction:column}
+.cbsearch{height:40px;margin-bottom:8px}
+.cblist{margin:0 -24px}
+.cbgrp{display:flex;align-items:center;gap:6px;padding:18px 24px 8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.cbgrp b{font-weight:600;letter-spacing:0}
+.cbrow{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 24px;border:0;border-top:1px solid var(--line-2);border-radius:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+.theme-light .cbrow{border-top-color:var(--line)}
+.cbrow:hover{background:var(--card-2)}
+.theme-light .cbrow:hover{background:var(--bg)}
+.cbrow.on,.cbrow.on:hover{background:var(--accent-soft)}
+.cbrow.added{cursor:default}
+.cbrow.added:hover{background:none}
+.cbrow.added .cbt{color:var(--text-2)}
+.cbbox{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--text-3);display:grid;place-items:center;flex:none;box-sizing:border-box;color:var(--accent-ink)}
+.cbrow.on .cbbox{background:var(--accent);border-color:var(--accent)}
+.cbrow.added .cbbox{background:var(--raised-2);border-color:var(--raised-2);color:var(--text-3)}
+.cbrow.cbadd .cbbox{border-style:dashed;color:var(--text-2)}
+.cbrow.cbadd .cbn{color:var(--text-2)}
+.cbn{flex:1;min-width:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.cbn b{font-weight:800}
+.cbnew{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 6px}
+.cbm{font-size:12px;color:var(--text-3);white-space:nowrap}
+/* Equipment step and page: the page stays put and the card fits the screen (no taller than its content);
+   only the catalog list, or the equipment table, scrolls inside the card. Title, steps, the card's header,
+   the search with "N selected · Add N items", and Back / Do later / Create gym never move. */
+.dmain > .fcol.fill{flex:0 1 auto;min-height:0}
+.fcol.fill > *{flex-shrink:0}
+.fcol.fill > .eqcard{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:0;overflow:clip}
+.eqcard > .fhead{flex:none}
+.eqcard .cb{flex:1 1 auto;min-height:0}
+.cbhead{flex:none;margin:0 -24px;padding:0 24px 12px;border-bottom:1px solid var(--line-2)}
+.theme-light .cbhead{border-bottom-color:var(--line)}
+.cbhead .cbsearch{margin-bottom:0}
+.cbbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.eqcard .cblist{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:8px}
+.eqhw{flex:none;overflow-y:hidden;scrollbar-gutter:stable;margin:0 -24px;padding:0 24px}
+.eqscroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;margin:0 -24px;padding:0 24px}
+.eqcard .eqcount{flex:none;padding:12px 0 18px;border-top:1px solid var(--line-2)}
+.theme-light .eqcard .eqcount{border-top-color:var(--line)}
+/* Back / Do later / Create gym (and Cancel / Save equipment) float at the bottom of the page */
+#pt-main .wfoot{position:sticky;bottom:-22px;z-index:4;background:var(--bg);margin-bottom:-22px;padding:14px 0 22px;box-shadow:0 -1px 0 var(--line-2)}
+.theme-light #pt-main .wfoot{box-shadow:0 -1px 0 var(--line)}
+.cbsel{font-size:13px;font-weight:600;color:var(--text-2)}
+/* pop-up: search on top, footer below, the rows scroll between them across the full width */
+.cbmodal{width:640px;overflow:hidden;display:flex;flex-direction:column}
+.cbmodal .cblist{max-height:430px;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.theme-light .cbmodal .cblist{border-color:var(--line)}
+.cbmodal .cblist > .cbrow:first-child{border-top:0}
+.cbmodal .mfoot{margin-top:16px}
+.neq{width:600px}
+.neq .dfld{margin-bottom:16px}
+.neq-cue{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.neq-cue .fi{flex:1}
+.neq-n{width:18px;text-align:right;font-size:12px;font-weight:600;color:var(--text-3)}
+/* .dfld styles every inner div as an input box: cue rows and the muscle chips are containers, not boxes */
+.neq .dfld .neq-cue,.neq .dfld .neq-mus,.theme-light .neq .dfld .neq-cue,.theme-light .neq .dfld .neq-mus{height:auto;border:0;background:none;padding:0;border-radius:0}
+.neq .dfld .neq-mus{flex-wrap:wrap}
+.neq .dfld .fi.ta{height:96px;align-items:flex-start;padding:10px 12px}
+.neq .dfld .fv.neq-desc{white-space:normal;overflow:visible;line-height:19px}
+.cbt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.neq-pick{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body class="theme-dark">
@@ -1665,17 +1731,47 @@ const normTxt = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.°
 EQUIP_CATALOG.forEach(it => { it._n = normTxt(it.n); it._h = normTxt(it.n + ' ' + (it.a || '') + ' ' + it.t); });
 /* Every typed word must appear in the name, aliases or type.
    Ranking: name starts with query > a word in the name starts with it > substring > alias-only. */
-function searchEquip(q, limit = 8){
+function searchEquip(q, limit = 8){ return searchIn(EQUIP_CATALOG, q, limit); }
+function searchIn(list, q, limit = 8){
   const nq = normTxt(q); if (!nq) return [];
   const words = nq.split(' ');
   const out = [];
-  for (const it of EQUIP_CATALOG){
+  for (const it of list){
     if (!words.every(w => it._h.includes(w))) continue;
     let s = it._n.startsWith(nq) ? 100 : (' ' + it._n).includes(' ' + nq) ? 70 : it._n.includes(nq) ? 45 : words.every(w => it._n.includes(w)) ? 30 : 10;
     out.push([s - it._n.length * 0.15, it]);
   }
   return out.sort((a, b) => b[0] - a[0]).slice(0, limit).map(x => x[1]);
 }
+const prepCat = it => { it._n = normTxt(it.n); it._h = normTxt(it.n + ' ' + (it.a || '') + ' ' + it.t); return it; };
+
+/* Catalog browser. The whole equipment knowledge base, grouped by type with counts; the search filters
+   the list in place (no dropdown). Rows are ticked, then added together. Shown inside the Equipment card
+   while a gym has no equipment, and in the Add equipment pop-up once it has some. Items our team creates
+   (New equipment) join the catalog for every gym and are listed first, under New. */
+const EQ_MUSCLES = ['Chest', 'Upper back', 'Lats', 'Lower back', 'Shoulders', 'Biceps', 'Triceps', 'Forearms', 'Core', 'Glutes', 'Quads', 'Hamstrings', 'Calves', 'Full body'];
+const escA = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function cbBody({ list, q = '', sel = [], added = [], live = false }){
+  const nq = q.trim(), tag = live ? 'button' : 'div';
+  const row = it => { const on = sel.includes(it.n), had = added.includes(it.n);
+    return `<${tag} class="cbrow${on ? ' on' : ''}${had ? ' added' : ''}"${live && !had ? ` data-a="catsel" data-v="${escA(it.n)}"` : ''}${had ? ' aria-disabled="true"' : ''}>
+      <span class="cbbox">${on || had ? icon('check', 12, 'stroke-width="3"') : ''}</span>
+      <span class="cbn"><span class="cbt">${nq ? taHL(escA(it.n), nq) : escA(it.n)}</span>${it.custom ? '<span class="cbnew">New</span>' : ''}</span>
+      <span class="cbm">${had ? '<span class="taadded">Added</span>' : [nq ? it.t : '', it.w && it.w !== '—' && !(nq && it.w === it.t) ? it.w : ''].filter(Boolean).join(' · ')}</span></${tag}>`; };
+  if (nq){
+    const hits = searchIn(list, nq, 999), exact = hits.some(h => h._n === normTxt(nq));
+    return hits.map(row).join('') + (exact ? '' : `<${tag} class="cbrow cbadd"${live ? ' data-a="neweq"' : ''}><span class="cbbox">${icon('plus', 13)}</span><span class="cbn">Add “${escA(nq)}” as new equipment</span></${tag}>`);
+  }
+  const mine = list.filter(x => x.custom), grp = (t, l) => `<div class="cbgrp">${t}<b>${l.length}</b></div>${l.map(row).join('')}`;
+  return (mine.length ? grp('New', mine) : '') + EQUIP_TYPES.map(t => { const l = list.filter(x => x.t === t && !x.custom); return l.length ? grp(t, l) : ''; }).join('');
+}
+function catBrowser(o){
+  const nq = (o.q || '').trim(), ph = `Search ${o.list.length} equipment`;
+  const search = o.live ? `<div class="fi tabox cbsearch">${icon('search', 15)}<input data-cq placeholder="${ph}" value="${escA(o.q || '')}" autocomplete="off"></div>`
+    : `<div class="fi tabox cbsearch${nq ? ' is-focus' : ''}"><span class="suf">${icon('search', 15)}</span><span class="fv${nq ? '' : ' fph'}">${nq || ph}</span></div>`;
+  return `<div class="cb">${o.bar ? `<div class="cbhead">${search}${o.bar}</div>` : search}<div class="cblist${o.cap ? ' cap' : ''}" id="cb-list">${cbBody(o)}</div></div>`;
+}
+const cbCount = n => n ? `Add ${n} item${n === 1 ? '' : 's'}` : 'Select equipment';
 
 /* =========================================================
    PLATFORM ADMIN · PILOT VERSION (build now)
@@ -1790,12 +1886,12 @@ O.pBrand = () => {
 const ADD_STEPS = ['Gym details', 'Contacts', 'Equipment'];
 const caretDown = () => icon('chev-l', 14, 'style="transform:rotate(-90deg)"');
 const fField = (l, v, o = {}) => `<div class="dfld${o.full ? ' full' : ''}${o.dis ? ' dis' : ''}"><label>${l}${o.opt ? ' <span class="optl">optional</span>' : ''}</label><div class="${v ? '' : 'ph'}">${o.pre ? `<span class="pre">${o.pre}</span>` : ''}<span class="fv">${v || ''}</span>${o.suf ? `<span class="suf">${o.suf}</span>` : ''}</div></div>`;
-const fCard = (title, inner, right = '') => `<div class="dcard fbox"><div class="fhead"><h3>${title}</h3>${right}</div>${inner}</div>`;
+const fCard = (title, inner, right = '', cls = '') => `<div class="dcard fbox${cls ? ' ' + cls : ''}"><div class="fhead"><h3>${title}</h3>${right}</div>${inner}</div>`;
 const fGrid = x => `<div class="fgrid">${x}</div>`;
 // Gym location: the gym's Google Maps share link. The server resolves short links and reads the coordinates.
 const mapsMeta = (coords, url = '#') => `<div class="gmeta">${icon('pin', 13)}${coords} · 100 m radius<a class="gopen" href="${url}" target="_blank" rel="noopener">Open in Maps${icon('arrow', 12)}</a></div>`;
 const wizSteps = cur => `<div class="wsteps">${ADD_STEPS.map((t, i) => `<div class="wstep ${i < cur ? 'done' : i === cur ? 'now' : ''}"><span class="wbar"></span><span class="wsk">Step ${i + 1}</span><span class="wsl">${t}${i === 2 ? '<span class="wso">optional</span>' : ''}</span></div>`).join('')}</div>`;
-const wizPage = (cur, cards, foot) => O.pShell('add', '', '', `<div class="fcol"><h1 class="ftitle">Add a gym</h1>${wizSteps(cur)}${cards}<div class="wfoot">${foot}</div></div>`, '', true);
+const wizPage = (cur, cards, foot) => O.pShell('add', '', '', `<div class="fcol${cur === 2 ? ' fill' : ''}"><h1 class="ftitle">Add a gym</h1>${wizSteps(cur)}${cards}<div class="wfoot">${foot}</div></div>`, '', cur !== 2);
 const wBack = () => `<span class="dbtn sec">${icon('chev-l', 14)}Back</span>`;
 const wNext = () => `<span class="dbtn">Next${icon('arrow', 14)}</span>`;
 
@@ -1837,34 +1933,49 @@ const taDrop = (q, added = []) => {
   return `<div class="tadrop">${res.map((it, i) => `<div class="taitem${i === 0 ? ' on' : ''}"><span class="tan">${taHL(it.n, q)}</span>${added.includes(it.n) ? '<span class="taadded">Added</span>' : ''}<span class="tat">${it.t}</span></div>`).join('')}
     <div class="taitem add">${icon('plus', 14)}Add “${q}” as custom equipment</div></div>`;
 };
-const eqCards = (items, { q = '', open = false } = {}) => {
+const eqCards = (items, { sel = [] } = {}) => {
   const noPhoto = items.filter(e => !e[4]).length;
-  const sel = v => `<span class="ein sel">${v}<span class="caret">${caretDown()}</span></span>`;
+  const sel_ = v => `<span class="ein sel">${v}<span class="caret">${caretDown()}</span></span>`;
   const rows = items.map(([n, type, qty, load, photo]) => `<tr>
       <td>${photo ? `<span class="ethumb">${icon('dumbbell',16)}</span>` : `<span class="ethumb add">${icon('camera',15)}</span>`}</td>
-      <td><span class="ein">${n}</span></td><td>${sel(type)}</td><td><span class="ein num">${qty}</span></td><td><span class="ein">${load}</span></td>
+      <td><span class="ein">${n}</span></td><td>${sel_(type)}</td><td><span class="ein num">${qty}</span></td><td><span class="ein">${load}</span></td>
       <td class="go">${icon('x',15)}</td></tr>`).join('');
-  const search = `<div class="tawrap"><div class="fi tabox${open ? ' is-focus' : ''}"><span class="suf">${icon('search', 15)}</span><span class="fv${q ? '' : ' fph'}">${q || 'Search equipment to add'}</span></div>${open ? taDrop(q, items.map(e => e[0])) : ''}</div>`;
-  const table = `${search}<table class="dtable eqtable"><colgroup><col style="width:52px"><col><col style="width:136px"><col style="width:60px"><col style="width:136px"><col style="width:28px"></colgroup>
-      <tr><th></th><th>Equipment</th><th>Type</th><th>Qty</th><th>Weights</th><th></th></tr>${rows}</table>
-    <div class="eqcount">${items.length} items · ${noPhoto} without a photo</div>`;
-  const chips = list => list.map(([t, on]) => `<span class="pchip${on ? ' on' : ''}">${on ? icon('check', 12, 'stroke-width="2.6"') : ''}${t}</span>`).join('');
-  const bars = chips([['Olympic · 20 kg', 1], ['Women’s · 15 kg', 0], ['EZ curl · 10 kg', 1], ['Trap bar', 0]]);
-  const plates = chips([['1.25', 0], ['2.5', 1], ['5', 1], ['10', 1], ['15', 1], ['20', 1], ['25', 1]]);
-  return `${fCard('Equipment', table, `<div class="row gap8"><span class="dbtn sec sm">${icon('clip',13)}Paste a list</span><span class="dbtn sec sm">${icon('camera',13)}Upload photos</span></div>`)}
-    ${fCard('Bars & plates', `<span class="flab">Bars</span><div class="row gap8" style="flex-wrap:wrap;margin-bottom:18px">${bars}</div><span class="flab">Plates (kg)</span><div class="row gap8" style="flex-wrap:wrap">${plates}</div>`)}`;
+  // no equipment yet: the whole catalog, ticked items added together; with equipment: the table (newest first) + Add equipment
+  const eq = items.length
+    ? fCard('Equipment', `<div class="eqhw"><table class="dtable eqtable"><colgroup><col style="width:52px"><col><col style="width:158px"><col style="width:60px"><col style="width:136px"><col style="width:28px"></colgroup><tr><th></th><th>Equipment</th><th>Type</th><th>Qty</th><th>Weights</th><th></th></tr></table></div><div class="eqscroll"><table class="dtable eqtable"><colgroup><col style="width:52px"><col><col style="width:158px"><col style="width:60px"><col style="width:136px"><col style="width:28px"></colgroup>${rows}</table></div>
+    <div class="eqcount">${items.length} items · ${noPhoto} without a photo</div>`, `<div class="row gap8"><span class="dbtn sec sm">${icon('camera',13)}Upload photos</span><span class="dbtn sm">${icon('plus',13)}Add equipment</span></div>`, 'eqcard')
+    : fCard('Equipment', catBrowser({ list:EQUIP_CATALOG, sel, bar:`<div class="cbbar"><span class="cbsel">${sel.length} selected</span><span class="dbtn sm${sel.length ? '' : ' off'}">${cbCount(sel.length)}</span></div>` }),
+        `<span class="dbtn sec sm">${icon('plus',13)}New equipment</span>`, 'eqcard');
+  return eq;
 };
+// The Add equipment pop-up and the New equipment form, as static overlays for the reference frames
+const catModal = ({ q = '', sel = [], added = [] }) => `<div class="pmodal"><div class="mcard cbmodal"><div class="fhead"><h3 style="margin:0">Add equipment</h3><span class="xbtn">${icon('x', 16)}</span></div>
+  ${catBrowser({ list:EQUIP_CATALOG, q, sel, added })}
+  <div class="mfoot"><span class="dbtn sec">${icon('plus',13)}New equipment</span><span style="flex:1"></span><span class="dbtn sec">Cancel</span><span class="dbtn${sel.length ? '' : ' off'}">${cbCount(sel.length)}</span></div></div></div>`;
+const newEqModal = () => { const cues = ['Shoulders on the pad, feet flat', 'Drive through the heels', 'Pause at the top'], on = ['Glutes', 'Hamstrings'];
+  return `<div class="pmodal"><div class="mcard neq"><h3>New equipment</h3>
+  <div class="dfld"><label>Name</label><div class="fi"><span class="fv">Belt squat machine</span></div></div>
+  <div class="dfld"><label>Form cues <span class="optl">optional</span></label>${cues.map((c, i) => `<div class="neq-cue"><span class="neq-n">${i + 1}</span><div class="fi"><span class="fv">${c}</span></div><span class="xbtn">${icon('x', 15)}</span></div>`).join('')}<span class="dbtn sec sm">${icon('plus', 13)}Add cue</span></div>
+  <div class="dfld"><label>Primary muscles</label><div class="row gap8 neq-mus">${EQ_MUSCLES.map(m => `<span class="pchip${on.includes(m) ? ' on' : ''}">${on.includes(m) ? icon('check', 12, 'stroke-width="2.6"') : ''}${m}</span>`).join('')}</div></div>
+  <div class="dfld"><label>AI description <span class="optl">optional</span></label><div class="fi ta"><span class="fv neq-desc">Plate-loaded squat with the load on a hip belt, so the spine carries none. Stand on the platform, belt round the hips, feet shoulder-width, and squat to parallel.</span></div></div>
+  <div class="mfoot"><span class="dbtn sec">${icon('chev-l', 14)}Back</span><span class="dbtn">Add to catalog</span></div></div></div>`; };
 
-O.pAdd3 = () => wizPage(2, eqCards([...PILOT_EQUIP.slice(0, 5), PILOT_EQUIP[8]]),
+O.pAdd3 = () => wizPage(2, eqCards([], { sel:['Leg press 45°', 'Lat pulldown', 'Treadmill'] }),
+  `${wBack()}<div class="row gap8"><span class="dbtn sec">Do later</span><span class="dbtn off">${icon('check',14,'stroke-width="2.4"')}Create gym</span></div>`);
+O.pAdd3b = () => wizPage(2, eqCards([['Treadmill','Cardio','1','—',0], ['Lat pulldown','Machine','1','',0], ['Leg press 45°','Plate-loaded','1','Plate-loaded',0]]),
   `${wBack()}<div class="row gap8"><span class="dbtn sec">Do later</span><span class="dbtn">${icon('check',14,'stroke-width="2.4"')}Create gym</span></div>`);
 
 /* Equipment page for an existing gym (Gym setup → Add equipment). Idle and searching states. */
-const equipPage = (items, opts) => O.pShell('gyms', '', '', `<div class="fcol">
+const equipPage = (items, overlay = '') => { const html = O.pShell('gyms', '', '', `<div class="fcol fill">
     <span class="fback">${icon('chev-l', 14)}Muscle Factory · Benz Circle</span><h1 class="ftitle">Equipment</h1>
-    ${eqCards(items, opts)}
-    <div class="wfoot"><span class="dbtn sec">Cancel</span><span class="dbtn">${icon('check',14,'stroke-width="2.4"')}Save equipment</span></div></div>`, '', true);
-O.pEquipIdle = () => equipPage([...PILOT_EQUIP.slice(0, 6), PILOT_EQUIP[8]]);
-O.pEquip = () => equipPage(PILOT_EQUIP.slice(0, 4).map(e => [e[0], e[1], e[2], e[3], 0]), { q:'leg', open:true });
+    ${eqCards(items)}
+    <div class="wfoot"><span class="dbtn sec">Cancel</span><span class="dbtn">${icon('check',14,'stroke-width="2.4"')}Save equipment</span></div></div>`, '', false);
+  return overlay ? html.replace(/<\/div>\s*$/, overlay + '</div>') : html; };
+const EQ_SAMPLE = [...PILOT_EQUIP.slice(0, 6), PILOT_EQUIP[8]];
+O.pEquipIdle = () => equipPage(EQ_SAMPLE);
+O.pEquip = () => equipPage(EQ_SAMPLE, catModal({ q:'leg', sel:['Leg extension'], added:EQ_SAMPLE.map(e => e[0]) }));
+O.pEquipNone = () => equipPage(EQ_SAMPLE, catModal({ q:'belt squat', added:EQ_SAMPLE.map(e => e[0]) }));
+O.pNewEq = () => equipPage(EQ_SAMPLE, newEqModal());
 
 O.pDetail = () => {
   const step = (ok, t, s, act, primary) => `<div class="al" style="padding:14px 0"><span class="vi ${ok ? 'ok' : 'warn'}" style="width:28px;height:28px">${icon(ok ? 'check' : 'clock',14,'stroke-width="2.4"')}</span><div style="flex:1"><div class="at">${t}</div><div class="as">${s}</div></div><span class="dbtn ${primary ? '' : 'sec'} sm">${act}</span></div>`;
@@ -1933,8 +2044,8 @@ function renderSpec(){
        'Unchecked: the copied values stay and become editable.'],
       [['Box', '18 × 18 · radius 5 · 1.5px border text-3'], ['Checked', 'fill accent · check icon 12px, stroke 3, accent ink'], ['Label', '13px / 600 · text-2 · 8px gap']]),
     card('Toggle chip',
-      spc('Default', chip('Women’s · 15 kg', 0)) + spc('Hover', chip('Trap bar', 0, 1)) + spc('Selected', chip('Olympic · 20 kg', 1)),
-      ['Used for bars and plate sizes. A click toggles it. No counts anywhere.'],
+      spc('Default', chip('Chest', 0)) + spc('Hover', chip('Quads', 0, 1)) + spc('Selected', chip('Glutes', 1)),
+      ['Used for primary muscles in New equipment. A click toggles it. No counts anywhere.'],
       [['Size', '32px high · pill · 0 12px'], ['Default', '1px line-2 · text-2'], ['Selected', 'accent at 12% fill · accent border at 45% · check icon accent']]),
     card('Buttons',
       spc('Primary', `<span class="dbtn">Next${icon('arrow', 14)}</span>`) + spc('Secondary', `<span class="dbtn sec">${icon('chev-l', 14)}Back</span>`) + spc('Small', `<span class="dbtn sec sm">${icon('plus', 13)}Add equipment</span>`) + spc('Disabled', `<span class="dbtn off">Create gym</span>`),
@@ -1959,7 +2070,7 @@ function renderSpec(){
        'Tables (Gyms, Brands, a brand’s branches): search first on the left, filter chips after it. The search filters only the table below it.',
        'Owner: for a new brand, step 2’s owner becomes the brand owner. For an existing brand, Same as brand owner is on; untick it for a franchisee, whose sign-in link goes to them.',
        'Members belong to one home branch: they join with that branch’s gym QR, their plan uses its equipment, and Start workout checks its location. Training at other branches comes after the pilot. Trainers belong to a branch.'],
-      [['Meta line', '12px / 500 · text-2 · 13px icon · 8px below the field'], ['Suggestions', 'same dropdown as equipment search · branch count on the right']]),
+      [['Meta line', '12px / 500 · text-2 · 13px icon · 8px below the field'], ['Suggestions', 'dropdown under the field · card background, 1px line-2, radius 12 · branch count on the right']]),
     card('Gym location',
       spc('Google Maps link', `<div class="wide" style="width:420px">${fld('Google Maps link', 'https://maps.app.goo.gl/Fz3kQ8vN2pLw')}${mapsMeta('16.5062° N, 80.6480° E')}</div>`),
       ['Ops pastes the gym’s Google Maps share link, ideally dropped at the entrance during the site visit.',
@@ -1968,15 +2079,16 @@ function renderSpec(){
        'Members’ phones are checked against a 100 m radius only when they tap Start workout or open the app. No background tracking.',
        'Outside, or location off: “Are you at [gym]?” Yes → visit counted, location mismatch logged for review. No → not a visit; trainer help hidden.'],
       [['Stored', 'link, latitude, longitude, radius 100 m']]),
-    card('Equipment search',
-      spc('Typing “leg”', `<div class="tawrap" style="width:420px;margin:0"><div class="fi tabox is-focus">${icon('search', 15)}<span class="fv">leg</span></div>${taDrop('leg', ['Leg extension'])}</div>`),
-      ['Suggestions open from the first character. Up to 8 results, plus “Add … as custom equipment” when there’s no exact match.',
-       'Matches the name and search aliases; every typed word must match. Matched text is bold, and the type is on the right.',
-       '↑ ↓ move, Enter adds, Esc closes. Clicking a result adds it.',
-       'Choosing an item already in the list adds 1 to its quantity. Items already added show “Added”.',
-       'Paste a list: one item per line, quantity before or after (“4 Treadmill”, “Leg press x2”). Each line is matched to the catalog, otherwise added as custom.',
-       'Catalog data: supplied by engineering, with name, type, default weights and aliases per item. The prototype uses a small sample.'],
-      [['Dropdown', 'card background · 1px line-2 · radius 12 · 6px padding · max 320px, scrolls'], ['Row', '38px · radius 8 · active row raised'], ['Gap', '6px below the field']]),
+    card('Equipment',
+      spc('No equipment yet · searching “leg”', `<div style="width:460px">${catBrowser({ list:EQUIP_CATALOG, q:'leg', sel:['Leg extension'], added:['Leg press 45°'] })}</div>`),
+      ['No equipment yet (a new gym at step 3, or a gym that skipped it): the whole catalog shows in the card, grouped by type with counts. Tick items, then “Add N items”.',
+       'With equipment: the table, newest first. “Add equipment” opens the same list in a pop-up.',
+       'The search filters the list as you type (no dropdown): name and search aliases, every typed word must match, matched text bold. While searching, the list is one ranked list without groups.',
+       'Items already in the gym show “Added” and can’t be ticked; change their quantity in the table.',
+       'Added items go to the top of the table, in the order shown in the list.',
+       'Not in the catalog: “New equipment” (or “Add “…” as new equipment” when a search has no exact match) opens a form: Name (required, must not be in the catalog), Form cues (a list, optional), Primary muscles (one or more), AI description (a paragraph, optional). Saving adds it to the global catalog, ticked and listed first under New; its type starts as Other and can be changed in the table.',
+       'Catalog data: supplied by engineering, with name, type, default weights and aliases per item, plus form cues, primary muscles and an AI description. The prototype uses a small sample.'],
+      [['List', 'part of the card, like the equipment table: rows edge to edge with 1px dividers, no inner box'], ['Scrolling', 'the page stays put: the Equipment card fits the screen (no taller than its content) and only the list, or the equipment table\'s rows, scrolls inside it. Table column titles sit outside the scroll area with the card header (same column widths), so they never move'], ['Row', '48px · 18px checkbox · name 14px/600 · default weights 12px text-3 on the right (type too while searching) · ticked rows tinted accent-soft'], ['Group header', '11px/700 uppercase · text-3 · count'], ['Search + selection row', '“N selected” and Add N items sit under the search, fixed at the top of the card'], ['Page footer', 'Back / Do later / Create gym (and Cancel / Save equipment) stay at the bottom, below the card'], ['Pop-up', '640px wide · search on top, footer below, rows scroll between them (max 430px) · footer: New equipment left, Cancel and Add N items right']]),
   ];
   const rules = [
     ['Brand', 'Required · existing brand or a new one'], ['Branch', 'Required'], ['Phone', 'Required · 10 digits'], ['Email', 'Optional · valid email if filled'], ['Address line 1, Area, City, State', 'Required'], ['Address line 2', 'Optional'], ['PIN code', 'Required · 6 digits'], ['Google Maps link', 'Required · google.com/maps or maps.app.goo.gl'],
@@ -2022,18 +2134,18 @@ const PT = (() => {
   const seed = () => [
     { id:'iron-temple', brandId:'iron-temple', branch:'Banjara Hills', ownerBrand:true, n:'Iron Temple Gym', c:'#C0743A', addr1:'Plot 12, Road No. 2', addr2:'', area:'Banjara Hills', city:'Hyderabad', state:'Telangana', pin:'500034', maps:'https://maps.app.goo.gl/Ir4nT3mpL3Bh', phone:'9866100231', email:'hello@irontemple.in',
       owner:{ name:'Suresh Menon', email:'', mob:'9849011220', alt:'' }, poc:{ same:true, name:'', email:'', mob:'', alt:'' }, notes:'', logo:true,
-      eq:{ items: pick(['Flat bench + Olympic bar', 'Adjustable bench', 'Lat pulldown', 'Seated row machine', 'Dumbbells', 'Chest press machine', 'Smith machine', 'Cable crossover', 'Leg press 45°', 'Treadmill']), bars:['Olympic · 20 kg', 'EZ curl · 10 kg'], plates:['1.25', '2.5', '5', '10', '15', '20', '25'] },
+      eq:{ items: pick(['Flat bench + Olympic bar', 'Adjustable bench', 'Lat pulldown', 'Seated row machine', 'Dumbbells', 'Chest press machine', 'Smith machine', 'Cable crossover', 'Leg press 45°', 'Treadmill']) },
       trainers:[{ name:'Ravi Kumar', mob:'9000011111' }, { name:'Sneha Reddy', mob:'9000022222' }, { name:'Imran Khan', mob:'9000033333' }], signedIn:true, live:true, liveFrom:D(10, 14), golive:D(10, 14), mem:23, added:D(10, 6) },
     { id:'iron-temple-gachibowli', brandId:'iron-temple', branch:'Gachibowli', ownerBrand:true, n:'Iron Temple Gym', c:'#C0743A', addr1:'Plot 41, Financial District Road', addr2:'', area:'Gachibowli', city:'Hyderabad', state:'Telangana', pin:'500032', maps:'https://maps.app.goo.gl/Gc8bL2wQ7rTz', phone:'9866100877', email:'',
       owner:{ name:'Suresh Menon', email:'', mob:'9849011220', alt:'' }, poc:{ same:false, name:'Farhan Ali', email:'', mob:'9959044120', alt:'' }, notes:'', logo:true,
-      eq:{ items:[], bars:['Olympic · 20 kg'], plates:['2.5', '5', '10', '15', '20', '25'] }, visit:'2 Dec', trainers:[], signedIn:true, live:false, golive:D(11, 8), mem:0, added:D(10, 23) },
+      eq:{ items:[] }, visit:'2 Dec', trainers:[], signedIn:true, live:false, golive:D(11, 8), mem:0, added:D(10, 23) },
     { id:'pulse-fitness', brandId:'pulse-fitness', branch:'Kondapur', ownerBrand:true, n:'Pulse Fitness Studio', c:'#2F8F83', addr1:'3rd floor, Botanical Garden Road', addr2:'', area:'Kondapur', city:'Hyderabad', state:'Telangana', pin:'500084', maps:'https://maps.app.goo.gl/Pu1s3K0nd4pr', phone:'9866200417', email:'',
       owner:{ name:'Kavitha Rao', email:'', mob:'9849022331', alt:'' }, poc:{ same:false, name:'Deepak Varma', email:'', mob:'9959011223', alt:'' }, notes:'', logo:true,
-      eq:{ items: pick(['Functional trainer', 'Dumbbells', 'Kettlebells', 'Adjustable bench', 'Power rack', 'Spin bike', 'Rowing machine', 'Air bike']), bars:['Olympic · 20 kg'], plates:['2.5', '5', '10', '15', '20'] },
+      eq:{ items: pick(['Functional trainer', 'Dumbbells', 'Kettlebells', 'Adjustable bench', 'Power rack', 'Spin bike', 'Rowing machine', 'Air bike']) },
       trainers:[{ name:'Arjun Das', mob:'9000044444' }, { name:'Meera Iyer', mob:'9000055555' }], signedIn:true, live:true, liveFrom:D(10, 21), golive:D(10, 21), mem:18, added:D(10, 12) },
     { id:'muscle-factory', brandId:'muscle-factory', branch:'Benz Circle', ownerBrand:true, n:'Muscle Factory', c:'#8E5BB5', addr1:'2nd floor, Sri Sai Complex, MG Road', addr2:'', area:'Benz Circle', city:'Vijayawada', state:'Andhra Pradesh', pin:'520010', maps:'https://maps.app.goo.gl/Fz3kQ8vN2pLw', phone:'9866147102', email:'frontdesk@musclefactory.in',
       owner:{ name:'Prakash Varma', email:'', mob:'9849051200', alt:'' }, poc:{ same:false, name:'Kiran Kumar', email:'', mob:'9963120845', alt:'7032261900' }, notes:'', logo:true,
-      eq:{ items:[], bars:['Olympic · 20 kg'], plates:['2.5', '5', '10', '15', '20', '25'] }, visit:'27 Nov',
+      eq:{ items:[] }, visit:'27 Nov',
       trainers:[{ name:'Vamsi K', mob:'9000066666' }, { name:'Sai Teja', mob:'9000077777' }, { name:'Lakshmi P', mob:'9000088888' }, { name:'Naveen R', mob:'9000099999' }, { name:'Harsha M', mob:'9000012121' }],
       signedIn:false, live:false, golive:D(11, 1), mem:0, added:D(10, 22) },
   ];
@@ -2043,8 +2155,9 @@ const PT = (() => {
     { id:'pulse-fitness', n:'Pulse Fitness Studio', c:'#2F8F83', logo:true, owner:{ name:'Kavitha Rao', email:'', mob:'9849022331', alt:'' } },
     { id:'muscle-factory', n:'Muscle Factory', c:'#8E5BB5', logo:true, owner:{ name:'Prakash Varma', email:'', mob:'9849051200', alt:'' } },
   ];
-  const fresh = () => ({ route:'gyms', gyms: seed(), brands: seedBrands(), brandId:null, bq:'', bfilter:'all', bedit:null, bd:{ open:false, i:0, res:[], n:0 }, tab:'gyms', bsq:'', filter:'all', q:'', gymId:null, lock:null, wiz:null, draft:null, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 } });
+  const fresh = () => ({ route:'gyms', gyms: seed(), brands: seedBrands(), brandId:null, bq:'', bfilter:'all', bedit:null, bd:{ open:false, i:0, res:[], n:0 }, tab:'gyms', bsq:'', filter:'all', q:'', gymId:null, lock:null, wiz:null, draft:null, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 }, cat:{ q:'', sel:[] }, catNew:[], ne:null });
   let S = fresh(), root = null, toastT = null;
+  let checks = false; // Check required fields (prototype toolbar). Off: Next and Save never stop at a required field; kept across Reset
 
   /* ---------- derived ---------- */
   const gym = () => S.gyms.find(g => g.id === S.gymId);
@@ -2179,7 +2292,7 @@ const PT = (() => {
 
   /* ---------- wizard ---------- */
   const blankData = () => ({ brand:{ id:'', name:'' }, ownerSame:false, gym:{ branch:'', phone:'', email:'', addr1:'', addr2:'', area:'', city:'', state:'', pin:'', maps:'' }, owner:{ name:'', email:'', mob:'', alt:'' }, poc:{ same:false, name:'', email:'', mob:'', alt:'' }, notes:'',
-    eq:{ items:[], bars:['Olympic · 20 kg'], plates:['2.5', '5', '10', '15', '20', '25'] } });
+    eq:{ items:[] } });
   const newWiz = (mode = 'create', g = null, brandId = null) => { const w = { mode, step:0, err:{}, gymId: g ? g.id : null,
     d: g ? { brand:{ id:g.brandId, name:brandOf(g).n }, ownerSame: g.ownerBrand, gym:{ branch:g.branch, phone:g.phone, email:g.email, addr1:g.addr1, addr2:g.addr2, area:g.area, city:g.city, state:g.state, pin:g.pin, maps:g.maps || '' }, owner:clone(ownerOf(g)), poc:clone(g.poc), notes:g.notes, eq:clone(g.eq) } : blankData() };
     if (brandId){ const b = S.brands.find(x => x.id === brandId); Object.assign(w.d, { brand:{ id:brandId, name:b.n }, ownerSame:true, owner:clone(b.owner) }); }
@@ -2226,7 +2339,7 @@ const PT = (() => {
     const back = W.step === 0 ? `<button class="dbtn sec" data-a="cancel">Cancel</button>` : `<button class="dbtn sec" data-a="back">${icon('chev-l', 14)}Back</button>`;
     let fwd = `<button class="dbtn" data-a="next">${last ? 'Save changes' : `Next${icon('arrow', 14)}`}</button>`;
     if (W.mode === 'create' && last) fwd = `<div class="row gap8"><button class="dbtn sec" data-a="later">Do later</button><button class="dbtn${d.eq.items.length ? '' : ' off'}" data-a="create" ${d.eq.items.length ? '' : 'disabled'}>${icon('check', 14, 'stroke-width="2.4"')}Create gym</button></div>`;
-    return `<div class="fcol">${W.mode === 'edit' ? `<button class="fback" data-a="open" data-id="${W.gymId}">${icon('chev-l', 14)}${esc(dispName(S.gyms.find(g => g.id === W.gymId)))}</button>` : ''}<h1 class="ftitle">${W.mode === 'edit' ? 'Edit gym' : 'Add a gym'}</h1>${stepper}${body}<div class="wfoot">${back}${fwd}</div></div>`;
+    return `<div class="fcol${W.step === 2 ? ' fill' : ''}">${W.mode === 'edit' ? `<button class="fback" data-a="open" data-id="${W.gymId}">${icon('chev-l', 14)}${esc(dispName(S.gyms.find(g => g.id === W.gymId)))}</button>` : ''}<h1 class="ftitle">${W.mode === 'edit' ? 'Edit gym' : 'Add a gym'}</h1>${stepper}${body}<div class="wfoot">${back}${fwd}</div></div>`;
   };
 
   /* ---------- equipment editor ---------- */
@@ -2239,17 +2352,17 @@ const PT = (() => {
       <td><div class="ein"><input data-row="${i}" data-k="qty" data-mask="qty" inputmode="numeric" value="${esc(x.qty)}"></div></td>
       <td><div class="ein"><input data-row="${i}" data-k="load" value="${esc(x.load)}" placeholder="e.g. 5–100 kg"></div></td>
       <td class="go"><button class="xbtn" data-a="rm" data-i="${i}" title="Remove">${icon('x', 15)}</button></td></tr>`).join('');
-    const table = E.items.length ? `<table class="dtable eqtable"><colgroup><col style="width:52px"><col><col style="width:136px"><col style="width:60px"><col style="width:136px"><col style="width:28px"></colgroup>
-        <tr><th></th><th>Equipment</th><th>Type</th><th>Qty</th><th>Weights</th><th></th></tr>${rows}</table>
+    const table = E.items.length ? `<div class="eqhw"><table class="dtable eqtable"><colgroup><col style="width:52px"><col><col style="width:158px"><col style="width:60px"><col style="width:136px"><col style="width:28px"></colgroup><tr><th></th><th>Equipment</th><th>Type</th><th>Qty</th><th>Weights</th><th></th></tr></table></div><div class="eqscroll"><table class="dtable eqtable"><colgroup><col style="width:52px"><col><col style="width:158px"><col style="width:60px"><col style="width:136px"><col style="width:28px"></colgroup>${rows}</table></div>
         <div class="eqcount">${E.items.length} item${E.items.length === 1 ? '' : 's'} · ${noPhoto} without a photo</div>` : `<div class="eqempty">No equipment added</div>`;
-    const chips = (grp, list) => list.map(t => { const on = E[grp].includes(t); return `<button class="pchip${on ? ' on' : ''}" data-a="chip" data-g="${grp}" data-v="${t}" aria-pressed="${on}">${on ? icon('check', 12, 'stroke-width="2.6"') : ''}${t}</button>`; }).join('');
-    return `${fCard('Equipment', `<div class="tawrap"><div class="fi tabox">${icon('search', 15)}<input data-ta placeholder="Search equipment to add" value="${esc(S.ta.q)}" autocomplete="off" role="combobox" aria-expanded="false"></div><div class="tadrop-host"></div></div>${table}
-        <input type="file" accept="image/*" hidden data-file="row"><input type="file" accept="image/*" multiple hidden data-file="bulk">`,
-        `<div class="row gap8"><button class="dbtn sec sm" data-a="paste">${icon('clip', 13)}Paste a list</button><button class="dbtn sec sm" data-a="bulk">${icon('camera', 13)}Upload photos</button></div>`)}
-      ${fCard('Bars & plates', `<span class="flab">Bars</span><div class="row gap8" style="flex-wrap:wrap;margin-bottom:18px">${chips('bars', ['Olympic · 20 kg', 'Women’s · 15 kg', 'EZ curl · 10 kg', 'Trap bar'])}</div>
-        <span class="flab">Plates (kg)</span><div class="row gap8" style="flex-wrap:wrap">${chips('plates', ['1.25', '2.5', '5', '10', '15', '20', '25'])}</div>`)}`;
+    // no equipment yet: the catalog in the card; with equipment: the table (newest first) and Add equipment (pop-up)
+    const nsel = S.cat.sel.length, files = `<input type="file" accept="image/*" hidden data-file="row"><input type="file" accept="image/*" multiple hidden data-file="bulk">`;
+    return `${E.items.length
+      ? fCard('Equipment', `${table}${files}`, `<div class="row gap8"><button class="dbtn sec sm" data-a="bulk">${icon('camera', 13)}Upload photos</button><button class="dbtn sm" data-a="catopen">${icon('plus', 13)}Add equipment</button></div>`, 'eqcard')
+      : fCard('Equipment', `${catBrowser({ list:catList(), q:S.cat.q, sel:S.cat.sel, added:[], live:true, bar:`<div class="cbbar"><span class="cbsel">${nsel} selected</span><button class="dbtn sm${nsel ? '' : ' off'}" data-a="catadd" ${nsel ? '' : 'disabled'}>${cbCount(nsel)}</button></div>` })}${files}`,
+          `<button class="dbtn sec sm" data-a="neweq">${icon('plus', 13)}New equipment</button>`, 'eqcard')}`;
   };
   const ed = () => S.route === 'equip' ? S.draft : S.wiz && S.wiz.d.eq;
+  const catList = () => [...EQUIP_CATALOG, ...S.catNew];
   const taRender = () => {
     const host = root.querySelector('.tadrop-host'), box = root.querySelector('[data-ta]'); if (!host) return;
     const q = S.ta.q.trim();
@@ -2263,7 +2376,7 @@ const PT = (() => {
   const addEquip = (it, qty = 1) => {
     const E = ed(), name = it ? it.n : null, hit = E.items.find(x => x.name === name);
     if (hit) hit.qty = (parseInt(hit.qty, 10) || 0) + qty;
-    else E.items.push(Object.assign(item(it), { qty }));
+    else E.items.unshift(Object.assign(item(it), { qty }));
   };
   const chooseTa = i => {
     const q = S.ta.q.trim(); if (!q) return;
@@ -2299,7 +2412,7 @@ const PT = (() => {
         <div class="kv"><span>Gym QR</span><b><button class="dbtn sec sm" data-a="qr">${icon('qr', 13)}Download</button></b></div></div>
       ${lockedList(['Plan & billing', 'Support access log', 'AI spend'])}</div></div><input type="file" accept="image/*" hidden data-file="logo">`;
   };
-  const vEquip = () => `<div class="fcol"><button class="fback" data-a="open" data-id="${S.gymId}">${icon('chev-l', 14)}${esc(dispName(gym()))}</button><h1 class="ftitle">Equipment</h1>${vEditor(S.draft)}
+  const vEquip = () => `<div class="fcol fill"><button class="fback" data-a="open" data-id="${S.gymId}">${icon('chev-l', 14)}${esc(dispName(gym()))}</button><h1 class="ftitle">Equipment</h1>${vEditor(S.draft)}
     <div class="wfoot"><button class="dbtn sec" data-a="open" data-id="${S.gymId}">Cancel</button><button class="dbtn${S.draft.items.length ? '' : ' off'}" data-a="saveeq" ${S.draft.items.length ? '' : 'disabled'}>${icon('check', 14, 'stroke-width="2.4"')}Save equipment</button></div></div>`;
   const vLocked = () => {
     const card = (t, s) => `<div class="ocard"><b>${t}</b><div class="t12 muted" style="margin-top:6px;line-height:17px">${s}</div></div>`;
@@ -2309,20 +2422,18 @@ const PT = (() => {
   };
 
   /* ---------- modals ---------- */
-  const parseLine = l => {
-    l = l.trim().replace(/^[-•*]\s*/, ''); if (!l) return null;
-    let qty = 1, name = l, m;
-    if ((m = l.match(/^(\d+)\s*[x×]?\s+(.+)$/i))){ qty = +m[1]; name = m[2]; }
-    else if ((m = l.match(/^(.+?)\s*(?:[x×]|[-–:])\s*(\d+)$/i))){ name = m[1]; qty = +m[2]; }
-    return { qty: Math.max(1, qty), raw: name.trim(), it: searchEquip(name, 1)[0] || null };
-  };
   const vModal = () => {
-    if (S.modal === 'paste'){
-      const lines = (S.paste || '').split('\n').map(parseLine).filter(Boolean);
-      return `<div class="pmodal" data-a="close-bg"><div class="mcard"><h3>Paste a list</h3><div class="dfld"><div class="fi ta" style="height:150px"><textarea data-paste placeholder="One item per line, e.g.&#10;4 Treadmill&#10;Leg press x2&#10;Dumbbells">${esc(S.paste || '')}</textarea></div></div>
-        <div class="pastepv" id="pt-pv">${pvRows(lines)}</div>
-        <div class="mfoot"><button class="dbtn sec" data-a="close">Cancel</button><button class="dbtn${lines.length ? '' : ' off'}" data-a="paste-add" id="pt-pvbtn" ${lines.length ? '' : 'disabled'}>Add ${lines.length || ''} item${lines.length === 1 ? '' : 's'}</button></div></div></div>`;
-    }
+    if (S.modal === 'catalog'){ const n = S.cat.sel.length;
+      return `<div class="pmodal" data-a="close-bg"><div class="mcard cbmodal"><div class="fhead"><h3 style="margin:0">Add equipment</h3><button class="xbtn" data-a="close" title="Close">${icon('x', 16)}</button></div>
+        ${catBrowser({ list:catList(), q:S.cat.q, sel:S.cat.sel, added:ed().items.map(x => x.name), live:true })}
+        <div class="mfoot"><button class="dbtn sec" data-a="neweq">${icon('plus', 13)}New equipment</button><span style="flex:1"></span><button class="dbtn sec" data-a="close">Cancel</button><button class="dbtn${n ? '' : ' off'}" data-a="catadd" ${n ? '' : 'disabled'}>${cbCount(n)}</button></div></div></div>`; }
+    if (S.modal === 'neweq'){ const n = S.ne, e = n.err;
+      return `<div class="pmodal" data-a="close-bg"><div class="mcard neq"><h3>New equipment</h3>
+        <div class="dfld${e.name ? ' err' : ''}"><label>Name</label><div class="fi"><input data-ne="name" value="${esc(n.name)}" placeholder="e.g. Belt squat machine" autocomplete="off"></div>${e.name ? `<span class="ferr">${esc(e.name)}${e.dup ? ` · <button class="neq-pick" data-a="nepick">Select it</button>` : ''}</span>` : ''}</div>
+        <div class="dfld"><label>Form cues <span class="optl">optional</span></label>${n.cues.map((c, i) => `<div class="neq-cue"><span class="neq-n">${i + 1}</span><div class="fi"><input data-necue="${i}" value="${esc(c)}" placeholder="${i ? 'Next cue' : 'e.g. Drive through the heels'}" autocomplete="off"></div><button class="xbtn" data-a="necuerm" data-i="${i}" title="Remove">${icon('x', 15)}</button></div>`).join('')}<button class="dbtn sec sm" data-a="necueadd">${icon('plus', 13)}Add cue</button></div>
+        <div class="dfld${e.mus ? ' err' : ''}"><label>Primary muscles</label><div class="row gap8 neq-mus">${EQ_MUSCLES.map(m => { const on = n.mus.includes(m); return `<button class="pchip${on ? ' on' : ''}" data-a="nemus" data-v="${m}" aria-pressed="${on}">${on ? icon('check', 12, 'stroke-width="2.6"') : ''}${m}</button>`; }).join('')}</div>${e.mus ? `<span class="ferr">${e.mus}</span>` : ''}</div>
+        <div class="dfld"><label>AI description <span class="optl">optional</span></label><div class="fi ta"><textarea data-ne="desc" placeholder="What it is, how it’s set up, how it’s used">${esc(n.desc)}</textarea></div></div>
+        <div class="mfoot"><button class="dbtn sec" data-a="neback">${n.back ? `${icon('chev-l', 14)}Back` : 'Cancel'}</button><button class="dbtn" data-a="nesave">Add to catalog</button></div></div></div>`; }
     if (S.modal === 'trainers'){
       return `<div class="pmodal" data-a="close-bg"><div class="mcard"><h3>Trainers</h3>${S.trn.map((t, i) => `<div class="trow">
         <div class="dfld${t.e1 ? ' err' : ''}"><label>Name</label><div class="fi"><input data-tr="${i}" data-k="name" value="${esc(t.name)}" autocomplete="off"></div>${t.e1 ? `<span class="ferr">${t.e1}</span>` : ''}</div>
@@ -2338,7 +2449,6 @@ const PT = (() => {
     }
     return '';
   };
-  const pvRows = lines => lines.map(x => `<div class="pvrow"><span class="pvl">${x.qty} × ${esc(x.raw)}</span><span class="pvr${x.it ? '' : ' cust'}">${x.it ? `${esc(x.it.n)} · ${x.it.t}` : 'Custom'}</span></div>`).join('');
 
   /* ---------- render ---------- */
   const view = () => {
@@ -2350,16 +2460,17 @@ const PT = (() => {
     return shell('gyms', 'gyms', vGyms());
   };
   function render({ focus = null, keep = false } = {}){
-    const main = root.querySelector('#pt-main'), top = keep && main ? main.scrollTop : 0;
+    const main = root.querySelector('#pt-main'), top = keep && main ? main.scrollTop : 0, cbl = root.querySelector('#cb-list'), ctop = keep && cbl ? cbl.scrollTop : 0;
     root.innerHTML = view();
     const m2 = root.querySelector('#pt-main'); if (m2) m2.scrollTop = top;
+    const c2 = root.querySelector('#cb-list'); if (c2) c2.scrollTop = ctop;
     if (focus){ const el = root.querySelector(focus); if (el){ el.focus({ preventScroll:true }); if (el.setSelectionRange && el.type !== 'email') { const n = el.value.length; try { el.setSelectionRange(n, n); } catch(e){} } } }
   }
   const toast = msg => {
     const t = root.querySelector('#pt-toast'); if (!t) return;
     t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
   };
-  const go = (route, extra = {}) => { Object.assign(S, { route, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 } }, extra); render(); };
+  const go = (route, extra = {}) => { Object.assign(S, { route, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 }, cat:{ q:'', sel:[] }, ne:null }, extra); render(); };
   const focusFirstErr = () => { const el = root.querySelector('.dfld.err input, .dfld.err select'); if (el) el.focus(); };
 
   // Accept google.com/maps and maps.app.goo.gl links. Coordinates come from the URL when present;
@@ -2385,11 +2496,13 @@ const PT = (() => {
   const uniq = (id, list) => list.some(x => x.id === id) ? id + '-' + list.length : id;
   const createGym = withEquip => {
     const d = S.wiz.d;
+    if (!d.brand.name.trim()) d.brand.name = 'New gym';
+    if (!d.gym.branch.trim()) d.gym.branch = 'Main';
     let b = d.brand.id ? S.brands.find(x => x.id === d.brand.id) : null;
     if (!b){ b = { id: uniq(slugOf(d.brand.name), S.brands), n:d.brand.name.trim(), c: COLORS[S.brands.length % COLORS.length], logo:false, owner:cleanOwner(d.owner) }; S.brands.unshift(b); }
     const ownerIn = !!d.brand.id && d.ownerSame && branchesOf(b.id).some(x => x.ownerBrand && x.signedIn);
     const g = saveGymFrom(d, { id: uniq(slugOf(b.n + ' ' + d.gym.branch), S.gyms), brandId:b.id, c:b.c, logo:b.logo,
-      eq: withEquip ? clone(d.eq) : { items:[], bars:d.eq.bars.slice(), plates:d.eq.plates.slice() }, trainers:[], signedIn:ownerIn, live:false, golive:null, mem:0, added:TODAY });
+      eq: withEquip ? clone(d.eq) : { items:[] }, trainers:[], signedIn:ownerIn, live:false, golive:null, mem:0, added:TODAY });
     S.gyms.unshift(g); go('gym', { gymId:g.id, wiz:null }); toast(ownerIn ? 'Gym created' : 'Gym created · sign-in link sent to the owner');
   };
   const fillSample = () => {
@@ -2421,15 +2534,16 @@ const PT = (() => {
       case 'bsave': { const B = S.bedit, b = S.brands.find(x => x.id === S.brandId); B.err = {};
         if (!B.n.trim()) B.err.n = 'Required'; if (!B.oname.trim()) B.err.oname = 'Required'; if (digits(B.omob).length !== 10) B.err.omob = 'Enter a 10-digit number';
         if (B.oemail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(B.oemail.trim())) B.err.oemail = 'Enter a valid email';
+        if (!checks) B.err = {};
         if (Object.keys(B.err).length){ render({ keep:true }); return; }
-        b.n = B.n.trim(); Object.assign(b.owner, { name:B.oname.trim(), mob:digits(B.omob), email:B.oemail.trim() });
+        b.n = B.n.trim() || b.n; Object.assign(b.owner, { name:B.oname.trim(), mob:digits(B.omob), email:B.oemail.trim() });
         branchesOf(b.id).forEach(x => { x.n = b.n; if (x.ownerBrand) x.owner = clone(b.owner); });
         S.modal = null; render({ keep:true }); toast('Brand saved'); break; }
       case 'cancel': { const bk = W && W.back; bk ? go(bk.route, Object.assign({ wiz:null }, bk)) : go('gyms', { wiz:null }); break; }
       case 'back': W.step--; W.err = {}; render(); break;
       case 'wizgo': W.step = i; W.err = {}; render(); break;
       case 'next': {
-        W.err = validate(W.step);
+        W.err = checks ? validate(W.step) : {};
         if (Object.keys(W.err).length){ render({ keep:true }); focusFirstErr(); return; }
         const n = W.mode === 'edit' ? 2 : 3;
         if (W.step < n - 1){ W.step++; render(); }
@@ -2442,15 +2556,33 @@ const PT = (() => {
         render({ keep:true }); break; }
       case 'later': createGym(false); break;
       case 'create': createGym(true); break;
-      case 'chip': { const arr = E[el.dataset.g], k = arr.indexOf(v); if (k < 0) arr.push(v); else arr.splice(k, 1); render({ keep:true }); break; }
       case 'rm': E.items.splice(i, 1); render({ keep:true }); break;
       case 'photo': photoRow = i; root.querySelector('[data-file="row"]').click(); break;
       case 'bulk': if (!E.items.some(x => !x.photo)) { toast(E.items.length ? 'Every item has a photo' : 'Add equipment first'); break; } root.querySelector('[data-file="bulk"]').click(); break;
-      case 'paste': S.modal = 'paste'; S.paste = ''; render({ focus:'[data-paste]', keep:true }); break;
-      case 'paste-add': {
-        const lines = (S.paste || '').split('\n').map(parseLine).filter(Boolean);
-        lines.forEach(x => x.it ? addEquip(x.it, x.qty) : E.items.push({ name:x.raw, type:'Other', qty:x.qty, load:'', photo:null }));
-        S.modal = null; render({ keep:true }); toast(`${lines.length} item${lines.length === 1 ? '' : 's'} added`); break; }
+      case 'catopen': S.cat = { q:'', sel:[] }; S.modal = 'catalog'; render({ focus:'[data-cq]', keep:true }); break;
+      case 'catsel': { const k = S.cat.sel.indexOf(v); if (k < 0) S.cat.sel.push(v); else S.cat.sel.splice(k, 1); render({ keep:true }); break; }
+      case 'catadd': {
+        const list = catList(), fresh = S.cat.sel.map(n => list.find(x => x.n === n)).filter(it => it && !E.items.some(x => x.name === it.n)).map(item);
+        if (!fresh.length) break;
+        E.items = [...fresh, ...E.items]; // newest at the top, in the order picked
+        S.cat = { q:'', sel:[] }; S.modal = null; render({ keep:true }); toast(`${fresh.length} item${fresh.length === 1 ? '' : 's'} added`); break; }
+      case 'neweq': S.ne = { name:S.cat.q.trim(), cues:[''], mus:[], desc:'', err:{}, back:S.modal === 'catalog' }; S.modal = 'neweq'; render({ focus:'[data-ne="name"]', keep:true }); break;
+      case 'necueadd': S.ne.cues.push(''); render({ keep:true, focus:`[data-necue="${S.ne.cues.length - 1}"]` }); break;
+      case 'necuerm': S.ne.cues.splice(i, 1); if (!S.ne.cues.length) S.ne.cues.push(''); render({ keep:true }); break;
+      case 'nemus': { const m = S.ne.mus, k = m.indexOf(v); if (k < 0) m.push(v); else m.splice(k, 1); delete S.ne.err.mus; render({ keep:true }); break; }
+      case 'neback': S.modal = S.ne.back ? 'catalog' : null; S.ne = null; render({ keep:true }); break;
+      case 'nepick': { const d = S.ne.err.dup; if (!S.cat.sel.includes(d)) S.cat.sel.push(d); S.cat.q = ''; S.modal = S.ne.back ? 'catalog' : null; S.ne = null; render({ keep:true }); break; }
+      case 'nesave': {
+        const n = S.ne, name = n.name.trim().replace(/\s+/g, ' ') || (checks ? '' : `New equipment ${S.catNew.length + 1}`), hit = name && catList().find(x => x._n === normTxt(name));
+        n.err = {};
+        if (!name) n.err.name = 'Enter a name';
+        else if (hit) Object.assign(n.err, { name:`Already in the catalog · ${hit.n}`, dup:hit.n });
+        if (!n.mus.length && checks) n.err.mus = 'Choose at least one muscle';
+        if (Object.keys(n.err).length){ render({ keep:true }); break; }
+        // joins the global catalog (our team owns it), ticked so it's added with the rest
+        const it = prepCat({ n:name, t:'Other', w:'', a:'', cues:n.cues.map(c => c.trim()).filter(Boolean), mus:n.mus.slice(), desc:n.desc.trim(), custom:true });
+        S.catNew.push(it); S.cat = { q:'', sel:[...S.cat.sel, it.n] }; S.modal = n.back ? 'catalog' : null; S.ne = null;
+        render({ keep:true }); toast(`${it.n} added to the catalog`); break; }
       case 'close': S.modal = null; render({ keep:true }); break;
       case 'close-bg': S.modal = null; render({ keep:true }); break;
       case 'equip': go('equip', { draft:clone(g.eq) }); break;
@@ -2462,6 +2594,7 @@ const PT = (() => {
       case 'tsave': {
         let bad = false;
         S.trn.forEach(t => { t.e1 = t.e2 = ''; if (!t.name.trim() && !digits(t.mob)) return; if (!t.name.trim()) { t.e1 = 'Required'; bad = true; } if (digits(t.mob).length !== 10) { t.e2 = 'Enter a 10-digit number'; bad = true; } });
+        if (!checks){ bad = false; S.trn.forEach(t => { t.e1 = t.e2 = ''; }); }
         if (bad){ render({ keep:true }); return; }
         const list = S.trn.filter(t => t.name.trim()).map(t => ({ name:t.name.trim(), mob:digits(t.mob) }));
         g.trainers = list; const wentLive = checkLive(g); S.modal = null; render({ keep:true });
@@ -2489,8 +2622,9 @@ const PT = (() => {
     if (t.hasAttribute('data-bsearch')){ S.bq = t.value; root.querySelector('#pt-brows').innerHTML = listRows(S.brandId); return; }
     if (t.dataset.be){ S.bedit[t.dataset.be] = t.value; return; }
     if (t.hasAttribute('data-ta')){ S.ta.q = t.value; S.ta.i = 0; S.ta.open = true; taRender(); return; }
-    if (t.hasAttribute('data-paste')){ S.paste = t.value; const lines = t.value.split('\n').map(parseLine).filter(Boolean); root.querySelector('#pt-pv').innerHTML = pvRows(lines);
-      const b = root.querySelector('#pt-pvbtn'); b.textContent = `Add ${lines.length || ''} item${lines.length === 1 ? '' : 's'}`; b.disabled = !lines.length; b.classList.toggle('off', !lines.length); return; }
+    if (t.hasAttribute('data-cq')){ S.cat.q = t.value; const l = root.querySelector('#cb-list'); if (l){ l.innerHTML = cbBody({ list:catList(), q:S.cat.q, sel:S.cat.sel, added:S.modal === 'catalog' ? ed().items.map(x => x.name) : [], live:true }); l.scrollTop = 0; } return; }
+    if (t.dataset.ne){ S.ne[t.dataset.ne] = t.value; if (t.dataset.ne === 'name' && S.ne.err.name){ delete S.ne.err.name; delete S.ne.err.dup; const f = t.closest('.dfld'); f.classList.remove('err'); const m = f.querySelector('.ferr'); m && m.remove(); } return; }
+    if (t.dataset.necue != null){ S.ne.cues[+t.dataset.necue] = t.value; return; }
     if (t.dataset.tr != null){ S.trn[+t.dataset.tr][t.dataset.k] = t.value; return; }
     if (t.dataset.row != null){ ed().items[+t.dataset.row][t.dataset.k] = t.value; return; }
     if (t.dataset.f){
@@ -2552,6 +2686,8 @@ const PT = (() => {
       el.addEventListener('focusout', e => { if (e.target.hasAttribute('data-ta')) setTimeout(() => { const f = document.activeElement; if (f && f.hasAttribute && f.hasAttribute('data-ta')) return; S.ta.open = false; taRender(); }, 120); });
     },
     reset(){ S = fresh(); render(); },
+    setChecks(v){ checks = !!v; },
+    get checks(){ return checks; },
     sample: fillSample,
   };
 })();
@@ -2561,7 +2697,7 @@ const OPS_PAGE = {
   tagline:'Internal admin · pilot',
   intro:'Working prototype first, then the developer rules, then reference screens. Full version: Platform Admin.html. Sample data.',
   pre: () => `<section class="cv-section psec" id="prototype"><h2>Working prototype</h2>
-    <div class="ptbar"><button data-pt="sample">Fill sample data</button><button data-pt="reset">Reset</button></div>
+    <div class="ptbar"><button data-pt="sample">Fill sample data</button><button data-pt="reset">Reset</button><button data-pt="checks" class="ptchk" aria-pressed="false"><span class="box"></span>Check required fields</button></div>
     <div id="pt-root"></div></section>${renderSpec()}`,
   sections:[{ title:'Reference screens', note:'', items:[
     ['01','Sign in','OPS-00','pLogin','team email'],
@@ -2573,15 +2709,20 @@ const OPS_PAGE = {
     ['07','Add a gym · existing brand','OPS-02.1','pAdd1b','from the brand page'],
     ['08','Add a gym · contacts','OPS-02.2','pAdd2','step 2 of 3'],
     ['09','Add a gym · contacts · existing brand','OPS-02.2','pAdd2b','same as brand owner'],
-    ['10','Add a gym · equipment','OPS-02.3','pAdd3','step 3 of 3 · optional'],
+    ['10','Add a gym · equipment','OPS-02.3','pAdd3','step 3 · whole catalog, tick to add'],
+    ['10a','Add a gym · equipment added','OPS-02.3','pAdd3b','newest at the top'],
     ['11','Gym setup','OPS-03','pDetail','Brand row links to the brand'],
     ['12','Equipment','OPS-04','pEquipIdle','from Gym setup'],
-    ['13','Equipment · searching','OPS-04','pEquip','search open'],
+    ['13','Add equipment','OPS-04','pEquip','pop-up · search filters the list'],
+    ['13a','Add equipment · not in the catalog','OPS-04','pEquipNone','add it as new'],
+    ['13b','New equipment','OPS-04','pNewEq','joins the global catalog'],
     ['14','Locked · plans & billing','OPS-05','pLocked'],
   ]}],
   init: () => {
     PT.mount(document.getElementById('pt-root'));
-    document.querySelector('.ptbar').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b) return; b.dataset.pt === 'reset' ? PT.reset() : PT.sample(); });
+    document.querySelector('.ptbar').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b) return;
+      if (b.dataset.pt === 'checks'){ PT.setChecks(!PT.checks); b.classList.toggle('on', PT.checks); b.setAttribute('aria-pressed', PT.checks); return; }
+      b.dataset.pt === 'reset' ? PT.reset() : PT.sample(); });
   },
 };
 

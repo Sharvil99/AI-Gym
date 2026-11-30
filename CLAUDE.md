@@ -13,7 +13,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 | File | What it is | Status |
 |---|---|---|
 | `App/Gym Jodi.html` | Beginner member app plus its trainer app: 123 frames (78 member, 45 trainer app incl. 17 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
-| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 10 frames | **Build now** (pilot) |
+| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 17 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
 | `research/` + `.claude/skills/ux-research/` | Research log (one dated findings file per study) and the skill that writes it: market and competitor research, plans for interviews, surveys and prototype tests, and synthesis of notes the team brings back | Add to it whenever research is run (added 30 Nov). Findings recommend; the user decides |
@@ -249,6 +249,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 | Can a trainer ask Jod.ai for changes between 4-week updates? | Not built (the member record only has View plan). Ties to the plan-weight question above |
 | Staff accounts | Mostly settled 30 Nov: our team adds the owner, managers and the first trainers in the admin; the owner adds trainers afterwards (Add trainer). Still open: can a manager be told apart from the owner on screen? |
 | Occupancy: when has a member left? | The user's rule: 1–1.5 h after Start when there's no Finish. Use session length plus a buffer, capped at 90 min? Since members see a level, not a count, the exact rule matters less |
+| New equipment: global or this gym only? | 30 Nov default: a new item joins the global catalog for every gym (our team owns it). Required fields: name + at least one muscle; should the AI description be required too? Is a Type field wanted? |
 | A member who leaves the gym | Not built. Today only invited members can be removed. Proposed: Remove member in the member record (owner and manager), sign-in stops, the record moves to a Former filter and is kept for a set time. Who can do it, and how long is history kept? |
 | One app or two for staff? | 30 Nov default: one app; the role comes from the number (Trainer and Owner number cases in the prototype). If the trainer app ships separately, a member number there needs its own message |
 | Who sets shifts? | "On shift until 10 PM" shows in Help, the help sheet and the account, but nobody sets it yet (fixed sample data). Owner schedule, trainer toggle, or the admin? |
@@ -275,6 +276,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Group 3, done 30 Nov:** staff sign-in in the prototype (Trainer and Owner number cases) and the account sheet with Log out (43b), the new-request banner (54b), a request another trainer took (51a), help history (50b), member record with a plan to review or a hold (55a, 55b), an off-today trainer (66a), Move members (66b).
   - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
 - Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 65a–65c, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
+- Figma sync for the admin equipment frames (pilot 10, 10a, 12, 13, 13a, 13b; changed 30 Nov), when the user asks.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
@@ -312,6 +314,24 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 - Trainers don't verify equipment.
 - There are no partial "3 of 12" states.
 - Don't add fields to Add a gym without the user's say-so.
+- **Adding equipment (user, 30 Nov):** "Now it's a search and the equipment add goes to the very bottom."
+  - **No equipment yet** (new gym, or 0 equipment): show the whole global knowledge base to select from. The search stays, but it filters the list instead of opening a dropdown.
+  - **At least one item, or editing an existing gym:** the list (table), plus an Add equipment button that opens a pop-up with the same catalog list.
+  - **Order:** added equipment goes to the top.
+  - **Not in the knowledge base:** "a completely new equipment" with name, form cues (array), primary muscles (array) and an AI description (paragraph).
+  - **Built (frames 10, 10a, 12, 13, 13a, 13b):** ticked items are added together (Add N items). Items already in the gym show Added.
+  - **Defaults I chose, to confirm:**
+    - a new item joins the global catalog for every gym, since our team owns the catalog
+    - it's ticked and listed first under New
+    - its type starts as Other (no Type field was asked for), and it can be changed in the table
+    - name and at least one muscle are required; cues and description are optional
+    - muscles are picked from a fixed list of 14
+  - The old dropdown search is in `FEATURE-BANK.md` #17.
+  - **The list's look (user, 30 Nov):** "inside a weird div that looks just like a search dropdown container." The list is now part of the card, like the equipment table: rows edge to edge with dividers and no inner box.
+  - **Scrolling (user, 30 Nov):** "the search should stick to the top and the selected and add items right below it … the create gym buttons should also be stuck to the bottom." Then (user, 30 Nov): "the whole box should be stuck, the scroll of the list of equipment should be within it, nested; we are scrolling the whole page." So the page doesn't scroll: the Equipment card fits the screen (no taller than its content) and only the list, or the equipment table's rows, scrolls inside it. Then (user, 30 Nov): "the table is not nested properly, the titles are scrolling separately": the table's column titles now sit outside the scrolling area with the card header (same column widths), so only the rows move. The title, steps, card header, search with the selection row, and footer stay put. In the pop-up, the rows scroll between the search and the footer.
+- **No Bars & plates (user, 30 Nov):** "No need to have the bar plates box at all." The card and the gyms' bars and plates data are gone (`FEATURE-BANK.md` #18).
+- **No Paste a list (user, 30 Nov):** "Remove paste list." (`FEATURE-BANK.md` #19.)
+- **Prototype: Check required fields (user, 30 Nov):** "disable the field required, I can't check stuff fast." A toolbar switch, off by default. While off, Next and Save never stop at an empty or badly formatted field, and empty names get placeholders ("New gym · Main", "New equipment 1"). A name already in the catalog is still caught. The tests turn it on. The developer rules still define every validation.
 
 ---
 

@@ -148,6 +148,20 @@ Gym Jodi replaced these. Their screens still work in `App/Gym Companion.html` (G
 | 11 | Trainers verify equipment; Draft states; member invites gated on 80% verified | Trainers have nothing to verify in their own gym, and half-done states leave gyms stuck. Our team now adds the full list in one go after a site visit (user, 24 Nov) | `git show 7c12734:"App/Gym Companion.html" > old.html` |
 | 12 | Streaks and muscle recovery percentages (first mockup) | The PRD rules out recovery percentages and leaves out gamification. The muscle rings stayed, fed with logged sets | `git show c1f2756:"App/AI Gym App.html" > old.html` |
 
+## Replaced or removed in the admin pilot
+
+| # | Feature | Replaced by | Why (who, when) | Screens |
+|---|---|---|---|---|
+| 17 | Equipment search as a dropdown: suggestions under the field from the first letter (up to 8), ↑ ↓ and Enter to add, choosing an added item adds 1 to its quantity, "Add … as custom equipment" for gym-only rows; new rows went to the bottom of the table | The whole catalog listed and filtered in place, ticked items added together; Add equipment pop-up once a gym has equipment; new items at the top; New equipment joins the global catalog | The product designer (30 Nov 2026): "Now it's a search and the equipment add goes to the very bottom." At setup our team should see the whole knowledge base to pick from | `git show e45c2e2:"App/Platform Admin Pilot.html"`, frames 10 (step 3) and 13 (searching), plus the Equipment search card in the developer rules |
+| 18 | Bars & plates card: toggle chips for the gym's bars (Olympic 20 kg, Women's 15 kg, EZ curl 10 kg, Trap bar) and plate sizes (1.25–25 kg), stored per gym | Removed | The product designer (30 Nov 2026): "No need to have the bar plates box at all." Built because plans and plate loading should use only the gym's own bars and plates (PRD rule "Only the gym's equipment") | `git show 965c254:"App/Platform Admin Pilot.html"`: frames 10 and 12, the prototype's equipment step, and the Toggle chip card in the developer rules |
+| 19 | Paste a list: one item per line with a quantity before or after ("4 Treadmill", "Leg press x2"), a preview matching each line to the catalog, unmatched lines added as gym-only rows | Removed | The product designer (30 Nov 2026): "Remove paste list." With the whole catalog to tick, it mattered less | Same commit: the Paste a list button and pop-up in the prototype, and the rule in the Equipment developer rules |
+
+**#17, to bring it back:** the dropdown suits adding one item at a time to a long list. If our team finds ticking slow for a few additions, the field could also take Enter to add the top match. Decide whether added items still go to the top.
+
+**#18, to bring it back:** decide where plate sizes come from for weight steps and plate-loading hints (Jodi shows a plate breakdown). A standard set (1.25–25 kg) may be enough. Ask whether women's or EZ bars change any plan.
+
+**#19, to bring it back:** useful if site-visit lists arrive as text (WhatsApp, notes). Decide whether unmatched lines become New equipment (global) or gym-only rows.
+
 ## Admin: after the pilot
 
 | # | Feature | Where |

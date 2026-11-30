@@ -22,7 +22,7 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
 | Dates | 19–30 Nov 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | Gym Jodi: 123 screens (78 member, 45 trainer and owner) plus a working prototype phone and 134 automated checks. Admin pilot: 10 screens, prototype and developer rules. Earlier PRD version: 43 screens. Figma: 153 tokens, 80+ components, 71 icons |
+| Size of work | Gym Jodi: 123 screens (78 member, 45 trainer and owner) plus a working prototype phone and 134 automated checks. Admin pilot: 17 screens, prototype and developer rules. Earlier PRD version: 43 screens. Figma: 153 tokens, 80+ components, 71 icons |
 
 ---
 
@@ -67,7 +67,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 **Why it scales across many gyms:**
 - **Zero setup for the owner.** Devpixel's team onboards each gym in one go after one site visit. The gym goes live on a date, with no half-configured states.
 - **No hardware.** Location comes from a Google Maps link, not QR codes, turnstiles or beacons.
-- **Reusable data.** An equipment catalog (name, type, default weights, aliases), supplied by engineering and shared across gyms, makes each new gym's setup a search-and-paste job.
+- **Reusable data.** An equipment catalog (name, type, default weights, aliases), supplied by engineering and shared across gyms, makes each new gym's setup a pick-from-the-list job.
 - **Chains and franchises from day one.** Brand + Branch, with franchisee owners per branch.
 - **The machinery to grow is mapped.** The admin shows the after-pilot features locked: lead pipeline, plans and billing, legal and tax details, agreements, usage and support access.
 - **Focus.** The product stays on the gym-floor training experience. Wearables and nutrition come through integrations rather than being built in-house (see What's next).
@@ -318,12 +318,16 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
 ### 17. Setting up a gym in one go (admin)
 - **The question:** how do we get a gym live without asking a busy owner to configure software?
 - **What we chose:**
-  - **One visit:** Devpixel's team sets the gym up in one go after a site visit: details and the Maps link, the equipment list (search a catalog or paste a list), and the trainers.
+  - **One visit:** Devpixel's team sets the gym up in one go after a site visit: details and the Maps link, the equipment list (picked from the catalog), and the trainers.
   - **No half-done states:** no "3 of 12 verified", and trainers don't verify equipment.
   - **Brand + Branch from the first gym:** so chains and franchises need no migration later.
 - **Details that followed:**
   - **After-pilot features shown locked:** leads, billing, agreements and usage appear locked in the admin, so the roadmap is visible and unlocking one is a state change.
   - **A lesson about tabs:** replacing the gyms list with brand rows was rejected, so Brands became a separate tab next to Gyms.
+  - **Adding equipment (30 Nov):** the search-with-dropdown added items one at a time, to the bottom of the table.
+    - **At setup:** the whole catalog is now shown (grouped by type) and filtered as you type, so our team ticks what they saw on the site visit and adds it in one go.
+    - **Later additions:** they come through an Add equipment pop-up and land at the top.
+    - **Gaps in the catalog:** anything missing is created as New equipment with name, form cues, primary muscles and an AI description. It joins the global catalog, so the next gym finds it. The catalog gets better with every gym onboarded.
 
 ---
 
@@ -399,11 +403,12 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 - **Member record:** trainer with Change, plan read-only, attendance calendar.
 - **Moving members:** on a trainer's page, Move members (select some or all, pick a trainer) and Add members (members from other trainers, grouped by their current trainer, with search). Remove trainer only once they have no members: Move members first starts the same move flow.
 
-### Admin console: pilot (10 frames, prototype and developer rules)
+### Admin console: pilot (17 frames, prototype and developer rules)
 - **Sign in:** team email and a 6-digit code.
 - **Gyms:** the Gyms tab (every gym, filters, search) and the Brands tab (each brand, its branches, owner, members); a brand page.
 - **Add a gym:** a 3-step wizard (details including the Google Maps link, contacts, setup). Brand and branch are always asked.
-- **Gym setup:** done by Devpixel in one go after a site visit (details and logo, equipment, trainers). The equipment editor has search suggestions and paste-a-list.
+- **Equipment:** the whole catalog to tick at setup (search filters it), an Add equipment pop-up later, new items at the top, and New equipment for items not in the catalog (name, form cues, primary muscles, AI description).
+- **Gym setup:** done by Devpixel in one go after a site visit (details and logo, equipment, trainers). Equipment is picked from the whole catalog list.
 - **After-pilot features:** shown locked (leads, billing, agreements, usage, support access).
 - **Developer rules:** every component state, validation message and token.
 
