@@ -12,7 +12,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 74 frames (48 member, 26 trainer app incl. 7 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
+| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 90 frames (61 member, 29 trainer app incl. 7 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 10 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
@@ -108,7 +108,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - orange for short reps ("32/36")
   - green for full reps ("36/36"), so there's something to chase
   - weights and feelings stay neutral
-- **Red is for pain only:** #E5534B dark, #CF222E light, used as an accent. Hold boxes are neutral cards with a red icon. The user disliked the old pink-red and the "too red" pain screens.
+- **Red is for pain only:** #E5534B dark, #CF222E light, used as an accent. Hold boxes are neutral cards with a red icon. The user disliked the old pink-red and the "too red" pain screens. "Cancel request" on the help sheet was red and is now grey (30 Nov). **Log out stays red (user, 30 Nov)**: it's the one exception.
 - **Exercise card action row:** How to · Swap · Trainer.
   - Trainer is the accent item with a ripple and shows the live request status.
   - There's no floating button; it crowded the ••• button.
@@ -138,6 +138,12 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - an unknown number → "This number isn't linked to a gym"
   - **Invites don't expire (user, 27 Nov):** "No need to expire it and their number is in the system once the manager or trainer puts it." Frame 06 (Invite expired) was removed; the invite shows "Added by Coach Ravi". Recorded in `FEATURE-BANK.md` #16.
 - **Before launch:** a certified coach or physio must review every rule table. Devpixel has no fitness staff.
+- **Soreness is amber (user, 30 Nov):** "Some stiffness or muscle soreness" on the health check uses the warning colour (`--orange`, #FF9F43) when picked: border, icon and check, with a dark check mark. Sharp pain stays red. Frame 10a.
+- **Log out asks first (user, 30 Nov):** "Log out stays red, but a pop-up should come up". The sheet: "Log out?", "Signed in as +91 …", Log out (red text) and Cancel. Afterwards it's the sign-in screen with the same number. Frame 38a.
+- **Mid-workout guard (user, 30 Nov):** "some actions when a user is in an exercise should show the pop-up … you are in the middle of a workout … Continue workout, Stop workout … identify the actions."
+  - Identified: **Log out** during a workout ("You're in the middle of a workout", N of 7 exercises done; Continue workout / Finish and log out, which saves the workout) and **Finish workout with exercises left** ("Finish workout?"; Continue workout / Finish workout). Frames 38b and 30c.
+  - Not guarded: ✕ on the exercise, because it only minimises (the workout keeps running, with the bar back to it). Nothing else in the member app ends a workout.
+  - If a new action could end or lose a running workout (e.g. switching gym, signing in elsewhere), give it the same sheet.
 - **Other days on the Home week strip (27 Nov):** the user asked for rest day, previous day and next day views, then a missed workout day.
   - Tapping a day switches Home's day card. Today's card is unchanged and is the only one with Start.
   - Done day: Completed time, exercises and ratings, plus View summary, a read-only past workout.
@@ -236,7 +242,11 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - Screens and prototype are already kept in `App/Feature Bank.html`.
   - In Figma, Gym Jodi frames 19–22 and 31 move to Exploration.
 - Coach/physio review of the rule tables before launch.
-- Figma sync for the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
+- **Missing states (audit, 30 Nov).** The user asked which states and screens are missing and chose group 1 first.
+  - **Group 1, done 30 Nov:** frames for states the prototype already had: 07a, 10a, 16a, 22a, 29a, 30a, 30b, 33a, 34a, 40a, and trainer empty lists 43a, 50a, 54a. Letter suffixes keep the existing numbers. The user's review added 30c, 38a and 38b (the confirmations above).
+  - **Group 2, member states not designed yet**, in the order recommended: help nobody answers (no trainer on shift, long wait, cancel); sign-in code errors (wrong code, resend, too many tries); today is a rest day on Home; finishing or leaving early (waits on the Finish / ••• rethink); plan updated to v2; pain hold cleared; scan upload failed or unreadable; Settings rows that lead nowhere (Privacy & consent matters most: India's DPDP Act gives the right to withdraw consent and ask for erasure; check with legal).
+  - **Group 3, trainer and owner:** trainer sign-in (waits on staff accounts); a request another trainer takes while it's open; a new-request alert on another tab; help history; member record with a pending plan or a hold; a member who leaves the gym (needs the user's decision: only invited members can be removed today); a trainer who leaves (moving their members); an off-today trainer page.
+- Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)

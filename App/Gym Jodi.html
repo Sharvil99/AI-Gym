@@ -1356,6 +1356,17 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .tr-co .s{font-size:13px;color:var(--text-2);margin-top:2px}
 .tr-co-ck{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
 .pill .av,.pill .ini{flex:none}
+
+/* soreness on the health check: amber when picked (warning, not pain) */
+.goal.warn.on{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 9%,var(--card))}
+.goal.warn.on .em{background:color-mix(in srgb,var(--orange) 16%,transparent)}
+.goal.warn.on .em .ic{color:var(--orange)}
+.goal.warn.on .ck{background:var(--orange);border-color:var(--orange);color:#1B1B1F}
+.theme-light .goal.warn.on .em .ic{color:#B85E00}
+/* log out: red action, neutral icon tile with a red icon */
+.ag-ic.out{background:var(--raised);color:var(--red)}
+.theme-light .ag-ic.out{background:var(--card-2)}
+.btn.sec.btn-out{color:var(--red)}
 </style>
 </head>
 <body class="theme-dark">
@@ -1766,8 +1777,8 @@ const C = {
     const last = pts[pts.length - 1];
     return `<svg width="${w}" height="${h}" style="overflow:visible"><polyline points="${p}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${color}"/></svg>`;
   },
-  opt({ act, arg, on, ic, em, t, s, danger }){
-    return `<button class="goal sm ${on ? 'on' : ''} ${danger ? 'danger' : ''}" data-act="${act}" data-arg="${arg}" style="text-align:left;width:100%">
+  opt({ act, arg, on, ic, em, t, s, danger, warn }){
+    return `<button class="goal sm ${on ? 'on' : ''} ${danger ? 'danger' : ''} ${warn ? 'warn' : ''}" data-act="${act}" data-arg="${arg}" style="text-align:left;width:100%">
       <span class="em">${ic ? icon(ic, 21) : em}</span><span style="min-width:0;flex:1"><div class="t">${t}</div>${s ? `<div class="s">${s}</div>` : ''}</span>
       <span class="ck">${on ? icon('check', 15, 'stroke-width="2.6"') : ''}</span></button>`;
   },
@@ -1969,8 +1980,8 @@ S.onbLimits = (s) => {
       <div class="qlabel">Right now, do you have…</div></div>
     <div class="stack gap8 px">${[
       ['none','check','No pain or unusual symptoms',''],
-      ['mild','activity','Some stiffness or muscle soreness','Common after training'],
-      ['severe','alert','Sharp pain or unusual symptoms','Dizziness, chest pain, numbness…',1]].map(([k, ic, t, sub, d]) => C.opt({ act:'symptom', arg:k, on:s.symptom === k, ic, t, s:sub, danger:d })).join('')}</div>
+      ['mild','activity','Some stiffness or muscle soreness','Common after training',0,1],
+      ['severe','alert','Sharp pain or unusual symptoms','Dizziness, chest pain, numbness…',1]].map(([k, ic, t, sub, d, w]) => C.opt({ act:'symptom', arg:k, on:s.symptom === k, ic, t, s:sub, danger:d, warn:w })).join('')}</div>
     ${s.symptom === 'severe' ? `<div class="px mt12">${C.hold('Your plan waits for a trainer check', `Coach ${COACH.first} will talk to you before any exercise. If symptoms are severe or sudden, please get medical care first.`)}</div>` : ''}`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext">Build my plan</button>` };
 };
@@ -2361,7 +2372,13 @@ const shortSheet = (s) => {
 };
 const menuSheet = (s) => C.sheet(`<div class="sheet-head"><div><div class="h2">${liveEx(s).name}</div></div>${C.closeBtn()}</div>
   <button class="hrow" style="width:100%;text-align:left" data-act="pain"><span class="hi">${icon('alert',20)}</span><span class="mid"><div class="ht">Report pain</div></span>${icon('chev-r',18)}</button>
-  <button class="hrow" style="width:100%;text-align:left" data-act="finish"><span class="hi">${icon('check',20)}</span><span class="mid"><div class="ht">Finish workout</div></span>${icon('chev-r',18)}</button>`);
+  <button class="hrow" style="width:100%;text-align:left" data-act="finishAsk"><span class="hi">${icon('check',20)}</span><span class="mid"><div class="ht">Finish workout</div></span>${icon('chev-r',18)}</button>`);
+// Mid-workout guard: actions that would end the workout ask first (Finish with exercises left, Log out)
+const exDoneN = (s) => EX.filter((_, i) => s.exDone[i]).length;
+const endWkSheet = (s) => C.sheet(`<div class="sheet-head" style="padding-bottom:0"><span></span>${C.closeBtn()}</div>
+  <div class="atgym"><div class="ag-ic">${icon('check',26)}</div><div class="h2" style="margin-top:14px">Finish workout?</div><div class="t13 muted" style="margin-top:4px">${TODAY.title} · ${exDoneN(s)} of ${EX.length} exercises done</div></div>
+  <button class="btn pri block mt24" data-act="wkContinue">Continue workout</button>
+  <button class="btn sec block mt8" data-act="finish">Finish workout</button>`);
 const demoSheet = (s) => {
   const ex = liveEx(s);
   return C.sheet(`<div class="sheet-head"><div><div class="h2">${ex.name}</div><div class="t13 muted row gap4" style="margin-top:4px">${icon('pin',13)}${ex.station}</div></div>${C.closeBtn()}</div>
@@ -2403,7 +2420,7 @@ const calledSheet = (s) => {
     <div class="steps four">${['Sent','Accepted','On the way','Resolved'].map((lb, i) => step(i, lb)).join('')}</div>
     ${r.status === 'sent' ? `<div class="mt24">${C.info('info', `Stay near ${r.station}. This updates when a trainer taps accept.`)}</div>` : ''}
     ${r.status === 'resolved' ? `<div class="card mt24" style="padding:16px"><div style="font-weight:600">Did you get the help you needed?</div><div class="btnrow mt12"><button class="btn sec sm" data-act="reqFeedback" data-arg="yes">${icon('check',16)}Yes</button><button class="btn sec sm" data-act="reqFeedback" data-arg="no">Not really</button></div></div>`
-      : `<button class="btn sec block mt16" data-act="msgCoach">${icon('chat',18)}Message ${COACH.first}</button><div style="text-align:center;margin-top:6px"><button data-act="cancelCall" style="font-size:15px;font-weight:600;color:var(--red);padding:8px 16px">Cancel request</button></div>`}`);
+      : `<button class="btn sec block mt16" data-act="msgCoach">${icon('chat',18)}Message ${COACH.first}</button><div style="text-align:center;margin-top:6px"><button data-act="cancelCall" style="font-size:15px;font-weight:600;color:var(--text-2);padding:8px 16px">Cancel request</button></div>`}`);
 };
 const painSheet = (s) => {
   const ex = liveEx(s), more = EX.some((_, i) => i > s.ex && !s.exDone[i]);
@@ -2524,6 +2541,15 @@ const scanUpSheet = (s) => { const reading = s.scanStage === 'reading';
     ${fileCard(s.scanDraft, { reading })}
     ${reading ? '' : `<div class="qlabel">From the report</div>${valTiles(s.scanDraft, SCAN_FIELDS, { edit:true })}`}
     <button class="btn pri block mt24" data-act="scanSave" ${reading ? 'disabled' : ''}>Save</button>`); };
+const logoutSheet = (s) => s.running && !s.completed
+  ? C.sheet(`<div class="sheet-head" style="padding-bottom:0"><span></span>${C.closeBtn()}</div>
+    <div class="atgym"><div class="ag-ic">${icon('dumbbell',26)}</div><div class="h2" style="margin-top:14px">You’re in the middle of a workout</div><div class="t13 muted" style="margin-top:4px">${TODAY.title} · ${exDoneN(s)} of ${EX.length} exercises done</div></div>
+    <button class="btn pri block mt24" data-act="wkContinue">Continue workout</button>
+    <button class="btn sec block mt8 btn-out" data-act="logoutFinish">Finish and log out</button>`)
+  : C.sheet(`<div class="sheet-head" style="padding-bottom:0"><span></span>${C.closeBtn()}</div>
+    <div class="atgym"><div class="ag-ic out">${icon('logout',26)}</div><div class="h2" style="margin-top:14px">Log out?</div><div class="t13 muted" style="margin-top:4px">Signed in as +91 ${fmtPhone(ARJUN_PHONE)}</div></div>
+    <button class="btn sec block mt24 btn-out" data-act="logoutGo">Log out</button>
+    <button class="btn sec block mt8" data-act="closeSheet">Cancel</button>`);
 // November visits: the member's Progress calendar; the trainer and owner see the same one in the member record
 const visitCal = () => { let cal = ['M','T','W','T','F','S','S'].map(d => `<span class="cl">${d}</span>`).join('') + '<span></span>'.repeat(6);
   for (let d = 1; d <= 30; d++) cal += `<span class="cd ${VISITS.includes(d) ? 'v' : ''} ${d === 19 ? 't' : ''} ${d > 19 ? 'f' : ''}">${d}</span>`;
@@ -2588,7 +2614,7 @@ S.profile = (s) => {
       <div class="setrow2"><span class="si">${icon('heart',18)}</span><span class="st">Diet</span><span class="sv">${(DIETS.find(d => d[0] === s.diet) || [0, 'Add'])[1]}${icon('chev-r',16)}</span></div>
       <div class="setrow2"><span class="si">${icon('bell',18)}</span><span class="st">Notifications</span><span class="sv">On${icon('chev-r',16)}</span></div>
       <div class="setrow2"><span class="si">${icon('building',18)}</span><span class="st">My gym</span><span class="sv">${BRAND.short}${icon('chev-r',16)}</span></div>
-      <div class="setrow2"><span class="si" style="color:var(--red)">${icon('logout',18)}</span><span class="st" style="color:var(--red)">Log out</span></div></div>`,
+      <button class="setrow2" style="width:100%;text-align:left" data-act="logoutAsk"><span class="si" style="color:var(--red)">${icon('logout',18)}</span><span class="st" style="color:var(--red)">Log out</span></button></div>`,
     fixed:`${s.running && !s.completed ? C.miniBar(s) : ''}${C.tabBar('profile')}`, pb: s.running ? 200 : 128 };
 };
 
@@ -2740,10 +2766,10 @@ const HELP_PAST = [['12 Nov','Spotting · Leg press','Resolved · 3 min'],['3 No
 const arjunPlan = (s) => s.planStatus === 'pending' ? { me:true, st:'review', t:s.planVer > 1 ? `Plan v${s.planVer} · rebuilt from your notes` : 'New member · plan v1', w:s.planVer > 1 ? 'now' : '25 min' }
   : s.planStatus === 'redo' ? { me:true, st:'redo', t:`Plan v${s.planVer + 1} · your notes at 9:40 AM` }
   : { me:true, st:'approved', t:`Plan v${s.planVer} · approved ${s.approvedAt || '9 Nov'}` };
-const planRows = (s) => { const a = arjunPlan(s), q = PLAN_Q.slice(); const at = a.st === 'review' ? q.filter(x => x.st === 'review').length : 0; const ap = q.findIndex(x => x.st === 'approved'); q.splice(a.st === 'approved' ? (s.approvedAt === 'today' ? ap : q.length) : at, 0, a); return q; };
+const planRows = (s) => { const a = arjunPlan(s), q = (s.allClear ? PLAN_Q.filter(x => x.st === 'approved') : PLAN_Q).slice(); const at = a.st === 'review' ? q.filter(x => x.st === 'review').length : 0; const ap = q.findIndex(x => x.st === 'approved'); q.splice(a.st === 'approved' ? (s.approvedAt === 'today' ? ap : q.length) : at, 0, a); return q; };
 const planCount = (s, st) => planRows(s).filter(x => x.st === st).length;
 const reqOpen = (s) => s.req && s.req.status !== 'resolved' ? s.req : null;
-const helpOpen = (s) => [...(reqOpen(s) ? [{ me:true, ...s.req }] : []), ...OTHER_REQ];
+const helpOpen = (s) => [...(reqOpen(s) ? [{ me:true, ...s.req }] : []), ...(s.allClear ? [] : OTHER_REQ)];
 const holdOn = (s) => Object.keys(s.holds).find(k => s.holds[k]);
 const inGym = (s) => s.running && s.where === 'gym';
 const arjunRow = (s) => ({ me:true, n:ME.name, coach:s.arjunCoach || 'Ravi', last:inGym(s) || s.completed ? 0 : 3, gym:inGym(s) ? liveEx(s).station : null,
@@ -2773,8 +2799,8 @@ T.plans = (s) => {
   const row = (x) => `<button class="mrow2" ${x.me ? 'data-act="trnOpenPlan"' : ''}>${C.person(x, 44)}<div class="mn"><div class="t">${x.me ? ME.name : x.n}</div><div class="s">${x.t}</div></div>${right(x)}${icon('chev-r',18)}</button>`;
   return { pb:128, body:`${trHead('Plans')}
     ${fchips('planFilter', f, [['review','To review',planCount(s, 'review')],['redo','Rebuilding',planCount(s, 'redo')],['approved','Approved',planCount(s, 'approved')]])}
-    <div class="tr-sort">${f === 'review' ? 'Oldest first' : 'Latest first'}${icon('chev-d',14)}</div>
-    <div class="card tr-list">${rows.length ? rows.map(row).join('') : '<div class="tr-empty">Nothing here</div>'}</div>`,
+    <div class="tr-sort" ${rows.length ? '' : 'style="visibility:hidden"'}>${f === 'review' ? 'Oldest first' : 'Latest first'}${icon('chev-d',14)}</div>
+    <div class="card tr-list">${rows.length ? rows.map(row).join('') : `<div class="tr-empty">${{ review:'No plans to review', redo:'No plans rebuilding', approved:'No approved plans' }[f]}</div>`}</div>`,
     fixed:trTabs('plans', s) };
 };
 
@@ -2858,7 +2884,7 @@ T.help = (s) => {
   const other = (x) => `<div class="card tr-req dim"><div class="tr-rt">${C.ini(x.n, x.c, 44)}<div class="mn"><div class="t">${x.n}</div><div class="s">${x.station}</div></div><span class="tag">${REQ_SHORT[x.type]}</span></div><div class="tr-rs">Accepted by ${x.by} · ${x.t}</div></div>`;
   return { pb:128, body:`${trHead('Help', `<span class="tag good tr-shift"><i></i>On shift · till 10 PM</span>`)}
     <div class="sec-title" style="margin-top:12px"><h3>Open</h3><a>${open.length}</a></div>
-    <div class="tr-stack">${open.map(x => x.me ? mine(x) : other(x)).join('')}</div>
+    ${open.length ? `<div class="tr-stack">${open.map(x => x.me ? mine(x) : other(x)).join('')}</div>` : '<div class="card tr-list"><div class="tr-empty">No open requests</div></div>'}
     <div class="sec-title"><h3>Resolved today</h3><a>${resolved.length}</a></div>
     <div class="card tr-list">${resolved.map(([n, c, t, tm]) => `<div class="mrow2">${c ? C.ini(n, c, 40) : C.avatar('me', 40)}<div class="mn"><div class="t">${n}</div><div class="s">${t}</div></div><span class="t12 muted">${tm}</span></div>`).join('')}</div>`,
     fixed:trTabs('help', s) };
@@ -2908,12 +2934,13 @@ T.members = (s) => {
   const f = s.memFilter || 'all', list = roster(s);
   const cnt = { all:list.length, mine:list.filter(m => m.coach === 'Ravi').length, gym:list.filter(m => m.gym).length, review:list.filter(m => m.flag === 'review').length, invited:s.invited.length };
   const rows = list.filter(m => f === 'all' || (f === 'mine' ? m.coach === 'Ravi' : f === 'gym' ? m.gym : f === 'invited' ? m.inv != null : m.flag === 'review'));
-  const row = (m) => memRow(s, m, mgr ? '-' : COACH.first);
+  const q = (s.memQ || '').trim().toLowerCase(), hit = (m) => !q || m.n.toLowerCase().includes(q);
+  const row = (m) => { const h = memRow(s, m, mgr ? '-' : COACH.first); return hit(m) ? h : h.replace('class="mrow2"', 'class="mrow2" style="display:none"'); };
   return { pb:128, body:`${trHead('Members', `<div class="row gap8"><button class="btn pri tr-add" data-act="amOpen">${icon('user-plus',17)}Add member</button>${mgr ? mgrAv() : C.avatarDot('coach', 40)}</div>`, mgr ? 'Owner' : 'Trainer')}
-    <div class="px" style="margin-top:14px"><label class="field tr-search">${icon('search',18)}<input data-msearch placeholder="Search ${list.length} members" autocomplete="off"></label></div>
+    <div class="px" style="margin-top:14px"><label class="field tr-search">${icon('search',18)}<input data-msearch placeholder="Search ${list.length} members" autocomplete="off" value="${esc(s.memQ || '').replace(/"/g, '&quot;')}"></label></div>
     ${fchips('memFilter', f, [['all','All',cnt.all], ...(mgr ? [] : [['mine','Mine',cnt.mine]]),['gym','In the gym',cnt.gym],['review','Review',cnt.review], ...(cnt.invited ? [['invited','Invited',cnt.invited]] : [])])}
-    <div class="tr-sort">${f === 'gym' ? 'Name' : 'Last visit'}${icon('chev-d',14)}</div>
-    <div class="card tr-list">${rows.map(row).join('')}</div>`,
+    <div class="tr-sort" data-msort ${rows.some(hit) ? '' : 'style="visibility:hidden"'}>${f === 'gym' ? 'Name' : 'Last visit'}${icon('chev-d',14)}</div>
+    <div class="card tr-list">${rows.map(row).join('')}<div class="tr-empty" data-mempty ${rows.some(hit) ? 'hidden' : ''}>${q ? `No members match “${esc(s.memQ.trim())}”` : 'No members'}</div></div>`,
     fixed:trTabs('members', s) };
 };
 
@@ -3108,7 +3135,10 @@ document.addEventListener('input', e => { const t = e.target; if (!t.closest || 
   if (t.hasAttribute('data-exnote')) P.exNote = t.value;
   if (t.hasAttribute('data-trnote')) P.trnNote = t.value;
   if (t.hasAttribute('data-am')){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
-  if (t.hasAttribute('data-msearch')){ const q = t.value.trim().toLowerCase(); t.closest('.scroll').querySelectorAll('.tr-list .mrow2[data-name]').forEach(r => { r.style.display = !q || r.dataset.name.includes(q) ? '' : 'none'; }); }
+  if (t.hasAttribute('data-msearch')){ P.memQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let n = 0;
+    sc.querySelectorAll('.tr-list .mrow2[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; });
+    const o = sc.querySelector('[data-msort]'); if (o) o.style.visibility = n ? '' : 'hidden';
+    const e = sc.querySelector('[data-mempty]'); if (e){ e.hidden = n > 0; e.textContent = q ? `No members match “${t.value.trim()}”` : 'No members'; } }
 });
 
 /* =========================================================
@@ -3123,7 +3153,9 @@ const IDX_FEAT = {
   '07':'One screen: Upload body scan (DEXA or InBody, PDF or photo) or type height and weight; body composition optional',
   '08':'The report fills height, weight, body fat, lean mass, fat mass and visceral fat; every value editable; file kept encrypted, visible to the member and their trainer',
   '09':'One screen: goal, training so far, days per week, session length, diet (Veg / Eggetarian / Non-veg / Vegan)',
+  '07a':'While the report is read: the file shows Reading the report…; the values fill in when it’s done',
   '10':'Body-area limits and symptom check; severe symptoms hold the plan',
+  '10a':'Stiffness or soreness is amber when picked (a warning, not pain) and doesn’t hold the plan',
   '11':`${AI_NAME} builds the first plan from the gym’s equipment; sent to the trainer`,
   '12':'Review timeline, no workouts until the trainer approves',
   '13':'Today’s workout, Start, program progress, weekly muscle rings, trainer card',
@@ -3137,12 +3169,14 @@ const IDX_FEAT = {
   '14g':'Preview of another day’s workout (upcoming or missed): muscles, exercises and weights; no Start',
   '15':'Opening the app inside the gym (location matches) offers today’s workout',
   '16':'Start tapped but location doesn’t match: Yes → visit counted, mismatch logged for review; No → not counted, trainer help hidden',
+  '16a':'Phone location off: the same question; Yes counts the visit and logs it for review',
   '17':'Body check right after Start',
   '18':'Pain or symptoms block the session and call a trainer',
   '19':'Plan version and what changed, trainer note, 4-week view',
   '20':'Target-muscle rings, exercises with sets × reps × weight, cardio with time',
   '21':'Countdown timer with pause and done; target speed or level',
   '22':`Current set’s reps and weight in large type (weights change per set); tap a set when done, small Undo; Couldn’t complete always visible; How to and Swap on the card; Report pain and Finish workout in the ••• menu; no timers`,
+  '22a':'Workout left with ✕: In progress on today’s card, Resume, and a bar back to the exercise on every tab',
   '23':`Asked only after a fully completed exercise: too easy, just right, hard; optional`,
   '24':`Couldn’t complete: number scroller (selected number on a lens, neighbours fade; drag or tap; 0 = not done) and Save`,
   '25':`Missed by 1–2 reps → same weight; missed by 3+ → remaining sets ~10% lighter (“was 40”); Undo restores the plan`,
@@ -3150,20 +3184,30 @@ const IDX_FEAT = {
   '27':`Alternatives approved with the plan (weights included); picking one swaps instantly; Back to the original; only before the exercise starts`,
   '28':'Call to station, equipment problem, message, swap, pain',
   '29':'Shows Sent until a trainer accepts, with live status steps',
-  '30':'Accepted and on the way, with timestamps',
+  '29a':'Accepted, with the time; Message the trainer or cancel',
+  '30':'On the way, with timestamps',
+  '30a':'Resolved: all four steps with times; “Did you get the help you needed?” Yes / Not really',
+  '30b':'••• on the exercise: Report pain, Finish workout',
+  '30c':'Finish workout with exercises left asks first: Continue workout / Finish workout',
   '31':'Exercise hold, automatic trainer request, medical guidance',
   '32':'Held exercise stopped; the rest of the workout continues',
   '33':'Progress and ratings saved on the phone and synced later',
+  '33a':'Answered No at Start: “Not at Iron Temple” tag; no Trainer button; not counted as a visit',
   '34':`Time, exercises done, cardio minutes, muscles worked; short exercises show reps and “Next time: same weights”; rate any completed exercise`,
+  '34a':'Today’s card after the workout: Done, completed time, exercises and ratings, View summary; this week’s rings include today',
   '35':'Gym-specific answers with source labels, quick questions, hand-off to trainer',
   '36':'Daily-limit banner; quick answers and trainer help still work',
   '37':'Messages, voice notes, weekly summary from feedback, call to station',
   '38':'Visit calendar, stats, weights over time, body weight with Log weight, latest body scan with change since the first scan of the same type',
   '39':'Log weight: prefilled with the last weigh-in; −/+ 0.1 kg or type; one a day (logging again replaces today’s); chart and change since Aug update',
   '40':'Every scan with date, type and key values; each opens its encrypted report; Upload new scan',
+  '38a':'Log out (red, in Settings) asks first: Log out / Cancel; signing in again uses the phone number and a code',
+  '38b':'Log out during a workout: “You’re in the middle of a workout”: Continue workout / Finish and log out (the workout is saved)',
+  '40a':'The new report is being read; Save waits until it’s done',
   '41':'After the system file picker: report read, values editable, Save adds it to Progress',
   '42':`4-week facts and how it’s going; ${AI_NAME} restructures the plan, the trainer approves; optional body scan upload`,
   '43':`Plans to review, rebuilding and approved, with counts; oldest first; Arjun's row follows the prototype`,
+  '43a':'No plans to review',
   '44':`Member facts from onboarding (goal, experience, schedule, diet, body, health check), automatic checks, every exercise with sets, reps and weights per set; Approve or Request changes`,
   '45':`Tap an exercise: Lighter, Heavier, Fewer or More reps (or Shorter/Longer for cardio), or replace it with an approved alternative; optional note for ${AI_NAME}. The trainer never types weights`,
   '46':`All exercise changes plus free-text instructions, sent to ${AI_NAME} in one go`,
@@ -3171,10 +3215,12 @@ const IDX_FEAT = {
   '48':`Member side while ${AI_NAME} rebuilds: "Being updated", workouts still locked`,
   '49':`Changes from v1 with the trainer's notes and instructions; changed exercises show "was"; approving applies the new weights to the member's workout`,
   '50':`Open requests (yours and those another trainer accepted), Accept / On my way / Resolve inline; resolved today`,
+  '50a':'No open requests; Resolved today stays',
   '51':`Member, station, exercise and current set; timeline sent → accepted → on the way → resolved`,
   '52':`Pain: the exercise is on hold until a trainer checks in person`,
   '53':`Outcomes per request type; "Checked in person · cleared" lifts the hold on the member's phone`,
   '54':`Every member at the gym: search, filters with counts (All, Mine, In the gym, Plan to review, Invited), last visit, who trains them, flags; Add member`,
+  '54a':'A search with no matches says so',
   '55':`Member record: status, visits, plan and next ${AI_NAME} update, onboarding profile`,
   '56':`Body scans (reports open for the member's trainer), workouts this week and before, help requests`,
   '57':`Trainers and managers add a member with name and phone number only; the member signs in with that number and a 6-digit code`,
@@ -3191,17 +3237,17 @@ const IDX_FEAT = {
   '68':`Reassign a member to another trainer`,
 };
 const MODULES = [
-  ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','03','04','05','12']],
-  ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or type height and weight); goal, experience, schedule and diet on one screen; limits and symptoms',['07','08','09','10']],
-  ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or sends notes and ${AI_NAME} rebuilds it`,['11','12','19','42','43','44','45','46','47','48','49']],
-  ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16']],
-  ['M06','Today’s workout','Only approved plans start; readiness check and holds',['13','14','14a','14b','14c','14d','14e','14f','14g','17','18','20']],
-  ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','33','34']],
+  ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','03','04','05','12','38a','38b']],
+  ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or type height and weight); goal, experience, schedule and diet on one screen; limits and symptoms',['07','07a','08','09','10','10a']],
+  ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or sends notes and ${AI_NAME} rebuilds it`,['11','12','19','42','43','43a','44','45','46','47','48','49']],
+  ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
+  ['M06','Today’s workout','Only approved plans start; readiness check and holds',['13','14','14a','14b','14c','14d','14e','14f','14g','17','18','20','22a','34a']],
+  ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','30b','30c','33','34']],
   ['New','Exercise feedback',`Optional rating after each exercise, reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
-  ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','29','30','31','32','50','51','52','53']],
-  ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name and phone',['54','55','56','57','58','59','60','61']],
-  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','39','40','41','42']],
+  ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','29','29a','30','30a','31','32','50','50a','51','52','53']],
+  ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name and phone',['54','54a','55','56','57','58','59','60','61']],
+  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','39','40','40a','41','42']],
   ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','66','67','68']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
 ];
@@ -3235,7 +3281,7 @@ function openFrame(n){
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
 const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbBuild];
-const SHEETS = { help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
+const SHEETS = { help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   if (s.role === 'trainer') return buildTrainer(s);
   let base;
@@ -3275,9 +3321,11 @@ const FRAMES = [
     ['04','Invite & verify','MEM-01', ph({ route:'onb', onb:0 }), 'new number with a gym invite'],
     ['05','Consent','MEM-01', ph({ route:'onb', onb:1 })],
     ['07','Your body','MEM-02', ph({ route:'onb', onb:2 }), 'upload or type'],
+    ['07a','Your body · reading the scan','MEM-02', ph({ route:'onb', onb:2, onbScan:{ ...SCANS[0] }, scanStage:'reading' }), 'file picked'],
     ['08','Your body · from a scan','MEM-02', ph({ route:'onb', onb:2, onbScan:{ ...SCANS[0] }, scanStage:'done', body:{ h:178, w:88, bf:28.9, lean:59.6, fat:25.4, vat:1.31 } }), 'after the file picker · editable'],
     ['09','Goal & schedule','MEM-02', ph({ route:'onb', onb:3, diet:'veg' }), 'scroll ↓'],
     ['10','Health check','MEM-03', ph({ route:'onb', onb:4, symptom:'severe' }), 'severe → hold', 150],
+    ['10a','Health check · soreness','MEM-03', ph({ route:'onb', onb:4, symptom:'mild' }), 'no hold', 150],
     ['11','Plan being built','MEM-05', ph({ route:'onb', onb:5 }), 'AI · day one'],
   ]},
   { section:'Before the workout', items:[
@@ -3293,6 +3341,7 @@ const FRAMES = [
     ['14g','Workout · another day','MEM-09', ph({ route:'day', calDate:12 }), 'View workout · no Start'],
     ['15','At the gym','MEM-07', ph({ sheet:'atgym' }), 'app opened inside the gym'],
     ['16','Are you at the gym?','MEM-07', ph({ sheet:'where', loc:'out' }), 'location doesn’t match'],
+    ['16a','Location off','MEM-07', ph({ sheet:'where', loc:'off' }), 'asks at Start'],
     ['17','Before you start','MEM-04', ph({ route:'ready', where:'gym', readiness:'ready' })],
     ['18','Before you start · on hold','MEM-04', ph({ route:'ready', where:'gym', readiness:'pain' }), 'start blocked'],
     ['19','Weekly plan','MEM-08', ph({ route:'plan' }), 'scroll ↓'],
@@ -3301,6 +3350,7 @@ const FRAMES = [
   { section:'In the gym', items:[
     ['21','Cardio · timer','MEM-10', cardioState, 'timer only on cardio'],
     ['22','Strength exercise','MEM-10', act(), 'tap a set'],
+    ['22a','Home · workout running','MEM-06', () => Object.assign(activeState(), { route:'home' }), 'mini bar'],
     ['23','How did it feel?','MEM-11', feedbackState, 'optional · after each exercise'],
     ['24','Couldn’t complete','MEM-11', shortState, 'drag or tap a number'],
     ['25','Next set lighter','MEM-10', lighterState, 'missed 3+ reps → ~10% lighter'],
@@ -3308,24 +3358,34 @@ const FRAMES = [
     ['27','Swap exercise','MEM-12', () => { const s = activeState({ sheet:'swap' }); s.log[1][0].done = false; return s; }, 'instant · alternatives approved with the plan'],
     ['28','Get help','MEM-13', act({ sheet:'help' })],
     ['29','Help request · sent','MEM-13', act({ sheet:'called', req:SPOT })],
+    ['29a','Help request · accepted','MEM-13', act({ sheet:'called', req:{ ...SPOT, status:'accepted' } }), 'trainer accepted'],
     ['30','Help request · on the way','MEM-13', act({ sheet:'called', req:{ ...SPOT, status:'onway' } }), 'after trainer taps'],
+    ['30a','Help request · resolved','MEM-13', act({ sheet:'called', req:{ ...SPOT, status:'resolved' } }), 'after Resolve'],
+    ['30b','Exercise menu','MEM-10', act({ sheet:'menu' }), '••• on the exercise'],
+    ['30c','Finish workout?','MEM-14', act({ sheet:'endWk' }), 'exercises left'],
     ['31','Pain reported','MEM-10', act({ sheet:'pain', holds:{ 1:true }, req:PAIN })],
     ['32','Exercise on hold','MEM-10', act({ holds:{ 1:true }, req:{ ...PAIN, status:'accepted' } }), 'others still open'],
     ['33','No signal','MEM-10', act({ offline:true, pendingSync:2 }), 'offline'],
+    ['33a','Not at the gym','MEM-07', act({ where:'outside' }), 'answered No · no Trainer'],
     ['34','Workout complete','MEM-14', () => completedState(), 'scroll ↓'],
+    ['34a','Home · workout done','MEM-06', () => Object.assign(completedState(), { route:'home', completed:true }), 'after Done'],
   ]},
   { section:`${AI_NAME}, trainer & progress`, items:[
     ['35',AI_NAME,'MEM-15', ph({ tab:'ai' })],
     ['36',`${AI_NAME} · daily limit`,'MEM-15', ph({ tab:'ai', aiCapped:true, ai:AI_CAPPED.slice() }), 'fallback'],
     ['37','Trainer chat','MEM-16', () => Object.assign(activeState(), { tab:'coach' }), 'live workout'],
     ['38','Progress','MEM-17', ph({ tab:'profile' }), 'scroll ↓'],
+    ['38a','Log out','MEM-17', ph({ tab:'profile', sheet:'logout' }), 'Settings', 2400],
+    ['38b','Log out · mid-workout','MEM-17', () => Object.assign(activeState(), { route:'home', tab:'profile', sheet:'logout' }), 'workout running', 2400],
     ['39','Log weight','MEM-17', ph({ tab:'profile', sheet:'weigh', weighVal:'85.0' }), 'one a day · prefilled'],
     ['40','Body scans','MEM-17', ph({ tab:'profile', sheet:'scan' }), 'each opens its report'],
+    ['40a','New body scan · reading','MEM-17', ph({ tab:'profile', sheet:'scanUp', scanStage:'reading', scanDraft:{ ...SCAN_TODAY } }), 'file picked'],
     ['41','New body scan','MEM-17', ph({ tab:'profile', sheet:'scanUp', scanStage:'done', scanDraft:{ ...SCAN_TODAY } }), 'after the file picker · editable'],
     ['42','4-week check-in','MEM-18', ph({ route:'evaluation', ev:{ weight:85, progress:'yes', support:'some', sore:'none', saved:false } }), `${AI_NAME} restructures the plan`],
   ]},
   { section:'Trainer app', items:[
     ['43','Plans','TRN-03', tr({ planStatus:'pending', planVer:1 }), 'oldest first'],
+    ['43a','Plans · nothing to review','TRN-03', tr({ allClear:true })],
     ['44','Review plan','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1 }), 'scroll ↓'],
     ['45','Change an exercise','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1, trnSheet:'ex', trnFor:1, exPick:'lighter' }), `a note for ${AI_NAME}, not an edit`],
     ['46','Request changes','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1, draftNotes:{ ...SAMPLE_NOTES }, trnNote:SAMPLE_TEXT, trnSheet:'changes' }), 'exercise notes + instructions'],
@@ -3333,10 +3393,12 @@ const FRAMES = [
     ['48','Plan being updated','MEM-05', () => sentState(), 'the member’s side'],
     ['49','Review plan · v2','TRN-03', v2State, 'changes from v1', 360],
     ['50','Help','TRN-04', trA({ trn:'help', req:{ ...SPOT } }), 'new request'],
+    ['50a','Help · nothing open','TRN-04', tr({ trn:'help', allClear:true }), 'resolved today stays'],
     ['51','Help request','TRN-04', trA({ trn:'request', req:{ ...SPOT, status:'accepted' } }), 'accepted'],
     ['52','Help request · pain','TRN-04', trA({ trn:'request', holds:{ 1:true }, req:{ ...PAIN, status:'onway' } }), 'exercise on hold'],
     ['53','Resolve · pain','TRN-04', trA({ trn:'request', holds:{ 1:true }, req:{ ...PAIN, status:'onway' }, trnSheet:'resolve', resolveOutcome:'release' }), 'clearing lifts the hold'],
     ['54','Members','TRN-02', trA({ trn:'members' }), 'scroll ↓'],
+    ['54a','Members · no matches','TRN-02', trA({ trn:'members', memQ:'Karan' }), 'search'],
     ['55','Member','TRN-02', trA({ trn:'member' }), 'scroll ↓'],
     ['56','Member · scrolled','TRN-02', trA({ trn:'member' }), 'body, workouts, help', 1030],
     ['57','Add member','TRN-02', trA({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone } }), 'you become the trainer'],
@@ -3498,6 +3560,12 @@ const A = {
     if (P.loc === 'in'){ P.where = 'gym'; P.sheet = null; P.tab = 'workout'; P.route = 'ready'; } else P.sheet = 'where'; },
   begin(){ if (P.planStatus !== 'approved'){ P.route = 'home'; return; } if (!P.running){ Object.assign(P, { running:true, elapsed:0, ex:0, completed:false }); } P.tab = 'workout'; P.route = 'active'; P.sheet = null; },
   resume(){ P.tab = 'workout'; P.route = 'active'; },
+  finishAsk(){ if (exDoneN(P) < EX.length) P.sheet = 'endWk'; else A.finish(); },
+  wkContinue(){ P.sheet = null; A.resume(); },
+  logoutAsk(){ P.sheet = 'logout'; },
+  logoutGo(){ Object.assign(P, { route:'signin', signinStep:'phone', signinCase:'member', tab:'workout', sheet:null });
+    document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === 'num-member')); toast('Logged out'); },
+  logoutFinish(){ Object.assign(P, { running:false, completed:true, fbFor:null, cardio:{ left:null, total:0, paused:false } }); A.logoutGo(); },
   closeActive(){ P.route = 'home'; P.sheet = null; },
   /* strength: tap a set (or the button) when done; "Couldn't complete" records that set's reps and the rule adjusts the rest */
   setDone(i){ i = +i; if (P.route !== 'active') return; if (P.holds[P.ex]){ P.sheet = 'pain'; return; }

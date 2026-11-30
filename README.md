@@ -49,7 +49,7 @@ Phones scale to your window height; the owner console frames scale to its width.
 
 ## Gym Jodi (beginner member app)
 
-`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 74 screens (48 member, 26 trainer app, 7 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
+`App/Gym Jodi.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 90 screens (61 member, 29 trainer app, 7 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
 
 - **Sign in with a phone number.** Enter the number the gym has on file, then a 6-digit code. A new number the gym has added continues to Invite & verify (the invite shows who added them and doesn't expire, so frame 06 "Invite expired" is gone; user, 27 Nov); a returning member goes straight to Home; a number no gym has added gets "This number isn't linked to a gym" with Try another number. The prototype panel's Phone number switch shows all three.
 - **3-step onboarding:** Body → Goal & schedule → Health check.
@@ -79,6 +79,22 @@ Phones scale to your window height; the owner console frames scale to its width.
 - **Feedback feeds the plan.** Jod.ai uses ratings and short reps when it builds the next 4-week plan; the trainer sees them when approving it.
 - **Jod.ai, the AI coach:** it builds the plan on day one and restructures it every 4 weeks from progress and feedback; the trainer approves each version. In between, it answers questions in its own tab (with sources and a daily limit), and anything about pain or weights goes to the trainer.
 - **Summary and progress** show time, exercises done, cardio minutes and how each exercise felt, plus the plan's weights over time. There's no volume or "best lifts", since members don't log weights.
+- **States with their own frames (30 Nov 2026).** These were already in the prototype; now each has a frame, numbered with a letter suffix so existing numbers stay:
+  - 07a and 40a: a body scan report being read (Save waits)
+  - 10a: soreness on the health check, which doesn't hold the plan. It turns amber when picked (a warning; sharp pain stays red)
+  - 16a: "Are you at Iron Temple?" with location off
+  - 22a: Home with a workout in progress (Resume, and the bar back to the exercise)
+  - 29a and 30a: a help request accepted, and resolved with "Did you get the help you needed?"
+  - 30b: the ••• menu on an exercise (Report pain, Finish workout)
+  - 30c, 38a, 38b: the confirmations below
+  - 33a: a workout after answering No (not at the gym: no Trainer button)
+  - 34a: Home after today's workout
+  - "Cancel request" is now grey, not red, since red is for pain only.
+- **Log out asks first (30 Nov 2026).** Log out stays red in Progress → Settings. Tapping it opens "Log out?" with the signed-in number, Log out (red) and Cancel. Signing in again is the normal phone number and code (frame 38a).
+- **Actions that would end a workout ask first (30 Nov 2026).** Two actions do:
+  - **Log out during a workout:** "You're in the middle of a workout" with how many exercises are done; Continue workout returns to the exercise, Finish and log out saves the workout, then logs out (38b).
+  - **Finish workout with exercises left** (••• menu): "Finish workout?" with how many are done; Continue workout / Finish workout (30c). With nothing left it finishes straight away.
+  - ✕ on the exercise doesn't ask: it only minimises the workout, which keeps running with a bar back to it (22a).
 - **Log weight** sits in the Body section header on Progress. The sheet is prefilled with the last weigh-in, with −/+ 0.1 kg or typing. It's one entry a day (logging again replaces today's), and the number, change since Aug and chart update straight away.
 
 ### Gym Jodi trainer app (frames 43–68)
@@ -99,6 +115,7 @@ The trainer's three jobs, one tab each:
   - Open requests include the trainer's own and those another trainer on shift has accepted.
   - Accept, On my way and Resolve are on the card and on the request screen. The member's phone shows each step.
   - Resolving asks for an outcome. For pain, "Cleared in person" lifts the exercise hold; "Keep on hold today" and "Advised medical help" keep it.
+- **Empty lists (30 Nov 2026).** No plans to review (43a), No open requests (50a, Resolved today stays) and a member search with no matches (54a) each say so; the sort label keeps its space but hides.
 - **Members:** every member of the gym.
   - Search, plus filters with counts: All, Mine, In the gym, Review, and Invited when anyone is waiting to sign in.
   - Each row shows the last visit, or the station if the member is in the gym, the trainer when it isn't you, and flags (Review, Rebuilding, Help, On hold).
