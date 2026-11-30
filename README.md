@@ -207,6 +207,7 @@ Our dev, IT and ops team's console for onboarding gyms, in two files:
     - **Card header:** "Equipment" with the item count, and "N without a photo" under it (hidden when every item has one). The count used to sit in a row under the table.
     - **Photos (optional), up to 3 per machine,** added on the machine's row. With none, the camera opens the file picker (several files at once; anything past 3 is skipped with a note). With photos, the thumb shows the first one and +N, and opens Photos (13c): 3 slots, × removes, an empty slot adds. No bulk upload: photos taken on a phone can't be matched to machines by file name.
     - **The list is part of the card,** like the equipment table: rows edge to edge with dividers and no inner box.
+    - **Same scrolling on every step (user, 30 Nov):** in Add a gym and Edit gym, the title, the step indicator and the footer never move; only the form scrolls between them.
     - **Only the list scrolls:** the page stays put and the Equipment card fits the screen. The list (or, once equipment is added, the table) scrolls inside the card. The card's header, the search with "N selected · Add N items", and Back / Do later / Create gym (or Cancel / Save equipment) never move.
   - **Locked page:** an example of how later features appear.
 - **`App/Platform Admin.html`, after the pilot:** gym pipeline, a detailed onboarding wizard (legal and tax details, plans, agreements), and provisioning. Kept as a reference.

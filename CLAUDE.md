@@ -276,7 +276,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Group 3, done 30 Nov:** staff sign-in in the prototype (Trainer and Owner number cases) and the account sheet with Log out (43b), the new-request banner (54b), a request another trainer took (51a), help history (50b), member record with a plan to review or a hold (55a, 55b), an off-today trainer (66a), Move members (66b).
   - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
 - Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 65a–65c, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
-- Figma sync for the admin equipment frames (pilot 10, 10a, 12, 13, 13a, 13b, 13c; changed 30 Nov) and the darker admin text tokens, when the user asks.
+- Figma sync for the admin equipment frames (pilot 10, 10a, 12, 13, 13a, 13b, 13c; changed 30 Nov), when the user asks. The admin's Gym QR row (frame 11) goes too.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
@@ -329,6 +329,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - The old dropdown search is in `FEATURE-BANK.md` #17.
   - **The list's look (user, 30 Nov):** "inside a weird div that looks just like a search dropdown container." The list is now part of the card, like the equipment table: rows edge to edge with dividers and no inner box.
   - **Scrolling (user, 30 Nov):** "the search should stick to the top and the selected and add items right below it … the create gym buttons should also be stuck to the bottom." Then (user, 30 Nov): "the whole box should be stuck, the scroll of the list of equipment should be within it, nested; we are scrolling the whole page." So the page doesn't scroll: the Equipment card fits the screen (no taller than its content) and only the list, or the equipment table's rows, scrolls inside it. Then (user, 30 Nov): "the table is not nested properly, the titles are scrolling separately": the table's column titles now sit outside the scrolling area with the card header (same column widths), so only the rows move. The title, steps, card header, search with the selection row, and footer stay put. In the pop-up, the rows scroll between the search and the footer.
+- **Same scrolling on every Add a gym step (user, 30 Nov):** "the indicator that shows which step we are on gets scrolled up, what's the point then." Steps 1–2 (and Edit gym) now work like step 3: the page doesn't scroll, the title, step indicator and footer stay put, and only the form scrolls between them. Frames 06–09 are fixed-height like 10.
 - **No Bars & plates (user, 30 Nov):** "No need to have the bar plates box at all." The card and the gyms' bars and plates data are gone (`FEATURE-BANK.md` #18).
 - **No Paste a list (user, 30 Nov):** "Remove paste list." (`FEATURE-BANK.md` #19.)
 - **Equipment photos (user, 30 Nov):**
@@ -387,7 +388,8 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026.
 | Exploration · Admin after pilot | Locked capture |
 
 **Tokens and styles**
-- Variable collections: Primitives, Color (Dark and Light modes), Spacing, Radius, Size. 153 variables, each with its CSS name as web code syntax.
+- Variable collections: Primitives, Color (Dark and Light modes), Spacing, Radius, Size. 155 variables, each with its CSS name as web code syntax.
+- Light-mode text (30 Nov): `color/text/secondary` → `neutral/650` (#5E5E66) and `color/text/tertiary` → `neutral/550` (#76767E), two primitives added for it. `neutral/600` and `neutral/400` are now unused by the Color collection. Dark mode is unchanged.
 - Styles: 25 Inter text styles and 6 effect styles.
 - Light screens are clones with the Color collection's mode set to Light.
 

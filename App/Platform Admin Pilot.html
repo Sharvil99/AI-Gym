@@ -1314,6 +1314,9 @@ span.bmeta{display:flex}
 .eqscroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;margin:0 -24px;padding:0 24px}
 .eqcard .eqscroll{padding-bottom:8px}
 .eqscroll tr:last-child td{border-bottom:0}
+/* Every Add a gym step (and Edit gym): title, step indicator and footer stay put; the form scrolls inside */
+.fcol.fill > .wscroll{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;margin:0 -8px;padding:0 8px 4px}
+.wscroll > *{flex-shrink:0}
 /* Back / Do later / Create gym (and Cancel / Save equipment) float at the bottom of the page */
 #pt-main .wfoot{position:sticky;bottom:-22px;z-index:4;background:var(--bg);margin-bottom:-22px;padding:14px 0 22px;box-shadow:0 -1px 0 var(--line-2)}
 .theme-light #pt-main .wfoot{box-shadow:0 -1px 0 var(--line)}
@@ -1909,7 +1912,7 @@ const fGrid = x => `<div class="fgrid">${x}</div>`;
 // Gym location: the gym's Google Maps share link. The server resolves short links and reads the coordinates.
 const mapsMeta = (coords, url = '#') => `<div class="gmeta">${icon('pin', 13)}${coords} · 100 m radius<a class="gopen" href="${url}" target="_blank" rel="noopener">Open in Maps${icon('arrow', 12)}</a></div>`;
 const wizSteps = cur => `<div class="wsteps">${ADD_STEPS.map((t, i) => `<div class="wstep ${i < cur ? 'done' : i === cur ? 'now' : ''}"><span class="wbar"></span><span class="wsk">Step ${i + 1}</span><span class="wsl">${t}${i === 2 ? '<span class="wso">optional</span>' : ''}</span></div>`).join('')}</div>`;
-const wizPage = (cur, cards, foot) => O.pShell('add', '', '', `<div class="fcol${cur === 2 ? ' fill' : ''}"><h1 class="ftitle">Add a gym</h1>${wizSteps(cur)}${cards}<div class="wfoot">${foot}</div></div>`, '', cur !== 2);
+const wizPage = (cur, cards, foot) => O.pShell('add', '', '', `<div class="fcol fill"><h1 class="ftitle">Add a gym</h1>${wizSteps(cur)}${cur === 2 ? cards : `<div class="wscroll">${cards}</div>`}<div class="wfoot">${foot}</div></div>`, '', false);
 const wBack = () => `<span class="dbtn sec">${icon('chev-l', 14)}Back</span>`;
 const wNext = () => `<span class="dbtn">Next${icon('arrow', 14)}</span>`;
 
@@ -2077,7 +2080,8 @@ function renderSpec(){
       spc('Done · current · upcoming', `<div class="wsteps" style="grid-template-columns:repeat(3,150px)">${step(1, 'Gym details', 'done')}${step(2, 'Contacts', 'now')}${step(3, 'Equipment', '')}</div>`),
       ['Back keeps everything entered. Next validates the current step only.',
        'Completed steps are clickable to go back. Upcoming steps are not.',
-       'Step 3 (Equipment) is optional: Do later creates the gym without equipment.'],
+       'Step 3 (Equipment) is optional: Do later creates the gym without equipment.',
+       'Scrolling is the same on every step (and in Edit gym): the page doesn’t scroll. The title, the step indicator and the footer (Cancel / Back, Next, Do later, Create gym) stay put; only the form scrolls between them (on step 3, the equipment list or table inside its card).'],
       [['Bar', '4px · radius 4 · done and current accent · upcoming line-2'], ['Caption', '“Step n” 11px / 600 · current in accent'], ['Label', '13px / 600 · current text · done text-2 · upcoming text-3'], ['Optional', 'inline after the label · 12px / 500 · text-3']]),
     card('Brands & branches',
       spc('Brand · existing', `<div style="width:380px"><div class="dfld"><label>Brand</label><div class="fi"><span class="fv">Iron Temple Gym</span></div><span class="bmeta">${icon('layers', 13)}Existing brand · 2 branches · owner Suresh Menon</span></div></div>`) +
@@ -2363,7 +2367,8 @@ const PT = (() => {
     const back = W.step === 0 ? `<button class="dbtn sec" data-a="cancel">Cancel</button>` : `<button class="dbtn sec" data-a="back">${icon('chev-l', 14)}Back</button>`;
     let fwd = `<button class="dbtn" data-a="next">${last ? 'Save changes' : `Next${icon('arrow', 14)}`}</button>`;
     if (W.mode === 'create' && last) fwd = `<div class="row gap8"><button class="dbtn sec" data-a="later">Do later</button><button class="dbtn${d.eq.items.length ? '' : ' off'}" data-a="create" ${d.eq.items.length ? '' : 'disabled'}>${icon('check', 14, 'stroke-width="2.4"')}Create gym</button></div>`;
-    return `<div class="fcol${W.step === 2 ? ' fill' : ''}">${W.mode === 'edit' ? `<button class="fback" data-a="open" data-id="${W.gymId}">${icon('chev-l', 14)}${esc(dispName(S.gyms.find(g => g.id === W.gymId)))}</button>` : ''}<h1 class="ftitle">${W.mode === 'edit' ? 'Edit gym' : 'Add a gym'}</h1>${stepper}${body}<div class="wfoot">${back}${fwd}</div></div>`;
+    if (!(W.mode === 'create' && W.step === 2)) body = `<div class="wscroll">${body}</div>`;
+    return `<div class="fcol fill">${W.mode === 'edit' ? `<button class="fback" data-a="open" data-id="${W.gymId}">${icon('chev-l', 14)}${esc(dispName(S.gyms.find(g => g.id === W.gymId)))}</button>` : ''}<h1 class="ftitle">${W.mode === 'edit' ? 'Edit gym' : 'Add a gym'}</h1>${stepper}${body}<div class="wfoot">${back}${fwd}</div></div>`;
   };
 
   /* ---------- equipment editor ---------- */
@@ -2486,10 +2491,11 @@ const PT = (() => {
     return shell('gyms', 'gyms', vGyms());
   };
   function render({ focus = null, keep = false } = {}){
-    const main = root.querySelector('#pt-main'), top = keep && main ? main.scrollTop : 0, cbl = root.querySelector('#cb-list'), ctop = keep && cbl ? cbl.scrollTop : 0;
+    const inner = ['#cb-list', '.wscroll', '.eqscroll'];
+    const main = root.querySelector('#pt-main'), top = keep && main ? main.scrollTop : 0, tops = inner.map(s => { const el = root.querySelector(s); return keep && el ? el.scrollTop : 0; });
     root.innerHTML = view();
     const m2 = root.querySelector('#pt-main'); if (m2) m2.scrollTop = top;
-    const c2 = root.querySelector('#cb-list'); if (c2) c2.scrollTop = ctop;
+    inner.forEach((s, k) => { const el = root.querySelector(s); if (el) el.scrollTop = tops[k]; });
     if (focus){ const el = root.querySelector(focus); if (el){ el.focus({ preventScroll:true }); if (el.setSelectionRange && el.type !== 'email') { const n = el.value.length; try { el.setSelectionRange(n, n); } catch(e){} } } }
   }
   const toast = msg => {
