@@ -35,7 +35,7 @@ Priority weighs both value scores against effort, and accounts for dependencies.
 
 ## Summary
 
-The roadmap has 22 features: 8 at P0, 10 at P1 and 4 at P2. One idea is not planned.
+The roadmap has 22 features: 7 at P0, 9 at P1 and 6 at P2. The nutrition tracker (#7) and AI food photo logging (#13) moved to P2 on 30 Nov 2026, behind wearable and nutrition-app integrations (#17). One idea is not planned.
 
 | # | Feature | Member value | Gym value | Effort | Priority | Phase |
 |---|---------|:-:|:-:|:-:|:-:|:-:|
@@ -46,13 +46,13 @@ The roadmap has 22 features: 8 at P0, 10 at P1 and 4 at P2. One idea is not plan
 | 4 | Offline mode for the gym floor | 4 | 3 | M | **P0** | 1 |
 | 5 | Exercise video library | 4 | 4 | M | **P0** | 1 |
 | 6 | Gamified progress | 4 | 5 | S–M | **P0** | 2 |
-| 7 | Nutrition tracker | 5 | 4 | M | **P0** | 2 |
+| 7 | Nutrition tracker | 5 | 4 | M | **P2** | 4 |
 | 8 | WhatsApp integration | 4 | 4 | S–M | **P1** | 2 |
 | 9 | Regional languages | 4 | 4 | M | **P1** | 2 |
 | 10 | 4-week reassessment | 4 | 5 | S–M | **P1** | 2 |
 | 11 | Injury and limitations profile | 4 | 4 | S | **P1** | 2 |
 | 12 | Referrals | 2 | 4 | S | **P1** | 2 |
-| 13 | AI food photo logging | 5 | 3 | L | **P1** | 3 |
+| 13 | AI food photo logging | 5 | 3 | L | **P2** | 4 |
 | 14 | Products space (gym shop) | 3 | 5 | M–L | **P1** | 3 |
 | 15 | QR codes on machines | 3 | 4 | S | **P1** | 3 |
 | 16 | Home and travel workouts | 4 | 3 | S–M | **P1** | 3 |
@@ -161,23 +161,6 @@ The roadmap has 22 features: 8 at P0, 10 at P1 and 4 at P2. One idea is not plan
 
 **Measure:** 90-day member retention, workouts per member per week.
 
-### 7. Nutrition tracker
-**What:** daily calories and protein against targets set by the coach. A searchable food database with strong Indian coverage (dal, roti, idli, paneer, biryani, thali portions), and quick-add for repeat meals.
-
-**Why it matters:** most members join to lose weight, and diet drives that result more than training. Coaches already give diet advice informally on WhatsApp. This brings it into the app, where the coach sees it next to the workout.
-
-**Scope v1:**
-- Manual logging with portions in katoris, rotis and pieces, not grams.
-- A veg / egg / non-veg / Jain setting, and fasting days (Navratri, Ramadan).
-- "Send my plate to my coach": a photo the coach can estimate and comment on. It needs no AI, and it builds a set of labelled Indian meal photos for #13.
-- Protein and calorie rings on Home, and a coach view of the member's weekly average.
-
-**Depends on:** licensing or building an Indian food database. Generic Western databases handle home-cooked Indian food badly. Sourcing starts in phase 1.
-
-**Watch out for:** logging fatigue. Keep v1 to calories and protein only.
-
-**Measure:** members logging food 4+ days a week, weight-goal progress for loggers vs non-loggers.
-
 ---
 
 ## P1 · Next
@@ -227,17 +210,6 @@ The roadmap has 22 features: 8 at P0, 10 at P1 and 4 at P2. One idea is not plan
 
 **Measure:** guest passes redeemed, guests who join.
 
-### 13. AI food photo logging
-**What:** take a photo of a plate, and AI estimates the dish, portion and calories. The member confirms or edits it in one tap.
-
-**Why it matters:** it's the biggest member delighter on this list, and it removes most of the logging effort that makes people quit nutrition tracking.
-
-**Why not P0:** it needs the nutrition tracker and food database (#7) first. Accuracy on mixed Indian plates (thalis, curries, rice with sides) is hard, and poor accuracy at launch would hurt trust in the whole nutrition feature. The coach-reviewed photos from #7 give us training and test data.
-
-**Scope v1:** photo, suggested dish and portion, member confirmation. Track how often members correct the estimate.
-
-**Measure:** share of meals logged by photo, correction rate.
-
 ### 14. Products space (gym shop)
 **What:** a branded in-app shop for the gym, with supplements, merchandise, PT packages and diet consultations, for pickup at the front desk or delivery.
 
@@ -274,11 +246,58 @@ The roadmap has 22 features: 8 at P0, 10 at P1 and 4 at P2. One idea is not plan
 
 **Why P1:** useful, but only some members wear devices, and it doesn't help gyms sell.
 
+**Update, 30 Nov 2026 (product designer):** integrate health devices (Amazfit, Fitbit, Garmin and similar) and, later, nutrition apps, *"so that our app doesn't spread too thin and focus is on training… we can focus on the gym experience and improving it."*
+- **Reach first:** Apple Health (iOS) and Google Health Connect (Android, most members in India) cover many brands with one integration each. Add direct brand APIs (Fitbit, Garmin, Zepp/Amazfit) only where needed; some need partner approval. Check which bands members wear and which sync to these platforms.
+- **Out:** completed workouts and cardio minutes.
+- **In, kept modest:**
+  - weight from smart scales (fills Log weight)
+  - heart rate during cardio (shown on the summary)
+  - steps and sleep as context for the trainer and Jod.ai at the 4-week review, not daily auto-adjustment
+  - no recovery scores (the PRD rules them out; coach/physio review first)
+- **Nutrition:** keep the one-tap diet preference. A nutrition app can share daily calories and protein as trainer context. No food logging in Gym Jodi.
+- **Privacy:** health data is sensitive. Consent per source in Privacy & consent, read only what's needed, disconnect anytime. Visible to the member and their trainer, like scans (to confirm).
+- **Where:** Settings → Connected apps (not designed yet).
+- **If we build this, 3 roadmap features are dropped:** the nutrition tracker (#7), AI food photo logging (#13) and recipes (#18). Decided 30 Nov 2026; until then they stay at P2.
+
 ---
 
 ## P2 · Later
 
+### 7. Nutrition tracker
+**Lowered to P2 (product designer, 30 Nov 2026).** Integrating nutrition apps (#17) comes first, so the app stays focused on gym training. If #17 is built with nutrition app integration, this feature is dropped.
+
+**What:** daily calories and protein against targets set by the coach. A searchable food database with strong Indian coverage (dal, roti, idli, paneer, biryani, thali portions), and quick-add for repeat meals.
+
+**Why it matters:** most members join to lose weight, and diet drives that result more than training. Coaches already give diet advice informally on WhatsApp. This brings it into the app, where the coach sees it next to the workout.
+
+**Scope v1:**
+- Manual logging with portions in katoris, rotis and pieces, not grams.
+- A veg / egg / non-veg / Jain setting, and fasting days (Navratri, Ramadan).
+- "Send my plate to my coach": a photo the coach can estimate and comment on. It needs no AI, and it builds a set of labelled Indian meal photos for #13.
+- Protein and calorie rings on Home, and a coach view of the member's weekly average.
+
+**Depends on:** licensing or building an Indian food database. Generic Western databases handle home-cooked Indian food badly. Sourcing starts in phase 1.
+
+**Watch out for:** logging fatigue. Keep v1 to calories and protein only.
+
+**Measure:** members logging food 4+ days a week, weight-goal progress for loggers vs non-loggers.
+
+### 13. AI food photo logging
+**Lowered to P2 (product designer, 30 Nov 2026).** Integrating nutrition apps (#17) comes first, so the app stays focused on gym training. If #17 is built with nutrition app integration, this feature is dropped.
+
+**What:** take a photo of a plate, and AI estimates the dish, portion and calories. The member confirms or edits it in one tap.
+
+**Why it matters:** it's the biggest member delighter on this list, and it removes most of the logging effort that makes people quit nutrition tracking.
+
+**Why not sooner:** it needs the nutrition tracker and food database (#7) first. Accuracy on mixed Indian plates (thalis, curries, rice with sides) is hard, and poor accuracy at launch would hurt trust in the whole nutrition feature. The coach-reviewed photos from #7 give us training and test data.
+
+**Scope v1:** photo, suggested dish and portion, member confirmation. Track how often members correct the estimate.
+
+**Measure:** share of meals logged by photo, correction rate.
+
 ### 18. Recipes
+**Stays at P2, behind the integrations (product designer, 30 Nov 2026).** If #17 is built with nutrition app integration, this feature is dropped.
+
 High-protein, budget-friendly Indian recipes (vegetarian first), linked to the member's nutrition targets, with one tap to log a recipe as a meal. Recipes are widely available elsewhere, so their value comes from the link to the nutrition tracker. Gym coaches could add their own recipes later.
 
 ### 19. Video and article space
@@ -289,6 +308,17 @@ Book group classes (Zumba, yoga, HIIT) with capacity limits and waitlists. High 
 
 ### 21. Live gym crowd meter
 Show how busy the gym is right now, so members can pick quieter times. It builds on the "machine is busy, swap exercise" idea. Check-ins (#3) only record arrivals, so it needs check-out scans or an estimated session length of about 75 minutes.
+
+**Update, 30 Nov 2026 (product designer):** *"Since we have the info of the number of members in the gym through location, we can give all users that number so they know how busy or empty the gym is. This is really useful for spreading the people across the whole day."*
+- **Arrivals:** the location check at Start workout (Gym Jodi has no QR check-in).
+- **Departures:** the workout's Finish when there is one. Otherwise assume the member left **1–1.5 hours after starting** (the designer's rule). A refinement to consider: session length plus a buffer, capped at 90 minutes. Still no background tracking.
+- **Show a level, not a number (product designer, 30 Nov 2026):** Quiet / Usual / Busy, compared with the gym's own usual pattern. The count is approximate (only app users who tap Start are counted, and departures are estimated), and a level stays honest where a headcount wouldn't. No raw count is shown to members.
+- **Planning, not just now:** a "usually" chart by hour and weekday from recent weeks helps members pick a time. The same pattern helps the owner plan trainer shifts.
+- **Privacy:** aggregate counts only, never names. Hide the meter until there's enough data.
+- **Owner control:** some owners may not want "empty" shown publicly, so consider a per-gym switch.
+- **Out of scope:** machine-level "free now" (the PRD needs a real occupancy signal for that).
+- **Where:** member Home and the at-gym prompt; the owner view for patterns (not designed yet).
+- **Priority:** the designer wants it built. Its P2 ranking predates this; revisit.
 
 ## Not planned
 
@@ -302,19 +332,20 @@ Video adds little over a photo for estimating food, and costs far more to upload
 ```
 Phase 1 · Foundations       ─  Platform admin & gym onboarding (#0) · Trainer app and console (#1) · Owner dashboard and at-risk alerts (#2)
                                Membership and check-in (#3) · Offline mode (#4) · Exercise videos (#5)
-                               Also: start sourcing the Indian food database
 
-Phase 2 · Habits, nutrition ─  Gamified progress (#6) · Nutrition tracker (#7) · WhatsApp (#8)
+Phase 2 · Habits            ─  Gamified progress (#6) · WhatsApp (#8)
                                Regional languages (#9) · 4-week reassessment (#10)
                                Injury profile (#11) · Referrals (#12)
 
-Phase 3 · AI and revenue    ─  AI food photo logging (#13) · Products space (#14)
+Phase 3 · AI and revenue    ─  Products space (#14)
                                QR codes on machines (#15) · Home and travel workouts (#16) · Wearables (#17)
 
-Phase 4 · Extras            ─  Recipes (#18) · Video and article space (#19) · Classes (#20) · Crowd meter (#21)
+Phase 4 · Extras            ─  Nutrition tracker (#7) · AI food photo logging (#13) · Recipes (#18)
+                               (all three dropped if #17 integrates nutrition apps)
+                               Video and article space (#19) · Classes (#20) · Crowd meter (#21)
 ```
 
-Phase 1 builds what the rest depends on: trainer and owner tools, memberships and a reliable logger. Phase 2 adds habit and nutrition features once members are active. Phase 3 brings the heavier AI and shop work. Phase 2 is the busiest, but four of its seven features are small.
+Phase 1 builds what the rest depends on: trainer and owner tools, memberships and a reliable logger. Phase 2 adds habit features once members are active. Phase 3 brings the heavier AI and shop work. Nutrition moved to Phase 4 on 30 Nov 2026: integrations (#17) come first, and if they cover nutrition, #7, #13 and #18 are dropped.
 
 ---
 
@@ -337,14 +368,14 @@ Record a baseline at each pilot gym before launch. Without one, retention and at
 | At-risk members contacted within 48 hours | Owner | #1, #2 |
 | Median response time to floor calls | Member, owner | #1 |
 | On-time renewal rate | Owner | #3, #8 |
-| Members logging food 4+ days a week | Member, trainer | #7, #13 |
+| Members logging food 4+ days a week | Member, trainer | #7, #13 (P2) |
 | Shop and PT revenue per gym per month | Owner, us | #10, #14 |
 
 ---
 
 ## Open questions
 
-1. Do we license an Indian food database or build our own? This decides when #7 and #13 can ship.
+1. Do we license an Indian food database or build our own? This decides when #7 and #13 can ship. It only matters if the integrations (#17) don't cover nutrition (30 Nov 2026).
 2. Which WhatsApp Business API provider do we use, and how do per-message costs fit into our pricing?
 3. How do trainers receive floor calls mid-session: their own phone, a gym tablet, or a smartwatch?
 4. What revenue share for the products space, and do gyms or we handle fulfilment?
