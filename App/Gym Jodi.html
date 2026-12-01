@@ -361,6 +361,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .home-top.compact .week{padding:8px 12px 10px}
 .home-top.compact .wd{height:42px;border-radius:14px;gap:1px}
 .home-top.compact .wd .l{font-size:10px}
+/* weekday: "Mon" open, "M" when the header shrinks (both sit in one cell and crossfade) */
+.wd .l{display:grid;justify-items:center}
+.wd .l>span{grid-area:1/1;transition:opacity .24s cubic-bezier(.2,.8,.2,1)}
+.wd .l .ls{opacity:0}
+.home-top.compact .wd .l .lf{opacity:0}
+.home-top.compact .wd .l .ls{opacity:1}
 .home-top.compact .wd .n{font-size:15px}
 .home-top.compact .wd .dt{width:4px;height:4px}
 .coach-badge{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 4px;border-radius:999px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);font-size:12px;font-weight:600}
@@ -2190,7 +2196,7 @@ const weekName = (wk) => wk === TODAY_WK ? 'This week' : wk === TODAY_WK - 1 ? '
 // s.calDrag (0–1) only poses a static frame mid-swipe.
 function calStrip(s, sel, wk){
   const grid = (w) => w < MIN_WK || w > MAX_WK ? '<div class="week"></div>'
-    : `<div class="week">${Array.from({ length:7 }, (_, j) => calDay(w * 7 + j)).map(d => `<div class="wd ${wdCls(d, sel)}" data-act="calDay" data-arg="${d.i}"><span class="l">${d.dow}</span><span class="n">${d.n}</span><i class="dt"></i></div>`).join('')}</div>`;
+    : `<div class="week">${Array.from({ length:7 }, (_, j) => calDay(w * 7 + j)).map(d => `<div class="wd ${wdCls(d, sel)}" data-act="calDay" data-arg="${d.i}"><span class="l"><span class="lf">${d.dow}</span><span class="ls" aria-hidden="true">${d.dow[0]}</span></span><span class="n">${d.n}</span><i class="dt"></i></div>`).join('')}</div>`;
   const nm = weekName(wk), away = wk !== TODAY_WK;
   return `<div class="calbar${away ? ' away' : ''}"><div class="cb-t">${nm ? `<b>${nm}</b><span>${weekRange(wk)}</span>` : `<b>${weekRange(wk)}</b>`}</div>
       <button class="cb-arrow" data-calpage="-1" aria-label="Previous week" ${wk > MIN_WK ? '' : 'disabled'}>${icon('chev-l',16)}</button>

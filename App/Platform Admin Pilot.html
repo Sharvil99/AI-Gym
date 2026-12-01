@@ -890,7 +890,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .dside .ni.on .ic{color:var(--accent)}
 .theme-light .dside .ni.on .ic{color:color-mix(in srgb,var(--accent) 90%,#000)}
 .dside .ni .cnt{margin-left:auto;font-size:11px;font-weight:700;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--raised);display:grid;place-items:center;color:var(--text-2)}
-.dside .foot{margin-top:auto}
+.dside .foot{margin-top:auto;position:relative}
+/* account: the profile row opens a menu (email, Log out); Log out asks first */
+.acct{display:flex;align-items:center;gap:8px;padding:14px 8px 0;border-top:1px solid var(--line-2);cursor:pointer}
+.acct .acct-n{flex:1;min-width:0}
+.acct .acct-m{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--text-3);transition:background .15s,color .15s}
+.acct:hover .acct-m,.acct.on .acct-m{background:var(--raised);color:var(--text)}
+.acmenu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:20;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.theme-light .acmenu{box-shadow:0 12px 32px rgba(16,16,24,.14)}
+.acmenu .acme{padding:6px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acmenu .acmi{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font:600 13px/1 inherit;font-family:inherit;color:var(--red);cursor:pointer}
+.acmenu .acmi:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.mcard.lom{width:380px;padding:28px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lom-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;background:var(--raised);color:var(--text-2)}
+.mcard.lom h3{font-size:17px;margin-bottom:6px}
+.lom-sub{font-size:13px;line-height:19px;color:var(--text-2);max-width:100%;overflow-wrap:anywhere}
+.lom-sub b{color:var(--text);font-weight:600}
+.lom-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:22px}
+.lom-act .dbtn{justify-content:center;height:40px}
+.dbtn.danger,.dbtn.sec.danger{color:var(--red)}
+button.lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--text);cursor:pointer}
 .dmain{flex:1;min-width:0;overflow:hidden;padding:22px 26px;display:flex;flex-direction:column;gap:16px}
 .dmain>*{flex-shrink:0}
 .dmain>.grow{flex:1 1 auto;min-height:0}
@@ -1112,6 +1131,15 @@ button.dbtn,button.pchip,button.ethumb,button.xbtn,button.fback,.fchips button{b
 button.dbtn{font-size:13px;font-weight:700}
 button.dbtn.sm{font-size:12px}
 .dbtn.off,.dbtn:disabled{opacity:.4;pointer-events:none}
+button.dbtn,a.dbtn{transition:background .15s,box-shadow .15s,color .15s,transform .1s}
+button.dbtn:hover,a.dbtn:hover{background:color-mix(in srgb,var(--accent) 86%,#fff)}
+.theme-light button.dbtn:hover,.theme-light a.dbtn:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+button.dbtn.sec:hover,a.dbtn.sec:hover{background:var(--raised-2)}
+.theme-light button.dbtn.sec:hover,.theme-light a.dbtn.sec:hover{background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line)}
+button.dbtn.danger:hover{background:color-mix(in srgb,var(--red) 14%,var(--raised))}
+.theme-light button.dbtn.danger:hover{background:color-mix(in srgb,var(--red) 7%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 35%,transparent)}
+button.dbtn:active,a.dbtn:active{transform:scale(.98)}
+button.dbtn:focus-visible,a.dbtn:focus-visible,button.xbtn:focus-visible,.acct:focus-visible,.acmi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.pchip{background:transparent;border:1px solid var(--line-2);font-size:12px;font-weight:600}
 button.pchip.on{background:var(--accent-soft);border-color:var(--accent-line)}
 button.pchip:not(.on):hover{border-color:var(--text-3)}
@@ -1818,6 +1846,14 @@ const PILOT_EQUIP = [
   ['Spin bike','Cardio','3','—',0],
 ];
 
+// Signed-in admin (sample). The sidebar's profile row opens a menu with Log out, which asks first.
+const ADMIN_ME = { name:'Nikhil Reddy', role:'Ops · onboarding', email:'nikhil@gymcompanion.app' };
+const acctRow = (open = false, live = false) => `<div class="acct${open ? ' on' : ''}"${live ? ` data-a="acct" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="${open}"` : ''}>${C.ini(ADMIN_ME.name, '#374151', 32)}<div class="acct-n"><div style="font-size:13px;font-weight:600">${ADMIN_ME.name}</div><div class="t12 muted">${ADMIN_ME.role}</div></div><span class="acct-m">${icon('more', 16)}</span></div>`;
+const acctMenu = (live = false) => `<div class="acmenu" role="menu"><div class="acme">${ADMIN_ME.email}</div>${live ? `<button class="acmi" data-a="logoutask" role="menuitem">${icon('logout', 15)}Log out</button>` : `<span class="acmi">${icon('logout', 15)}Log out</span>`}</div>`;
+// Log out pop-up. With unsaved work it says what isn't saved and offers Keep editing / Discard and log out.
+const logoutCard = (unsaved = '', live = false) => { const B = (cls, label, a) => live ? `<button class="dbtn ${cls}" data-a="${a}">${label}</button>` : `<span class="dbtn ${cls}">${label}</span>`;
+  return `<div class="pmodal"${live ? ' data-a="close-bg"' : ''}><div class="mcard lom" role="dialog" aria-label="Log out"><span class="lom-ic">${icon('logout', 20)}</span><h3>Log out?</h3><div class="lom-sub">${unsaved || `Signed in as <b>${ADMIN_ME.email}</b>`}</div>
+    <div class="lom-act">${unsaved ? B('sec', 'Keep editing', 'close') + B('sec danger', 'Discard and log out', 'logout') : B('sec', 'Cancel', 'close') + B('sec danger', 'Log out', 'logout')}</div></div></div>`; };
 // Sign in: team email + 6-digit code (no passwords). No sidebar until signed in.
 const loginShell = (path, card) => `<div class="desk"><div class="dchrome"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span><div class="url">${icon('lock',11)}admin.gymcompanion.app/${path}</div><span style="width:60px"></span></div>
   <div class="dbody alog"><div class="alog-card"><div class="alog-brand"><span class="opslogo">${icon('layers',17)}</span><div><div style="font-size:14px;font-weight:700">Gym Companion</div><div class="t12 muted" style="font-weight:500">Platform admin</div></div></div>${card}</div></div></div>`;
@@ -1837,7 +1873,7 @@ O.pShell = (active, title, sub, body, actions = '', tall = false, url = active, 
       ${nav.map(([k, ic, lb, n]) => `<div class="ni ${k === active ? 'on' : ''}">${icon(ic, 18)}${lb}${n ? `<span class="cnt">${n}</span>` : ''}</div>`).join('')}
       <div class="nlab">After pilot</div>
       ${locked.map(([k, lb]) => `<div class="ni locked ${k === active ? 'on' : ''}">${icon('lock', 16)}${lb}</div>`).join('')}
-      <div class="foot"><div class="row gap8" style="padding:14px 8px 0;border-top:1px solid var(--line-2)">${C.ini('Nikhil Reddy','#374151',32)}<div><div style="font-size:13px;font-weight:600">Nikhil Reddy</div><div class="t12 muted">Ops · onboarding</div></div></div></div></aside>
+      <div class="foot">${acctRow()}</div></aside>
       <main class="dmain">${back ? `<span class="fback" style="margin:-6px 0 -4px">${icon('chev-l', 14)}${back}</span>` : ''}${title ? `<div class="dtop"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="dfilt">${actions}</div></div>` : ''}${body}</main></div></div>`;
 };
 const lockedList = (items) => `<div class="dcard"><div class="dhead" style="margin-bottom:4px"><h3>After pilot</h3></div>
@@ -1851,6 +1887,11 @@ const gymsTop = (tab) => {
   return `<div class="dgrid" style="grid-template-columns:repeat(4,1fr)">${k('Gyms', G.length, `${G.length - live} setting up`)}${k('Live gyms', live, '+1 in the last 7 days')}${k('Members using the app', members, '+21 in the last 7 days')}${k('Gyms needing action', needGyms, `${openItems} open items`, needGyms ? 'warn' : '')}</div>
     <div class="ptabs"><span class="${tab === 'gyms' ? 'on' : ''}">Gyms <b>${G.length}</b></span><span class="${tab === 'brands' ? 'on' : ''}">Brands <b>${brands}</b></span></div>`;
 };
+/* Account menu and log out, as overlays on existing frames */
+const withOverlay = (html, overlay) => html.replace(/<\/div>\s*$/, overlay + '</div>');
+O.pAcct = () => O.pGyms().replace(acctRow(), acctMenu() + acctRow(true));
+O.pLogout = () => withOverlay(O.pGyms(), logoutCard());
+O.pLogoutDirty = () => withOverlay(O.pAdd1(), logoutCard('The new gym isn’t saved'));
 O.pGyms = () => {
   const G = PILOT_GYMS, live = G.filter(g => g.live).length, needGyms = G.filter(g => g.open.length).length;
   const chev = icon('chev-l', 16, 'style="transform:rotate(180deg)"');
@@ -2076,6 +2117,14 @@ function renderSpec(){
       ['One primary per area. Wizard footers: Back or Cancel on the left, forward actions on the right.',
        'Create gym and Save equipment stay disabled until at least one equipment item is added. Do later is always available.'],
       [['Height', '36px · small 30px'], ['Radius', '10px · small 8px'], ['Text', '13px / 700 · small 12px'], ['Primary', 'accent fill · accent ink'], ['Secondary', 'raised fill'], ['Disabled', '40% opacity · no pointer events']]),
+    card('Account & log out',
+      spc('Profile row', `<div style="width:204px">${acctRow()}</div>`) + spc('Menu', `<div class="acmenu" style="position:static;width:204px">${acctMenu().replace(/^<div class="acmenu" role="menu">|<\/div>$/g, '')}</div>`) + spc('Log out button', `<span class="dbtn sec danger">Log out</span>`),
+      ['The profile row at the bottom of the sidebar (name, role, ••• ) opens a menu: the signed-in email and Log out. Clicking outside or Esc closes it.',
+       'Log out always asks first: “Log out?”, “Signed in as [email]”, Cancel and Log out.',
+       'With unsaved work it names what isn’t saved instead: Add a gym (“The new gym isn’t saved”), Edit gym (“Changes to this gym aren’t saved”) or the Equipment page (“Equipment changes aren’t saved”). Buttons: Keep editing and Discard and log out. Unsaved means changed since the page opened.',
+       'After logging out: the sign-in screen with the same work email filled in.',
+       'Buttons everywhere: hover lightens the primary (darkens it in light mode) and raises the secondary; Log out gets a faint red tint; pressing scales to 98%; keyboard focus shows a 2px accent outline.'],
+      [['Menu', 'card · 1px line-2 · radius 12 · 6px padding · above the profile row'], ['Log out', 'red text (--red) on the secondary button or menu row · the only red action in the admin'], ['Pop-up', '380px · centred · icon in a 48px raised circle · title 17/700 · line 13px text-2 · two equal buttons, 40px']]),
     card('Step indicator',
       spc('Done · current · upcoming', `<div class="wsteps" style="grid-template-columns:repeat(3,150px)">${step(1, 'Gym details', 'done')}${step(2, 'Contacts', 'now')}${step(3, 'Equipment', '')}</div>`),
       ['Back keeps everything entered. Next validates the current step only.',
@@ -2217,7 +2266,7 @@ const PT = (() => {
         ${nav.map(([k, ic, lb, n]) => `<div class="ni ${k === active ? 'on' : ''}" data-a="nav" data-v="${k}">${icon(ic, 18)}${lb}${n ? `<span class="cnt">${n}</span>` : ''}</div>`).join('')}
         <div class="nlab">After pilot</div>
         ${Object.entries(LOCKED).map(([k, lb]) => `<div class="ni locked ${k === active ? 'on' : ''}" data-a="lock" data-v="${k}">${icon('lock', 16)}${lb}</div>`).join('')}
-        <div class="foot"><div class="row gap8" style="padding:14px 8px 0;border-top:1px solid var(--line-2)">${C.ini('Nikhil Reddy', '#374151', 32)}<div><div style="font-size:13px;font-weight:600">Nikhil Reddy</div><div class="t12 muted">Ops · onboarding</div></div></div></div></aside>
+        <div class="foot">${S.acct ? acctMenu(true) : ''}${acctRow(!!S.acct, true)}</div></aside>
         <main class="dmain" id="pt-main">${inner}</main></div>${vModal()}<div class="ptoast" id="pt-toast" hidden></div></div>`;
   };
   const avatar = (g, s = 30) => typeof g.logo === 'string' ? `<span class="plogo" style="width:${s}px;height:${s}px;background-image:url(${g.logo})"></span>` : C.ini(g.n, g.c, s);
@@ -2465,6 +2514,7 @@ const PT = (() => {
       return `<div class="pmodal" data-a="close-bg"><div class="mcard phm"><div class="fhead"><div class="fht"><h3>${esc(it.name)}</h3><div class="fsub">${n} photo${n === 1 ? '' : 's'}</div></div><button class="xbtn" data-a="close" title="Close">${icon('x', 16)}</button></div>
         <div class="phgrid">${Array.from({ length:PHOTO_MAX }, (_, k) => k < n ? `<div class="phs" style="background-image:url(${it.photos[k]})"><button class="phx" data-a="phrm" data-i="${k}" title="Remove">${icon('x', 14)}</button></div>` : `<button class="phs add" data-a="phadd" title="Add photos">${icon('camera', 20)}</button>`).join('')}</div>
         <div class="mfoot"><button class="dbtn" data-a="close">Done</button></div></div></div>`; }
+    if (S.modal === 'logout') return logoutCard(esc(unsaved()), true);
     if (S.modal === 'trainers'){
       return `<div class="pmodal" data-a="close-bg"><div class="mcard"><h3>Trainers</h3>${S.trn.map((t, i) => `<div class="trow">
         <div class="dfld${t.e1 ? ' err' : ''}"><label>Name</label><div class="fi"><input data-tr="${i}" data-k="name" value="${esc(t.name)}" autocomplete="off"></div>${t.e1 ? `<span class="ferr">${t.e1}</span>` : ''}</div>
@@ -2481,8 +2531,21 @@ const PT = (() => {
     return '';
   };
 
+  const vSignin = () => { const si = S.signin;
+    const card = si.step === 'email'
+      ? `<div><div class="alog-h">Sign in</div></div><div class="dfld"><label>Work email</label><div class="fi"><input type="email" data-signin value="${esc(si.email)}"></div></div><button class="dbtn" data-a="sendcode">Send code</button><div class="alog-foot">Team accounts only</div>`
+      : `<div><div class="alog-h">Enter the code</div><div class="alog-sub">Sent to ${esc(si.email)} · <button class="lnk" data-a="chgmail">Change</button></div></div><div class="aotp">${['5', '2', '8', '4', '9', '1'].map(d => `<i>${d}</i>`).join('')}</div><button class="dbtn" data-a="signin">Sign in</button>`;
+    return `<div class="desk pdesk"><div class="dchrome"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span><div class="url">${icon('lock', 11)}admin.gymcompanion.app/sign-in</div><span style="width:60px"></span></div>
+      <div class="dbody alog"><div class="alog-card"><div class="alog-brand"><span class="opslogo">${icon('layers', 17)}</span><div><div style="font-size:14px;font-weight:700">Gym Companion</div><div class="t12 muted" style="font-weight:500">Platform admin</div></div></div>${card}</div></div><div class="ptoast" id="pt-toast" hidden></div></div>`; };
+  /* unsaved work: the wizard's data or the Equipment page's draft, compared with how it was when the page opened */
+  let snap = '', snapFor = null;
+  const draftOf = () => S.route === 'add' ? S.wiz : S.route === 'equip' ? S.draft : null;
+  const draftJSON = d => JSON.stringify(S.route === 'add' ? d.d : d);
+  const snapshot = () => { const d = draftOf(); if (d !== snapFor) { snapFor = d; snap = d ? draftJSON(d) : ''; } };
+  const unsaved = () => { const d = draftOf(); if (!d || draftJSON(d) === snap) return ''; return S.route === 'equip' ? 'Equipment changes aren’t saved' : d.mode === 'edit' ? 'Changes to this gym aren’t saved' : 'The new gym isn’t saved'; };
   /* ---------- render ---------- */
   const view = () => {
+    if (S.route === 'signin') return vSignin();
     if (S.route === 'add') return shell(S.wiz.mode === 'edit' ? 'gyms' : 'add', S.wiz.mode === 'edit' ? `gyms/${S.wiz.gymId}/edit` : 'gyms/new', vWizard());
     if (S.route === 'gym') return shell('gyms', `gyms/${S.gymId}`, vGym());
     if (S.route === 'brand') return shell('gyms', `brands/${S.brandId}`, vBrand());
@@ -2493,6 +2556,7 @@ const PT = (() => {
   function render({ focus = null, keep = false } = {}){
     const inner = ['#cb-list', '.wscroll', '.eqscroll'];
     const main = root.querySelector('#pt-main'), top = keep && main ? main.scrollTop : 0, tops = inner.map(s => { const el = root.querySelector(s); return keep && el ? el.scrollTop : 0; });
+    snapshot();
     root.innerHTML = view();
     const m2 = root.querySelector('#pt-main'); if (m2) m2.scrollTop = top;
     inner.forEach((s, k) => { const el = root.querySelector(s); if (el) el.scrollTop = tops[k]; });
@@ -2548,6 +2612,7 @@ const PT = (() => {
   /* ---------- events ---------- */
   let photoRow = null;
   function onClick(e){
+    if (S.acct && !e.target.closest('.foot')) { S.acct = false; render({ keep:true }); return; }
     const el = e.target.closest('[data-a]'); if (!el || !root.contains(el)) return;
     const a = el.dataset.a, v = el.dataset.v, i = +el.dataset.i;
     if (a === 'close-bg' && e.target !== el) return;
@@ -2555,6 +2620,12 @@ const PT = (() => {
     switch (a){
       case 'nav': if (v === 'add') go('add', { wiz:newWiz() }); else go('gyms'); break;
       case 'lock': go('locked', { lock:v }); break;
+      case 'acct': S.acct = !S.acct; render({ keep:true }); break;
+      case 'logoutask': S.acct = false; S.modal = 'logout'; render({ keep:true }); break;
+      case 'logout': go('signin', { acct:false, wiz:null, draft:null, signin:{ step:'email', email:ADMIN_ME.email } }); break;
+      case 'sendcode': if (checks && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.signin.email.trim())) { toast('Enter your work email'); break; } S.signin.step = 'code'; render(); break;
+      case 'chgmail': S.signin.step = 'email'; render({ focus:'[data-signin]' }); break;
+      case 'signin': go('gyms', { signin:null }); break;
       case 'filter': S.filter = v; render(); break;
       case 'tab': S.tab = v; render({ keep:true }); break;
       case 'open': go('gym', { gymId:el.dataset.id, wiz:null, draft:null }); break;
@@ -2640,6 +2711,7 @@ const PT = (() => {
   }
   function onInput(e){
     const t = e.target;
+    if (t.hasAttribute('data-signin')){ S.signin.email = t.value; return; }
     if (t.dataset.mask === 'tel'){ const pos = t.value.length; t.value = tel(t.value); }
     if (t.dataset.mask === 'pin') t.value = digits(t.value).slice(0, 6);
     if (t.dataset.mask === 'qty') t.value = digits(t.value).slice(0, 3);
@@ -2700,6 +2772,8 @@ const PT = (() => {
     }
     if ((e.key === ' ' || e.key === 'Enter') && t.dataset && (t.dataset.a === 'same' || t.dataset.a === 'samebrand')){ e.preventDefault(); t.click(); return; }
     if (e.key === 'Escape' && S.modal){ S.modal = null; render({ keep:true }); }
+    else if (e.key === 'Escape' && S.acct){ S.acct = false; render({ keep:true }); }
+    if ((e.key === 'Enter' || e.key === ' ') && t.dataset && t.dataset.a === 'acct'){ e.preventDefault(); t.click(); }
   }
   function onMouseDown(e){
     const bi = e.target.closest('[data-bi]'); if (bi && root.contains(bi)){ e.preventDefault(); pickBrand(bi.dataset.bi); return; }
@@ -2735,9 +2809,12 @@ const OPS_PAGE = {
     ['01','Sign in','OPS-00','pLogin','team email'],
     ['02','Sign in · code','OPS-00','pLoginCode','6-digit code'],
     ['03','Gyms','OPS-01','pGyms','every gym'],
+    ['03a','Account menu','OPS-00','pAcct','profile row in the sidebar'],
+    ['03b','Log out','OPS-00','pLogout','asks first'],
     ['04','Gyms · Brands tab','OPS-01','pBrands','one row per brand'],
     ['05','Brand','OPS-01.1','pBrand','its branches · Add a gym'],
     ['06','Add a gym · gym details','OPS-02.1','pAdd1','step 1 of 3 · new brand'],
+    ['06a','Log out · gym not saved','OPS-02.1','pLogoutDirty','Keep editing or discard'],
     ['07','Add a gym · existing brand','OPS-02.1','pAdd1b','from the brand page'],
     ['08','Add a gym · contacts','OPS-02.2','pAdd2','step 2 of 3'],
     ['09','Add a gym · contacts · existing brand','OPS-02.2','pAdd2b','same as brand owner'],

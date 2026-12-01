@@ -13,7 +13,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 | File | What it is | Status |
 |---|---|---|
 | `App/Gym Jodi.html` | Beginner member app plus its trainer app: 123 frames (78 member, 45 trainer app incl. 17 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
-| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 17 frames | **Build now** (pilot) |
+| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 21 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
 | `research/` + `.claude/skills/ux-research/` | Research log (one dated findings file per study) and the skill that writes it: market and competitor research, plans for interviews, surveys and prototype tests, and synthesis of notes the team brings back | Add to it whenever research is run (added 30 Nov). Findings recommend; the user decides |
@@ -154,6 +154,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - Upcoming: what's planned, plus View workout, with no Start.
   - Missed: a Missed tag, a ring dot on the strip and a dimmed figure, plus View workout.
   - Swipe (user, 27 Nov: "swipe option needs to be there to go to previous 7 days"): the strip follows the finger and the previous or next week slides in; a short drag snaps back; trackpad swipes work.
+  - **Shrunk header (user, 1 Dec):** the collapse animation stays ("really good"); in the shrunk state the day names are single letters (M T W T F S S), crossfading from Mon/Tue… as the header shrinks. Frame 14.
   - The week label (This week / Last week / Next week + dates) has ‹ › arrows as the non-swipe alternative. No Today button: the user had it removed (27 Nov), so the arrows or a swipe lead back.
   - History: the previous program (from Mon 12 Oct, Mon/Wed/Fri) through Sun 6 Dec; the strip rubber-bands past the ends.
   - Frames are 14a–14g (14d is mid-swipe); the suffixes keep the existing numbers.
@@ -277,6 +278,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
 - Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 65a–65c, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - **Admin equipment frames synced to Figma (1 Dec):** 10, 10a, 11 (no Gym QR), 12, 13, 13a, 13b, 13c, at the fixed 1280×800 screen size with the list or table cut off inside the card. The old 10, 12 and 13 (dropdown search, Bars & plates) are kept on Exploration · Admin after pilot. Still to sync: frames 06–09 at fixed height (the form scrolls; Figma still shows the full-length form).
+- Figma sync for the admin log out frames (03a, 03b, 06a; added 1 Dec), when the user asks.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
@@ -338,6 +340,8 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 - **Item count in the card header (user, 30 Nov):** "need to incorporate number of items in the list better." "Equipment" carries the count; "N without a photo" sits under it. The row under the table is gone.
 - **Faint text darker in light mode (user, 30 Nov):** "the color of these things everywhere are too light", then "darker in white mode". Light mode only, in the admin pilot, Gym Jodi and Figma: `--text-3` #AEAEB5 → #76767E (about 2.2:1 → 4.5:1 on white), and `--text-2` #6E6E76 → #5E5E66 so it stays darker than `--text-3`. Dark mode is unchanged (#5E5E5E, about 2.6:1 on cards); ask before raising it.
 - **No Gym QR (user, 30 Nov):** "qr not required." The gym page's Gym QR download row is gone; members are invited by number and Start workout checks location (`FEATURE-BANK.md` #20).
+- **Log out asks first (user, 1 Dec):** the admin had no log out. Built like Gym Jodi's (38a): the sidebar's profile row (name, role, •••) opens a menu with the signed-in email and Log out in red text; Log out asks "Log out?" with "Signed in as …", Cancel and Log out. With unsaved work (Add a gym, Edit gym, or the Equipment page changed since it opened) the pop-up names it ("The new gym isn't saved") and offers Keep editing / Discard and log out. Afterwards: sign-in with the same email filled in. Frames 03a, 03b, 06a. The admin's red is still the older `--red` (#FF5A5F) it uses for field errors.
+  - **Pop-up layout and hover (user, 1 Dec):** "there is no button hover in the pop-up, the alignment is lazy too." The pop-up is now a centred card (logout icon in a raised circle, title, one line, two equal 40px buttons). Every admin button now has hover (primary lighter, or darker in light mode; secondary raised; Log out a faint red tint), a 98% press and a 2px accent focus outline.
 - **Prototype: Check required fields (user, 30 Nov):** "disable the field required, I can't check stuff fast." A toolbar switch, off by default. While off, Next and Save never stop at an empty or badly formatted field, and empty names get placeholders ("New gym · Main", "New equipment 1"). A name already in the catalog is still caught. The tests turn it on. The developer rules still define every validation.
 
 ---
