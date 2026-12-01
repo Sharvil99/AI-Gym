@@ -278,7 +278,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Not built, waiting on the user:** a member who leaves the gym; removing a trainer account. Defaults chosen in groups 2–3 that need a yes are in Open questions (rows marked "30 Nov default").
 - Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 65a–65c, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - **Admin equipment frames synced to Figma (1 Dec):** 10, 10a, 11 (no Gym QR), 12, 13, 13a, 13b, 13c, at the fixed 1280×800 screen size with the list or table cut off inside the card. The old 10, 12 and 13 (dropdown search, Bars & plates) are kept on Exploration · Admin after pilot. Still to sync: frames 06–09 at fixed height (the form scrolls; Figma still shows the full-length form).
-- Figma sync for the admin log out frames (03a, 03b, 06a; added 1 Dec), when the user asks.
+- **Admin log out frames synced to Figma (1 Dec):** 03a, 03b, 06a. The Sidebar component's profile row has the ••• button. Gym Jodi Figma 11 (Home · scrolled, both themes) shows single-letter days in the sticky header; the scrolled-away strip keeps Mon–Sun.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
@@ -387,7 +387,7 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026.
 | Components · Mobile | 55 components; the 7 trainer ones are in Docs · Trainer (Tab bar · Trainer, Filter chip, Member row, Plan exercise row, Check row, Detail row, Text area) |
 | Components · Desktop | 21 components, including Tab, Brand row and Table header · Brands. Gym row has a Setup variant (Done / 2 of 3 / 1 of 3). Equipment row has Photos = 0 / 1 / 2 / 3 (+N badge); Catalog row (Default / Ticked, Name and Meta text properties) is for the catalog list (1 Dec) |
 | Gym Jodi · Member & trainer app | Sections 1–4: 39 member screens. Section 5: 14 trainer screens (43–56, same numbers as the HTML). Dark row on top, Light row below |
-| Platform Admin · Pilot | 16 screens, 1280 wide, Light mode. Frame numbers match the HTML (03–14 plus 10a, 13a, 13b, 13c), including the Brands tab, brand page, existing-brand form steps and the equipment pop-ups; sign-in (01–02) isn't in Figma yet. The search field's focus ring is still green in Figma (open question) |
+| Platform Admin · Pilot | 19 screens, 1280 wide, Light mode. Frame numbers match the HTML (03–14 plus 03a, 03b, 06a, 10a, 13a, 13b, 13c), including the Brands tab, brand page, existing-brand form steps and the equipment pop-ups; sign-in (01–02) isn't in Figma yet. The search field's focus ring is still green in Figma (open question) |
 | Exploration · Gym Companion | Locked capture |
 | Exploration · Admin after pilot | Locked capture, plus a section with the admin pilot's replaced equipment screens (dropdown search, Bars & plates; before 30 Nov) |
 
