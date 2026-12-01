@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Gym Jodi Tech Primer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky contents rail on the left, one reading column on the right; the system map is the page's one big visual. Tokens follow Gym Jodi's own neutrals and brand accents. */
+:root{
+  --bg:#F5F5F7; --surface:#FFFFFF; --surface-2:#EDEDF0; --line:#DEDEE3;
+  --text:#111113; --text-2:#55555D; --text-3:#6E6E76;
+  --accent:#FF6B35; --accent-text:#B8460F; --accent-soft:rgba(255,107,53,.12); --accent-ink:#111113;
+  --warn:#A85400; --warn-soft:rgba(255,159,67,.16); --ok:#1F7A45;
+  --f-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121212; --surface:#1C1C1C; --surface-2:#252525; --line:#303030;
+  --text:#F4F4F4; --text-2:#A6A6A6; --text-3:#8A8A8A;
+  --accent:#D7F45B; --accent-text:#D7F45B; --accent-soft:rgba(215,244,91,.11); --accent-ink:#121212;
+  --warn:#FFB066; --warn-soft:rgba(255,159,67,.13); --ok:#3DDC84; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121212; --surface:#1C1C1C; --surface-2:#252525; --line:#303030;
+  --text:#F4F4F4; --text-2:#A6A6A6; --text-3:#8A8A8A;
+  --accent:#D7F45B; --accent-text:#D7F45B; --accent-soft:rgba(215,244,91,.11); --accent-ink:#121212;
+  --warn:#FFB066; --warn-soft:rgba(255,159,67,.13); --ok:#3DDC84; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-text);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--surface-2);padding:1px 5px;border-radius:4px}
+
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:980px){.wrap{grid-template-columns:196px minmax(0,1fr);gap:56px}}
+
+/* contents rail */
+.toc{font-size:13.5px}
+.toc-l{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.toc a{display:block;color:var(--text-2);text-decoration:none;padding:5px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.toc a:hover{color:var(--text)}
+@media (min-width:980px){
+  .toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 32px);align-self:start}
+  .toc ol{flex-direction:column;gap:1px}
+  .toc a{background:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:5px 12px}
+  .toc a.cur{color:var(--text);border-left-color:var(--accent);font-weight:600}
+}
+
+main{min-width:0}
+section{padding-top:56px;scroll-margin-top:16px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h2{font-size:27px;line-height:1.15;letter-spacing:-.01em;font-weight:600;margin-bottom:10px}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px}
+.lede{font-size:18px;line-height:1.55;color:var(--text-2);max-width:62ch;margin:16px 0 0}
+.meta{margin-top:18px;font-size:13px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:6px 16px}
+p{max-width:68ch;margin:0 0 12px}
+.sub{color:var(--text-2);max-width:68ch;margin:0 0 22px}
+.small{font-size:13.5px;color:var(--text-2)}
+
+/* system map */
+.flowpick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.flowpick button{font:500 14px/1 var(--f-body);color:var(--text);background:var(--surface);border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
+.flowpick button:hover{border-color:var(--text-3)}
+.flowpick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.arch{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.tier-l{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3);margin:0 0 8px 2px}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.node{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;transition:opacity .2s,border-color .2s,box-shadow .2s,background .2s;min-width:0}
+.node b{display:block;font-size:14px;line-height:1.3;font-weight:600}
+.node span{display:block;font-size:12px;line-height:1.4;color:var(--text-2);margin-top:3px}
+.node.wide{margin-bottom:8px}
+.node.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.node.dim{opacity:.36}
+.wire{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-3);padding:6px 2px}
+.wire::before,.wire::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
+@media (max-width:560px){.nodes{grid-template-columns:1fr 1fr}.nodes>.node:last-child:nth-child(odd){grid-column:span 2}}
+.steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font:600 12px/26px var(--f-mono);text-align:center;width:26px;height:26px;border-radius:50%;background:var(--surface-2);color:var(--text)}
+.breaks{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--warn-soft);border-radius:10px;padding:10px 14px;max-width:72ch}
+.breaks b{color:var(--warn);font-weight:600;white-space:nowrap}
+
+/* lists of short items */
+.points{display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+@media (min-width:760px){.points.two{grid-template-columns:1fr 1fr}}
+.points li{border-top:1px solid var(--line);padding-top:12px}
+.points b{display:block;font-weight:600;margin-bottom:2px}
+.points span{color:var(--text-2);font-size:15px}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+.tbl.wide table{min-width:760px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font:600 11px/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);background:var(--surface-2)}
+td:first-child{font-weight:600;white-space:nowrap}
+td .pick{color:var(--accent-text);font-weight:600}
+td.wrap1{white-space:normal}
+
+/* callout */
+.note{border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;margin:20px 0;max-width:74ch}
+.note h3{margin-bottom:6px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin-bottom:4px}
+
+/* pipeline */
+.pipe{list-style:none;margin:6px 0 0;padding:0;counter-reset:p;display:grid;gap:0}
+.pipe li{counter-increment:p;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.pipe li::before{content:counter(p);font:600 14px/34px var(--f-mono);width:34px;height:34px;text-align:center;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.pipe li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:1px;background:var(--line)}
+.pipe li:last-child::after{display:none}
+.pipe li.code::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pipe b{display:block;font-weight:600}
+.pipe span{color:var(--text-2);font-size:15px}
+.tag{display:inline-block;font:500 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent-text);margin-left:6px;vertical-align:2px}
+
+/* risks */
+.risks{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.risks{grid-template-columns:1fr 1fr}}
+.risk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.risk h3{margin-bottom:6px}
+.risk p{font-size:14.5px;color:var(--text-2);margin-bottom:8px}
+.risk .do{font-size:14.5px;margin:0}
+.risk .do b{font-weight:600;color:var(--text)}
+
+/* questions */
+.qs{display:grid;gap:20px 32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.qs{grid-template-columns:1fr 1fr}}
+.qs h3{font-size:15px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.qs ul{margin:0;padding-left:18px;font-size:15px;color:var(--text-2)}
+.qs li{margin-bottom:6px}
+
+/* weeks */
+.weeks{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.weeks{grid-template-columns:1fr 1fr}}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.week .wk{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.week h3{margin:6px 0 8px}
+.week dl{margin:0;font-size:14.5px}
+.week dt{font-weight:600;margin-top:8px}
+.week dd{margin:2px 0 0;color:var(--text-2)}
+
+/* glossary */
+.gsearch{width:100%;max-width:360px;font:15px var(--f-body);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.gloss{display:grid;gap:0 32px;grid-template-columns:minmax(0,1fr);margin:0}
+@media (min-width:820px){.gloss{grid-template-columns:1fr 1fr}}
+.gi{border-top:1px solid var(--line);padding:10px 0;min-width:0}
+.gi dt{font-weight:600;font-size:15px}
+.gi dd{margin:2px 0 0;color:var(--text-2);font-size:14.5px}
+.gi dd i{font-style:normal;color:var(--text-3)}
+.gempty{color:var(--text-3);font-size:14px}
+
+.src{font-size:14px;color:var(--text-2);padding-left:18px}
+.src li{margin-bottom:6px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--text-3)}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="toc-l">Contents</div>
+  <ol>
+    <li><a href="#system">The system</a></li>
+    <li><a href="#changed">What changed</a></li>
+    <li><a href="#pieces">The pieces</a></li>
+    <li><a href="#jodai">Jod.ai</a></li>
+    <li><a href="#data">Data model</a></li>
+    <li><a href="#hard">Harder than it looks</a></li>
+    <li><a href="#decide">Decisions on you</a></li>
+    <li><a href="#ask">Ask your devs</a></li>
+    <li><a href="#ship">Shipping</a></li>
+    <li><a href="#learn">4-week refresher</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+<header>
+  <div class="eyebrow">Gym Jodi · for the project lead</div>
+  <h1>What runs behind the screens</h1>
+  <p class="lede">The software, backend and process behind the member app, the trainer &amp; owner app and the admin console, explained against your own frames. It assumes CS basics and covers what changed since about 2022.</p>
+  <div class="meta"><span>1 Dec 2026</span><span>Store, privacy and SMS rules checked on that date</span></div>
+</header>
+
+<section id="system">
+  <h2>The system on one page</h2>
+  <p class="sub">Three apps talk to one backend, and the backend talks to a few paid outside services. Pick a feature to see which parts it touches and what happens, in order.</p>
+
+  <div class="flowpick" role="group" aria-label="Trace a feature" id="flowpick"></div>
+
+  <div class="arch" id="arch">
+    <div>
+      <div class="tier-l">Apps people use</div>
+      <div class="nodes">
+        <div class="node" data-n="member"><b>Member app</b><span>Android first. Plan, workout, help, scans</span></div>
+        <div class="node" data-n="staff"><b>Trainer &amp; owner app</b><span>Plans, help, members. Same APK or a second one (open)</span></div>
+        <div class="node" data-n="admin"><b>Admin console</b><span>Web. Your team sets gyms up</span></div>
+      </div>
+    </div>
+    <div class="wire">HTTPS + JSON, every request carries a session token</div>
+    <div>
+      <div class="tier-l">Your backend</div>
+      <div class="node wide" data-n="api"><b>API server</b><span>Sign-in, roles, gym scoping and the business rules: every member has a trainer, holds, swaps lock after a set</span></div>
+      <div class="nodes">
+        <div class="node" data-n="db"><b>Database</b><span>Gyms, members, plan versions, workouts</span></div>
+        <div class="node" data-n="storage"><b>File storage</b><span>Scans (encrypted), equipment photos</span></div>
+        <div class="node" data-n="worker"><b>Job workers</b><span>Jod.ai runs, 3-minute help timer, 4-week rebuilds</span></div>
+        <div class="node" data-n="realtime"><b>Realtime channel</b><span>Live help status, trainer chat</span></div>
+      </div>
+    </div>
+    <div class="wire">Paid outside services, called only from the backend</div>
+    <div>
+      <div class="tier-l">Outside services</div>
+      <div class="nodes">
+        <div class="node" data-n="sms"><b>SMS codes</b><span>Indian provider, DLT-registered</span></div>
+        <div class="node" data-n="push"><b>Push</b><span>Firebase Cloud Messaging</span></div>
+        <div class="node" data-n="llm"><b>LLM API</b><span>Plans, Ask Jod.ai, reading scans</span></div>
+        <div class="node" data-n="maps"><b>Google Maps</b><span>Gym link to coordinates</span></div>
+        <div class="node" data-n="obs"><b>Crash &amp; analytics</b><span>Crashlytics or Sentry, product events</span></div>
+      </div>
+    </div>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+  <div class="breaks" id="breaks"></div>
+</section>
+
+<section id="changed">
+  <h2>What changed since you last coded</h2>
+  <p class="sub">Your CS fundamentals still apply: HTTP, databases, auth, queues. The tools around them moved.</p>
+  <ul class="points two">
+    <li><b>AI writes a lot of the code</b><span>Developers work with assistants like Claude Code, Cursor and Copilot. Code arrives faster, so review and testing matter more. You can point the same tools at their code and ask what it does.</span></li>
+    <li><b>LLMs are a normal backend part</b><span>You send text or images to an API and get back JSON that follows a schema you define. You pay per token and wait seconds, not milliseconds.</span></li>
+    <li><b>Backend-as-a-service grew up</b><span>Supabase (Postgres, sign-in, file storage, realtime) and Firebase let a small team skip much of the server work for a pilot.</span></li>
+    <li><b>Cross-platform is the default</b><span>Flutter and React Native both ship serious apps. One codebase covers Android now and iOS later.</span></li>
+    <li><b>Nobody runs servers by hand</b><span>Code runs as containers or functions on managed platforms (AWS, Google Cloud, Render, Railway), billed by use, deployed automatically from Git.</span></li>
+    <li><b>TypeScript and Python lead</b><span>TypeScript is the default for Node and web work; Python owns most AI tooling.</span></li>
+    <li><b>The rules got stricter</b><span>India's DPDP Act (2023) and its Rules (Nov 2025). Google Play's Data safety form, account deletion rule and a closed-testing rule for new accounts.</span></li>
+    <li><b>Your job hasn't changed much</b><span>Leading a build is still deciding what happens in every state, and checking that it does. Most of what follows is about knowing which questions to ask.</span></li>
+  </ul>
+</section>
+
+<section id="pieces">
+  <h2>The pieces, and a sensible pilot stack</h2>
+  <p class="sub">Your developers own these choices. Use the right-hand column as a reference, and ask them to justify their picks against what each piece has to do in Jodi.</p>
+  <div class="tbl wide">
+    <table>
+      <thead><tr><th>Piece</th><th>What it does in Jodi</th><th>Usual choices</th><th>Reasonable pick</th></tr></thead>
+      <tbody>
+        <tr><td>Phone app</td><td class="wrap1">Member screens; trainer and owner screens by role, chosen from the phone number at sign-in</td><td class="wrap1">Flutter, React Native, native Kotlin</td><td class="wrap1"><span class="pick">Whatever the team knows best</span> of Flutter or React Native. iOS later costs little extra</td></tr>
+        <tr><td>Admin console</td><td class="wrap1">Gyms, brands, branches, equipment catalog, photos, staff</td><td class="wrap1">React or Next.js web app</td><td class="wrap1"><span class="pick">React or Next.js</span>, behind its own sign-in</td></tr>
+        <tr><td>API server</td><td class="wrap1">Every rule that must not be skipped: who can see which member, plan approval, holds, "every member has a trainer"</td><td class="wrap1">Node.js (TypeScript), Python (FastAPI), Go; or Supabase with database rules</td><td class="wrap1"><span class="pick">Supabase</span> for speed, or <span class="pick">a small TypeScript or Python API</span> if the team prefers its own server</td></tr>
+        <tr><td>Database</td><td class="wrap1">Brands → gyms → staff → members → plan versions → workouts → set logs</td><td class="wrap1">Postgres, MySQL, Firestore (NoSQL)</td><td class="wrap1"><span class="pick">Postgres</span>. The data is a web of links, and moving 12 members must succeed or fail as one transaction</td></tr>
+        <tr><td>File storage</td><td class="wrap1">Body scan files (private, encrypted) and equipment photos (up to 3 per machine)</td><td class="wrap1">S3, Google Cloud Storage, Supabase Storage</td><td class="wrap1"><span class="pick">Two buckets</span>: a locked one for scans with its own key, a normal one for photos</td></tr>
+        <tr><td>Job workers</td><td class="wrap1">Jod.ai runs, scan reading, the 3-minute help timer, 4-week rebuilds</td><td class="wrap1">A queue (BullMQ, Cloud Tasks, SQS) plus scheduled jobs</td><td class="wrap1"><span class="pick">Any managed queue</span>. Jobs must be safe to retry</td></tr>
+        <tr><td>Realtime</td><td class="wrap1">Help status changing on the member's screen, trainer chat</td><td class="wrap1">WebSockets, Supabase Realtime, Firebase</td><td class="wrap1"><span class="pick">Whatever comes with the backend</span>, with refresh-on-open as a fallback</td></tr>
+        <tr><td>Push</td><td class="wrap1">New help request, plan waiting, plan approved</td><td class="wrap1">Firebase Cloud Messaging (FCM)</td><td class="wrap1"><span class="pick">FCM</span>, high priority for help requests</td></tr>
+        <tr><td>Sign-in codes</td><td class="wrap1">+91 number and a 6-digit code; admin email and code</td><td class="wrap1">MSG91, Exotel, Twilio, Firebase Auth</td><td class="wrap1"><span class="pick">An Indian SMS provider</span>. Any option still needs DLT registration</td></tr>
+        <tr><td>LLM</td><td class="wrap1">Building and rebuilding plans, Ask Jod.ai chat, reading scan values</td><td class="wrap1">Claude, GPT, Gemini APIs</td><td class="wrap1"><span class="pick">Claude Sonnet 5.5</span> for plans, <span class="pick">Claude Haiku 5.5</span> for quick jobs. Called only from the backend</td></tr>
+        <tr><td>Maps</td><td class="wrap1">Turning the admin's Google Maps link into the gym's coordinates</td><td class="wrap1">Google Maps Platform</td><td class="wrap1"><span class="pick">Resolve once at setup</span>, store the coordinates</td></tr>
+        <tr><td>Monitoring</td><td class="wrap1">Crashes, failed sign-ins, slow plans, help response times</td><td class="wrap1">Crashlytics, Sentry, PostHog, Mixpanel</td><td class="wrap1"><span class="pick">Crashlytics or Sentry</span> plus one product analytics tool. No health data in events</td></tr>
+        <tr><td>Hosting</td><td class="wrap1">Where all of the above runs</td><td class="wrap1">AWS, Google Cloud, Azure, Supabase</td><td class="wrap1"><span class="pick">An Indian region</span> (Mumbai or Hyderabad), close to users and simpler for privacy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <h3>Where the rules live</h3>
+    <p>With a custom API, phones only ever talk to the API, and the API enforces every rule. With Supabase, phones can read the database directly, and row-level security rules in Postgres decide which rows each user sees. Both work. What matters is that a rule like "a trainer only sees members of their own gym" is enforced on the server, never only by hiding a button in the app.</p>
+  </div>
+</section>
+
+<section id="jodai">
+  <h2>Jod.ai, the part that makes or breaks it</h2>
+  <p class="sub">Jod.ai builds every set, rep and weight; the trainer approves. The LLM is one step in a pipeline. The steps around it are ordinary code you can test, and they are what keep plans safe.</p>
+  <ol class="pipe">
+    <li><div><b>Collect the inputs</b><span>This gym's equipment (from the admin), the member's body data and scan values, goal and schedule, health check answers and holds, diet. For a 4-week rebuild, also past workouts and feedback. For a redo, the trainer's inputs and instructions.</span></div></li>
+    <li class="code"><div><b>Build the prompt from your rules</b><span class="tag">code</span><br><span>Your rule tables (sets and reps by experience, weight steps, the adjustment rule) plus the output schema. Prompts are versioned like code.</span></div></li>
+    <li><div><b>The model returns JSON</b><span>Structured output that matches the schema: days, exercises, sets with reps and weight, approved alternatives. Never free text for a plan.</span></div></li>
+    <li class="code"><div><b>Check it</b><span class="tag">code</span><br><span>Every machine exists in this gym. Every weight can actually be loaded (1 kg steps up to 10 kg, 2.5 kg above). The session fits its length. Nothing loads a held body part. Every exercise has its alternatives. If a check fails, retry or flag it. Never pass it on as it is.</span></div></li>
+    <li class="code"><div><b>Save it as a version</b><span class="tag">code</span><br><span>v1 "waiting for trainer", stored with its inputs, prompt version and model name, so any plan can be explained later.</span></div></li>
+    <li><div><b>Trainer reviews</b><span>Approve, or Lighter / Heavier / Fewer reps / More reps / Replace plus notes and instructions. Those go back to step 1 and come out as v2 with "Changes from v1".</span></div></li>
+    <li><div><b>Goes live</b><span>The member sees the approved version; "Being updated" while a new one is built. The next rebuild is scheduled for 4 weeks later.</span></div></li>
+  </ol>
+  <div class="note">
+    <h3>The other two jobs for the LLM</h3>
+    <ul>
+      <li><b>Ask Jod.ai chat</b> answers questions about today's plan and the gym. It has a daily limit per member (frame 36) because every message costs money. Medical questions should point to the trainer.</li>
+      <li><b>Reading scans</b>: a vision model pulls weight, body fat and muscle from a DEXA or InBody report. When it isn't confident, the member sees "Unreadable scan" (07b) rather than a wrong number.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>Numbers to ask for in the pilot</h3>
+    <ul>
+      <li><b>First-version approval rate:</b> the share of plans trainers approve without changes. Your best single measure of plan quality.</li>
+      <li><b>Most common change requests:</b> if trainers keep pressing Lighter on leg press, the rule table is wrong.</li>
+      <li><b>Time and cost per plan:</b> the prototype fakes about 2.6 s. Real runs are slower and vary, which is why it's a background job.</li>
+      <li><b>Eval set:</b> 30 to 50 sample members (goals, injuries, gyms) run against every prompt change before it ships, with a coach checking a sample.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="data">
+  <h2>The data model</h2>
+  <p class="sub">The tables your screens imply. Developers will name and split them differently, but if one of these is missing from their schema, ask where that data lives.</p>
+  <div class="tbl wide">
+    <table>
+      <thead><tr><th>Thing</th><th>What it holds</th><th>Links to</th></tr></thead>
+      <tbody>
+        <tr><td>Brand</td><td class="wrap1">Name, owner</td><td class="wrap1">Has many gyms</td></tr>
+        <tr><td>Gym (branch)</td><td class="wrap1">Branch name, address, coordinates from the Maps link, status (setting up, live)</td><td class="wrap1">Belongs to a brand; has equipment, staff, members</td></tr>
+        <tr><td>Catalog item</td><td class="wrap1">Name, type, primary muscles, form cues, AI description</td><td class="wrap1">Global, shared by every gym</td></tr>
+        <tr><td>Gym equipment</td><td class="wrap1">Which catalog item, up to 3 photos</td><td class="wrap1">Belongs to a gym</td></tr>
+        <tr><td>Staff</td><td class="wrap1">Name, phone, role (owner, manager, trainer), shift</td><td class="wrap1">Belongs to a gym</td></tr>
+        <tr><td>Member</td><td class="wrap1">Name, phone, status (invited, active), added by, added on</td><td class="wrap1">Belongs to a gym; always has one trainer</td></tr>
+        <tr><td>Profile</td><td class="wrap1">Height, weight, goal, experience, days a week, session length, diet, health check answers</td><td class="wrap1">One per member</td></tr>
+        <tr><td>Body scan</td><td class="wrap1">Type (DEXA, InBody), encrypted file, read values, date</td><td class="wrap1">Belongs to a member</td></tr>
+        <tr><td>Plan version</td><td class="wrap1">v1, v2…; status (building, waiting, changes requested, approved, replaced); trainer inputs and notes; changes from the previous version; model and prompt version</td><td class="wrap1">Belongs to a member; approved by a trainer</td></tr>
+        <tr><td>Planned exercise</td><td class="wrap1">Day, gym equipment, sets with reps and weight, approved alternatives</td><td class="wrap1">Belongs to a plan version</td></tr>
+        <tr><td>Workout</td><td class="wrap1">Date, plan version, started at, location result (inside, mismatch), finished at, status (in progress, done, finished early). Missed days are worked out from the schedule</td><td class="wrap1">Belongs to a member</td></tr>
+        <tr><td>Set log</td><td class="wrap1">Exercise, set number, done at, swapped to, how it felt</td><td class="wrap1">Belongs to a workout</td></tr>
+        <tr><td>Help request</td><td class="wrap1">Type, status with a time for each step (sent, accepted, on the way, resolved, not accepted), trainer, outcome</td><td class="wrap1">Member and staff</td></tr>
+        <tr><td>Hold</td><td class="wrap1">Body part or exercise, reason (pain report, health check), status, outcome</td><td class="wrap1">Belongs to a member</td></tr>
+        <tr><td>Message</td><td class="wrap1">Sender, text, time, for trainer chat and Ask Jod.ai</td><td class="wrap1">Member with staff or Jod.ai</td></tr>
+        <tr><td>Audit log</td><td class="wrap1">Who did what, when: member moves, removals, scan opens, sign-ins</td><td class="wrap1">Everything</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px">Design rule carried over from your screens: build every list for 4, 40 and 400 rows. On the backend that means paging, server-side search and database indexes on the fields you filter by (trainer, status, gym).</p>
+</section>
+
+<section id="hard">
+  <h2>Harder than it looks</h2>
+  <p class="sub">Each of these has sunk pilots elsewhere. None is hard to handle if it's planned from the start.</p>
+  <div class="risks">
+    <div class="risk"><h3>Jod.ai's safety</h3><p>A plan with a machine the gym lacks, a weight that can't be loaded, or squats for a member with a knee hold.</p><p class="do"><b>Do:</b> code checks every plan; a coach or physio reviews the rule tables before launch (already planned); the eval set runs on every prompt change; trainer approval stays.</p></div>
+    <div class="risk"><h3>SMS codes in India</h3><p>Every SMS needs DLT registration: your entity, a 6-character header, an approved OTP template with the brand name, and the template ID on each message. Unregistered messages don't get delivered.</p><p class="do"><b>Do:</b> start the paperwork now. Limit codes per number and per device, so bots can't run up the SMS bill. Track the share of codes that lead to a sign-in.</p></div>
+    <div class="risk"><h3>Notifications on Indian Android phones</h3><p>Battery savers on some popular brands delay or drop background notifications. Trainer help depends on them.</p><p class="do"><b>Do:</b> send help pushes as high priority, show new requests in the app over the realtime channel too, and test on the phones trainers actually carry.</p></div>
+    <div class="risk"><h3>No signal on the gym floor</h3><p>Basement gyms and steel buildings. The design already saves sets on the phone and syncs later (frame 33).</p><p class="do"><b>Do:</b> decide what Start workout does with no signal, and make sure a help request that can't be sent says so. Honest help status is a safety rule.</p></div>
+    <div class="risk"><h3>"Only you and your trainer" for scans</h3><p>Encryption at rest protects against stolen disks. It doesn't stop an engineer who has database and key access. The scan also passes through the LLM provider when it's read.</p><p class="do"><b>Do:</b> give scans their own key, keep no admin or support view (already a rule), serve files only through short-lived links after a permission check, log every opening, keep production access to a few people, and check the LLM provider's data terms. True end-to-end encryption would stop Jod.ai reading values; that trade-off is yours to make.</p></div>
+    <div class="risk"><h3>Location indoors</h3><p>GPS inside buildings can be off by tens of metres, and it varies by phone.</p><p class="do"><b>Do:</b> keep the 100 m radius and the "Are you at…?" fallback. Log the reported accuracy with each check, so pilot data can tune the radius.</p></div>
+    <div class="risk"><h3>Costs that grow with use</h3><p>LLM calls (plans, chat), SMS per sign-in, map lookups and storage all scale with members. The chat's daily limit exists for this reason.</p><p class="do"><b>Do:</b> ask for the monthly cost per active member, at 1, 10 and 100 gyms.</p></div>
+    <div class="risk"><h3>One gym seeing another's data</h3><p>Every gym's data sits in one database. One missing filter shows Gym A's members to Gym B's trainer.</p><p class="do"><b>Do:</b> scope every query by gym on the server, and ask for automated tests that try to read across gyms.</p></div>
+  </div>
+</section>
+
+<section id="decide">
+  <h2>Decisions waiting on you</h2>
+  <p class="sub">Open product questions that block a specific piece of engineering. Most are already in CLAUDE.md; the first two are new and affect safety.</p>
+  <div class="tbl wide">
+    <table>
+      <thead><tr><th>Decision</th><th>What it blocks</th><th>Default today</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap1">Who sets trainer shifts?</td><td class="wrap1">Who receives the help push. With no shift data, nobody gets it</td><td class="wrap1">Fixed sample data in the prototype</td></tr>
+        <tr><td class="wrap1">What works with no signal?</td><td class="wrap1">Offline storage and sync, Start workout's location check, help requests</td><td class="wrap1">Sets save and sync (frame 33); Start and help undecided</td></tr>
+        <tr><td class="wrap1">Help: nobody accepts after Send again</td><td class="wrap1">The escalation job (front desk, owner)</td><td class="wrap1">"Not accepted yet" after 3 min, Send again</td></tr>
+        <tr><td class="wrap1">Who can open scan reports?</td><td class="wrap1">Storage access rules</td><td class="wrap1">Member and their own trainer</td></tr>
+        <tr><td class="wrap1">Workout left running</td><td class="wrap1">Workout states, history, future occupancy</td><td class="wrap1">Stays In progress</td></tr>
+        <tr><td class="wrap1">Plan changes between 4-week rebuilds?</td><td class="wrap1">Plan versioning, what trainers can trigger</td><td class="wrap1">Not built; some copy implies it</td></tr>
+        <tr><td class="wrap1">Sets &amp; reps tracking in v1?</td><td class="wrap1">What a set log stores</td><td class="wrap1">Parked, still in the prototype</td></tr>
+        <tr><td class="wrap1">One app or two for staff?</td><td class="wrap1">Play Store listings, sign-in routing</td><td class="wrap1">One app, role from the number</td></tr>
+        <tr><td class="wrap1">A member who leaves the gym</td><td class="wrap1">Member lifecycle, how long data is kept</td><td class="wrap1">Not built</td></tr>
+        <tr><td class="wrap1">Delete account</td><td class="wrap1">Deletion jobs, Play listing, DPDP</td><td class="wrap1">In Privacy &amp; consent; legal check pending</td></tr>
+        <tr><td class="wrap1">Admin sign-in</td><td class="wrap1">Admin auth</td><td class="wrap1">Email and code</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ask">
+  <h2>Questions to ask your developers</h2>
+  <p class="sub">You don't need to judge the code. Ask these, and listen for clear answers or "we haven't decided".</p>
+  <div class="qs">
+    <div><h3>Architecture</h3><ul>
+      <li>Draw the system on one page. Where does each screen's data come from?</li>
+      <li>Which parts are managed services and which do we run? What does each cost a month at 1, 10 and 100 gyms?</li>
+      <li>Where is "a trainer only sees their own gym" enforced, and how is it tested?</li>
+      <li>Is the trainer &amp; owner app the same APK as the member app?</li>
+    </ul></div>
+    <div><h3>Data &amp; privacy</h3><ul>
+      <li>Who holds the key for scan files, and who on our side could open one? Is every opening logged?</li>
+      <li>Is any health data in logs, crash reports or analytics events?</li>
+      <li>When a member deletes their account, what goes and when? What about backups?</li>
+      <li>Which country and region are the servers in?</li>
+    </ul></div>
+    <div><h3>Jod.ai</h3><ul>
+      <li>Show me one full prompt and its output for Arjun.</li>
+      <li>What code checks a plan before a trainer sees it? What happens when a check fails?</li>
+      <li>How long does a plan take, what does it cost, and what happens if the LLM provider is down?</li>
+      <li>How do we test a prompt change before it reaches members?</li>
+    </ul></div>
+    <div><h3>Phones &amp; offline</h3><ul>
+      <li>What works with no signal, and how does it sync? What if two phones edit the same workout?</li>
+      <li>Which phones do we test on? Include popular budget brands and a low-memory phone.</li>
+      <li>How do we know a help push arrives when the phone is locked?</li>
+      <li>How big is the app, and how does it behave on slow 4G?</li>
+    </ul></div>
+    <div><h3>Quality &amp; release</h3><ul>
+      <li>Can I install the staging build on my phone today? How often does it update?</li>
+      <li>What runs automatically on every change?</li>
+      <li>How do we roll back a bad release? Can we switch a feature off without a new release?</li>
+      <li>How will we hear about crashes and failed sign-ins before a gym owner calls?</li>
+    </ul></div>
+    <div><h3>Process</h3><ul>
+      <li>How does a frame become a ticket, and what does "done" mean? (Both themes, every state in the frame hints.)</li>
+      <li>Which screens are blocked on a decision from me right now?</li>
+      <li>What's the plan for the first gym's first week: who is on call?</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="ship">
+  <h2>From code to the Play Store</h2>
+  <p class="sub">The path, in order, with the rules that apply as of 1 Dec 2026.</p>
+  <ol class="pipe">
+    <li><div><b>Three environments</b><span>Development (developers' machines), staging (a test gym with made-up members; you test here) and production (real gyms). Never test on production data.</span></div></li>
+    <li><div><b>Builds</b><span>An APK is an installable file, fine for a closed pilot installed directly or through Firebase App Distribution. The Play Store takes an AAB (app bundle) and builds the APKs itself.</span></div></li>
+    <li><div><b>Play Console tracks</b><span>Internal testing, then closed testing, then production. A personal developer account created after 13 Nov 2023 needs at least 12 testers opted in to a closed test for the 14 days before it applies for production. Some guides say organisation accounts are exempt; check Google's page before relying on that.</span></div></li>
+    <li><div><b>Store paperwork</b><span>Privacy policy link. The Data safety form (phone number, health data, location). Account deletion both in the app and through a web link. Location only while the app is open, which Jodi already does, so it avoids the stricter review for background location.</span></div></li>
+    <li><div><b>SMS registration</b><span>DLT entity, header and OTP template approved before the first real code goes out.</span></div></li>
+    <li><div><b>Privacy law</b><span>DPDP Act 2023. Its Rules were notified on 13 Nov 2025 and phase in over 18 months; the core duties (notices, security safeguards, breach reporting) apply from 13 May 2027. The pilot runs earlier, but consent screens and deletion should be built to the Act now. The legal check is already an open question.</span></div></li>
+  </ol>
+</section>
+
+<section id="learn">
+  <h2>A 4-week refresher</h2>
+  <p class="sub">About 5 hours a week. Each week ends with something you do on Jodi itself, which is the part that sticks.</p>
+  <div class="weeks">
+    <div class="week"><div class="wk">Week 1</div><h3>How apps talk</h3><dl>
+      <dt>Learn</dt><dd>HTTP methods and status codes, REST, JSON, tokens. Read one OpenAPI spec. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener">MDN HTTP guide</a></dd>
+      <dt>Do</dt><dd>List the API calls behind five frames: Home, Exercise, the help sheet, trainer Plans, admin Equipment. Send a few requests to a public API with Bruno or Postman.</dd></dl></div>
+    <div class="week"><div class="wk">Week 2</div><h3>Data</h3><dl>
+      <dt>Learn</dt><dd>SQL again in Postgres: joins, transactions, indexes. <a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">Postgres tutorial</a></dd>
+      <dt>Do</dt><dd>Sketch Jodi's tables from the data model above. Write "Coach Ravi's members with a plan waiting" and the transaction "move 3 members to Imran".</dd></dl></div>
+    <div class="week"><div class="wk">Week 3</div><h3>AI as a backend part</h3><dl>
+      <dt>Learn</dt><dd>LLM APIs, prompts, structured outputs, token costs, evals. <a href="https://docs.claude.com/" target="_blank" rel="noopener">Claude docs</a></dd>
+      <dt>Do</dt><dd>Give a model Iron Temple's equipment list and Arjun's profile and ask for a JSON plan. Then break it: a machine the gym lacks, a knee hold. Whatever gets through is what the checks must catch.</dd></dl></div>
+    <div class="week"><div class="wk">Week 4</div><h3>Phones and shipping</h3><dl>
+      <dt>Learn</dt><dd>App permissions, push, local storage and sync; CI and Play Console tracks. <a href="https://developer.android.com/guide" target="_blank" rel="noopener">Android guide</a>, <a href="https://support.google.com/googleplay/android-developer" target="_blank" rel="noopener">Play Console Help</a></dd>
+      <dt>Do</dt><dd>Install a staging build from your developers. Read one pull request end to end with an AI assistant explaining it. Walk the Play Console with them.</dd></dl></div>
+  </div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <p class="sub">Terms you'll hear in stand-ups, with where each shows up in Jodi.</p>
+  <label class="small" for="gq" style="display:block;margin-bottom:6px">Filter terms</label>
+  <input id="gq" class="gsearch" type="search" placeholder="e.g. token, queue, DLT" autocomplete="off">
+  <dl class="gloss" id="gloss"></dl>
+  <p class="gempty" id="gempty" hidden>No term matches.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="sub">For the rules above, checked 1 Dec 2026. Everything else comes from the repo (CLAUDE.md, README, the prototype).</p>
+  <ul class="src">
+    <li><a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener">Google Play Console Help: testing requirements for new personal developer accounts</a></li>
+    <li><a href="https://support.google.com/googleplay/android-developer/answer/13327111" target="_blank" rel="noopener">Google Play Console Help: app account deletion requirements</a></li>
+    <li><a href="https://yourstory.com/2025/11/digital-personal-data-protection-dpdp-rules-2025-rollout-over-18-months" target="_blank" rel="noopener">YourStory: DPDP Rules 2025 notified, rollout over 18 months</a></li>
+    <li><a href="https://www.legal500.com/firms/237811-saga-legal/c-india/news-and-developments/the-privacy-timer-starts-now-analysing-the-dpdp-rules-and-its-18-month-countdown" target="_blank" rel="noopener">Legal 500: the DPDP Rules and the 18-month countdown</a></li>
+    <li><a href="https://www.plivo.com/docs/sms/concepts/dlt-registration-process" target="_blank" rel="noopener">Plivo: DLT registration for sending SMS to India</a> (an SMS vendor's summary; confirm details on your provider's DLT portal)</li>
+  </ul>
+  <footer>Stack picks are a starting point for a conversation with your developers, not a decision. Legal points need a lawyer's check before launch.</footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  const FLOWS = {
+    help:{label:'Trainer help', nodes:['member','staff','api','db','realtime','push','worker'], steps:[
+      'Member taps Trainer on the exercise card and picks what they need.',
+      'The API creates one help request (a second tap must not make a duplicate) and looks up who is on shift.',
+      'Push goes to the trainers on shift, and the request appears in their Help tab.',
+      'A trainer taps Accept, then On my way. Each tap updates the database and is broadcast on the realtime channel.',
+      'The member’s screen changes live: accepted, on the way, with the trainer’s name.',
+      'A worker timer checks the request. Still not accepted after 3 minutes: the member sees “Not accepted yet” and Send again.',
+      'The trainer resolves it. For pain, the outcome (cleared in person, keep on hold today, advised medical help) updates the member’s holds.'],
+      breaks:'Push delayed by battery savers on some Android phones, or nobody marked on shift.'},
+    plan:{label:'Jod.ai plan', nodes:['member','staff','api','db','worker','llm','push'], steps:[
+      'Member finishes onboarding (body, goal & schedule, health check). The app sends the answers to the API.',
+      'The API saves them and queues a “build plan” job, so the phone isn’t kept waiting.',
+      'A worker collects the inputs: this gym’s equipment, the member’s data and holds, your rule tables.',
+      'The worker calls the LLM and asks for the plan as JSON in a fixed schema.',
+      'Code checks the result (only this gym’s machines, real weight steps, fits the session, nothing on a held body part) and saves it as v1, waiting for the trainer.',
+      'Push tells the member’s trainer. The trainer approves, or sends changes and instructions, which runs steps 3 to 5 again as v2.',
+      'On approval the version goes live on the member’s phone, and a rebuild is scheduled for 4 weeks later.'],
+      breaks:'The model inventing a machine or a weight that doesn’t exist. That’s why step 5 is code.'},
+    signin:{label:'Sign in', nodes:['member','staff','api','db','sms'], steps:[
+      'The person types their +91 number.',
+      'The API checks the number isn’t being flooded with requests, creates a 6-digit code with a short expiry and stores only a hash of it.',
+      'The API asks the SMS provider to send the code with your DLT-approved template.',
+      'The person types the code, and the API checks it against the hash.',
+      'The API looks up the number. Invited: Invite & verify. Member: Home. Trainer or owner: the staff screens. Unknown: “This number isn’t linked to a gym”.',
+      'The API returns a session token. The app stores it securely and sends it with every request after that.'],
+      breaks:'Codes not arriving (template mismatch, operator delays), and bots requesting codes to run up the SMS bill.'},
+    scan:{label:'Body scan', nodes:['member','staff','api','storage','worker','llm','db'], steps:[
+      'Member picks a DEXA or InBody report, as a PDF or a photo.',
+      'The API checks they’re allowed, then returns a one-time upload link (a signed URL) that expires in minutes.',
+      'The app uploads the file straight to storage, where it’s encrypted. It never sits on the API server.',
+      'A worker reads the values (weight, body fat, muscle) with a vision model.',
+      'If it can’t read them confidently, the member sees “Unreadable scan” and can try again.',
+      'Values are saved. The file opens only for the member and their trainer, through short-lived links, and each opening is logged.'],
+      breaks:'Promising “only you and your trainer” while engineers can still reach the files. See Harder than it looks.'},
+    start:{label:'Start workout', nodes:['admin','member','api','db','maps'], steps:[
+      'At setup, your team pastes the gym’s Google Maps link in the admin. The backend resolves it to coordinates once.',
+      'Member taps Start workout. The app asks for location only while it’s open, and reads the position once.',
+      'The app sends the coordinates and their accuracy. The backend checks whether they’re within 100 m of the gym.',
+      'Inside: the visit counts. Outside: “Are you at Iron Temple Gym?” Yes counts it and logs a mismatch; No means no visit, and trainer help is hidden.',
+      'Each set marked done is saved on the phone first, then synced, so no signal loses nothing.'],
+      breaks:'GPS indoors can be off by tens of metres, and there may be no signal at the moment of Start.'},
+    setup:{label:'Gym setup', nodes:['admin','api','db','storage','maps'], steps:[
+      'After the site visit, your team creates the brand and the gym (branch) in the admin.',
+      'They pick equipment from the global catalog, or add a new item to it, and attach up to 3 photos per machine.',
+      'They add the owner, managers and first trainers by phone number. Those numbers can now sign in.',
+      'The gym goes live. Jod.ai can now plan, using only this gym’s equipment, and the owner adds trainers and members from the app.'],
+      breaks:'A wrong equipment list makes every plan for that gym wrong.'}
+  };
+  const pick = document.getElementById('flowpick'), steps = document.getElementById('steps'), breaks = document.getElementById('breaks');
+  const nodes = [...document.querySelectorAll('#arch .node')];
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function show(id){
+    const f = FLOWS[id];
+    [...pick.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === id)));
+    nodes.forEach(n => { const on = f.nodes.includes(n.dataset.n); n.classList.toggle('on', on); n.classList.toggle('dim', !on); });
+    steps.innerHTML = f.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('');
+    breaks.innerHTML = '<b>Where it breaks</b><span>' + esc(f.breaks) + '</span>';
+  }
+  Object.entries(FLOWS).forEach(([id, f]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.f = id; b.textContent = f.label;
+    b.addEventListener('click', () => show(id)); pick.appendChild(b);
+  });
+  show('help');
+
+  const G = [
+    ['API','The set of URLs the apps call to read and change data.','“POST /help-requests” when a member taps Trainer.'],
+    ['Endpoint','One URL plus method in the API.','GET /members?trainer=ravi for the Mine filter.'],
+    ['JSON','The text format apps and servers exchange.','A plan version travels as JSON.'],
+    ['Session token / JWT','A signed string the app sends with each request to prove who it is. JWT is one common format.','Issued after the 6-digit code is verified.'],
+    ['OTP','One-time password: the 6-digit sign-in code.','Member and staff sign-in.'],
+    ['DLT','India’s registry for commercial SMS. Sender, header and templates must be registered or messages fail.','Every sign-in code.'],
+    ['Authentication vs authorisation','Who you are, versus what you’re allowed to do.','A signed-in trainer still can’t open another gym’s members.'],
+    ['Multi-tenancy','Many customers (gyms) sharing one system, each seeing only their own data.','Every query scoped by gym.'],
+    ['Role-based access','Permissions by role: member, trainer, owner/manager, platform admin.','Owners see Trainers; trainers see Plans and Help.'],
+    ['Row-level security','Database rules that decide which rows each user can read or change.','Used if the team picks Supabase.'],
+    ['Postgres','A popular open-source relational database.','The suggested database.'],
+    ['Schema & migration','The table structure, and versioned scripts that change it safely.','Adding “shift” to staff is a migration.'],
+    ['Transaction','Several changes that succeed or fail together.','Moving 12 members to a new trainer.'],
+    ['Index','A lookup structure that makes filtering fast.','Searching 400 members.'],
+    ['Object storage','Storage for files rather than rows (S3, GCS).','Scan reports and equipment photos.'],
+    ['Signed URL','A link to one file that works only for a few minutes.','Opening a scan report.'],
+    ['Encryption at rest / in transit','Data scrambled on disk / while travelling over the network (HTTPS).','Scans need both.'],
+    ['KMS','Key Management Service: where encryption keys are kept and access to them is logged.','A separate key for scans.'],
+    ['Queue & worker','Jobs placed on a list and processed in the background.','Building a plan without freezing the app.'],
+    ['Scheduled job (cron)','Code that runs at set times.','4-week plan rebuilds.'],
+    ['Webhook','An outside service calling your server when something happens.','The SMS provider reporting delivery.'],
+    ['WebSocket / realtime','A connection that stays open so the server can push changes instantly.','Help status on the member’s screen.'],
+    ['Push token / FCM','An ID for each phone that Firebase uses to deliver notifications.','New help request alerts.'],
+    ['Idempotency','Doing the same request twice has the same effect as once.','Double-tapping Trainer makes one request.'],
+    ['Rate limit','A cap on requests per user or device per minute.','Stops SMS code flooding.'],
+    ['Offline-first / sync','Save on the phone first, send to the server when online.','Sets marked done in a basement.'],
+    ['LLM','Large language model: the AI behind Jod.ai.','Plans, chat, reading scans.'],
+    ['Prompt','The instructions and data sent to the LLM.','Equipment, profile, rule tables.'],
+    ['Structured output','Making the LLM return JSON that matches a schema.','Plans as data, not text.'],
+    ['Tokens (AI)','Chunks of text the LLM reads and writes; what you pay for.','Why chat has a daily limit.'],
+    ['Eval','A fixed set of test cases to score AI output after each change.','30 to 50 sample members.'],
+    ['Hallucination','The model stating something false with confidence.','Inventing a machine the gym lacks.'],
+    ['Latency / p95','How long a request takes; p95 is the time 95% of requests beat.','“Plans take 20 s at p95.”'],
+    ['Environment','A separate copy of the system: development, staging, production.','You test on staging.'],
+    ['CI/CD','Automatic build, test and deploy on every code change.','A fresh staging build after each merge.'],
+    ['Pull request','A proposed code change that others review before it’s merged.','Where you can follow progress.'],
+    ['APK / AAB','Installable Android file / the bundle format the Play Store requires.','APK for the pilot, AAB for the store.'],
+    ['Feature flag','A switch that turns a feature on or off without a new release.','Hiding sets & reps tracking.'],
+    ['Crash-free users','The share of users with no crash in a period.','A pilot health number.'],
+    ['BaaS','Backend-as-a-service: managed database, sign-in, storage and more (Supabase, Firebase).','A fast route to the pilot.'],
+    ['Region','The physical location of the cloud data centre.','Mumbai or Hyderabad.']
+  ];
+  const gl = document.getElementById('gloss'), gq = document.getElementById('gq'), ge = document.getElementById('gempty');
+  gl.innerHTML = G.map(([t,d,j]) => '<div class="gi"><dt>' + esc(t) + '</dt><dd>' + esc(d) + ' <i>In Jodi: ' + esc(j) + '</i></dd></div>').join('');
+  const items = [...gl.children];
+  gq.addEventListener('input', () => {
+    const q = gq.value.trim().toLowerCase(); let n = 0;
+    items.forEach(el => { const hit = !q || el.textContent.toLowerCase().includes(q); el.hidden = !hit; if (hit) n++; });
+    ge.hidden = n > 0;
+  });
+
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id)); } });
+    }, { rootMargin:'-20% 0px -70% 0px' });
+    secs.forEach(s => s && io.observe(s));
+  }
+})();
+</script>
+
+</body>
+</html>

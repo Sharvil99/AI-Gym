@@ -13,12 +13,13 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 | File | What it is | Status |
 |---|---|---|
 | `App/Gym Jodi.html` | Beginner member app plus its trainer app: 123 frames (78 member, 45 trainer app incl. 17 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
-| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 21 frames | **Build now** (pilot) |
+| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 23 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
 | `research/` + `.claude/skills/ux-research/` | Research log (one dated findings file per study) and the skill that writes it: market and competitor research, plans for interviews, surveys and prototype tests, and synthesis of notes the team brings back | Add to it whenever research is run (added 30 Nov). Findings recommend; the user decides |
 | `CASE-STUDY.md` | Source pack for a UX case study, report or portfolio piece: the problem, people, process, timeline, every key decision against the brief, feature inventory, states audit, cuts, outcomes and gaps to fill before publishing | Update it when a feature or decision lands (added 30 Nov at the user's request) |
 | `FEATURE-BANK.md` + `App/Feature Bank.html` | Features we built and then cut or changed: the reasoning, plus screens and a working prototype | Add to it whenever a feature is cut (§2, rule 10) |
+| `Tech Primer.html` | The software, backend and process behind the whole app, written for the user as project lead (1 Dec). A local learning page, not part of the product | Reference |
 | `ROADMAP.md`, `Roadmap Presentation.html` | Feature roadmap from 19 Nov 2026 (P0–P2) | Older than the PRD; see §6 |
 
 **Figma:** file `Ymy4LJVsha2qGaSKvsyq3D` ("Gym"), described in §8.
@@ -77,6 +78,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
     - In Figma, move its screens to Exploration.
     - Do this before removing anything from the live file.
 11. **A brief to share means a short message.** When the user asks for a brief for Slack or for developers, write a short paragraph or a few bullets in the reply, ready to paste. Don't create a doc or a page (30 Nov: "Not doc, I said small brief, a small paragraph or a set of bullet points to share on Slack").
+12. **Explanations stay in the chat.** When the user wants to learn or understand something, explain it in the reply so they can ask follow-ups. Don't publish an artifact or page unless they ask for one (1 Dec: "Why do you keep making artifacts? I wanted just an explanation here itself so I can ask doubts").
 
 ---
 
@@ -279,6 +281,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 - Figma sync for the state frames (07a, 10a, 16a, 22a, 29a, 30a, 30b, 30c, 33a, 34a, 38a, 38b, 40a, 43a, 50a, 54a; groups 2–3: 02a, 02b, 07b, 13a, 14h, 28a, 29b, 32a, 32b, 34b, 38c–38h, 40b, 43b, 50b, 51a, 54b, 55a, 55b, 65a–65c, 66a–66g; added 30 Nov), the calendar frames (Gym Jodi 14a–14g, added 27 Nov) and the Add member and owner frames (57–68, added 27 Nov; Members 54 gained the button and an invited row; the member record gained Attendance), when the user asks. Figma frame 03 (Invite expired, HTML 06) moves to Exploration. Home 13–14 also gained the week label row.
 - **Admin equipment frames synced to Figma (1 Dec):** 10, 10a, 11 (no Gym QR), 12, 13, 13a, 13b, 13c, at the fixed 1280×800 screen size with the list or table cut off inside the card. The old 10, 12 and 13 (dropdown search, Bars & plates) are kept on Exploration · Admin after pilot. Still to sync: frames 06–09 at fixed height (the form scrolls; Figma still shows the full-length form).
 - **Admin log out frames synced to Figma (1 Dec):** 03a, 03b, 06a. The Sidebar component's profile row has the ••• button. Gym Jodi Figma 11 (Home · scrolled, both themes) shows single-letter days in the sticky header; the scrolled-away strip keeps Mon–Sun.
+- Figma sync for the Equipment page redesign (12, new 12a, and 13–13c behind the pop-ups) and the gym page's row hover (11), when the user asks. The current Figma 12 (fields in every row, Save equipment) moves to Exploration · Admin after pilot.
 - Figma sync for the sign-in screens:
   - 3 mobile screens; Jodi HTML frames are numbered 3 higher than Figma
   - 2 admin sign-in screens. The admin frame numbers in Figma match the HTML (03–14)
@@ -342,6 +345,15 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 - **No Gym QR (user, 30 Nov):** "qr not required." The gym page's Gym QR download row is gone; members are invited by number and Start workout checks location (`FEATURE-BANK.md` #20).
 - **Log out asks first (user, 1 Dec):** the admin had no log out. Built like Gym Jodi's (38a): the sidebar's profile row (name, role, •••) opens a menu with the signed-in email and Log out in red text; Log out asks "Log out?" with "Signed in as …", Cancel and Log out. With unsaved work (Add a gym, Edit gym, or the Equipment page changed since it opened) the pop-up names it ("The new gym isn't saved") and offers Keep editing / Discard and log out. Afterwards: sign-in with the same email filled in. Frames 03a, 03b, 06a. The admin's red is still the older `--red` (#FF5A5F) it uses for field errors.
   - **Pop-up layout and hover (user, 1 Dec):** "there is no button hover in the pop-up, the alignment is lazy too." The pop-up is now a centred card (logout icon in a raised circle, title, one line, two equal 40px buttons). Every admin button now has hover (primary lighter, or darker in light mode; secondary raised; Log out a faint red tint), a 98% press and a 2px accent focus outline.
+- **Gym page rows open their flow (user, 1 Dec):** "the 3 items need a hover state even on clicking the line we should open the add and edit flows." The setup rows (Gym details & logo, Equipment, Trainers) and a live gym's rows: the whole row opens the same flow as its button, with a hover tint; Enter or Space works from the keyboard. The Gym details & logo row opens the logo upload, like its button. Frame 11.
+- **Back link on the gym page (user, 1 Dec):** "gym detail page has no back button." It now starts with "‹ Gyms", or "‹ [brand]" when the gym was opened from that brand's page (kept through Equipment and Edit gym). Frame 11.
+- **Equipment page redesign (user, 1 Dec):** "time to redesign … we have been using the add gym flow … use the width … the photos icon can be bigger, it doesn't have to look like an input box … Give edit button in line, that's when that line goes to input fields and edit mode … add one more field there, description."
+  - **Read first, full width:** a 64px photo thumb (+N), name, type, qty, weights and description, with Edit on each row. Add equipment sits top right; the title carries the count, with "N without a photo" under it. Header row as a band across the card; more space in the top section (user, 1 Dec: "a bit cramped up in the top section … title row better").
+  - **Edit** turns that row into fields with three icon buttons: Remove (bin), Cancel (✕) and Save (✓, accent), with tooltips (Enter saves, Esc cancels; the name is required). Icons, not text (user, 1 Dec: "only icons … close button x and check mark for done/save … will look clear"); the bin sits apart so ✕ isn't read as remove. **Remove only appears after Edit** (user, 1 Dec: "delete should come up only after pressing edit").
+  - **One row at a time, and a pop-up before changes are lost (user, 1 Dec):** "pop-up when I have opened a line in edit mode and I click edit somewhere else or click some other place." A click outside the open row (Edit on another row, Add equipment, the back link, anywhere on the page) closes it; with changes, "Save changes?" ("Changes to [name] aren't saved") offers Discard / Save and Keep editing, then lets the click go ahead. The account menu keeps its own log-out check. Frame 12b.
+  - **Saves as you go:** the page has no Save or Cancel at the bottom any more. A row's Save, items added from the pop-up and photos apply at once. Remove takes effect at once, with Undo in the toast (my default; a confirm pop-up is the alternative). The old page is `FEATURE-BANK.md` #21.
+  - **Description:** optional, a line or two about this gym's machine (attachments, settings, brand); empty shows —. To confirm: what it's for (I assumed Jod.ai and members can read it), and whether Add a gym's step 3 table should get the same read-first rows and Description (it still has fields in every row).
+  - Frames 12 (redesigned), 12a (editing a row) and 12b (leaving a changed row); 13–13c now sit over the new page.
 - **Prototype: Check required fields (user, 30 Nov):** "disable the field required, I can't check stuff fast." A toolbar switch, off by default. While off, Next and Save never stop at an empty or badly formatted field, and empty names get placeholders ("New gym · Main", "New equipment 1"). A name already in the catalog is still caught. The tests turn it on. The developer rules still define every validation.
 
 ---

@@ -1342,6 +1342,63 @@ span.bmeta{display:flex}
 .eqscroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;margin:0 -24px;padding:0 24px}
 .eqcard .eqscroll{padding-bottom:8px}
 .eqscroll tr:last-child td{border-bottom:0}
+/* Equipment page (gym page → Equipment, 1 Dec): full width and read first. Photos are a 64px thumb;
+   Edit turns that row into fields with Cancel / Save. Column titles stay put; only the rows scroll. */
+.fcol.wide{max-width:none;gap:22px}
+.eqtop{display:flex;flex-direction:column;gap:14px;padding-top:2px}
+.eqtop .fback{margin:0}
+.eqtop .dtop{align-items:flex-end}
+.eqtop .dtop p{margin-top:6px}
+.fcol.fill > .eqcard.eqpage{padding:0}
+.eqpage .eqhw,.eqpage .eqscroll{margin:0;padding:0 10px}
+.eqpage .eqhw{background:var(--card-2);border-bottom:1px solid var(--line-2)}
+.theme-light .eqpage .eqhw{background:var(--bg);border-bottom-color:var(--line)}
+.eqpage .eqhw th{padding:13px 10px 12px;border-bottom:0;color:var(--text-2);font-size:11px;letter-spacing:.07em}
+.eqpage .eqscroll{padding-bottom:6px}
+.lom .lom-keep{margin-top:14px;font-size:13px;font-weight:600;color:var(--text-2)}
+.pdesk .lom button.lom-keep:hover{color:var(--text)}
+.eqacts .dbtn.sm{justify-content:center}
+.dbtn.sm.eqic{width:30px;padding:0}
+.dbtn.sec.eqic{color:var(--text-2)}
+.pdesk button.dbtn.sec.eqic:hover{color:var(--text)}
+.dbtn.sm.eqbin{width:30px;padding:0;margin-right:6px;color:var(--text-2)}
+.eqe .dbtn.sec{background:var(--raised-2)}
+.theme-light .eqe .dbtn.sec{background:var(--card)}
+.eqe button.dbtn.sec:not(.eqbin):hover{background:color-mix(in srgb,var(--raised-2) 85%,#fff)}
+.theme-light .eqe button.dbtn.sec:not(.eqbin):hover{background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line)}
+.pdesk button.eqbin:hover{color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--raised))}
+.theme-light .pdesk button.eqbin:hover{color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 35%,transparent)}
+.dtop .hcnt{display:inline-grid;place-items:center;vertical-align:3px;margin-left:10px;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:var(--raised);font-size:12px;font-weight:700;letter-spacing:0;color:var(--text-2)}
+.eqcard .eqbig td{padding:10px;vertical-align:middle}
+.eqcard .eqbig th:first-child,.eqcard .eqbig td:first-child{padding-left:14px}
+.eqcard .eqbig th:last-child,.eqcard .eqbig td:last-child{padding-right:14px}
+.eqph{position:relative;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;flex:none;border:0;padding:0;font-family:inherit;color:var(--text-2);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--raised)),var(--raised));background-size:cover;background-position:center}
+.eqph.add{background:transparent;border:1px dashed var(--line-2);color:var(--text-3);align-content:center;gap:3px;font-size:11px;font-weight:600}
+button.eqph{cursor:pointer;transition:box-shadow .12s,border-color .12s,color .12s}
+button.eqph:hover{box-shadow:0 0 0 3px var(--accent-soft)}
+button.eqph.add:hover{box-shadow:none;border-color:var(--text-3);color:var(--text-2)}
+button.eqph:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eqn{font-size:14px;font-weight:600;white-space:normal;line-height:19px}
+.eqd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:18px;white-space:normal}
+.eqacts{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+tr.eqe td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.eqtable .ein.eqta{display:flex;height:auto;min-height:52px;align-items:flex-start;padding:7px 10px;line-height:18px;white-space:normal}
+.ein.eqta textarea{all:unset;box-sizing:border-box;width:100%;height:36px;font-family:inherit;font-size:13px;font-weight:500;line-height:18px;color:var(--text);white-space:pre-wrap;overflow-y:auto}
+.ein.eqta textarea::placeholder{color:var(--text-3)}
+.ein.err{border-color:var(--red)}
+.eqe .ferr{margin-top:4px}
+.ptoast .tundo{all:unset;margin-left:14px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* Gym page: setup rows (and a live gym's rows) open their flow from anywhere on the row */
+/* the hover tint is rounded and reaches 12px past the text; the divider stays a straight line in line with the text, drawn separately */
+.alist .al.rl{position:relative;margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:12px}
+.alist .al + .al.rl{border-top:0}
+.alist .al + .al.rl::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--line-2);transition:opacity .12s}
+.theme-light .alist .al + .al.rl::before{background:var(--line)}
+.pdesk .alist .al.rl{cursor:pointer;transition:background .12s}
+.pdesk .alist .al.rl:hover,.alist .al.rl.hv{background:var(--card-2)}
+.theme-light .pdesk .alist .al.rl:hover,.theme-light .alist .al.rl.hv{background:var(--raised)}
+.pdesk .alist .al.rl:hover::before,.pdesk .alist .al.rl:hover + .al.rl::before,.alist .al.rl.hv::before,.alist .al.rl.hv + .al.rl::before{opacity:0}
+.alist .al.rl:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 /* Every Add a gym step (and Edit gym): title, step indicator and footer stay put; the form scrolls inside */
 .fcol.fill > .wscroll{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;margin:0 -8px;padding:0 8px 4px}
 .wscroll > *{flex-shrink:0}
@@ -1444,6 +1501,7 @@ const ICONS = {
   scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
   building:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
   ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>',
+  trash:'<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   pencil:'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>',
   activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
   badge:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
@@ -1830,20 +1888,20 @@ const PILOT_GYMS = [
   { n:'Pulse Fitness Studio', branch:'Kondapur', ownerMob:'98490 ••• 233', branches:1, c:'#2F8F83', city:'Hyderabad · Kondapur', live:true, date:'21 Nov', mem:18, owner:'Kavitha Rao', open:[] },
   { n:'Muscle Factory', branch:'Benz Circle', ownerMob:'98490 ••• 512', branches:1, c:'#8E5BB5', city:'Vijayawada · Benz Circle', live:false, date:'1 Dec', steps:2, owner:'Prakash Varma', open:['Add equipment · 27 Nov','Owner not signed in'] },
 ];
-// Muscle Factory's list from the site visit (sample). Last field: photos (0–3, optional).
+// Muscle Factory's list from the site visit (sample). Then photos (0–3, optional) and a description (optional).
 const PILOT_EQUIP = [
-  ['Flat bench + Olympic bar','Bench & rack','2','Bar 20 kg',2],
-  ['Adjustable incline bench','Bench & rack','2','—',1],
-  ['Power rack','Bench & rack','1','Bar 20 kg',3],
-  ['Smith machine','Machine','1','Bar 15 kg',1],
-  ['Lat pulldown','Cable','1','Stack 5–100 kg',2],
-  ['Seated cable row','Cable','1','Stack 5–90 kg',1],
-  ['Leg press 45°','Machine','1','Plate-loaded',1],
-  ['Dumbbells','Free weights','16','2.5–40 kg pairs',1],
-  ['Treadmill','Cardio','4','—',0],
-  ['Chest press machine','Machine','1','Stack 5–100 kg',1],
-  ['Leg extension','Machine','1','Stack 5–80 kg',1],
-  ['Spin bike','Cardio','3','—',0],
+  ['Flat bench + Olympic bar','Bench & rack','2','Bar 20 kg',2,'Uprights with spotter arms; 1.25–25 kg plates on the tree'],
+  ['Adjustable incline bench','Bench & rack','2','—',1,'Flat to 85°, 6 back positions'],
+  ['Power rack','Bench & rack','1','Bar 20 kg',3,'J-hooks, safety pins and a pull-up bar'],
+  ['Smith machine','Machine','1','Bar 15 kg',1,'Counterbalanced bar; safety stops every 5 cm'],
+  ['Lat pulldown','Cable','1','Stack 5–100 kg',2,''],
+  ['Seated cable row','Cable','1','Stack 5–90 kg',1,'Chest pad; close-grip V-handle'],
+  ['Leg press 45°','Machine','1','Plate-loaded',1,'Back rest 5 positions, safety catches'],
+  ['Dumbbells','Free weights','16','2.5–40 kg pairs',1,'Hex rubber, two racks by the mirror'],
+  ['Treadmill','Cardio','4','—',0,''],
+  ['Chest press machine','Machine','1','Stack 5–100 kg',1,'Seat height 1–7, converging arms'],
+  ['Leg extension','Machine','1','Stack 5–80 kg',1,'Shin pad 4 positions'],
+  ['Spin bike','Cardio','3','—',0,''],
 ];
 
 // Signed-in admin (sample). The sidebar's profile row opens a menu with Log out, which asks first.
@@ -2029,21 +2087,58 @@ O.pAdd3 = () => wizPage(2, eqCards([], { sel:['Leg press 45°', 'Lat pulldown', 
 O.pAdd3b = () => wizPage(2, eqCards([['Treadmill','Cardio','1','—',0], ['Lat pulldown','Machine','1','',0], ['Leg press 45°','Plate-loaded','1','Plate-loaded',0]]),
   `${wBack()}<div class="row gap8"><span class="dbtn sec">Do later</span><span class="dbtn">${icon('check',14,'stroke-width="2.4"')}Create gym</span></div>`);
 
-/* Equipment page for a gym that has equipment (gym page → Equipment → Edit). A gym with none gets "Add equipment" there instead, which opens the catalog. */
-const equipPage = (items, overlay = '') => { const html = O.pShell('gyms', '', '', `<div class="fcol fill">
-    <span class="fback">${icon('chev-l', 14)}Pulse Fitness Studio · Kondapur</span><h1 class="ftitle">Equipment</h1>
-    ${eqCards(items)}
-    <div class="wfoot"><span class="dbtn sec">Cancel</span><span class="dbtn">${icon('check',14,'stroke-width="2.4"')}Save equipment</span></div></div>`, '', false);
+/* Equipment page (gym page → Equipment; redesigned 1 Dec): full width and read first. Each row shows a 64px photo thumb,
+   name, type, qty, weights and description; Edit turns that row into fields with Cancel / Save, × removes it (Undo in
+   the toast). Nothing waits for a page-level Save. The same row builders draw the prototype. A gym with no equipment
+   gets the catalog in the card instead. */
+const eqE = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const phBg = p => p && p !== 'sample' ? `background-image:url(${p})` : '';
+const EQ_COLS = '<colgroup><col style="width:86px"><col style="width:14%"><col style="width:136px"><col style="width:54px"><col style="width:142px"><col><col style="width:132px"></colgroup>';
+const EQ_HEAD = '<tr><th>Photos</th><th>Equipment</th><th>Type</th><th>Qty</th><th>Weights</th><th>Description</th><th></th></tr>';
+const eqB = (live, cls, inner, a = '', title = '') => live ? `<button class="${cls}" ${a}${title ? ` title="${title}" aria-label="${title}"` : ''}>${inner}</button>` : `<span class="${cls}">${inner}</span>`;
+const eqPhoto = (x, i, live) => {
+  const arr = Array.isArray(x.photos), n = arr ? x.photos.length : x.photos, bg = arr ? phBg(x.photos[0]) : '';
+  if (!n) return eqB(live, 'eqph add', `${icon('camera', 18)}<span>Add</span>`, `data-a="photo" data-i="${i}"`, 'Add photos');
+  return eqB(live, 'eqph', `${bg ? '' : icon('dumbbell', 22)}${phBadge(n)}`, `data-a="photos" data-i="${i}"${bg ? ` style="${bg}"` : ''}`, 'Photos');
+};
+const eqDash = '<span class="mut">—</span>';
+const eqViewRow = (x, i, live = false) => `<tr class="eqv">
+  <td>${eqPhoto(x, i, live)}</td><td><span class="eqn">${eqE(x.name)}</span></td><td class="mut">${eqE(x.type)}</td><td class="num">${eqE(x.qty)}</td>
+  <td>${x.load && x.load !== '—' ? eqE(x.load) : eqDash}</td><td class="wr">${x.desc ? `<span class="eqd">${eqE(x.desc)}</span>` : eqDash}</td>
+  <td><div class="eqacts">${eqB(live, 'dbtn sec sm', `${icon('pencil', 13)}Edit`, `data-a="eqedit" data-id="${x.id}"`)}</div></td></tr>`;
+const eqEditRow = (x, d, i, live = false) => {
+  const f = (k, v, o = '') => live ? `<input data-eqe="${k}" data-id="${x.id}" value="${eqE(v)}" ${o}>` : `<span class="fv">${eqE(v)}</span>`;
+  return `<tr class="eqe">
+  <td>${eqPhoto(x, i, live)}</td>
+  <td><div class="ein${d.err ? ' err' : ''}">${f('name', d.name, 'aria-label="Name"')}</div>${d.err ? `<span class="ferr">${d.err}</span>` : ''}</td>
+  <td><div class="ein sel">${live ? `<select data-eqe="type" data-id="${x.id}" aria-label="Type">${EQUIP_TYPES.map(t => `<option ${t === d.type ? 'selected' : ''}>${t}</option>`).join('')}</select>` : `<span class="fv">${d.type}</span>`}<span class="caret">${caretDown()}</span></div></td>
+  <td><div class="ein">${f('qty', d.qty, 'data-mask="qty" inputmode="numeric" aria-label="Quantity"')}</div></td>
+  <td><div class="ein">${f('load', d.load === '—' ? '' : d.load, 'placeholder="e.g. 5–100 kg" aria-label="Weights"')}</div></td>
+  <td><div class="ein eqta">${live ? `<textarea data-eqe="desc" data-id="${x.id}" placeholder="Attachments, settings, brand" aria-label="Description">${eqE(d.desc)}</textarea>` : `<span class="fv">${eqE(d.desc)}</span>`}</div></td>
+  <td><div class="eqacts">${eqB(live, 'dbtn sec sm eqbin', icon('trash', 15), `data-a="rm" data-i="${i}"`, 'Remove')}${eqB(live, 'dbtn sec sm eqic', icon('x', 16), `data-a="eqcancel" data-id="${x.id}"`, 'Cancel (Esc)')}${eqB(live, 'dbtn sm eqic', icon('check', 16, 'stroke-width="2.6"'), `data-a="eqsave" data-id="${x.id}"`, 'Save (Enter)')}</div></td></tr>`;
+};
+const eqTable = rows => `<div class="eqhw"><table class="dtable eqtable eqbig">${EQ_COLS}${EQ_HEAD}</table></div><div class="eqscroll"><table class="dtable eqtable eqbig">${EQ_COLS}${rows.join('')}</table></div>`;
+const eqPageTop = (back, n, noPhoto, live = false, gymId = '') => `<div class="eqtop">${live ? `<button class="fback" data-a="open" data-id="${gymId}">` : '<span class="fback">'}${icon('chev-l', 14)}${back}${live ? '</button>' : '</span>'}
+  <div class="dtop"><div><h1>${n ? eqTitle(n) : 'Equipment'}</h1>${n && noPhoto ? `<p>${eqSub(noPhoto)}</p>` : ''}</div>${n ? `<div class="dfilt">${eqB(live, 'dbtn', `${icon('plus', 14)}Add equipment`, 'data-a="catopen"')}</div>` : ''}</div></div>`;
+// A row is open with changes and the click lands elsewhere (Edit on another row, Add equipment, the back link, anywhere on the page)
+const eqLeaveCard = (name, live = false) => `<div class="pmodal"${live ? ' data-a="close-bg"' : ''}><div class="mcard lom" role="dialog" aria-label="Save changes"><span class="lom-ic">${icon('pencil', 20)}</span><h3>Save changes?</h3><div class="lom-sub">Changes to <b>${eqE(name)}</b> aren’t saved</div>
+  <div class="lom-act">${eqB(live, 'dbtn sec', 'Discard', 'data-a="eqdiscard"')}${eqB(live, 'dbtn', 'Save', 'data-a="eqsavego"')}</div>${eqB(live, 'lnk lom-keep', 'Keep editing', 'data-a="close"')}</div></div>`;
+const eqObj = ([name, type, qty, load, photos, desc = '']) => ({ name, type, qty, load, photos, desc });
+const equipPage = (items, overlay = '', editAt = -1, edit = {}) => { const L = items.map(eqObj), noPhoto = L.filter(e => !e.photos).length;
+  const html = O.pShell('gyms', '', '', `<div class="fcol fill wide">${eqPageTop('Pulse Fitness Studio · Kondapur', L.length, noPhoto)}
+    <div class="dcard eqcard eqpage">${eqTable(L.map((x, i) => i === editAt ? eqEditRow(x, Object.assign({}, x, edit), i) : eqViewRow(x, i)))}</div></div>`, '', false, 'gyms/pulse-fitness-kondapur/equipment');
   return overlay ? html.replace(/<\/div>\s*$/, overlay + '</div>') : html; };
 const EQ_SAMPLE = [...PILOT_EQUIP.slice(0, 6), PILOT_EQUIP[8]];
 O.pEquipIdle = () => equipPage(EQ_SAMPLE);
+O.pEquipEdit = () => equipPage(EQ_SAMPLE, '', 4, { desc:'Wide bar, V-handle and single handles on the hook' });
+O.pEquipLeave = () => equipPage(EQ_SAMPLE, eqLeaveCard('Lat pulldown'), 4, { desc:'Wide bar, V-handle and single handles on the hook' });
 O.pEquip = () => equipPage(EQ_SAMPLE, catModal({ q:'leg', sel:['Leg extension'], added:EQ_SAMPLE.map(e => e[0]) }));
 O.pEquipNone = () => equipPage(EQ_SAMPLE, catModal({ q:'belt squat', added:EQ_SAMPLE.map(e => e[0]) }));
 O.pNewEq = () => equipPage(EQ_SAMPLE, newEqModal());
 O.pPhotos = () => equipPage(EQ_SAMPLE, photosModal('Flat bench + Olympic bar', 2));
 
 O.pDetail = () => {
-  const step = (ok, t, s, act, primary) => `<div class="al" style="padding:14px 0"><span class="vi ${ok ? 'ok' : 'warn'}" style="width:28px;height:28px">${icon(ok ? 'check' : 'clock',14,'stroke-width="2.4"')}</span><div style="flex:1"><div class="at">${t}</div><div class="as">${s}</div></div><span class="dbtn ${primary ? '' : 'sec'} sm">${act}</span></div>`;
+  const step = (ok, t, s, act, primary) => `<div class="al rl" style="padding-top:14px;padding-bottom:14px"><span class="vi ${ok ? 'ok' : 'warn'}" style="width:28px;height:28px">${icon(ok ? 'check' : 'clock',14,'stroke-width="2.4"')}</span><div style="flex:1"><div class="at">${t}</div><div class="as">${s}</div></div><span class="dbtn ${primary ? '' : 'sec'} sm">${act}</span></div>`;
   const body = `<div class="dgrid" style="grid-template-columns:1.25fr 1fr;flex:1;align-items:start">
     <div class="dcard"><div class="dhead"><div><h3>Setup</h3><div class="sub">2 of ${SETUP_STEPS} done</div></div></div>
       <div class="meter warn" style="margin-bottom:4px"><i style="width:${2 / SETUP_STEPS * 100}%"></i></div><div class="alist">
@@ -2057,7 +2152,7 @@ O.pDetail = () => {
         <div class="kv"><span>Owner console</span><b class="row gap8"><span class="tag warn">Not signed in</span><span class="dbtn sec sm">Resend link</span></b></div>
         <div class="kv"><span>Location</span><b><span class="dbtn sec sm">${icon('pin',13)}Open in Maps</span></b></div><div class="kv"><span>Goes live</span><b>1 Dec 2026</b></div></div>
       ${lockedList(['Plan & billing','Support access log','AI spend'])}</div></div>`;
-  return O.pShell('gyms', 'Muscle Factory', 'Benz Circle · Vijayawada · added 22 Nov', body, `<span class="tag warn" style="height:30px;padding:0 10px">Setting up</span><span class="dbtn sec">${icon('phone',14)}Call contact</span>`, false, 'gyms/muscle-factory-benz-circle');
+  return O.pShell('gyms', 'Muscle Factory', 'Benz Circle · Vijayawada · added 22 Nov', body, `<span class="tag warn" style="height:30px;padding:0 10px">Setting up</span><span class="dbtn sec">${icon('phone',14)}Call contact</span>`, false, 'gyms/muscle-factory-benz-circle', 'Gyms');
 };
 
 O.pLocked = () => {
@@ -2084,6 +2179,7 @@ function renderSpec(){
   const card = (title, specimens, rules, values) => `<div class="scard"><h3>${title}</h3><div class="srow">${specimens}</div>${rules ? `<ul class="srules">${rules.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}${values ? vals(values) : ''}</div>`;
   const box = (on, dis) => `<span class="dcheck${on ? ' on' : ''}" style="${dis ? 'opacity:.4' : ''}"><span class="box">${on ? icon('check', 12, 'stroke-width="3"') : ''}</span>Same as owner</span>`;
   const chip = (t, on, hover) => `<span class="pchip${on ? ' on' : ''}" style="${hover ? 'border-color:var(--text-3)' : ''}">${on ? icon('check', 12, 'stroke-width="2.6"') : ''}${t}</span>`;
+  const rlSpec = h => `<div class="al rl${h ? ' hv' : ''}" style="padding-top:12px;padding-bottom:12px"><span class="vi ok" style="width:28px;height:28px">${icon('check', 14, 'stroke-width="2.4"')}</span><div style="flex:1"><div class="at">Equipment</div><div class="as">10 items</div></div><span class="dbtn sec sm">Edit</span></div>`;
   const step = (n, t, st) => `<div class="wstep ${st}" style="width:150px"><span class="wbar"></span><span class="wsk">Step ${n}</span><span class="wsl">${t}</span></div>`;
 
   const cards = [
@@ -2115,13 +2211,21 @@ function renderSpec(){
     card('Buttons',
       spc('Primary', `<span class="dbtn">Next${icon('arrow', 14)}</span>`) + spc('Secondary', `<span class="dbtn sec">${icon('chev-l', 14)}Back</span>`) + spc('Small', `<span class="dbtn sec sm">${icon('plus', 13)}Add equipment</span>`) + spc('Disabled', `<span class="dbtn off">Create gym</span>`),
       ['One primary per area. Wizard footers: Back or Cancel on the left, forward actions on the right.',
-       'Create gym and Save equipment stay disabled until at least one equipment item is added. Do later is always available.'],
+       'Create gym stays disabled until at least one equipment item is added. Do later is always available.'],
       [['Height', '36px · small 30px'], ['Radius', '10px · small 8px'], ['Text', '13px / 700 · small 12px'], ['Primary', 'accent fill · accent ink'], ['Secondary', 'raised fill'], ['Disabled', '40% opacity · no pointer events']]),
+    card('Back link',
+      spc('Gym page', `<span class="fback" style="margin:0">${icon('chev-l', 14)}Gyms</span>`) + spc('Opened from a brand', `<span class="fback" style="margin:0">${icon('chev-l', 14)}Iron Temple Gym</span>`),
+      ['Every page below the Gyms list starts with a back link above its title. Gym page: back to Gyms, or to the brand page when the gym was opened from it. Brand page: back to Gyms (the tab you left). Equipment and Edit gym: back to the gym.'],
+      [['Text', '13px / 600 · text-2, text on hover · chevron 14px'], ['Place', 'above the title, 8–14px gap']]),
+    card('Clickable rows',
+      spc('Default', `<div class="alist" style="width:300px;padding:0 12px">${rlSpec(0)}</div>`) + spc('Hover', `<div class="alist" style="width:300px;padding:0 12px">${rlSpec(1)}</div>`),
+      ['Gym page: the setup rows (Gym details & logo, Equipment, Trainers) and a live gym’s rows (Equipment, Trainers, Logo). The whole row opens the same flow as its button. Enter or Space opens it from the keyboard.'],
+      [['Hover', 'card-2 fill (raised in light) · radius 12 · reaches 12px past the text'], ['Dividers', 'straight 1px lines in line with the text, never part of the rounded row · hidden next to a hovered row'], ['Cursor', 'pointer on the whole row'], ['Focus', '2px accent outline inside the row']]),
     card('Account & log out',
       spc('Profile row', `<div style="width:204px">${acctRow()}</div>`) + spc('Menu', `<div class="acmenu" style="position:static;width:204px">${acctMenu().replace(/^<div class="acmenu" role="menu">|<\/div>$/g, '')}</div>`) + spc('Log out button', `<span class="dbtn sec danger">Log out</span>`),
       ['The profile row at the bottom of the sidebar (name, role, ••• ) opens a menu: the signed-in email and Log out. Clicking outside or Esc closes it.',
        'Log out always asks first: “Log out?”, “Signed in as [email]”, Cancel and Log out.',
-       'With unsaved work it names what isn’t saved instead: Add a gym (“The new gym isn’t saved”), Edit gym (“Changes to this gym aren’t saved”) or the Equipment page (“Equipment changes aren’t saved”). Buttons: Keep editing and Discard and log out. Unsaved means changed since the page opened.',
+       'With unsaved work it names what isn’t saved instead: Add a gym (“The new gym isn’t saved”), Edit gym (“Changes to this gym aren’t saved”) or an Equipment page row being edited (“Equipment changes aren’t saved”). Buttons: Keep editing and Discard and log out. Unsaved means changed since the page opened.',
        'After logging out: the sign-in screen with the same work email filled in.',
        'Buttons everywhere: hover lightens the primary (darkens it in light mode) and raises the secondary; Log out gets a faint red tint; pressing scales to 98%; keyboard focus shows a 2px accent outline.'],
       [['Menu', 'card · 1px line-2 · radius 12 · 6px padding · above the profile row'], ['Log out', 'red text (--red) on the secondary button or menu row · the only red action in the admin'], ['Pop-up', '380px · centred · icon in a 48px raised circle · title 17/700 · line 13px text-2 · two equal buttons, 40px']]),
@@ -2156,8 +2260,11 @@ function renderSpec(){
     card('Equipment',
       spc('No equipment yet · searching “leg”', `<div style="width:460px">${catBrowser({ list:EQUIP_CATALOG, q:'leg', sel:['Leg extension'], added:['Leg press 45°'] })}</div>`),
       ['No equipment yet (a new gym at step 3, or a gym that skipped it): the whole catalog shows in the card, grouped by type with counts. Tick items, then “Add N items”.',
-       'With equipment: the table, newest first. “Add equipment” opens the same list in a pop-up.',
-       'Entry from the gym page: “Add equipment” while the gym has none (opens the catalog), “Edit” once it has some (opens the table).',
+       'With equipment, in Add a gym: the table with fields, newest first. “Add equipment” opens the same list in a pop-up.',
+       'Entry from the gym page: the Equipment row (anywhere on it, or its button): “Add equipment” while the gym has none (opens the page with the catalog), “Edit” once it has some.',
+       'Equipment page (gym page → Equipment): full width and read first. Each row shows its photos (64px thumb, +N), name, type, qty, weights and description (2 lines, then …), with Edit on the right. Edit turns that row into fields (name required) with three icon buttons: Remove (bin), Cancel (✕) and Save (✓), each with a tooltip; Enter saves, Esc cancels. Remove is only reachable from Edit. One row at a time: Edit on another row, or a click anywhere else on the page, closes the open row. If it has changes, a pop-up asks first: “Save changes?”, “Changes to [name] aren’t saved”, Discard and Save, and Keep editing (also Esc or a click outside the pop-up). After Discard or Save, what was clicked goes ahead. The account menu keeps its own check. Add equipment sits top right.',
+       'The page saves as you go: Save on a row, items added from the pop-up and photos apply at once. Remove takes effect at once, with Undo in the toast. There’s no page-level Save.',
+       'Description: optional, a line or two about this gym’s machine (attachments, settings, brand). Empty shows —.',
        'The search filters the list as you type (no dropdown): name and search aliases, every typed word must match, matched text bold. While searching, the list is one ranked list without groups.',
        'Items already in the gym show “Added” and can’t be ticked; change their quantity in the table.',
        'Added items go to the top of the table, in the order shown in the list.',
@@ -2165,7 +2272,8 @@ function renderSpec(){
        'Photos: up to 3 per machine, added on its row. No photos: the camera opens the file picker (several files at once, extras beyond 3 are skipped with a note). With photos: the thumb shows the first photo and +N, and opens Photos (3 slots, × removes, an empty slot adds). There’s no bulk upload: photos taken on a phone can’t be matched to machines by file name.',
        'Not in the catalog: “New equipment” (or “Add “…” as new equipment” when a search has no exact match) opens a form: Name (required, must not be in the catalog), Form cues (a list, optional), Primary muscles (one or more), AI description (a paragraph, optional). Saving adds it to the global catalog, ticked and listed first under New; its type starts as Other and can be changed in the table.',
        'Catalog data: supplied by engineering, with name, type, default weights and aliases per item, plus form cues, primary muscles and an AI description. The prototype uses a small sample.'],
-      [['List', 'part of the card, like the equipment table: rows edge to edge with 1px dividers, no inner box'], ['Scrolling', 'the page stays put: the Equipment card fits the screen (no taller than its content) and only the list, or the equipment table\'s rows, scrolls inside it. Table column titles sit outside the scroll area with the card header (same column widths), so they never move'], ['Row', '48px · 18px checkbox · name 14px/600 · default weights 12px text-3 on the right (type too while searching) · ticked rows tinted accent-soft'], ['Group header', '11px/700 uppercase · text-3 · count'], ['Search + selection row', '“N selected” and Add N items sit under the search, fixed at the top of the card'], ['Page footer', 'Back / Do later / Create gym (and Cancel / Save equipment) stay at the bottom, below the card'], ['Pop-up', '640px wide · search on top, footer below, rows scroll between them (max 430px) · footer: New equipment left, Cancel and Add N items right']]),
+      [['Equipment page', 'full width · back link, 14px, then the title with a count pill and “N without a photo” 6px under it · Add equipment on the right, level with the bottom of the title block · 22px to the table'], ['Header row', 'card-2 band (page background in light) across the card · 11px/700 uppercase text-2 · 13px top, 12px bottom'], ['Page row', '64px photo thumb (radius 12, +N) · name 14/600 · description 13px, 2 lines max · Edit (secondary small) on the right'], ['Row being edited', 'accent at 7% fill · fields 32px · description box 2 lines · three 30px square icon buttons: Remove (bin, secondary, text-2, red on hover), 12px gap, then Cancel (✕, secondary, text-2) and Save (✓, accent fill) · tooltips “Remove”, “Cancel (Esc)”, “Save (Enter)” · the Save changes? pop-up keeps text buttons'],
+       ['List', 'part of the card, like the equipment table: rows edge to edge with 1px dividers, no inner box'], ['Scrolling', 'the page stays put: the Equipment card fits the screen (no taller than its content) and only the list, or the equipment table\'s rows, scrolls inside it. Table column titles sit outside the scroll area with the card header (same column widths), so they never move'], ['Row', '48px · 18px checkbox · name 14px/600 · default weights 12px text-3 on the right (type too while searching) · ticked rows tinted accent-soft'], ['Group header', '11px/700 uppercase · text-3 · count'], ['Search + selection row', '“N selected” and Add N items sit under the search, fixed at the top of the card'], ['Page footer', 'Back / Do later / Create gym (and Cancel / Save equipment) stay at the bottom, below the card'], ['Pop-up', '640px wide · search on top, footer below, rows scroll between them (max 430px) · footer: New equipment left, Cancel and Add N items right']]),
   ];
   const rules = [
     ['Brand', 'Required · existing brand or a new one'], ['Branch', 'Required'], ['Phone', 'Required · 10 digits'], ['Email', 'Optional · valid email if filled'], ['Address line 1, Area, City, State', 'Required'], ['Address line 2', 'Optional'], ['PIN code', 'Required · 6 digits'], ['Google Maps link', 'Required · google.com/maps or maps.app.goo.gl'],
@@ -2202,8 +2310,13 @@ const PT = (() => {
   const tel = s => { const d = digits(s).slice(0, 10); return d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5) : d; };
   const clone = o => JSON.parse(JSON.stringify(o));
   // Pre-fill weights only with facts (plate-loaded, bar weight); ranges differ per gym.
-  const item = it => ({ name: it.n, type: it.t, qty: 1, load: /^(Bar |Plate-loaded)/.test(it.w || '') ? it.w : '', photos: [] });
-  const pick = names => names.map(n => item(EQUIP_CATALOG.find(x => x.n === n) || { n, t:'Other', w:'' }));
+  let EQID = 0; // equipment rows keep an id, so a row being edited survives adds and removes above it
+  const item = it => ({ id:'e' + (++EQID), name: it.n, type: it.t, qty: 1, load: /^(Bar |Plate-loaded)/.test(it.w || '') ? it.w : '', desc: it.desc || '', photos: [] });
+  // sample descriptions and photo counts for the seeded gyms ('sample' draws a placeholder photo)
+  const EQ_DESC = { 'Flat bench + Olympic bar':'Uprights with spotter arms; 1.25–25 kg plates on the tree', 'Adjustable bench':'Flat to 85°, 6 back positions', 'Lat pulldown':'Wide bar, V-handle and single handles on the hook',
+    'Seated row machine':'Chest pad, two grip positions', 'Chest press machine':'Seat height 1–7, converging arms', 'Smith machine':'Counterbalanced bar; safety stops every 5 cm', 'Cable crossover':'Two pulleys, 18 heights; rope, D-handles, ankle straps',
+    'Leg press 45°':'Back rest 5 positions, safety catches', 'Functional trainer':'Two pulleys, 20 heights; pull-up bar on top', 'Kettlebells':'4–24 kg, one of each', 'Power rack':'J-hooks, safety straps, landmine', 'Rowing machine':'Air rower, damper 1–10' };
+  const pick = (names, ph = []) => names.map((n, k) => Object.assign(item(EQUIP_CATALOG.find(x => x.n === n) || { n, t:'Other', w:'' }), { desc:EQ_DESC[n] || '', photos:Array(ph[k] || 0).fill('sample') }));
   const COLORS = ['#3E7CB1', '#6B7A2E', '#B5475B', '#4A6FA5', '#9A6B2F'];
   const STEPS_CREATE = ['Gym details', 'Contacts', 'Equipment'];
   const LOCKED = { leads:'Leads', billing:'Plans & billing', usage:'Usage & analytics', access:'Support access', team:'Ops team' };
@@ -2211,14 +2324,14 @@ const PT = (() => {
   const seed = () => [
     { id:'iron-temple', brandId:'iron-temple', branch:'Banjara Hills', ownerBrand:true, n:'Iron Temple Gym', c:'#C0743A', addr1:'Plot 12, Road No. 2', addr2:'', area:'Banjara Hills', city:'Hyderabad', state:'Telangana', pin:'500034', maps:'https://maps.app.goo.gl/Ir4nT3mpL3Bh', phone:'9866100231', email:'hello@irontemple.in',
       owner:{ name:'Suresh Menon', email:'', mob:'9849011220', alt:'' }, poc:{ same:true, name:'', email:'', mob:'', alt:'' }, notes:'', logo:true,
-      eq:{ items: pick(['Flat bench + Olympic bar', 'Adjustable bench', 'Lat pulldown', 'Seated row machine', 'Dumbbells', 'Chest press machine', 'Smith machine', 'Cable crossover', 'Leg press 45°', 'Treadmill']) },
+      eq:{ items: pick(['Flat bench + Olympic bar', 'Adjustable bench', 'Lat pulldown', 'Seated row machine', 'Dumbbells', 'Chest press machine', 'Smith machine', 'Cable crossover', 'Leg press 45°', 'Treadmill'], [2, 1, 3, 1, 2, 0, 1, 1, 0, 2]) },
       trainers:[{ name:'Ravi Kumar', mob:'9000011111' }, { name:'Sneha Reddy', mob:'9000022222' }, { name:'Imran Khan', mob:'9000033333' }], signedIn:true, live:true, liveFrom:D(10, 14), golive:D(10, 14), mem:23, added:D(10, 6) },
     { id:'iron-temple-gachibowli', brandId:'iron-temple', branch:'Gachibowli', ownerBrand:true, n:'Iron Temple Gym', c:'#C0743A', addr1:'Plot 41, Financial District Road', addr2:'', area:'Gachibowli', city:'Hyderabad', state:'Telangana', pin:'500032', maps:'https://maps.app.goo.gl/Gc8bL2wQ7rTz', phone:'9866100877', email:'',
       owner:{ name:'Suresh Menon', email:'', mob:'9849011220', alt:'' }, poc:{ same:false, name:'Farhan Ali', email:'', mob:'9959044120', alt:'' }, notes:'', logo:true,
       eq:{ items:[] }, visit:'2 Dec', trainers:[], signedIn:true, live:false, golive:D(11, 8), mem:0, added:D(10, 23) },
     { id:'pulse-fitness', brandId:'pulse-fitness', branch:'Kondapur', ownerBrand:true, n:'Pulse Fitness Studio', c:'#2F8F83', addr1:'3rd floor, Botanical Garden Road', addr2:'', area:'Kondapur', city:'Hyderabad', state:'Telangana', pin:'500084', maps:'https://maps.app.goo.gl/Pu1s3K0nd4pr', phone:'9866200417', email:'',
       owner:{ name:'Kavitha Rao', email:'', mob:'9849022331', alt:'' }, poc:{ same:false, name:'Deepak Varma', email:'', mob:'9959011223', alt:'' }, notes:'', logo:true,
-      eq:{ items: pick(['Functional trainer', 'Dumbbells', 'Kettlebells', 'Adjustable bench', 'Power rack', 'Spin bike', 'Rowing machine', 'Air bike']) },
+      eq:{ items: pick(['Functional trainer', 'Dumbbells', 'Kettlebells', 'Adjustable bench', 'Power rack', 'Spin bike', 'Rowing machine', 'Air bike'], [1, 2, 0, 1, 1, 1, 0, 1]) },
       trainers:[{ name:'Arjun Das', mob:'9000044444' }, { name:'Meera Iyer', mob:'9000055555' }], signedIn:true, live:true, liveFrom:D(10, 21), golive:D(10, 21), mem:18, added:D(10, 12) },
     { id:'muscle-factory', brandId:'muscle-factory', branch:'Benz Circle', ownerBrand:true, n:'Muscle Factory', c:'#8E5BB5', addr1:'2nd floor, Sri Sai Complex, MG Road', addr2:'', area:'Benz Circle', city:'Vijayawada', state:'Andhra Pradesh', pin:'520010', maps:'https://maps.app.goo.gl/Fz3kQ8vN2pLw', phone:'9866147102', email:'frontdesk@musclefactory.in',
       owner:{ name:'Prakash Varma', email:'', mob:'9849051200', alt:'' }, poc:{ same:false, name:'Kiran Kumar', email:'', mob:'9963120845', alt:'7032261900' }, notes:'', logo:true,
@@ -2232,7 +2345,7 @@ const PT = (() => {
     { id:'pulse-fitness', n:'Pulse Fitness Studio', c:'#2F8F83', logo:true, owner:{ name:'Kavitha Rao', email:'', mob:'9849022331', alt:'' } },
     { id:'muscle-factory', n:'Muscle Factory', c:'#8E5BB5', logo:true, owner:{ name:'Prakash Varma', email:'', mob:'9849051200', alt:'' } },
   ];
-  const fresh = () => ({ route:'gyms', gyms: seed(), brands: seedBrands(), brandId:null, bq:'', bfilter:'all', bedit:null, bd:{ open:false, i:0, res:[], n:0 }, tab:'gyms', bsq:'', filter:'all', q:'', gymId:null, lock:null, wiz:null, draft:null, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 }, cat:{ q:'', sel:[] }, catNew:[], ne:null });
+  const fresh = () => ({ route:'gyms', gyms: seed(), brands: seedBrands(), brandId:null, bq:'', bfilter:'all', bedit:null, bd:{ open:false, i:0, res:[], n:0 }, tab:'gyms', bsq:'', filter:'all', q:'', gymId:null, lock:null, wiz:null, draft:null, eqEd:{}, undo:null, gymBack:null, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 }, cat:{ q:'', sel:[] }, catNew:[], ne:null });
   let S = fresh(), root = null, toastT = null;
   let checks = false; // Check required fields (prototype toolbar). Off: Next and Save never stop at a required field; kept across Reset
 
@@ -2424,7 +2537,7 @@ const PT = (() => {
   const vEditor = E => {
     const noPhoto = E.items.filter(x => !x.photos.length).length;
     const rows = E.items.map((x, i) => `<tr>
-      <td>${x.photos.length ? `<button class="ethumb has" data-a="photos" data-i="${i}" title="Photos" style="background-image:url(${x.photos[0]})">${phBadge(x.photos.length)}</button>` : `<button class="ethumb add" data-a="photo" data-i="${i}" title="Add photos">${icon('camera', 15)}</button>`}</td>
+      <td>${x.photos.length ? `<button class="ethumb has" data-a="photos" data-i="${i}" title="Photos" style="${phBg(x.photos[0])}">${phBg(x.photos[0]) ? '' : icon('dumbbell', 16)}${phBadge(x.photos.length)}</button>` : `<button class="ethumb add" data-a="photo" data-i="${i}" title="Add photos">${icon('camera', 15)}</button>`}</td>
       <td><div class="ein"><input data-row="${i}" data-k="name" value="${esc(x.name)}"></div></td>
       <td><div class="ein sel"><select data-row="${i}" data-k="type">${EQUIP_TYPES.map(t => `<option ${t === x.type ? 'selected' : ''}>${t}</option>`).join('')}</select><span class="caret">${caretDown()}</span></div></td>
       <td><div class="ein"><input data-row="${i}" data-k="qty" data-mask="qty" inputmode="numeric" value="${esc(x.qty)}"></div></td>
@@ -2438,7 +2551,7 @@ const PT = (() => {
       : fCard('Equipment', `${catBrowser({ list:catList(), q:S.cat.q, sel:S.cat.sel, added:[], live:true, bar:`<div class="cbbar"><span class="cbsel">${nsel} selected</span><button class="dbtn sm${nsel ? '' : ' off'}" data-a="catadd" ${nsel ? '' : 'disabled'}>${cbCount(nsel)}</button></div>` })}${files}`,
           `<button class="dbtn sec sm" data-a="neweq">${icon('plus', 13)}New equipment</button>`, 'eqcard')}`;
   };
-  const ed = () => S.route === 'equip' ? S.draft : S.wiz && S.wiz.d.eq;
+  const ed = () => S.route === 'equip' ? gym().eq : S.wiz && S.wiz.d.eq;
   const catList = () => [...EQUIP_CATALOG, ...S.catNew];
   const taRender = () => {
     const host = root.querySelector('.tadrop-host'), box = root.querySelector('[data-ta]'); if (!host) return;
@@ -2458,7 +2571,7 @@ const PT = (() => {
   const chooseTa = i => {
     const q = S.ta.q.trim(); if (!q) return;
     if (i < S.ta.res.length) addEquip(S.ta.res[i]);
-    else ed().items.push({ name:q, type:'Other', qty:1, load:'', photos:[] });
+    else ed().items.push({ id:'e' + (++EQID), name:q, type:'Other', qty:1, load:'', desc:'', photos:[] });
     S.ta = { q:'', i:0, open:true, res:[], n:0 };
     render({ focus:'[data-ta]', keep:true });
   };
@@ -2466,16 +2579,18 @@ const PT = (() => {
   /* ---------- gym page ---------- */
   const vGym = () => {
     const g = gym(), st = steps(g), done = st.filter(Boolean).length, first = st.indexOf(false), p = poc(g), b = brandOf(g), o = ownerOf(g), chain = isChain(g);
-    const row = (i, ok, t, sub, act, a) => `<div class="al" style="padding:14px 0"><span class="vi ${ok ? 'ok' : 'warn'}" style="width:28px;height:28px">${icon(ok ? 'check' : 'clock', 14, 'stroke-width="2.4"')}</span><div style="flex:1"><div class="at">${t}</div><div class="as">${sub}</div></div><button class="dbtn ${i === first ? '' : 'sec'} sm" data-a="${a}">${act}</button></div>`;
+    const row = (i, ok, t, sub, act, a) => `<div class="al rl" data-a="${a}" role="button" tabindex="0" style="padding-top:14px;padding-bottom:14px"><span class="vi ${ok ? 'ok' : 'warn'}" style="width:28px;height:28px">${icon(ok ? 'check' : 'clock', 14, 'stroke-width="2.4"')}</span><div style="flex:1"><div class="at">${t}</div><div class="as">${sub}</div></div><button class="dbtn ${i === first ? '' : 'sec'} sm" data-a="${a}">${act}</button></div>`;
     const setup = g.live && done === 3 ? '' : `<div class="dcard"><div class="dhead"><div><h3>Setup</h3><div class="sub">${done === 3 ? 'Complete' : `${done} of 3 done`}</div></div></div>
       <div class="meter ${done === 3 ? 'good' : 'warn'}" style="margin-bottom:4px"><i style="width:${done / 3 * 100}%"></i></div><div class="alist">
       ${row(0, st[0], 'Gym details & logo', st[0] ? 'Logo added' : 'No logo yet', st[0] ? 'Replace logo' : `${icon('camera', 13)}Upload logo`, 'logo')}
       ${row(1, st[1], 'Equipment', st[1] ? `${g.eq.items.length} items` : g.visit ? `Site visit · ${g.visit}` : 'Not added', st[1] ? 'Edit' : `${icon('plus', 13)}Add equipment`, 'equip')}
       ${row(2, st[2], 'Trainers', st[2] ? `${g.trainers.length} added` : 'Not added', st[2] ? 'Edit' : `${icon('plus', 13)}Add trainers`, 'trainers')}</div></div>`;
     const liveCard = g.live && done === 3 ? `<div class="dcard"><div class="dhead"><h3>Gym</h3></div><div class="alist">
-      ${[['Equipment', `${g.eq.items.length} items`, 'equip'], ['Trainers', `${g.trainers.length} added`, 'trainers'], ['Logo', 'Added', 'logo']].map(([t, s, a]) => `<div class="al"><div style="flex:1"><div class="at">${t}</div><div class="as">${s}</div></div><button class="dbtn sec sm" data-a="${a}">Edit</button></div>`).join('')}</div></div>` : '';
+      ${[['Equipment', `${g.eq.items.length} items`, 'equip'], ['Trainers', `${g.trainers.length} added`, 'trainers'], ['Logo', 'Added', 'logo']].map(([t, s, a]) => `<div class="al rl" data-a="${a}" role="button" tabindex="0"><div style="flex:1"><div class="at">${t}</div><div class="as">${s}</div></div><button class="dbtn sec sm" data-a="${a}">Edit</button></div>`).join('')}</div></div>` : '';
     const golive = g.live ? `<b>${fmt(g.liveFrom)}</b>` : `<input type="date" class="dinput" data-golive value="${iso(g.golive)}">`;
-    return `<div class="dtop"><div class="row gap12">${avatar(g, 44)}<div><h1>${esc(b.n)}</h1><p>${esc(g.branch)} · ${esc(g.city)} · added ${fmt(g.added)}</p></div></div>
+    const backB = S.gymBack && S.brands.find(x => x.id === S.gymBack);
+    const back = backB ? `<button class="fback" data-a="brand" data-id="${backB.id}">${icon('chev-l', 14)}${esc(backB.n)}</button>` : `<button class="fback" data-a="nav" data-v="gyms">${icon('chev-l', 14)}Gyms</button>`;
+    return `${back}<div class="dtop"><div class="row gap12">${avatar(g, 44)}<div><h1>${esc(b.n)}</h1><p>${esc(g.branch)} · ${esc(g.city)} · added ${fmt(g.added)}</p></div></div>
         <div class="dfilt"><span class="tag ${g.live ? 'good' : 'warn'}" style="height:30px;padding:0 10px">${g.live ? 'Live' : 'Setting up'}</span><button class="dbtn sec" data-a="call">${icon('phone', 14)}Call contact</button></div></div>
       <div class="dgrid" style="grid-template-columns:1.25fr 1fr;flex:1;align-items:start">${setup || liveCard}
       <div class="stack gap16"><div class="dcard"><div class="dhead"><h3>Gym</h3><button class="dbtn sec sm" data-a="edit">Edit</button></div>
@@ -2488,8 +2603,24 @@ const PT = (() => {
         <div class="kv"><span>${g.live ? 'Live since' : 'Goes live'}</span>${golive}</div></div>
       ${lockedList(['Plan & billing', 'Support access log', 'AI spend'])}</div></div><input type="file" accept="image/*" hidden data-file="logo">`;
   };
-  const vEquip = () => `<div class="fcol fill"><button class="fback" data-a="open" data-id="${S.gymId}">${icon('chev-l', 14)}${esc(dispName(gym()))}</button><h1 class="ftitle">Equipment</h1>${vEditor(S.draft)}
-    <div class="wfoot"><button class="dbtn sec" data-a="open" data-id="${S.gymId}">Cancel</button><button class="dbtn${S.draft.items.length ? '' : ' off'}" data-a="saveeq" ${S.draft.items.length ? '' : 'disabled'}>${icon('check', 14, 'stroke-width="2.4"')}Save equipment</button></div></div>`;
+  // Equipment page: read first; Edit turns one row into fields. Changes apply as they're made (no page-level Save).
+  const vEquip = () => {
+    const g = gym(), E = g.eq, noPhoto = E.items.filter(x => !x.photos.length).length, files = `<input type="file" accept="image/*" multiple hidden data-file="row">`;
+    const top = eqPageTop(esc(dispName(g)), E.items.length, noPhoto, true, g.id);
+    if (!E.items.length){ const nsel = S.cat.sel.length;
+      return `<div class="fcol fill wide">${top}${fCard('Catalog', `${catBrowser({ list:catList(), q:S.cat.q, sel:S.cat.sel, added:[], live:true, bar:`<div class="cbbar"><span class="cbsel">${nsel} selected</span><button class="dbtn sm${nsel ? '' : ' off'}" data-a="catadd" ${nsel ? '' : 'disabled'}>${cbCount(nsel)}</button></div>` })}${files}`,
+        `<button class="dbtn sec sm" data-a="neweq">${icon('plus', 13)}New equipment</button>`, 'eqcard')}</div>`; }
+    const rows = E.items.map((x, i) => S.eqEd[x.id] ? eqEditRow(x, S.eqEd[x.id], i, true) : eqViewRow(x, i, true));
+    return `<div class="fcol fill wide">${top}<div class="dcard eqcard eqpage">${eqTable(rows)}${files}</div></div>`;
+  };
+  // returns the saved name, or '' when the name is missing (the row stays open with the error)
+  const eqSave = (id, quiet = false) => {
+    const d = S.eqEd[id], x = gym().eq.items.find(y => y.id === id); if (!d || !x) return '';
+    const name = d.name.trim().replace(/\s+/g, ' ');
+    if (!name && checks){ d.err = 'Enter a name'; render({ keep:true, focus:`[data-eqe="name"][data-id="${id}"]` }); return ''; }
+    Object.assign(x, { name:name || x.name, type:d.type, qty:+digits(d.qty) || 1, load:d.load.trim(), desc:d.desc.trim() });
+    delete S.eqEd[id]; render({ keep:true }); if (!quiet) toast(`${x.name} saved`); return x.name;
+  };
   const vLocked = () => {
     const card = (t, s) => `<div class="ocard"><b>${t}</b><div class="t12 muted" style="margin-top:6px;line-height:17px">${s}</div></div>`;
     return `<div class="dtop"><div><h1>${LOCKED[S.lock]}</h1></div></div><div class="dcard" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;min-height:560px">
@@ -2510,9 +2641,10 @@ const PT = (() => {
         <div class="dfld${e.mus ? ' err' : ''}"><label>Primary muscles</label><div class="row gap8 neq-mus">${EQ_MUSCLES.map(m => { const on = n.mus.includes(m); return `<button class="pchip${on ? ' on' : ''}" data-a="nemus" data-v="${m}" aria-pressed="${on}">${on ? icon('check', 12, 'stroke-width="2.6"') : ''}${m}</button>`; }).join('')}</div>${e.mus ? `<span class="ferr">${e.mus}</span>` : ''}</div>
         <div class="dfld"><label>AI description <span class="optl">optional</span></label><div class="fi ta"><textarea data-ne="desc" placeholder="What it is, how it’s set up, how it’s used">${esc(n.desc)}</textarea></div></div>
         <div class="mfoot"><button class="dbtn sec" data-a="neback">${n.back ? `${icon('chev-l', 14)}Back` : 'Cancel'}</button><button class="dbtn" data-a="nesave">Add to catalog</button></div></div></div>`; }
+    if (S.modal === 'eqleave'){ const x = gym().eq.items.find(y => y.id === Object.keys(S.eqEd)[0]); return x ? eqLeaveCard(x.name, true) : ''; }
     if (S.modal === 'photos'){ const it = ed().items[S.phI], n = it.photos.length;
       return `<div class="pmodal" data-a="close-bg"><div class="mcard phm"><div class="fhead"><div class="fht"><h3>${esc(it.name)}</h3><div class="fsub">${n} photo${n === 1 ? '' : 's'}</div></div><button class="xbtn" data-a="close" title="Close">${icon('x', 16)}</button></div>
-        <div class="phgrid">${Array.from({ length:PHOTO_MAX }, (_, k) => k < n ? `<div class="phs" style="background-image:url(${it.photos[k]})"><button class="phx" data-a="phrm" data-i="${k}" title="Remove">${icon('x', 14)}</button></div>` : `<button class="phs add" data-a="phadd" title="Add photos">${icon('camera', 20)}</button>`).join('')}</div>
+        <div class="phgrid">${Array.from({ length:PHOTO_MAX }, (_, k) => k < n ? `<div class="phs" style="${phBg(it.photos[k])}">${phBg(it.photos[k]) ? '' : icon('dumbbell', 22)}<button class="phx" data-a="phrm" data-i="${k}" title="Remove">${icon('x', 14)}</button></div>` : `<button class="phs add" data-a="phadd" title="Add photos">${icon('camera', 20)}</button>`).join('')}</div>
         <div class="mfoot"><button class="dbtn" data-a="close">Done</button></div></div></div>`; }
     if (S.modal === 'logout') return logoutCard(esc(unsaved()), true);
     if (S.modal === 'trainers'){
@@ -2537,12 +2669,13 @@ const PT = (() => {
       : `<div><div class="alog-h">Enter the code</div><div class="alog-sub">Sent to ${esc(si.email)} · <button class="lnk" data-a="chgmail">Change</button></div></div><div class="aotp">${['5', '2', '8', '4', '9', '1'].map(d => `<i>${d}</i>`).join('')}</div><button class="dbtn" data-a="signin">Sign in</button>`;
     return `<div class="desk pdesk"><div class="dchrome"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span><div class="url">${icon('lock', 11)}admin.gymcompanion.app/sign-in</div><span style="width:60px"></span></div>
       <div class="dbody alog"><div class="alog-card"><div class="alog-brand"><span class="opslogo">${icon('layers', 17)}</span><div><div style="font-size:14px;font-weight:700">Gym Companion</div><div class="t12 muted" style="font-weight:500">Platform admin</div></div></div>${card}</div></div><div class="ptoast" id="pt-toast" hidden></div></div>`; };
-  /* unsaved work: the wizard's data or the Equipment page's draft, compared with how it was when the page opened */
+  /* unsaved work: the wizard's data compared with how it was when the page opened, or an Equipment row being edited with changes */
   let snap = '', snapFor = null;
-  const draftOf = () => S.route === 'add' ? S.wiz : S.route === 'equip' ? S.draft : null;
+  const draftOf = () => S.route === 'add' ? S.wiz : null;
+  const eqDirty = () => S.route === 'equip' && Object.entries(S.eqEd || {}).some(([id, d]) => { const x = gym().eq.items.find(y => y.id === id); return x && ['name', 'type', 'qty', 'load', 'desc'].some(k => String(d[k] ?? '').trim() !== String(x[k] ?? '').trim()); });
   const draftJSON = d => JSON.stringify(S.route === 'add' ? d.d : d);
   const snapshot = () => { const d = draftOf(); if (d !== snapFor) { snapFor = d; snap = d ? draftJSON(d) : ''; } };
-  const unsaved = () => { const d = draftOf(); if (!d || draftJSON(d) === snap) return ''; return S.route === 'equip' ? 'Equipment changes aren’t saved' : d.mode === 'edit' ? 'Changes to this gym aren’t saved' : 'The new gym isn’t saved'; };
+  const unsaved = () => { if (eqDirty()) return 'Equipment changes aren’t saved'; const d = draftOf(); if (!d || draftJSON(d) === snap) return ''; return d.mode === 'edit' ? 'Changes to this gym aren’t saved' : 'The new gym isn’t saved'; };
   /* ---------- render ---------- */
   const view = () => {
     if (S.route === 'signin') return vSignin();
@@ -2562,9 +2695,11 @@ const PT = (() => {
     inner.forEach((s, k) => { const el = root.querySelector(s); if (el) el.scrollTop = tops[k]; });
     if (focus){ const el = root.querySelector(focus); if (el){ el.focus({ preventScroll:true }); if (el.setSelectionRange && el.type !== 'email') { const n = el.value.length; try { el.setSelectionRange(n, n); } catch(e){} } } }
   }
-  const toast = msg => {
+  const toast = (msg, undo = false) => {
     const t = root.querySelector('#pt-toast'); if (!t) return;
-    t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
+    if (!undo) S.undo = null;
+    t.innerHTML = esc(msg) + (undo ? '<button class="tundo" data-a="undo">Undo</button>' : ''); t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; S.undo = null; }, undo ? 5000 : 2600);
   };
   const go = (route, extra = {}) => { Object.assign(S, { route, modal:null, ta:{ q:'', i:0, open:false, res:[], n:0 }, cat:{ q:'', sel:[] }, ne:null }, extra); render(); };
   const focusFirstErr = () => { const el = root.querySelector('.dfld.err input, .dfld.err select'); if (el) el.focus(); };
@@ -2599,7 +2734,7 @@ const PT = (() => {
     const ownerIn = !!d.brand.id && d.ownerSame && branchesOf(b.id).some(x => x.ownerBrand && x.signedIn);
     const g = saveGymFrom(d, { id: uniq(slugOf(b.n + ' ' + d.gym.branch), S.gyms), brandId:b.id, c:b.c, logo:b.logo,
       eq: withEquip ? clone(d.eq) : { items:[] }, trainers:[], signedIn:ownerIn, live:false, golive:null, mem:0, added:TODAY });
-    S.gyms.unshift(g); go('gym', { gymId:g.id, wiz:null }); toast(ownerIn ? 'Gym created' : 'Gym created · sign-in link sent to the owner');
+    S.gyms.unshift(g); go('gym', { gymId:g.id, wiz:null, gymBack: S.wiz.back && S.wiz.back.route === 'brand' ? S.wiz.back.brandId : null }); toast(ownerIn ? 'Gym created' : 'Gym created · sign-in link sent to the owner');
   };
   const fillSample = () => {
     if (S.route !== 'add' || S.wiz.mode !== 'create') S.wiz = newWiz();
@@ -2613,9 +2748,21 @@ const PT = (() => {
   let photoRow = null;
   function onClick(e){
     if (S.acct && !e.target.closest('.foot')) { S.acct = false; render({ keep:true }); return; }
-    const el = e.target.closest('[data-a]'); if (!el || !root.contains(el)) return;
+    const el = e.target.closest('[data-a]'), hit = el && root.contains(el) ? el : null;
+    // Equipment page: one row open at a time. A click outside it (Edit on another row, Add equipment, the back link,
+    // anywhere on the page) closes it; with changes, "Save changes?" asks first and then lets the click go ahead.
+    // The account menu has its own unsaved-changes check, so clicks there pass through.
+    if (S.route === 'equip' && !S.modal && Object.keys(S.eqEd).length && !e.target.closest('tr.eqe') && !e.target.closest('.foot')){
+      if (eqDirty()){ S.eqPend = hit ? { dataset:Object.assign({}, hit.dataset) } : null; S.modal = 'eqleave'; render({ keep:true }); return; }
+      S.eqEd = {}; render({ keep:true });
+    }
+    if (!hit) return;
+    if (hit.dataset.a === 'close-bg' && e.target !== hit) return;
+    run(hit);
+  }
+  // runs one action; el can be a stored { dataset } for an action replayed after "Save changes?"
+  function run(el){
     const a = el.dataset.a, v = el.dataset.v, i = +el.dataset.i;
-    if (a === 'close-bg' && e.target !== el) return;
     const g = gym(), W = S.wiz, E = ed();
     switch (a){
       case 'nav': if (v === 'add') go('add', { wiz:newWiz() }); else go('gyms'); break;
@@ -2628,7 +2775,7 @@ const PT = (() => {
       case 'signin': go('gyms', { signin:null }); break;
       case 'filter': S.filter = v; render(); break;
       case 'tab': S.tab = v; render({ keep:true }); break;
-      case 'open': go('gym', { gymId:el.dataset.id, wiz:null, draft:null }); break;
+      case 'open': go('gym', { gymId:el.dataset.id, wiz:null, draft:null, eqEd:{}, gymBack: S.route === 'brand' ? S.brandId : S.route === 'gyms' ? null : S.gymBack }); break;
       case 'brand': go('brand', { brandId:el.dataset.id, bq:'', bfilter:'all', wiz:null }); break;
       case 'bfilter': S.bfilter = v; render({ keep:true }); break;
       case 'addbranch': { const w = newWiz('create', null, el.dataset.id); w.back = { route:'brand', brandId:el.dataset.id }; go('add', { wiz:w }); break; }
@@ -2659,7 +2806,25 @@ const PT = (() => {
         render({ keep:true }); break; }
       case 'later': createGym(false); break;
       case 'create': createGym(true); break;
-      case 'rm': E.items.splice(i, 1); render({ keep:true }); break;
+      case 'rm': {
+        const x = E.items.splice(i, 1)[0];
+        if (S.route !== 'equip' || !x){ render({ keep:true }); break; }
+        // the Equipment page saves as you go, so removing is immediate, with Undo in the toast
+        delete S.eqEd[x.id]; const list = E.items; S.undo = () => list.splice(Math.min(i, list.length), 0, x);
+        render({ keep:true }); toast(`${x.name} removed`, true); break; }
+      case 'undo': if (S.undo){ S.undo(); S.undo = null; render({ keep:true }); } break;
+      case 'eqedit': { const x = E.items.find(y => y.id === el.dataset.id); if (!x) break;
+        S.eqEd[x.id] = { name:x.name, type:x.type, qty:String(x.qty), load:x.load && x.load !== '—' ? x.load : '', desc:x.desc || '', err:'' };
+        render({ keep:true, focus:`[data-eqe="name"][data-id="${x.id}"]` }); break; }
+      case 'eqcancel': delete S.eqEd[el.dataset.id]; render({ keep:true }); break;
+      case 'eqsave': eqSave(el.dataset.id); break;
+      case 'eqdiscard': case 'eqsavego': {
+        const id = Object.keys(S.eqEd)[0], pend = S.eqPend; S.eqPend = null; S.modal = null;
+        let name = '';
+        if (a === 'eqsavego'){ name = eqSave(id, true); if (!name) break; } else { S.eqEd = {}; render({ keep:true }); }
+        if (pend) run(pend);
+        if (name) toast(`${name} saved`);
+        break; }
       case 'photo': photoRow = i; root.querySelector('[data-file="row"]').click(); break;
       case 'photos': S.phI = i; S.modal = 'photos'; render({ keep:true }); break;
       case 'phadd': photoRow = S.phI; root.querySelector('[data-file="row"]').click(); break;
@@ -2670,7 +2835,8 @@ const PT = (() => {
         const list = catList(), fresh = S.cat.sel.map(n => list.find(x => x.n === n)).filter(it => it && !E.items.some(x => x.name === it.n)).map(item);
         if (!fresh.length) break;
         E.items = [...fresh, ...E.items]; // newest at the top, in the order picked
-        S.cat = { q:'', sel:[] }; S.modal = null; render({ keep:true }); toast(`${fresh.length} item${fresh.length === 1 ? '' : 's'} added`); break; }
+        const wentLive = S.route === 'equip' && checkLive(g); // the Equipment page saves as you go
+        S.cat = { q:'', sel:[] }; S.modal = null; render({ keep:true }); toast(wentLive ? `${dispName(g)} is live` : `${fresh.length} item${fresh.length === 1 ? '' : 's'} added`); break; }
       case 'neweq': S.ne = { name:S.cat.q.trim(), cues:[''], mus:[], desc:'', err:{}, back:S.modal === 'catalog' }; S.modal = 'neweq'; render({ focus:'[data-ne="name"]', keep:true }); break;
       case 'necueadd': S.ne.cues.push(''); render({ keep:true, focus:`[data-necue="${S.ne.cues.length - 1}"]` }); break;
       case 'necuerm': S.ne.cues.splice(i, 1); if (!S.ne.cues.length) S.ne.cues.push(''); render({ keep:true }); break;
@@ -2688,10 +2854,9 @@ const PT = (() => {
         const it = prepCat({ n:name, t:'Other', w:'', a:'', cues:n.cues.map(c => c.trim()).filter(Boolean), mus:n.mus.slice(), desc:n.desc.trim(), custom:true });
         S.catNew.push(it); S.cat = { q:'', sel:[...S.cat.sel, it.n] }; S.modal = n.back ? 'catalog' : null; S.ne = null;
         render({ keep:true }); toast(`${it.n} added to the catalog`); break; }
-      case 'close': S.modal = null; render({ keep:true }); break;
-      case 'close-bg': S.modal = null; render({ keep:true }); break;
-      case 'equip': go('equip', { draft:clone(g.eq) }); break;
-      case 'saveeq': { g.eq = clone(S.draft); const wentLive = checkLive(g); go('gym', { draft:null }); toast(wentLive ? `${dispName(g)} is live` : `Equipment saved · ${g.eq.items.length} items`); break; }
+      case 'close': S.modal = null; S.eqPend = null; render({ keep:true }); break;
+      case 'close-bg': S.modal = null; S.eqPend = null; render({ keep:true }); break;
+      case 'equip': go('equip', { eqEd:{} }); break;
       case 'logo': root.querySelector('[data-file="logo"]').click(); break;
       case 'trainers': S.trn = g.trainers.length ? clone(g.trainers) : [{ name:'', mob:'' }]; S.modal = 'trainers'; render({ keep:true, focus:'[data-tr="0"][data-k="name"]' }); break;
       case 'tadd': S.trn.push({ name:'', mob:'' }); render({ keep:true, focus:`[data-tr="${S.trn.length - 1}"][data-k="name"]` }); break;
@@ -2731,6 +2896,8 @@ const PT = (() => {
     if (t.dataset.ne){ S.ne[t.dataset.ne] = t.value; if (t.dataset.ne === 'name' && S.ne.err.name){ delete S.ne.err.name; delete S.ne.err.dup; const f = t.closest('.dfld'); f.classList.remove('err'); const m = f.querySelector('.ferr'); m && m.remove(); } return; }
     if (t.dataset.necue != null){ S.ne.cues[+t.dataset.necue] = t.value; return; }
     if (t.dataset.tr != null){ S.trn[+t.dataset.tr][t.dataset.k] = t.value; return; }
+    if (t.dataset.eqe){ const d = S.eqEd[t.dataset.id]; if (!d) return; d[t.dataset.eqe] = t.value;
+      if (t.dataset.eqe === 'name' && d.err){ d.err = ''; const f = t.closest('.ein'); f.classList.remove('err'); const m = f.parentNode.querySelector('.ferr'); m && m.remove(); } return; }
     if (t.dataset.row != null){ ed().items[+t.dataset.row][t.dataset.k] = t.value; return; }
     if (t.dataset.f){
       const W = S.wiz, p = t.dataset.f;
@@ -2746,6 +2913,7 @@ const PT = (() => {
     const t = e.target;
     if (t.tagName === 'SELECT' && t.dataset.f){ onInput(e); t.classList.toggle('empty', !t.value); return; }
     if (t.tagName === 'SELECT' && t.dataset.row != null){ ed().items[+t.dataset.row].type = t.value; return; }
+    if (t.tagName === 'SELECT' && t.dataset.eqe){ const d = S.eqEd[t.dataset.id]; if (d) d.type = t.value; return; }
     if (t.hasAttribute('data-golive')){ const g = gym(); g.golive = t.value ? new Date(t.value + 'T00:00') : null; const wentLive = checkLive(g); render({ keep:true }); if (wentLive) toast(`${dispName(g)} is live`); return; }
     if (t.dataset.file === 'row' && t.files.length){
       const it = ed().items[photoRow], room = PHOTO_MAX - it.photos.length, fs = [...t.files];
@@ -2756,6 +2924,13 @@ const PT = (() => {
   }
   function onKey(e){
     const t = e.target;
+    // a row being edited: Enter saves (not in the description), Esc cancels
+    if (t.dataset && t.dataset.eqe){
+      if (e.key === 'Enter' && t.tagName !== 'TEXTAREA' && !S.modal){ e.preventDefault(); eqSave(t.dataset.id); return; }
+      if (e.key === 'Escape' && !S.modal){ e.preventDefault(); delete S.eqEd[t.dataset.id]; render({ keep:true }); return; }
+    }
+    // gym page rows open their flow from the keyboard too
+    if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('rl')){ e.preventDefault(); t.click(); return; }
     if (t.hasAttribute && t.hasAttribute('data-brand')){
       if (e.key === 'ArrowDown' && S.bd.n){ e.preventDefault(); S.bd.i = (S.bd.i + 1) % S.bd.n; bdRender(); }
       else if (e.key === 'ArrowUp' && S.bd.n){ e.preventDefault(); S.bd.i = (S.bd.i - 1 + S.bd.n) % S.bd.n; bdRender(); }
@@ -2771,7 +2946,7 @@ const PT = (() => {
       return;
     }
     if ((e.key === ' ' || e.key === 'Enter') && t.dataset && (t.dataset.a === 'same' || t.dataset.a === 'samebrand')){ e.preventDefault(); t.click(); return; }
-    if (e.key === 'Escape' && S.modal){ S.modal = null; render({ keep:true }); }
+    if (e.key === 'Escape' && S.modal){ S.modal = null; S.eqPend = null; render({ keep:true }); }
     else if (e.key === 'Escape' && S.acct){ S.acct = false; render({ keep:true }); }
     if ((e.key === 'Enter' || e.key === ' ') && t.dataset && t.dataset.a === 'acct'){ e.preventDefault(); t.click(); }
   }
@@ -2820,8 +2995,10 @@ const OPS_PAGE = {
     ['09','Add a gym · contacts · existing brand','OPS-02.2','pAdd2b','same as brand owner'],
     ['10','Add a gym · equipment','OPS-02.3','pAdd3','step 3 · whole catalog, tick to add'],
     ['10a','Add a gym · equipment added','OPS-02.3','pAdd3b','newest at the top'],
-    ['11','Gym setup','OPS-03','pDetail','Brand row links to the brand'],
-    ['12','Equipment','OPS-04','pEquipIdle','gym page · Equipment · Edit'],
+    ['11','Gym setup','OPS-03','pDetail','back to Gyms · each setup row opens its flow · Brand row links to the brand'],
+    ['12','Equipment','OPS-04','pEquipIdle','gym page · Equipment · full width, read first'],
+    ['12a','Equipment · editing a row','OPS-04','pEquipEdit','Edit turns one row into fields'],
+    ['12b','Equipment · leaving a changed row','OPS-04','pEquipLeave','Edit on another row or a click elsewhere · asks first'],
     ['13','Add equipment','OPS-04','pEquip','pop-up · search filters the list'],
     ['13a','Add equipment · not in the catalog','OPS-04','pEquipNone','add it as new'],
     ['13b','New equipment','OPS-04','pNewEq','joins the global catalog'],

@@ -329,6 +329,7 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
     - **Later additions:** they come through an Add equipment pop-up and land at the top.
     - **Gaps in the catalog:** anything missing is created as New equipment with name, form cues, primary muscles and an AI description. It joins the global catalog, so the next gym finds it. The catalog gets better with every gym onboarded.
     - **Log out (1 Dec):** the admin had no way to log out. It now follows the member app's pattern (ask first, red text), and warns when a half-entered gym would be lost, the admin's version of the mid-workout guard.
+    - **Equipment page (1 Dec):** the gym's Equipment page had reused the Add a gym step: a narrow card with a field in every cell and a Save button at the bottom. People mostly read that page, so it now uses the full width, shows each machine as plain text with a bigger photo, and edits one row at a time (Edit → fields → Save). A Description field was added. Changes save as they're made, with Undo for removals. The gym page's setup rows also open their flow from anywhere on the row.
     - **Photos:** a bulk Upload photos button gave photos to machines in list order, so a photo could land on the wrong machine. File names can't fix that, because the team takes photos on a phone. It was removed. Each machine now takes up to 3 photos on its own row, and the card header shows the item count and how many have no photo.
 
 ---

@@ -156,12 +156,15 @@ Gym Jodi replaced these. Their screens still work in `App/Gym Companion.html` (G
 | 18 | Bars & plates card: toggle chips for the gym's bars (Olympic 20 kg, Women's 15 kg, EZ curl 10 kg, Trap bar) and plate sizes (1.25–25 kg), stored per gym | Removed | The product designer (30 Nov 2026): "No need to have the bar plates box at all." Built because plans and plate loading should use only the gym's own bars and plates (PRD rule "Only the gym's equipment") | `git show 965c254:"App/Platform Admin Pilot.html"`: frames 10 and 12, the prototype's equipment step, and the Toggle chip card in the developer rules |
 | 19 | Paste a list: one item per line with a quantity before or after ("4 Treadmill", "Leg press x2"), a preview matching each line to the catalog, unmatched lines added as gym-only rows | Removed | The product designer (30 Nov 2026): "Remove paste list." With the whole catalog to tick, it mattered less | Same commit: the Paste a list button and pop-up in the prototype, and the rule in the Equipment developer rules |
 | 20 | Gym QR download on the gym page (frame 11 and the prototype): a printable QR per branch | Removed | The product designer (30 Nov 2026): "qr not required." Members join by invite (phone and code), and Start workout checks location (#5), so nothing scans it | `git show 66575ee:"App/Platform Admin Pilot.html"`: the Gym QR row in frame 11 and the prototype's gym page |
+| 21 | Equipment page as an editor (frame 12 until 1 Dec): Add a gym's step 3 card at 720px wide, every cell a field (name, type, qty, weights), a 36px photo thumb and × per row, Cancel / Save equipment at the bottom; leaving with changes was warned at log out | A full-width page you read first: Edit per row, saves as you go, × with Undo, a Description field | The product designer (1 Dec 2026): "time to redesign and improve this flow, we have been using the add gym flow … the photos icon … doesn't have to look like an input box … Give edit button in line." Built on 30 Nov by reusing the wizard's editor, so one component served both | Figma frame 12 (moves to Exploration · Admin after pilot at the next sync); `git show 8df315f:"App/Platform Admin Pilot.html"` |
 
 **#17, to bring it back:** the dropdown suits adding one item at a time to a long list. If our team finds ticking slow for a few additions, the field could also take Enter to add the top match. Decide whether added items still go to the top.
 
 **#18, to bring it back:** decide where plate sizes come from for weight steps and plate-loading hints (Jodi shows a plate breakdown). A standard set (1.25–25 kg) may be enough. Ask whether women's or EZ bars change any plan.
 
 **#19, to bring it back:** useful if site-visit lists arrive as text (WhatsApp, notes). Decide whether unmatched lines become New equipment (global) or gym-only rows.
+
+**#21, to bring it back:** a whole-table editor is faster for a bulk pass, such as changing many quantities after a second site visit. If that's needed, an Edit all mode on the new page could turn every row into fields with one Save.
 
 ## Admin: after the pilot
 
