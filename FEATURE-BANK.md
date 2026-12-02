@@ -145,6 +145,40 @@ Proposed details, not confirmed yet:
 |---|---|---|---|---|
 | 23 | Add member as one form: name and phone (27 Nov), then Start date and End date side by side with the phone's own date picker, Trainer field for the owner | Steps: Name, Phone number, Membership (dates stacked, 1 / 3 / 6 / 12-month chips below), Trainer for the owner; the app's own calendar | The product designer (1 Dec): "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style" | `App/Feature Bank.html` section C (`App/feature-bank/add-member-dates-side-by-side.jpg`); name-and-phone form: `git show 135e885:"App/Gym Jodi.html"` frames 57–58 |
 | 24 | Add member steps with labelled bars ("Step 1 · Name", Add a gym style) and boxed fields | Big type with no boxes and thin glowing step segments with "1/3" | The product designer asked to make it "more futuristic" and picked big type from three sketched directions (1 Dec) | `App/Feature Bank.html` section C (`App/feature-bank/add-member-step-labels.jpg`) |
+| 25 | Onboarding health check as "Right now, do you have…" / "How do you feel today?": No pain · Some stiffness or muscle soreness (amber when picked, 30 Nov) · Sharp pain or unusual symptoms (hold), under a flat list of body areas | "Your health": medical conditions, injuries or pain (head to toe, Recent or Long-term), warning signs during exercise (hold) | The product designer (1 Dec): "how are you feeling today is a bit weird in the onboarding, it's about the whole health of the user". Today's pain is asked in the pre-workout check | `git show cdb2e02:"App/Gym Jodi.html"` frames 10, 10a |
+| 26 | Your trainer card on Home: Coach Ravi Kumar with the on-shift dot, "On shift until 10 PM", Next check-in Thu 26 Nov, and a Message link | Removed from Home; messaging is in the Trainer tab | The product designer (2 Dec): "remove message coach completely from this because that's done in the message tab too". The next check-in date only showed here; decide where it lives if it's needed | `git show cdb2e02:"App/Gym Jodi.html"` frame 13 (scroll down) |
+
+## Simplified in Gym Jodi on 2 Dec (screens in the Feature Bank)
+
+| # | Feature | Replaced by | Why (who, when) | Screens |
+|---|---|---|---|---|
+| 27 | Onboarding health check, each picked injury area marked **Recent** or **Long-term** (a two-way switch per area, listed under the areas); the trainer's plan review and member record showed "Shoulder (recent), Knee (long-term)", and the plan check read "Shoulder · recent" | The same three cards without the switch: the areas are listed as picked ("Shoulder, Knee, Left heel") | The product designer (2 Dec): "we need to refine the onboarding questions, there is too much complexity … remove the long term short term for now. Add the current flows to the feature bank" | `App/Feature Bank.html` section D (`App/feature-bank/health-check-recent-long-term.jpg`, frames 10, 10a, 10b, 10c as built 1 Dec) |
+
+| 28 | Health check as three cards with pill chips, options grouped (Upper body / Back & hips / Legs; Heart & breathing / Hormones & metabolism / Other) and a small No / Yes switch beside each question | Goal & schedule's style: grey question labels, No / Yes tiles, one flat list of two-column tiles per question, Somewhere else last | The product designer (2 Dec): "why are you categorising the options, also the buttons are so small … it makes it look like only legs has the somewhere else option … the whole style looks like it's from another app" | `App/Feature Bank.html` section D (the same screenshot as #27 shows the grouped cards) |
+
+**#28, why it was built:** groups were meant to make 11 areas read like a body rather than a jumble. **Why it changed:** a group label above "Somewhere else" tied it to Legs, the chips and switches were too small to tap, and cards with white-filled chips matched no other onboarding step. **To bring it back:** don't; if the list grows past about 12, consider a body diagram instead.
+
+**#27, why it was built:** the user asked on 1 Dec to tell a chronic injury from a temporary one ("we don't consider chronic injury or temporary"), so Jod.ai could treat an old knee differently from last week's strain. **Thinking:** one switch per picked area, no default, so nothing is assumed. **To bring it back:** decide what each answer changes in the plan (the coach / physio review has to sign that off first); if it changes nothing, the trainer can ask in person.
+
+The removed code (from `App/Gym Jodi.html`, 2 Dec), to restore it:
+
+```js
+// state: areaType:{ shoulder:'recent' } next to areas
+// S.onbLimits, under the area chips:
+${areas.length ? `<div class="hc-chosen">${areas.map(k => `<div class="hc-ty"><span>${k === 'other' ? (esc((s.areaOther || '').trim()) || 'Somewhere else') : AREA_L[k]}</span><div class="seg"><button class="${at[k] === 'recent' ? 'on' : ''}" data-act="areaType" data-arg="${k}:recent">Recent</button><button class="${at[k] === 'long' ? 'on' : ''}" data-act="areaType" data-arg="${k}:long">Long-term</button></div></div>`).join('')}</div>` : ''}
+// action
+areaType(arg){ const [k, v] = arg.split(':'), at = { ...(P.areaType || {}) }; at[k] = at[k] === v ? undefined : v; if (!at[k]) delete at[k]; P.areaType = at; },
+// area() and injury() also cleared P.areaType for removed areas; hcItems() added ` (${at[k] === 'long' ? 'long-term' : 'recent'})`
+```
+```css
+.hc-chosen{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.hc-ty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--card-2)}
+.theme-light .hc-ty{background:var(--raised)}
+.hc-ty>span{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc-ty .seg{flex:none;background:var(--raised)}
+.theme-light .hc-ty .seg{background:var(--card)}
+.hc-ty .seg button{height:28px;padding:0 12px;font-size:12px}
+```
 
 **#23, to bring it back:** one form is quicker at a busy front desk when the trainer already knows everything. If that's needed, keep the steps for new staff and offer a single-page Edit.
 

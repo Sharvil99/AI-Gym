@@ -238,13 +238,14 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
   - **Soreness is amber,** because it's a warning and not pain (10a).
   - **Form errors** are orange.
 
-### 9. Onboarding a beginner in three steps
+### 9. Onboarding a beginner in four steps
 - **The question:** how much do we need to know before the first plan, and how much can a beginner take before giving up?
 - **What we chose:**
   1. **Body:** upload a body scan, or type height and weight, plus optional body composition, on one screen. Separate scan and manual screens were pointless.
   2. **Goal & schedule:** goal, experience, days per week, session length, and diet as one tap (Veg / Eggetarian / Non-veg / Vegan).
-  3. **Health check:** limits and symptoms. Severe symptoms hold the plan until a trainer checks in (04–11).
-- **Trade-off:** fewer questions upfront. The 4-week check-in and the trainer fill in the rest over time.
+  3. **Health check:** injuries or problem areas (each Recent or Long-term until 2 Dec, when the product designer cut it as too much for onboarding; kept in the Feature Bank; the same day the screen was rebuilt in Goal & schedule's labels and tiles, without option groups, after "it looks like it's from another app" and "only legs has the somewhere else option"), medical conditions, and how the member feels today. Severe symptoms hold the plan until a trainer checks in (04–11). On 1 Dec the product designer asked for the chronic vs temporary distinction and a medical-conditions question, since a trainer plans very differently around a long-term knee problem, asthma or high blood pressure. A first pass listed body parts in no order and kept a "How do you feel today?" question; it was rejected. The rebuilt screen is about the member's health as a whole: conditions in groups, body areas head to toe with Somewhere else, Recent or Long-term per area, and warning signs during exercise that hold the plan. Today's pain moved to the pre-workout check, where it belongs.
+  4. **During exercise** (split out on 2 Dec): the four warning signs on their own screen, so the screening question isn't buried under the condition and injury lists; any of them holds the plan.
+- **Trade-off:** fewer questions upfront. The 4-week check-in and the trainer fill in the rest over time. Four short screens instead of three: the product designer chose a separate step for the warning signs over one long screen.
 
 ### 10. Who gets an account: the gym adds members
 - **The question:** how does a member get into a gym's app, and how do we stop strangers signing up?
@@ -367,7 +368,7 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
   - today's workout
   - a week strip with done, rest, upcoming and missed days, swipeable to other weeks
   - rest day as today, workout in progress, workout done
-  - training programme, this week's visits, muscle rings showing the share of today's sets
+  - Up next (the next workout) under today's card; below them a separate week summary panel (training programme, workouts, visits, muscle rings) that follows the week picked in the strip (2 Dec: the user asked to separate the week's summary from today; the trainer card left Home, since the Trainer tab does that job). Same day: the panel's type moved up the scale (headings 16, body 15) after the user found it too small, and its title became sticky: pinned under the header, the panel drops its raised look and joins the screen, modelled on the scroll behaviour of a fleet app the user shared. The panel title stays the week's name (This week / Last week), judged the practical label over coined names, and was lightened to 600 and aligned with the text inside the cards. Swiping the strip to change weeks wasn't obvious, so the title gained ‹ date range › arrows, and once it pins the week strip folds away. The secondary grey in dark mode was raised from #9A9A9A to #B4B4B4 (5.5:1 to 7.5:1 on cards) after the product designer said it read like disabled text
 - **In the gym:**
   - "You're at Iron Temple" prompt, location check, body check before starting
   - cardio timer, strength sets, How to, Swap, the Trainer action
@@ -448,7 +449,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 | Progress photos | Body scans (DEXA or InBody) | Privacy |
 | QR check-in | Location check at Start | QR is hard to run; the admin already has the location |
 | Rest timer, workout clock | Timer only on cardio | Not helpful for beginners |
-| Long onboarding (weight ruler, separate steps) | 3 steps | Less fatigue |
+| Long onboarding (weight ruler, separate steps) | 4 short steps | Less fatigue |
 | Trainer fills in every weight | AI sets weights, trainer approves | Trainer time |
 | Invites that expire after 48 hours | No expiry | The number is in the system once the gym adds it |
 | Today queue, check-in logging, transfer or escalate (trainer) | Not in Gym Jodi yet | Focus on the trainer's three jobs |
@@ -508,7 +509,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 - **Fewer steps:** removed for each role, compared with the brief:
   - the trainer never types a weight
   - the member never logs
-  - onboarding is 3 steps
+  - onboarding is 4 short steps
   - swaps don't wait
 - **Privacy by design:** no body photos; scan reports are encrypted and visible only to the member and their trainer. There's no background location tracking.
 - **Work kept, not lost:** every cut feature can come back with its reasoning.

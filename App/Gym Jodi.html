@@ -28,7 +28,7 @@
 .theme-dark{
   --bg:#121212; --bg-glow:rgba(255,255,255,.045);
   --card:#1E1E1E; --card-2:#242424; --raised:#2C2C2C; --raised-2:#333333;
-  --text:#FFFFFF; --text-2:#9A9A9A; --text-3:#5E5E5E;
+  --text:#FFFFFF; --text-2:#B4B4B4; --text-3:#5E5E5E;
   --line:rgba(255,255,255,.06); --line-2:rgba(255,255,255,.10);
   --accent:var(--brand-accent-dark); --accent-ink:var(--brand-accent-ink-dark);
   --accent-soft:color-mix(in srgb,var(--accent) 14%,transparent);
@@ -488,15 +488,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 @keyframes draw{from{stroke-dashoffset:24}}
 .addset{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:4px 16px 0;border-top:1px solid var(--line-2);font-size:14px;color:var(--text-2);font-weight:500}
 .theme-light .addset{border-color:var(--line)}
-.rest{position:absolute;left:20px;right:20px;bottom:30px;height:68px;border-radius:999px;background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass-line);display:flex;align-items:center;padding:0 10px 0 22px;z-index:33;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.theme-light .rest{box-shadow:0 12px 32px rgba(16,16,24,.14)}
-.rest::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,transparent,var(--accent-soft));transition:width 1s linear;pointer-events:none}
-.rest>*{position:relative}
-.rest .rl{font-size:15px;font-weight:700;color:var(--accent);width:44px}
-.theme-light .rest .rl{color:color-mix(in srgb,var(--accent) 90%,#000)}
-.rest .adj{font-size:14px;font-weight:600;color:var(--text-2);padding:8px}
-.rest .rt{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;flex:1;text-align:center}
-.rest .pz{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin-left:4px}
+.rest-bar{position:absolute;left:20px;right:20px;bottom:30px;height:68px;border-radius:999px;background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass-line);display:flex;align-items:center;padding:0 10px 0 22px;z-index:33;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.theme-light .rest-bar{box-shadow:0 12px 32px rgba(16,16,24,.14)}
+.rest-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,transparent,var(--accent-soft));transition:width 1s linear;pointer-events:none}
+.rest-bar>*{position:relative}
+.rest-bar .rl{font-size:15px;font-weight:700;color:var(--accent);width:44px}
+.theme-light .rest-bar .rl{color:color-mix(in srgb,var(--accent) 90%,#000)}
+.rest-bar .adj{font-size:14px;font-weight:600;color:var(--text-2);padding:8px}
+.rest-bar .rt{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+.rest-bar .pz{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin-left:4px}
 .logbar{position:absolute;left:20px;right:20px;bottom:30px;display:flex;gap:8px;z-index:33}
 .logbar .btn{height:60px;box-shadow:var(--cta-shadow)}
 .logbar .cta-in{flex:1;background:var(--cta-bg);color:var(--cta-ink)}
@@ -597,6 +597,49 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .pf-av{width:96px;height:96px;margin:0 auto;border-radius:50%;padding:4px;background:conic-gradient(var(--accent) 0 80%,var(--raised) 80%)}
 .pf-av>div{width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);overflow:hidden}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Home split (2 Dec): today on top; the week summary in its own lighter panel with a soft shadow, following the week in the strip.
+   Its title sticks under the shrunk header; once it does, the panel joins the screen: the rounded top, the shadow and the lighter fill go,
+   and its cards take the normal card fill (the Fleet reference's scroll behaviour). --wcard / --wic are the cards' and icon squares' fills. */
+.wsum{--wcard:var(--card-2);--wic:var(--raised);margin-top:18px;padding:0 16px;border-radius:30px 30px 0 0;background:var(--card);border-top:1px solid rgba(255,255,255,.09);box-shadow:0 -18px 36px -8px rgba(0,0,0,.6);transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease}
+.theme-light .wsum{--wcard:var(--bg);--wic:var(--card);background:#FFFFFF;border-top-color:rgba(0,0,0,.04);box-shadow:0 -14px 32px -10px rgba(20,20,40,.18)}
+.wsum.stuck,.theme-light .wsum.stuck{--wcard:var(--card);background:var(--bg);border-top-color:transparent;box-shadow:none}
+.wsum.stuck{--wic:var(--raised)}
+.theme-light .wsum.stuck{--wic:var(--card-2)}
+/* the title bar: 12px margin + 12px padding keeps 24px under the rounded top, and a compact bar once pinned (no height change, so nothing jumps).
+   Sides 16px, on the card edges (36px, on the card text, was tried 2 Dec and reverted) */
+.wsum-h{position:sticky;top:var(--hc,0px);z-index:4;margin:12px -16px 0;padding:12px 16px 14px;border-radius:30px 30px 0 0;background:inherit;transition:background-color .28s ease,border-radius .28s ease,box-shadow .28s ease}
+.wsum.stuck .wsum-h{border-radius:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 var(--line-2),0 8px 24px -12px rgba(0,0,0,.35)}
+.theme-light .wsum.stuck .wsum-h{box-shadow:0 1px 0 var(--line-2),0 8px 24px -14px rgba(16,16,24,.18)}
+/* the header and the pinned title read as one bar: the header's own divider and shadow move under the title */
+.home-top.compact.under,.theme-light .home-top.compact.under{border-bottom-color:transparent;box-shadow:none}
+.wsum-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wsum-t h3{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.015em;transition:font-size .28s cubic-bezier(.2,.8,.2,1)}
+.wsum.stuck .wsum-t h3{font-size:17px}
+.wsum-nav{display:flex;align-items:center;gap:4px;flex:none}
+/* fixed width, so the arrows stay put under the finger when tapping through weeks ("30 Nov – 6 Dec" is the longest) */
+.wsum-nav span{min-width:104px;text-align:center;font-size:15px;font-weight:500;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.theme-light .wsum-nav .cb-arrow{border-color:rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+/* cards: one padding (20) so their contents line up; type on the scale (titles 16/600, body 15, small 13) */
+.wsum .card{padding:20px;background:var(--wcard);box-shadow:none;transition:background-color .28s ease,box-shadow .28s ease}
+.theme-light .wsum.stuck .card{box-shadow:var(--card-shadow)}
+.wsum .tile-ic{background:var(--wic);transition:background-color .28s ease}
+.wsum .grid2{gap:12px}
+.wk-tiles,.wk-mus{margin-top:12px}
+.wk-sub{font-size:15px;line-height:20px;color:var(--text-2);margin-top:2px}
+.wk-link{display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--text-2)}
+.wsum .sbar>i>b{font-size:13px}
+.wk-th{display:flex;align-items:center;gap:10px}
+.wk-tl{font-size:16px;line-height:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.wk-sc{margin-left:auto;font-size:13px;color:var(--text-2);white-space:nowrap}
+.wk-tile .segbar,.wk-tile .ticks{margin-top:20px}
+.wk-tile .bigstat{margin-top:14px}
+.theme-light .wsum .segbar>i:not(.on),.theme-light .wsum .ticks>i:not(.on){background:var(--raised-2)}
+.wk-mus .rings{margin-top:20px}
+.wsum .ring-item{width:72px;gap:14px}
+.wsum .ring-item .lb{font-size:15px;line-height:20px;white-space:nowrap}
+.wsum .ring-badge{height:20px;padding:0 7px;font-size:12px;box-shadow:0 0 0 2px var(--wcard);transition:box-shadow .28s ease}
+/* a re-render (or a frame opening scrolled) sets the header and panel state at once, without replaying their transitions */
+.no-tr .home-top,.no-tr .home-top *,.no-tr .wsum,.no-tr .wsum *{transition:none!important}
 .stat{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--card-shadow)}
 .theme-light .stat{border-color:transparent}
 .stat span{font-size:13px;color:var(--text-2);font-weight:500;display:flex;align-items:center;gap:6px}
@@ -681,6 +724,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .choice span{font-size:11px;font-weight:600;color:var(--text-2)}
 .choice button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
 .qlabel{font-size:13px;font-weight:600;color:var(--text-2);margin:24px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+/* health check (2 Dec, third pass): built from Goal & schedule's pieces so the three steps read as one flow: grey question
+   labels (.qlabel), No / Yes as two tiles, conditions and areas as two-column tiles (multi-select: accent border, tint and a check),
+   one flat list each, head to toe, with Somewhere else / Something else last. Warning signs during exercise are their own step (4 of 4).
+   Earlier: cards with grouped pill chips (1 Dec) and Recent / Long-term per area (FEATURE-BANK.md #27, #28) */
+.onb-q{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.01em;color:var(--text);margin:28px 4px 12px}
+.onb-q:first-child{margin-top:24px}
+.onb-q span{font-size:13px;font-weight:500;color:var(--text-2)}
+.choice.two{grid-template-columns:repeat(2,1fr)}
+.choice.two>button{height:48px;border-radius:16px;border-width:1px;border-color:var(--line-2)}
+.theme-light .choice.two>button{border-color:transparent}
+.choice.two b{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.choice.two>button.on{border-color:var(--accent)}
+.choice.pick{margin-top:8px}
+.choice.pick>button{flex-direction:row;justify-content:space-between;padding:0 12px 0 16px;text-align:left}
+.choice.pick>button:nth-child(odd):last-child{grid-column:1 / -1}
+/* the ring says "pick any"; filled with the accent once picked */
+.choice.pick .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;flex:none;color:transparent;transition:all .15s}
+.theme-light .choice.pick .ck{border-color:rgba(0,0,0,.16)}
+.choice.pick>button.on .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hc-sub{font-size:13px;font-weight:600;color:var(--text-2);margin:16px 4px 0}
+.hc-other{margin-top:8px;height:52px}
+.hc-other input{flex:1;min-width:0;background:none;border:0;outline:none;font:inherit;font-size:15px;color:var(--text)}
+.hc-other input::placeholder{color:var(--text-3)}
 
 /* consent rows */
 .trow{display:flex;gap:14px;align-items:flex-start;padding:16px 0}
@@ -1240,7 +1306,7 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .tr-x{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;text-align:left}
 .tr-x .mn,.tr-cl .mn,.tr-dr .mn,.tr-file .mn,.tr-rt .mn{flex:1;min-width:0}
 .tr-x .t,.tr-cl .t,.tr-dr .t,.tr-rt .t{font-size:15px;font-weight:600}
-.tr-x .s,.tr-cl .s,.tr-dr .s,.tr-rt .s{font-size:12.5px;color:var(--text-2);margin-top:2px;line-height:17px}
+.tr-x .s,.tr-cl .s,.tr-dr .s,.tr-rt .s{font-size:13px;color:var(--text-2);margin-top:2px;line-height:17px}
 .tr-was{font-size:12px;color:var(--text-3);margin-top:2px;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--text-3) 70%,transparent)}
 .tr-mcard{margin:8px 16px 0;padding:16px 18px 6px}
 .tr-mcard .kv b .ic,.card .kv b .ic{vertical-align:-2px;color:var(--text-2)}
@@ -1311,8 +1377,14 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .calbar .cb-t span{font-size:13px;font-weight:500;color:var(--text-2)}
 .cb-arrow{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--btn-ic);border:1px solid var(--line-2);color:var(--text)}
 .cb-arrow:disabled{opacity:.3;cursor:default}
-.home-top.compact .calbar:not(.away){max-height:0;padding-top:0;opacity:0}
-.home-top.compact .calbar.away{padding-top:4px}
+.home-top.compact .calbar{max-height:0;padding-top:0;opacity:0}
+/* the strip folds away while the week summary's title is pinned (.under): the title and its arrows take over */
+.home-top .wk-vp{max-height:100px;transition:max-height .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.home-top.compact .wk-vp{max-height:64px}
+.home-top.compact.under .wk-vp{max-height:0;opacity:0}
+.home-top.compact.under .home-head{padding-bottom:8px}
+/* folding the strip moves the content up with it, which keeps the title pinned; scroll anchoring would undo that and flicker */
+.scroll:has(.home-top){overflow-anchor:none}
 .wk-vp{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .wk-vp:active{cursor:grabbing}
 .wk-track{display:flex;transform:translateX(-100%);will-change:transform}
@@ -1374,8 +1446,8 @@ button.am-step{cursor:pointer}
 .am-step.now .bar{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%,transparent)}
 .amx-n{min-width:28px;text-align:right;font-size:13px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
 .amx{margin-top:26px}
-.amx-eb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-.amx-h{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:38px;margin-top:4px}
+.amx-eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.amx-h{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:36px;margin-top:4px}
 .amx-f{display:flex;align-items:center;gap:12px;margin-top:22px;padding-bottom:10px;border-bottom:2px solid var(--line-2);transition:border-color .2s,box-shadow .2s;cursor:text}
 .amx-f.focus{border-bottom-color:var(--accent);box-shadow:0 12px 16px -14px var(--accent)}
 .amx-f.err{border-bottom-color:var(--orange);box-shadow:0 12px 16px -14px var(--orange)}
@@ -1387,7 +1459,7 @@ button.am-step{cursor:pointer}
 .am-date{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0 12px;background:none;border:0;border-bottom:2px solid var(--line-2);font:inherit;color:inherit;text-align:left;cursor:pointer}
 .am-date+.am-date{margin-top:6px}
 .am-date .k{display:block;font-size:12px;font-weight:600;color:var(--text-3)}
-.am-date .v,.am-date .am-ph{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.am-date .v,.am-date .am-ph{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
 .am-date .am-ph{color:var(--text-3);font-weight:500}
 .am-date>.ic{margin-left:auto;color:var(--text-2);flex:none}
 .am-date.err{border-bottom-color:var(--orange)}
@@ -1404,7 +1476,7 @@ button.am-step{cursor:pointer}
 /* Member added (1 Dec): big type like the steps; rows for the trainer, the membership (length + range) and the sign-in number */
 .amd{padding:28px 16px 0}
 .amd-ok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
-.amd-h{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:38px;margin-top:20px}
+.amd-h{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:36px;margin-top:20px}
 .amd-sub{font-size:15px;color:var(--text-2);margin-top:6px}
 .amd-rows{margin-top:24px}
 .amd-row{padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
@@ -1433,7 +1505,7 @@ button.am-step{cursor:pointer}
 .kb.num .blank,.kb.num .kk.fn{background:transparent;box-shadow:none}
 /* calendar sheet in the app's style */
 .amc-mh{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
-.amc-mh b{font-size:17px;font-weight:700}
+.amc-mh b{font-size:17px;font-weight:600}
 .amc-nav{display:flex;gap:8px}
 .amc-nav .btn-ic{width:36px;height:36px}
 .amc{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
@@ -2001,7 +2073,7 @@ function freshState(){
   return {
     role:'member', tab:'workout', route:'home', onb:0, signinStep:'phone', signinCase:'new',
     weight:85, unit:'kg', body:{ h:'', w:'', bf:'', lean:'', fat:'', vat:'' }, onbScan:null, goal:'lose', exp:'new', days:3, mins:45, diet:null,
-    scanStage:null, scanDraft:null, scans:SCANS.map(x => ({ ...x })), areas:['shoulder'], symptom:'none',
+    scanStage:null, scanDraft:null, scans:SCANS.map(x => ({ ...x })), injury:'yes', areas:['shoulder'], areaOther:'', medical:'no', conditions:[], condOther:'', symptoms:[],
     consent:{ terms:true, assess:true, location:false },
     planStatus:'approved', planVer:2, planEx:null, approvedAt:null,
     calDate:null, calDrag:null, // day picked on the Home week strip (program day, see CAL; null = today); calDrag poses a frame mid-swipe
@@ -2092,7 +2164,7 @@ S.invite = (s) => ({ pb:130, body:`
 S.consent = (s) => {
   const rows = [
     ['terms','file','Terms & privacy',`How ${BRAND.name} and ${APP} use your data.`,true],
-    ['assess','clipboard','Fitness assessment','Your body numbers, goals and limits go to your trainer to build a safe plan.',true],
+    ['assess','clipboard','Fitness assessment',`Your body, goals and health answers. ${AI_NAME} builds your plan from them and Coach ${COACH.first} checks it.`,true],
     ['location','pin','Location','Checks you’re at the gym when you start a workout. No background tracking.',false],
   ];
   return { pb:130, body:`
@@ -2108,7 +2180,7 @@ S.consent = (s) => {
 function onbHead(step){
   return `<div class="onb-head"><button class="btn-ic" data-act="onbBack">${icon('chev-l')}</button>
     <div class="onb-prog"><i style="width:${step / 3 * 100}%"></i></div>
-    <span class="t13 muted" style="width:56px;text-align:right;font-weight:600">${step} of 3</span></div>`;
+    <span class="t13 muted" style="width:56px;text-align:right;font-weight:600">${step} of 4</span></div>`;
 }
 ICONS.upload = '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/>';
 const fmtV = (v, dp) => v == null || v === '' || isNaN(+v) ? '' : (+v).toFixed(dp);
@@ -2125,8 +2197,8 @@ S.onbBody = (s) => {
   const upload = `<button class="goal" style="width:100%;text-align:left" data-act="bodyUpload"><span class="em">${icon('upload',24)}</span><span style="flex:1;min-width:0"><div class="t">Upload body scan</div><div class="s">DEXA or InBody · PDF or photo</div></span><span style="color:var(--text-3)">${icon('chev-r',20)}</span></button>`;
   return { pb:130, body:`${onbHead(1)}<div class="onb-title"><div class="h1">Your body</div></div>
     <div class="px mt24">${f ? fileCard(f, { reading, fail:s.scanStage === 'fail', change:'data-act="bodyUpload"' }) : upload}</div>
-    <div class="px"><div class="qlabel">Height &amp; weight</div>${valTiles(s.body, BODY_BASIC, { edit:true, bind:true, two:true })}
-      <div class="qlabel">Body composition <span style="font-weight:500">Optional</span></div>${valTiles(s.body, BODY_COMP, { edit:true, bind:true, two:true })}</div>`,
+    <div class="px"><div class="onb-q">Height &amp; weight</div>${valTiles(s.body, BODY_BASIC, { edit:true, bind:true, two:true })}
+      <div class="onb-q">Body composition <span>optional</span></div>${valTiles(s.body, BODY_COMP, { edit:true, bind:true, two:true })}</div>`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext" ${reading ? 'disabled' : ''}>Continue</button>` };
 };
 S.onbGoal = (s) => {
@@ -2134,30 +2206,44 @@ S.onbGoal = (s) => {
   const ch = (act, cur, opts, cls = '') => `<div class="choice ${cls}">${opts.map(([k, b, sp]) => `<button class="${cur === k ? 'on' : ''}" data-act="${act}" data-arg="${k}"><b>${b}</b><span>${sp}</span></button>`).join('')}</div>`;
   return { pb:130, body:`${onbHead(2)}
     <div class="onb-title"><div class="h1">Goal &amp; schedule</div></div>
-    <div class="px"><div class="qlabel">Main goal</div>
+    <div class="px"><div class="onb-q">Main goal</div>
       <div class="goalgrid">${goals.map(([k, em, t]) => `<button class="gtile ${s.goal === k ? 'on' : ''}" data-act="goal" data-arg="${k}"><span class="em">${em}</span><b>${t}</b></button>`).join('')}</div>
-      <div class="qlabel">Training so far</div>${ch('exp', s.exp, [['new','New','< 3 months'],['some','Some','3–12 months'],['exp','Experienced','1 year +']], 'three')}
-      <div class="qlabel">Days per week</div>${ch('days', s.days, [2,3,4,5].map(n => [n, n, 'days']))}
-      <div class="qlabel">Time per session</div>${ch('mins', s.mins, [20,30,45,60].map(n => [n, n, 'min']))}
-      <div class="qlabel">Diet</div><div class="chips">${DIETS.map(([k, l]) => `<button class="chip ${s.diet === k ? 'on' : ''}" data-act="diet" data-arg="${k}">${l}</button>`).join('')}</div></div>`,
+      <div class="onb-q">Training so far</div>${ch('exp', s.exp, [['new','New','< 3 months'],['some','Some','3–12 months'],['exp','Experienced','1 year +']], 'three')}
+      <div class="onb-q">Days per week</div>${ch('days', s.days, [2,3,4,5].map(n => [n, n, 'days']))}
+      <div class="onb-q">Time per session</div>${ch('mins', s.mins, [20,30,45,60].map(n => [n, n, 'min']))}
+      <div class="onb-q">Diet</div><div class="chips">${DIETS.map(([k, l]) => `<button class="chip ${s.diet === k ? 'on' : ''}" data-act="diet" data-arg="${k}">${l}</button>`).join('')}</div></div>`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext">Continue</button>` };
 };
 S.onbLimits = (s) => {
-  const areas = [['shoulder','Shoulder'],['back','Lower back'],['knee','Knee'],['hip','Hip'],['wrist','Wrist'],['neck','Neck']];
+  const cs = s.conditions || [], areas = s.injury === 'yes' ? s.areas : [];
+  const yn = (act, v) => `<div class="choice two">${['no', 'yes'].map(k => `<button class="${v === k ? 'on' : ''}" data-act="${act}" data-arg="${k}"><b>${k === 'no' ? 'No' : 'Yes'}</b></button>`).join('')}</div>`;
+  const pick = (keys, labels, act, picked) => `<div class="choice two pick">${keys.map(k => `<button class="${picked.includes(k) ? 'on' : ''}" data-act="${act}" data-arg="${k}"><b>${labels[k]}</b><span class="ck">${icon('check', 12, 'stroke-width="3"')}</span></button>`).join('')}</div>`;
   return { pb:130, body:`${onbHead(3)}
-    <div class="onb-title"><div class="h1">Anything your<br>trainer should know?</div><p>This isn’t a diagnosis. It helps Coach ${COACH.first} avoid the wrong exercises.</p></div>
-    <div class="px"><div class="qlabel">Areas that feel limited or tight</div>
-      <div class="chips">${areas.map(([k, l]) => `<button class="chip ${s.areas.includes(k) ? 'on' : ''}" data-act="area" data-arg="${k}">${l}</button>`).join('')}<button class="chip ${s.areas.length ? '' : 'on'}" data-act="area" data-arg="none">None</button></div>
-      <div class="qlabel">Right now, do you have…</div></div>
-    <div class="stack gap8 px">${[
-      ['none','check','No pain or unusual symptoms',''],
-      ['mild','activity','Some stiffness or muscle soreness','Common after training',0,1],
-      ['severe','alert','Sharp pain or unusual symptoms','Dizziness, chest pain, numbness…',1]].map(([k, ic, t, sub, d, w]) => C.opt({ act:'symptom', arg:k, on:s.symptom === k, ic, t, s:sub, danger:d, warn:w })).join('')}</div>
-    ${s.symptom === 'severe' ? `<div class="px mt12">${C.hold('Your plan waits for a trainer check', `Coach ${COACH.first} will talk to you before any exercise. If symptoms are severe or sudden, please get medical care first.`)}</div>` : ''}`,
+    <div class="onb-title"><div class="h1">Your health</div><p>Only you and Coach ${COACH.first} see these answers</p></div>
+    <div class="px">
+      <div class="onb-q">Any medical conditions?</div>${yn('medical', s.medical)}
+      ${s.medical === 'yes' ? `<div class="hc-sub">Which ones?</div>${pick(COND_KEYS, COND_L, 'cond', cs)}
+        ${cs.includes('other') ? `<label class="field hc-other"><input data-hcother value="${esc(s.condOther || '')}" placeholder="Which condition?" autocomplete="off"></label>` : ''}` : ''}
+      <div class="onb-q">Any injuries or pain?</div>${yn('injury', s.injury)}
+      ${s.injury === 'yes' ? `<div class="hc-sub">Where?</div>${pick(AREA_KEYS, AREA_L, 'area', areas)}
+        ${areas.includes('other') ? `<label class="field hc-other"><input data-hcarea value="${esc(s.areaOther || '')}" placeholder="Where exactly?" autocomplete="off"></label>` : ''}` : ''}
+    </div>`,
+    fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext">Continue</button>` };
+};
+// step 4 (2 Dec: split from Your health): a short screening; any warning sign holds the plan until the trainer has talked to the member
+S.onbSigns = (s) => {
+  const sy = s.symptoms || [];
+  return { pb:130, body:`${onbHead(4)}
+    <div class="onb-title"><div class="h1">During exercise</div><p>Do you ever get any of these?</p></div>
+    <div class="px mt24">
+      <div class="stack gap8">${Object.entries(SYM_L).map(([k, l]) => C.opt({ act:'sym', arg:k, on:sy.includes(k), ic:'alert', t:l, danger:1 })).join('')}
+        ${C.opt({ act:'sym', arg:'none', on:!sy.length, ic:'check', t:'None of these' })}</div>
+      ${sy.length ? `<div class="mt12">${C.hold('Your plan waits for a trainer check', `Coach ${COACH.first} talks to you before your first workout. Check with a doctor before you start training.`)}</div>` : ''}
+    </div>`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext">Build my plan</button>` };
 };
 S.onbBuild = (s) => {
-  const items = [['target','Reading your body numbers, goals and limits'],['building',`Matching ${BRAND.short} equipment`],['shield','Checking against your limits'],['send',`Sending it to Coach ${COACH.first}`]];
+  const items = [['target','Reading your body, goals and health'],['building',`Matching ${BRAND.short} equipment`],['shield','Checking it against your health answers'],['send',`Sending it to Coach ${COACH.first}`]];
   return { pb:120, body:`
     <div class="onb-head"><span style="width:44px"></span><div class="onb-prog"><i style="width:100%"></i></div><span style="width:56px"></span></div>
     <div class="build-orb"><div class="o1"></div><div class="o2">${icon('sparkles', 36)}</div></div>
@@ -2172,7 +2258,7 @@ S.onbBuild = (s) => {
 
 /* ---------- Plan in review (MEM-05) ---------- */
 S.pending = (s) => {
-  const redo = s.planStatus === 'redo', v = redo ? s.planVer + 1 : s.planVer, review = ['now','Trainer review',`${COACH.first} checks exercises and weights against your limits`];
+  const redo = s.planStatus === 'redo', v = redo ? s.planVer + 1 : s.planVer, review = ['now','Trainer review',`${COACH.first} checks exercises and weights against your health answers`];
   return { body:`
   <div class="home-head">
     <div class="row gap12"><div class="logo">${BRAND.logo(22)}</div><div><div class="eyebrow">${BRAND.name}</div><div class="greet">Hi, ${ME.first}</div></div></div>
@@ -2242,42 +2328,49 @@ S.home = (s) => {
       </div>${todayBlock}
     </div>`}
 
-    <div class="card" style="margin:12px 16px 0" data-act="go" data-arg="plan">
-      <div class="row between"><span class="eyebrow">Training program</span><span class="pill"><i class="d"></i>Week ${PROGRAM.week} of ${PROGRAM.weeks}</span></div>
-      <div class="h2" style="margin-top:6px">${PROGRAM.name}</div>
-      <div class="t13 muted" style="margin-top:2px">${PROGRAM.level} · ${PROGRAM.perWeek} workouts a week · plan v${s.planVer}</div>
-      <div class="sbar mt16"><i style="width:${done / 3 * 100}%"><b>${done}/3</b></i></div>
-      <div class="row between mt16">${C.coachBadge()}<span class="row t13 muted" style="font-weight:600">View plan${icon('chev-r',16)}</span></div>
-    </div>
+    ${(nx => nx ? `<div class="sec-title"><h3>Up next</h3><a data-act="go" data-arg="plan">Full week${icon('chev-r',16)}</a></div>
+    <button class="card row gap12 upnext" data-act="upNext" data-arg="${nx.i}" style="margin:0 16px;padding:12px 16px 12px 12px;width:calc(100% - 32px);text-align:left">
+      <div class="datebox"><span>${nx.dow}</span><b>${nx.n}</b></div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px">${nx.w.title}</div><div class="t13 muted" style="margin-top:2px">${nx.w.sub} · ${nx.w.mins} min · ${nx.w.ex.length} exercises</div></div>
+      <span class="tag acc">${DOW_FULL[nx.wd]}</span></button>` : '')(nextWorkout(CAL.today))}
 
-    <div class="grid2" style="margin:12px 16px 0">
-      <div class="card" style="padding:16px">
-        <div class="row gap8"><span class="tile-ic">${icon('cal',18)}</span><span style="font-weight:600;font-size:14px">This week</span></div>
-        <div class="segbar mt16">${[0,1,2].map(i => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}</div>
-        <div class="bigstat"><b class="num">${done}</b><span>/3 workouts</span></div></div>
-      <div class="card" style="padding:16px">
-        <div class="row gap8"><span class="tile-ic">${icon('qr',18)}</span><span style="font-weight:600;font-size:14px">November</span></div>
-        <div class="ticks mt16" style="height:6px">${Array.from({ length:19 }, (_, i) => `<i class="${VISITS.includes(i + 1) ? 'on' : ''}" style="${VISITS.includes(i + 1) ? 'background:var(--accent)' : ''}"></i>`).join('')}</div>
-        <div class="bigstat"><b class="num">${VISITS.length}</b><span>visits</span></div></div>
-    </div>
-
-    <div class="sec-title"><h3>This week by muscle</h3><a>Sets done / planned</a></div>
-    <div class="card" style="margin:0 16px;padding:20px 16px 24px"><div class="rings">${WEEK_MUSCLES.map(m => { const add = s.completed && m.today ? setsFor(s, m, true) : 0, d = Math.min(m.plan, m.done + add);
-      return C.muscleRing({ ...m, pct:d / m.plan * 100, label:`${d}/${m.plan}`, color: d >= m.plan ? 'var(--green)' : 'var(--accent)' }, 72); }).join('')}</div></div>
-
-    <div class="sec-title"><h3>Your trainer</h3><a data-act="tab" data-arg="coach">Message${icon('chev-r',16)}</a></div>
-    <div class="card row gap12" style="margin:0 16px;padding:14px 16px">${C.avatarDot('coach', 48)}
-      <div style="flex:1;min-width:0"><div style="font-weight:700">Coach ${COACH.name}</div><div class="t13 muted" style="margin-top:2px">On shift ${COACH.shift}</div></div>
-      <div style="text-align:right"><div class="t12 muted">Next check-in</div><div style="font-weight:700;margin-top:2px">Thu 26 Nov</div></div></div>
-
-    <div class="sec-title"><h3>Up next</h3><a data-act="go" data-arg="plan">Full week${icon('chev-r',16)}</a></div>
-    <div class="card row gap12" style="margin:0 16px;padding:12px 16px 12px 12px">
-      <div class="datebox"><span>Sat</span><b>21</b></div>
-      <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px">Full Body B</div><div class="t13 muted" style="margin-top:2px">Machines & cardio · 40 min · 6 exercises</div></div>
-      <span class="tag acc">Saturday</span></div>`,
+    ${weekPanel(s, wk)}`,
     fixed:`${s.running && !s.completed ? C.miniBar(s) : ''}${C.tabBar('workout')}`,
-    pb: s.running ? 200 : 128 };
+    pb:0 };
 };
+// the week summary panel (2 Dec): its own lighter surface below today's cards; follows the week shown in the strip
+function weekPanel(s, wk){
+  const ws = weekSum(s, wk), first = calDay(wk * 7), mv = monthVisits(first.mon), monthName = AM_MONTHS[MON.indexOf(first.mon)];
+  const name = weekName(wk) || (wk < TODAY_WK ? `${TODAY_WK - wk} weeks ago` : `In ${wk - TODAY_WK} weeks`);
+  const ringDone = (m) => { if (wk === TODAY_WK){ const add = s.completed && m.today ? setsFor(s, m, true) : 0; return Math.min(m.plan, m.done + add); }
+    return wk > TODAY_WK ? 0 : Math.round(m.plan * ws.done / Math.max(1, ws.plan)); };
+  return `<div class="wsum" style="padding-bottom:${s.running ? 200 : 140}px">
+    <div class="wsum-h"><div class="wsum-t"><h3>${name}</h3><div class="wsum-nav">
+      <button class="cb-arrow" data-calpage="-1" aria-label="Previous week" ${wk > MIN_WK ? '' : 'disabled'}>${icon('chev-l',16)}</button><span>${weekRange(wk)}</span>
+      <button class="cb-arrow" data-calpage="1" aria-label="Next week" ${wk < MAX_WK ? '' : 'disabled'}>${icon('chev-r',16)}</button></div></div></div>
+    <div class="card" data-act="go" data-arg="plan">
+      <div class="row between"><span class="eyebrow">Training program</span><span class="pill"><i class="d"></i>${wk < 0 ? 'Previous program' : `Week ${wk + 1} of ${PROGRAM.weeks}`}</span></div>
+      <div class="h2" style="margin-top:6px">${PROGRAM.name}</div>
+      <div class="wk-sub">${PROGRAM.perWeek} workouts a week · plan v${wk < 0 ? 1 : s.planVer}</div>
+      <div class="sbar mt16"><i style="width:${ws.done / Math.max(1, ws.plan) * 100}%"><b>${ws.done}/${ws.plan}</b></i></div>
+      <div class="row between gap12 mt16">${C.coachBadge()}<span class="wk-link">View plan${icon('chev-r',18)}</span></div>
+    </div>
+    <div class="grid2 wk-tiles">
+      <div class="card wk-tile">
+        <div class="wk-th"><span class="tile-ic">${icon('cal',20)}</span><span class="wk-tl">Workouts</span></div>
+        <div class="segbar">${Array.from({ length:ws.plan }, (_, i) => `<i class="${i < ws.done ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="bigstat"><b class="num">${ws.done}</b><span>/${ws.plan} ${wk > TODAY_WK ? 'planned' : 'done'}</span></div></div>
+      <div class="card wk-tile">
+        <div class="wk-th"><span class="tile-ic">${icon('qr',20)}</span><span class="wk-tl">${monthName}</span></div>
+        <div class="ticks" style="height:6px">${Array.from({ length:mv.days }, (_, i) => `<i class="${mv.on.includes(i + 1) ? 'on' : ''}" style="${mv.on.includes(i + 1) ? 'background:var(--accent)' : ''}"></i>`).join('')}</div>
+        <div class="bigstat"><b class="num">${mv.on.length}</b><span>visits</span></div></div>
+    </div>
+    <div class="card wk-mus">
+      <div class="wk-th"><span class="tile-ic">${icon('dumbbell',20)}</span><span class="wk-tl">By muscle</span><span class="wk-sc">Sets done / planned</span></div>
+      <div class="rings">${WEEK_MUSCLES.map(m => { const d = ringDone(m);
+        return C.muscleRing({ ...m, pct:d / m.plan * 100, label:`${d}/${m.plan}`, color: d >= m.plan ? 'var(--green)' : 'var(--accent)' }, 72); }).join('')}</div></div>
+  </div>`;
+}
 
 /* ---------- Calendar: the Home week strip. Tap a day to see it; swipe for the other weeks of the program ---------- */
 const calDay = (i) => {
@@ -2292,6 +2385,14 @@ const calDay = (i) => {
 const TODAY_WK = Math.floor(CAL.today / 7);
 const MIN_WK = Math.floor(CAL.min / 7), MAX_WK = Math.floor((CAL.days - 1) / 7);
 const weekName = (wk) => wk === TODAY_WK ? 'This week' : wk === TODAY_WK - 1 ? 'Last week' : wk === TODAY_WK + 1 ? 'Next week' : '';
+// the week summary follows the week in the strip: workouts done of planned, visits in that week's month, sets by muscle
+const weekSum = (s, wk) => { let plan = 0, done = 0;
+  for (let k = 0; k < 7; k++){ const i = wk * 7 + k; if (i < CAL.min || i >= CAL.days) continue; const d = calDay(i); if (d.rest) continue; plan++; if (d.st === 'done' || (d.st === 'today' && s.completed)) done++; }
+  return { plan, done }; };
+const monthVisits = (mon) => { if (mon === 'Nov') return { days:CAL_TODAY_DATE, on:VISITS };
+  const on = []; let last = 0; for (let i = CAL.min; i < CAL.today; i++){ const d = calDay(i); if (d.mon !== mon) continue; last = Math.max(last, d.n); if (d.st === 'done') on.push(d.n); }
+  return { days:last ? new Date(2026, MON.indexOf(mon) + 1, 0).getDate() : 0, on }; };
+const CAL_TODAY_DATE = 19;
 // Week label with arrows, then three weeks side by side (previous, shown, next) so a swipe slides the next one in.
 // s.calDrag (0–1) only poses a static frame mid-swipe.
 function calStrip(s, sel, wk){
@@ -2309,6 +2410,7 @@ const wdCls = (d, sel) => [d.st === 'done' ? 'dn' : d.st === 'missed' ? 'ms' : d
 const inDays = (i) => i - CAL.today === 1 ? 'Tomorrow' : `In ${i - CAL.today} days`;
 const dayTag = (d) => d.st === 'done' ? `<span class="tag good">${icon('check',12,'stroke-width="2.6"')}Done</span>` : d.st === 'missed' ? `<span class="tag warn">Missed</span>`
   : d.st === 'today' ? `<span class="tag acc">Today</span>` : `<span class="tag">${inDays(d.i)}</span>`;
+const DOW_FULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const nextWorkout = (i) => { for (let j = i + 1; j < CAL.days; j++){ const d = calDay(j); if (d.w) return d; } return null; };
 // a day's exercises: past days ran on plan v1, the previous program a step lighter; today and later use the approved plan
 const prevLoad = (e) => { if (e.kind === 'cardio') return e; const plan = e.plan.map(([w, r]) => [lighter(w), r]), ws = plan.map(p => p[0]), lo = Math.min(...ws), hi = Math.max(...ws);
@@ -2888,7 +2990,19 @@ ICONS.trash = '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-
 ICONS['user-plus'] = '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>';
 const GOAL_L = { strong:'Get stronger', muscle:'Build muscle', lose:'Lose weight', fit:'General fitness' };
 const EXP_L = { new:'New · under 3 months', some:'Some · 3–12 months', exp:'Experienced · 1 year +' };
-const AREA_L = { shoulder:'Shoulder', back:'Lower back', knee:'Knee', hip:'Hip', wrist:'Wrist', neck:'Neck' };
+const AREA_L = { neck:'Neck', shoulder:'Shoulder', chest:'Chest', upperback:'Upper back', elbow:'Elbow', wrist:'Wrist / hand', back:'Lower back', hip:'Hip', knee:'Knee', ankle:'Ankle / foot', other:'Somewhere else' };
+// one list, head to toe; Somewhere else last so it reads as "anywhere not listed" (groups made it look like part of Legs, 2 Dec)
+const AREA_KEYS = ['neck', 'shoulder', 'chest', 'upperback', 'elbow', 'wrist', 'back', 'hip', 'knee', 'ankle', 'other'];
+// Medical conditions on the health check (1 Dec). The list needs the coach / physio review before launch.
+const COND_L = { heart:'Heart condition', highbp:'High BP', lowbp:'Low BP', asthma:'Asthma', diabetes:'Diabetes', thyroid:'Thyroid', pcos:'PCOS / PCOD', arthritis:'Arthritis', pregnancy:'Pregnancy', other:'Something else' };
+const COND_KEYS = ['heart', 'highbp', 'lowbp', 'asthma', 'diabetes', 'thyroid', 'pcos', 'arthritis', 'pregnancy', 'other'];
+// warning signs during exercise (a short screening): any of them holds the plan until the trainer has talked to the member
+const SYM_L = { chest:'Chest pain or tightness', dizzy:'Dizziness or fainting', breath:'Unusual breathlessness', beat:'Racing or irregular heartbeat' };
+// What the trainer sees: the areas, then conditions, then warning signs
+const hcItems = (s) => {
+  return [...(s.injury === 'no' ? [] : (s.areas || [])).map(k => k === 'other' ? ((s.areaOther || '').trim() || 'Other area') : AREA_L[k]),
+    ...(s.medical === 'yes' ? (s.conditions || []).map(k => k === 'other' ? ((s.condOther || '').trim() || 'Other condition') : COND_L[k]) : []),
+    ...(s.symptoms || []).map(k => `${SYM_L[k]} during exercise`)]; };
 const DIET_L = Object.fromEntries(DIETS);
 const unitS = (e) => e.unit === 'kg each' ? 'kg each' : 'kg';
 const wsOf = (e) => e.plan.map(p => kg(p[0])).join(' · ');
@@ -3123,7 +3237,7 @@ T.review = (s) => {
       <div class="kv"><span>Schedule</span><b>${s.days} days · ${s.mins} min</b></div>
       <div class="kv"><span>Diet</span><b>${DIET_L[s.diet || ME.diet]}</b></div>
       <div class="kv"><span>Body</span><b>${kg(b.h)} cm · ${kg(b.w)} kg · ${kg(sc.bf)}% fat</b></div>
-      <div class="kv"><span>Health check</span><b class="tr-hc">${lim.length ? `${icon('alert',14)}${lim.join(', ')} · tight` : 'Nothing reported'}</b></div></div>
+      <div class="kv"><span>Health check</span><b class="tr-hc">${hcItems(s).length ? `${icon('alert',14)}${hcItems(s).join(', ')}` : 'Nothing reported'}</b></div></div>
     ${diffs.length || (made && made.text) ? `<div class="sec-title"><h3>Changes from v${ver - 1}</h3><a>${diffs.length}</a></div>
     <div class="card tr-diff">${diffs.map(([i, n]) => `<div class="tr-dr"><div class="mn"><div class="t">${prev[i].name}</div><div class="s">${prev[i].name !== plan[i].name ? `→ ${plan[i].name}` : plan[i].kind === 'cardio' ? `${prev[i].mins} → ${plan[i].mins} min` : prev[i].plan[0][1] !== plan[i].plan[0][1] ? `${prev[i].plan.length} × ${prev[i].plan[0][1]} → ${plan[i].plan.length} × ${plan[i].plan[0][1]}` : `${wsOf(prev[i])} → ${wsOf(plan[i])} ${unitS(plan[i])}`}</div>${n.note ? `<div class="tr-q">“${esc(n.note)}”</div>` : ''}</div><span class="tag acc">${chShort(n.k)}</span></div>`).join('')}
       ${made.text ? `<div class="tr-dr"><div class="mn"><div class="t">Your instructions</div><div class="tr-q">“${esc(made.text)}”</div></div></div>` : ''}</div>` : ''}
@@ -3131,7 +3245,8 @@ T.review = (s) => {
     <div class="card" style="margin:0 16px;padding:4px 16px">
       ${C.check('ok', `All ${plan.length} exercises use ${BRAND.short} equipment`, '')}
       ${C.check('ok', `Fits ${s.mins} min`, `Day A about ${TODAY.mins} min`)}
-      ${lim.includes('Shoulder') ? C.check('warn', 'Shoulder tightness reported', `${plan[5].name} · you watch the first set`) : ''}</div>
+      ${s.injury !== 'no' && lim.includes('Shoulder') ? C.check('warn', 'Shoulder injury or pain', `${plan[5].name} · you watch the first set`) : ''}
+      ${s.medical === 'yes' && (s.conditions || []).length ? C.check('warn', hcItems({ ...s, areas:[] }).join(', '), 'Medical conditions from the health check') : ''}</div>
     <div class="sec-title"><h3>Day A · ${TODAY.title}</h3><a>${plan.length} exercises</a></div>
     <div class="card tr-list">${plan.map(row).join('')}</div>
     <div class="card tr-list" style="margin-top:8px"><div class="lrow2"><div class="mn"><div class="t" style="font-size:14px">Day B · Full Body B</div><div class="s">Mon, Sat · 7 exercises</div></div></div></div>`,
@@ -3274,7 +3389,7 @@ T.member = (s) => {
       <div class="kv"><span>Experience</span><b>${EXP_L[s.exp]}</b></div>
       <div class="kv"><span>Schedule</span><b>${s.days} days · ${s.mins} min</b></div>
       <div class="kv"><span>Diet</span><b>${DIET_L[s.diet || ME.diet]}</b></div>
-      <div class="kv"><span>Health check</span><b class="tr-hc">${lim.length ? `${icon('alert',14)}${lim.join(', ')} · tight` : 'Nothing reported'}</b></div>
+      <div class="kv"><span>Health check</span><b class="tr-hc">${hcItems(s).length ? `${icon('alert',14)}${hcItems(s).join(', ')}` : 'Nothing reported'}</b></div>
       <div class="kv"><span>Height</span><b>${ME.heightCm} cm</b></div></div>
     <div class="sec-title"><h3>Body</h3><a>${last.type} · ${last.d}</a></div>
     <div class="card" style="margin:0 16px;padding:16px 18px">
@@ -3648,6 +3763,8 @@ const TRN_ACTIONS = {
     if (r.type === 'discomfort' && r.outcome === 'release') delete P.holds[r.ex];
     P.trnSheet = null; P.trn = 'help'; toast('Resolved'); },
 };
+// health check: "Other" condition is kept as it's typed
+document.addEventListener('input', e => { const t = e.target; if (!t.hasAttribute || !t.closest('#protoDevice')) return; if (t.hasAttribute('data-hcother')) P.condOther = t.value; if (t.hasAttribute('data-hcarea')) P.areaOther = t.value; });
 // typing: notes and instructions are kept as you type (no re-render); member search filters rows in place
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return;
   if (t.hasAttribute('data-exnote')) P.exNote = t.value;
@@ -3680,8 +3797,10 @@ const IDX_FEAT = {
   '08':'The report fills height, weight, body fat, lean mass, fat mass and visceral fat; every value editable; file kept encrypted, visible to the member and their trainer',
   '09':'One screen: goal, training so far, days per week, session length, diet (Veg / Eggetarian / Non-veg / Vegan)',
   '07a':'While the report is read: the file shows Reading the report…; the values fill in when it’s done',
-  '10':'Body-area limits and symptom check; severe symptoms hold the plan',
-  '10a':'Stiffness or soreness is amber when picked (a warning, not pain) and doesn’t hold the plan',
+  '10':'Your health, in the same questions and tiles as Goal & schedule: medical conditions, then injuries or pain (warning signs during exercise are step 4); today’s pain is asked before each workout instead',
+  '10c':'Step 4 of 4, During exercise (split from Your health, 2 Dec): any warning sign (chest pain, dizziness or fainting, unusual breathlessness, racing heartbeat) holds the plan until the trainer has talked to the member',
+  '10b':'Injuries or pain: body areas head to toe in groups, Somewhere else for anything not listed; the trainer sees all of it',
+  '10a':'Yes to medical conditions opens one list of tiles (pick any); Something else takes a name',
   '11':`${AI_NAME} builds the first plan from the gym’s equipment; sent to the trainer`,
   '12':'Review timeline, no workouts until the trainer approves',
   '13':'Today’s workout, Start, program progress, weekly muscle rings, trainer card',
@@ -3690,6 +3809,8 @@ const IDX_FEAT = {
   '14a':'Tap a past day on the week strip: Done, time, exercises and ratings; View summary',
   '14b':'Rest day: the plan’s suggestion for the day and the next workout (tap it to open that day)',
   '14c':'Upcoming workout: what’s planned and View workout; Start only on the day itself',
+  '14k':'The week summary sits in its own lighter panel below today’s card and Up next: training program, workouts, visits and sets by muscle, following the week picked in the strip',
+  '14l':'Scrolled up, the panel’s title pins under the greeting row and the week strip folds away; the arrows beside the dates switch weeks. The panel loses its rounded top and shadow and takes the screen’s background, so header and title read as one bar',
   '14d':'Week label (This week / Last week + dates) with arrows; drag the strip and the previous 7 days slide in',
   '14e':'A missed workout: Missed tag, ring on the strip, dimmed figure; Today jumps back',
   '14f':'A past workout, read-only: time, exercises with reps and weights from that day’s plan, how each felt',
@@ -3804,10 +3925,10 @@ const IDX_FEAT = {
 };
 const MODULES = [
   ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','02a','02b','03','04','05','12','38a','38b','38c','38d']],
-  ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or type height and weight); goal, experience, schedule and diet on one screen; limits and symptoms',['07','07a','07b','08','09','10','10a']],
+  ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or type height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries, then warning signs during exercise as their own step',['07','07a','07b','08','09','10','10a','10b','10c']],
   ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or sends notes and ${AI_NAME} rebuilds it`,['11','12','19','42','43','43a','44','45','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
-  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14i','14j','17','18','20','22a','34a','13a']],
+  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14i','14j','14k','14l','17','18','20','22a','34a','13a']],
   ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','30b','30c','33','34','34b']],
   ['New','Exercise feedback',`Optional rating after each exercise, reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
@@ -3846,7 +3967,7 @@ function openFrame(n){
 }
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
-const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbBuild];
+const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbSigns, S.onbBuild];
 const SHEETS = { help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, diet:dietSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
@@ -3898,15 +4019,19 @@ const FRAMES = [
     ['07b','Your body · unreadable scan','MEM-02', ph({ route:'onb', onb:2, onbScan:{ ...SCAN_BAD }, scanStage:'fail' }), 'try another'],
     ['08','Your body · from a scan','MEM-02', ph({ route:'onb', onb:2, onbScan:{ ...SCANS[0] }, scanStage:'done', body:{ h:178, w:88, bf:28.9, lean:59.6, fat:25.4, vat:1.31 } }), 'after the file picker · editable'],
     ['09','Goal & schedule','MEM-02', ph({ route:'onb', onb:3, diet:'veg' }), 'scroll ↓'],
-    ['10','Health check','MEM-03', ph({ route:'onb', onb:4, symptom:'severe' }), 'severe → hold', 150],
-    ['10a','Health check · soreness','MEM-03', ph({ route:'onb', onb:4, symptom:'mild' }), 'no hold', 150],
-    ['11','Plan being built','MEM-05', ph({ route:'onb', onb:5 }), 'AI · day one'],
+    ['10','Health check','MEM-03', ph({ route:'onb', onb:4 }), 'conditions · injuries · step 3 of 4'],
+    ['10a','Health check · conditions','MEM-03', ph({ route:'onb', onb:4, medical:'yes', conditions:['asthma','highbp','other'], condOther:'Migraine' }), 'pick any · something else typed'],
+    ['10b','Health check · injuries','MEM-03', ph({ route:'onb', onb:4, areas:['shoulder','knee','other'], areaOther:'Left heel' }), 'head to toe · somewhere else', 300],
+    ['10c','During exercise · warning sign','MEM-03', ph({ route:'onb', onb:5, symptoms:['chest'] }), 'step 4 · any → plan waits for the trainer'],
+    ['11','Plan being built','MEM-05', ph({ route:'onb', onb:6 }), 'AI · day one'],
   ]},
   { section:'Before the workout', items:[
     ['12','Plan in review','MEM-05', ph({ planStatus:'pending', planVer:1 }), 'no workouts yet'],
     ['13','Home / today','MEM-06', ph(), 'scroll ↓'],
     ['13a','Home · plan ready','MEM-06', ph({ planNew:true }), 'trainer approved'],
     ['14','Home · scrolled','MEM-06', ph(), 'sticky header', 560],
+    ['14k','Home · week summary','MEM-06', ph(), 'its own panel · follows the week in the strip', 430],
+    ['14l','Home · week summary, title pinned','MEM-06', ph(), 'title pins under the greeting · strip folds away · ‹ › switch weeks', 900],
     ['14a','Home · past day','MEM-06', ph({ calDate:7 }), 'tap Mon 16 · done'],
     ['14b','Home · rest day','MEM-06', ph({ calDate:8 }), 'tap Tue 17'],
     ['14c','Home · next workout','MEM-06', ph({ calDate:12 }), 'tap Sat 21 · no Start'],
@@ -4055,8 +4180,8 @@ function renderCanvas(){
           <div class="jump" style="margin-top:14px"><button data-jump="reset" class="dark">Reset</button></div></div>
         <div class="panel-card"><h3>Things to try</h3><p class="sub">Every tap below works in the prototype phone.</p>
           <ul class="tips">
-            <li><span>Tap <b>Sign in</b>, then <b>Get code</b>. Switch the phone number below to see a new member, a returning member, an unknown number, a wrong code (3 tries), or a trainer or owner signing in.</span></li>
-            <li><span>Tap <b>Start workout</b>. Switch the phone location below to see the at-gym and not-at-gym cases.</span></li>
+            <li><span>Pick a <b>Phone number</b> above: the phone opens Sign in for a new member, a returning member, an unknown number, a wrong code (3 tries), or a trainer or owner. Then tap <b>Get code</b>.</span></li>
+            <li><span>Pick a <b>Phone location</b> above: Home shows what Start workout does at the gym, elsewhere, or with location off.</span></li>
             <li><span>Tap a day on the Home <b>week strip</b>: a done day, a rest day or the next workout. <b>Drag the strip</b> right (or swipe on a trackpad, or use the arrows) for the previous 7 days: Thu 12 was missed.</span></li>
             <li><span>The warm-up walk has a <b>timer</b>. Pause it, or tap Done to finish early.</span></li>
             <li><span>On strength exercises, tap each <b>set</b> when it’s done. Try <b>Couldn’t complete</b> on set 2 with 8 reps: set 3 gets lighter.</span></li>
@@ -4086,7 +4211,7 @@ function renderCanvas(){
   document.getElementById('canvas').innerHTML = html;
   requestAnimationFrame(() => {
     document.querySelectorAll('#canvas .frame:not(.is-proto) .scroll[data-end]').forEach(el => el.scrollTop = el.scrollHeight);
-    document.querySelectorAll('#canvas .frame[data-scrollto]').forEach(f => { const sc = f.querySelector('.scroll'); sc.scrollTop = +f.dataset.scrollto; syncSticky(sc); });
+    document.querySelectorAll('#canvas .frame[data-scrollto]').forEach(f => { const sc = f.querySelector('.scroll'); sc.scrollTop = +f.dataset.scrollto; syncNow(sc); });
     chipsShowOn(document.getElementById('canvas'));
   });
   renderSwatches();
@@ -4094,7 +4219,7 @@ function renderCanvas(){
 function renderSwatches(){
   const dark = document.body.classList.contains('theme-dark');
   const list = dark
-    ? [['Background','#121212'],['Card','#1E1E1E'],['Raised','#2C2C2C'],['Accent',BRAND.accent.dark],['Text 2','#9A9A9A'],['Success','#3DDC84'],['Warning','#FF9F43'],['Stop · pain','#E5534B']]
+    ? [['Background','#121212'],['Card','#1E1E1E'],['Raised','#2C2C2C'],['Accent',BRAND.accent.dark],['Text 2','#B4B4B4'],['Success','#3DDC84'],['Warning','#FF9F43'],['Stop · pain','#E5534B']]
     : [['Background','#F5F5F7'],['Card','#FFFFFF'],['Raised','#EEEEF1'],['Accent',BRAND.accent.light],['Text 2','#5E5E66'],['Success','#3DDC84'],['Warning','#FF9F43'],['Stop · pain','#CF222E']];
   document.getElementById('swatches').innerHTML = list.map(([n, v]) => `<div class="sw"><i style="background:${v}"></i><b>${n}</b><span>${v}</span></div>`).join('');
 }
@@ -4111,6 +4236,7 @@ function renderProto(){
   const screen = host.querySelector('.screen');
   const key = protoKey(), same = key === lastKey;
   const old = screen.querySelector('.scroll'), top = same && old ? old.scrollTop : 0;
+  const oldW = same && old ? old.querySelector('.wsum.stuck') : null, keepW = oldW ? oldW.offsetTop : null;
   const inputVal = screen.querySelector('[data-input]')?.value || '';
   const sheetKey = P.sheet || P.trnSheet;
   screen.innerHTML = C.phone(build(P));
@@ -4123,8 +4249,11 @@ function renderProto(){
   bindRepRuler(screen);
   bindCalSwipe(screen);
   if (same && P.calDate !== lastCal){ const c = screen.querySelector('.today-card'); if (c && c.animate) c.animate([{ opacity:.3, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:240, easing:'cubic-bezier(.2,.8,.2,1)' }); }
+  if (same && P.calDate !== lastCal && keepW != null) screen.querySelectorAll('.wsum > .card, .wsum > .grid2').forEach(c => c.animate && c.animate([{ opacity:.35, transform:'translateY(6px)' }, { opacity:1, transform:'none' }], { duration:220, easing:'cubic-bezier(.2,.8,.2,1)' }));
   lastCal = P.calDate;
-  if (sc) syncSticky(sc);
+  if (sc && keepW != null){ const h = sc.querySelector('.home-top'), w = sc.querySelector('.wsum');
+    if (h && w){ screen.classList.add('no-tr'); h.classList.add('compact', 'under'); w.classList.add('stuck'); sc.scrollTop = top + (w.offsetTop - keepW); } }
+  if (sc) syncNow(sc);
   chipsShowOn(screen);
   const af = screen.querySelector('[data-autofocus]'); if (af && !screen.querySelector('.sheet')){ af.focus({ preventScroll:true }); const n = af.value.length; try { af.setSelectionRange(n, n); } catch (_) {} }
 }
@@ -4141,8 +4270,10 @@ const A = {
   go(r){ P.tab = 'workout'; P.route = r; P.sheet = null; },
   /* Home week strip: pick a day; swipe for the previous or next week of the program */
   calDay(i){ P.calDate = +i === CAL.today ? null : +i; },
+  // Up next opens that day's workout (read-only, no Start), the same page as View workout on that day
+  upNext(i){ P.calDate = +i; P.tab = 'workout'; P.route = 'day'; P.fromUpNext = true; },
   calWeek(dir){ const n = (P.calDate ?? CAL.today) + 7 * dir; if (n < CAL.min || n >= CAL.days) return 'noRender'; P.calDate = n === CAL.today ? null : n; },
-  back(){ P.route = 'home'; P.sheet = null; },
+  back(){ if (P.route === 'day' && P.fromUpNext){ P.calDate = null; P.fromUpNext = false; } P.route = 'home'; P.sheet = null; },
   /* onboarding */
   onbNext(){
     if (P.onb === 2){ if (P.scanStage === 'reading') return;
@@ -4170,8 +4301,11 @@ const A = {
   diet(k){ P.diet = k; },
   consent(k){ P.consent[k] = !P.consent[k]; },
   unit(u){ P.unit = u; }, goal(g){ P.goal = g; }, exp(k){ P.exp = k; }, days(n){ P.days = +n; }, mins(n){ P.mins = +n; },
-  area(k){ if (k === 'none'){ P.areas = []; return; } P.areas = P.areas.includes(k) ? P.areas.filter(a => a !== k) : [...P.areas, k]; },
-  symptom(k){ P.symptom = k; },
+  area(k){ if (P.areas.includes(k)){ P.areas = P.areas.filter(a => a !== k); if (k === 'other') P.areaOther = ''; } else P.areas = [...P.areas, k]; },
+  injury(v){ P.injury = v; if (v === 'no'){ P.areas = []; P.areaOther = ''; } },
+  sym(k){ const c = P.symptoms || []; P.symptoms = k === 'none' ? [] : c.includes(k) ? c.filter(x => x !== k) : [...c, k]; },
+  medical(v){ P.medical = v; if (v === 'no'){ P.conditions = []; P.condOther = ''; } },
+  cond(k){ const c = P.conditions || []; P.conditions = c.includes(k) ? c.filter(x => x !== k) : [...c, k]; if (k === 'other' && !P.conditions.includes('other')) P.condOther = ''; },
   finishOnb(){ Object.assign(P, { route:'home', tab:'workout', planStatus:'pending', planVer:1, where:null, readiness:null, drafts:null, sent:null, verNotes:null, draftNotes:{}, planEx:null, approvedAt:null }); },
   /* start: location is checked once, here. In the gym → body check. Otherwise ask. */
   ready(k){ P.readiness = k; },
@@ -4287,11 +4421,11 @@ function scrollChat(){ const sc = document.querySelector('#protoDevice .scroll')
 
 function jump(r){
   P.fbFor = null;
-  if (r.startsWith('trn-')){ Object.assign(P, { role:'trainer', staff:'trainer', trn:r.slice(4), trnSheet:null }); renderProto(); return; }
-  if (r.startsWith('mgr-')){ Object.assign(P, { role:'trainer', staff:'manager', trn:r.slice(4), trnSheet:null, memFilter:'all' }); renderProto(); return; }
+  if (r.startsWith('trn-')){ Object.assign(P, { role:'trainer', staff:'trainer', trn:r.slice(4), trnSheet:null, sheet:null }); renderProto(); return; }
+  if (r.startsWith('mgr-')){ Object.assign(P, { role:'trainer', staff:'manager', trn:r.slice(4), trnSheet:null, sheet:null, memFilter:'all' }); renderProto(); return; }
   if (!r.startsWith('loc-') && !r.startsWith('num-')) P.role = 'member';
-  if (r.startsWith('num-')){ P.signinCase = r.slice(4); P.codeLeft = 3; P.codeErr = false; if (P.route === 'signin') P.signinStep = 'phone'; document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === r)); renderProto(); return; }
-  if (r.startsWith('loc-')){ P.loc = r.slice(4); document.querySelectorAll('#locJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === r)); renderProto(); return; }
+  if (r.startsWith('num-')){ Object.assign(P, { signinCase:r.slice(4), codeLeft:3, codeErr:false, role:'member', route:'signin', signinStep:'phone', tab:'workout', sheet:null }); document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === r)); renderProto(); return; }
+  if (r.startsWith('loc-')){ P.loc = r.slice(4); document.querySelectorAll('#locJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === r)); Object.assign(P, { role:'member', tab:'workout' }); if (P.running) A.resume(); else { P.route = 'home'; P.sheet = P.completed || P.planStatus !== 'approved' ? null : P.loc === 'in' ? 'atgym' : 'where'; } renderProto(); return; }
   P.sheet = null;
   switch (r){
     case 'reset': { const loc = P.loc, sc = P.signinCase; P = freshState(); P.loc = loc; P.signinCase = sc; if (loc === 'in') P.sheet = 'atgym'; break; }
@@ -4301,7 +4435,7 @@ function jump(r){
     case 'pending': Object.assign(P, { tab:'workout', route:'home', planStatus:'pending', planVer:1, running:false, where:null, readiness:null, drafts:null, sent:null, verNotes:null, draftNotes:{}, planEx:null, approvedAt:null }); break;
     case 'active': if (P.running) A.resume(); else { Object.assign(P, { planStatus:'approved', where:P.where || (P.loc === 'in' ? 'gym' : 'outside'), readiness:P.readiness && P.readiness !== 'pain' ? P.readiness : 'ready' }); A.begin(); } break;
     case 'complete': if (!Object.keys(P.exDone).length) P = completedState(); else A.finish(); break;
-    case 'ai': case 'coach': case 'profile': P.tab = r; if (P.route === 'onb') P.route = 'home'; break;
+    case 'ai': case 'coach': case 'profile': P.tab = r; if (['onb', 'signin', 'privacy'].includes(P.route)) P.route = 'home'; break;
     default: P.tab = 'workout'; P.route = r;
   }
   renderProto();
@@ -4322,12 +4456,28 @@ function bindRepRuler(screen){
 
 
 /* collapsing sticky header: hysteresis avoids flicker when the header height changes */
+const headRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const sc = e.target.closest('.scroll'); if (sc) syncPanel(sc); })) : null;
 function syncSticky(sc){
   const h = sc.querySelector('.home-top'); if (!h) return;
   const on = h.classList.contains('compact'), t = sc.scrollTop;
   if (!on && t > 24) h.classList.add('compact');
   else if (on && t < 4) h.classList.remove('compact');
+  if (headRO && !h.dataset.ro){ h.dataset.ro = 1; headRO.observe(h); }
+  // read the layout in the next frame, not in the scroll event (reading it right after the class change stalls the header's shrink)
+  if (!sc._pf) sc._pf = requestAnimationFrame(() => { sc._pf = 0; syncPanel(sc); });
 }
+/* the week panel's title pins right under the header (its height changes as it shrinks, and with the week label row on other weeks);
+   once pinned, the panel joins the screen (.stuck) and the header hands its divider to the title (.under) */
+function syncPanel(sc){
+  const h = sc.querySelector('.home-top'), w = sc.querySelector('.wsum'); if (!h || !w) return;
+  const pad = parseFloat(getComputedStyle(sc).paddingTop) || 0, setHc = () => sc.style.setProperty('--hc', (h.offsetHeight - pad) + 'px');
+  setHc();
+  const stuck = w.querySelector('.wsum-h').getBoundingClientRect().top - h.getBoundingClientRect().bottom < 1, was = h.classList.contains('under');
+  w.classList.toggle('stuck', stuck); h.classList.toggle('under', stuck);
+  if (stuck !== was) setHc();   // the strip folds (or comes back) with .under, so the header's height just changed
+}
+/* set the header and panel state at once (after a re-render, or a frame opening scrolled) */
+function syncNow(sc){ const r = sc.parentNode; r.classList.add('no-tr'); syncSticky(sc); syncPanel(sc); void sc.offsetHeight; r.classList.remove('no-tr'); }
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('scroll')) syncSticky(e.target); }, true);
 
 /* event delegation for the prototype */
@@ -4357,6 +4507,7 @@ function bindCalSwipe(screen){
   const set = (px, anim) => { tr.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none'; tr.style.transform = `translateX(calc(-100% + ${px}px))`; };
   let busy = false;
   const page = (dir) => { if (busy) return; if (!can[dir]){ set(-dir * 24, true); setTimeout(() => set(0, true), 160); return; }
+    if (screen.querySelector('.home-top.under')){ A.calWeek(dir); renderProto(); return; }
     busy = true; set(-dir * vp.offsetWidth, true); setTimeout(() => { A.calWeek(dir); renderProto(); }, 300); };
   let x0 = null, t0 = 0, dx = 0, moved = false;
   vp.addEventListener('pointerdown', e => { if (busy) return; x0 = e.clientX; t0 = performance.now(); dx = 0; moved = false; });
