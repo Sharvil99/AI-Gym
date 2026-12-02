@@ -272,8 +272,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
    ========================================================= */
 /* onboarding */
 .onb-head{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;height:56px}
-.onb-prog{width:120px;height:4px;border-radius:2px;background:var(--raised-2);overflow:hidden}
-.onb-prog i{display:block;height:100%;background:var(--text);border-radius:2px;animation:barIn .8s ease both}
 .skip{height:40px;padding:0 16px;border-radius:999px;background:var(--btn-ic);border:1px solid var(--line-2);font-size:15px;font-weight:500;display:flex;align-items:center}
 .theme-light .skip{border-color:rgba(0,0,0,.04);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .onb-title{text-align:center;padding:24px 24px 0}
@@ -1438,12 +1436,19 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 /* Add member in steps (1 Dec): big type, no boxes (the user's pick). Thin glowing step segments in the header.
    Next / Add member stay off until the step has something in it. (The live membership pass is parked in Feature Bank, section B.) */
 .amx-head{display:flex;align-items:center;gap:14px;padding:6px 16px;height:56px}
+/* the step header stays on screen (2 Dec: "what's the point of the bars if it's not visible all the time"): sticky like Home's header,
+   covering the status bar area; clear at rest, frosted with a hairline once the content scrolls under it */
+.amx-head{position:sticky;top:-54px;z-index:5;margin-top:-54px;padding-top:60px;height:110px;border-bottom:1px solid transparent;transition:border-color .2s,background-color .2s}
+.amx-head.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--line-2)}
 .amx-head .am-steps{flex:1;display:grid;gap:6px;padding:0}
 .am-step{display:block;padding:12px 0;background:none;border:0;font:inherit;color:inherit}
 button.am-step{cursor:pointer}
 .am-step .bar{display:block;height:3px;border-radius:2px;background:var(--raised-2);transition:background .3s,box-shadow .3s}
 .am-step.done .bar{background:color-mix(in srgb,var(--accent) 70%,transparent)}
-.am-step.now .bar{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.am-step.now .bar{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%,transparent);transform-origin:left center;animation:stepFill .5s cubic-bezier(.2,.8,.2,1) both}
+/* the current segment sweeps in when the step changes (onboarding, Add member, Add trainer); a re-render on the same step stays still */
+@keyframes stepFill{from{transform:scaleX(0);box-shadow:none}}
+.am-steps.still .am-step.now .bar{animation:none}
 .amx-n{min-width:28px;text-align:right;font-size:13px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
 .amx{margin-top:26px}
 .amx-eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
@@ -2177,11 +2182,15 @@ S.consent = (s) => {
 };
 
 /* ---------- Onboarding (MEM-02 – MEM-05): Body → Goal & schedule → Health check ---------- */
-function onbHead(step){
-  return `<div class="onb-head"><button class="btn-ic" data-act="onbBack">${icon('chev-l')}</button>
-    <div class="onb-prog"><i style="width:${step / 3 * 100}%"></i></div>
-    <span class="t13 muted" style="width:56px;text-align:right;font-weight:600">${step} of 4</span></div>`;
+// onboarding steps (2 Dec): the same glowing segments as Add member; tap a done step to go back to it
+const ONB_STEPS = ['Your body', 'Goal & schedule', 'Your health', 'During exercise'];
+function onbHead(step, done = false){
+  const bars = `<div class="am-steps" data-k="onb:${done ? 'done' : step}" style="grid-template-columns:repeat(${ONB_STEPS.length},1fr)">${ONB_STEPS.map((l, i) => {
+    const st = done || i < step - 1 ? 'done' : i === step - 1 ? 'now' : '', go = !done && i < step - 1;
+    return `<${go ? `button data-act="onbGo" data-arg="${i + 2}"` : 'div'} class="am-step ${st}" aria-label="Step ${i + 1} · ${l}"><span class="bar"></span></${go ? 'button' : 'div'}>`; }).join('')}</div>`;
+  return `<div class="amx-head">${done ? '<span style="width:44px;flex:none"></span>' : `<button class="btn-ic" data-act="onbBack" aria-label="Back">${icon('chev-l')}</button>`}${bars}<span class="amx-n">${done ? '' : `${step}/${ONB_STEPS.length}`}</span></div>`;
 }
+
 ICONS.upload = '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/>';
 const fmtV = (v, dp) => v == null || v === '' || isNaN(+v) ? '' : (+v).toFixed(dp);
 // Value tiles: read-only (Progress) or inputs (scan check, manual entry). Inputs bind to scanDraft, or to state with data-bind.
@@ -2245,7 +2254,7 @@ S.onbSigns = (s) => {
 S.onbBuild = (s) => {
   const items = [['target','Reading your body, goals and health'],['building',`Matching ${BRAND.short} equipment`],['shield','Checking it against your health answers'],['send',`Sending it to Coach ${COACH.first}`]];
   return { pb:120, body:`
-    <div class="onb-head"><span style="width:44px"></span><div class="onb-prog"><i style="width:100%"></i></div><span style="width:56px"></span></div>
+    ${onbHead(ONB_STEPS.length, true)}
     <div class="build-orb"><div class="o1"></div><div class="o2">${icon('sparkles', 36)}</div></div>
     <div class="onb-title" style="padding-top:16px"><div class="h1">Building your plan</div><p>${AI_NAME} builds it, weights included.<br>Coach ${COACH.first} approves it.</p></div>
     <div class="card chk-list" style="margin:24px 16px 0;padding:6px 20px">${items.map(([ic, t], i) => `
@@ -3100,7 +3109,7 @@ ICONS.shift = '<path d="M9 18v-6H5l7-7 7 7h-4v6H9z"/>';
 // Add member steps: Name → Phone → Membership (→ Trainer for the owner and managers)
 const amStepNames = s => isMgr(s) ? ['Name', 'Phone', 'Membership', 'Trainer'] : ['Name', 'Phone', 'Membership'];
 const amStepsBar = s => { const L = amStepNames(s), cur = s.amStep || 0, edit = s.amEdit != null;
-  return `<div class="am-steps" style="grid-template-columns:repeat(${L.length},1fr)">${L.map((l, i) => { const st = i === cur ? 'now' : (i < cur || edit) ? 'done' : '', go = i !== cur && (i < cur || edit);
+  return `<div class="am-steps" data-k="am:${cur}" style="grid-template-columns:repeat(${L.length},1fr)">${L.map((l, i) => { const st = i === cur ? 'now' : (i < cur || edit) ? 'done' : '', go = i !== cur && (i < cur || edit);
     return `<${go ? `button data-act="amGo" data-arg="${i}"` : 'div'} class="am-step ${st}" aria-label="Step ${i + 1} · ${l}"><span class="bar"></span></${go ? 'button' : 'div'}>`; }).join('')}</div>`; };
 // a step has something in it (Next / Add member stay off until then); the checks on press explain anything else
 const amFilled = s => { const m = s.newMem || {}, st = s.amStep || 0;
@@ -3471,7 +3480,7 @@ const atErrLine = (e) => {
 T.addTrainer = (s) => {
   const m = s.newTr || { name:'', phone:'' }, e = s.trErr, st = s.atStep || 0, pe = e && e.k !== 'name';
   const filled = st === 0 ? !!(m.name || '').trim() : phoneDigits(m.phone).length > 0, kbH = st === 0 ? 260 : 268;
-  const bars = `<div class="am-steps" style="grid-template-columns:repeat(2,1fr)">${['Name', 'Phone number'].map((l, i) => { const c = i === st ? 'now' : i < st ? 'done' : '', go = i < st;
+  const bars = `<div class="am-steps" data-k="at:${st}" style="grid-template-columns:repeat(2,1fr)">${['Name', 'Phone number'].map((l, i) => { const c = i === st ? 'now' : i < st ? 'done' : '', go = i < st;
     return `<${go ? `button data-act="atGo" data-arg="${i}"` : 'div'} class="am-step ${c}" aria-label="Step ${i + 1} · ${l}"><span class="bar"></span></${go ? 'button' : 'div'}>`; }).join('')}</div>`;
   const field = st === 0
     ? `<label class="amx-f focus${e && e.k === 'name' ? ' err' : ''}"><input data-at="name" data-autofocus value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words" aria-label="Name"></label>${e && e.k === 'name' ? atErrLine(e) : ''}`
@@ -4228,7 +4237,7 @@ function renderSwatches(){
    PROTOTYPE ENGINE
    ========================================================= */
 let P = freshState();
-let lastKey = '', lastSheet = null, toastTimer = null, lastCal = null;
+let lastKey = '', lastSheet = null, toastTimer = null, lastCal = null, lastStep = null;
 const protoKey = () => `${P.role}|${P.staff}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}`;
 function renderProto(){
   const host = document.getElementById('protoDevice');
@@ -4244,7 +4253,9 @@ function renderProto(){
   if (same && sheetKey === lastSheet) screen.querySelectorAll('.sheet,.backdrop').forEach(el => el.style.animation = 'none');
   const sc = screen.querySelector('.scroll'); if (sc) sc.scrollTop = (!same && sc.hasAttribute('data-end')) ? sc.scrollHeight : top;
   const inp = screen.querySelector('[data-input]'); if (inp) inp.value = inputVal;
-  lastKey = key; lastSheet = sheetKey;
+  const stp = screen.querySelector('.am-steps[data-k]'), sk = stp ? stp.dataset.k : null;
+  if (stp && sk === lastStep) stp.classList.add('still');   // typing or a toggle re-renders the step: no replay
+  lastKey = key; lastSheet = sheetKey; lastStep = sk;
   P.log.forEach(l => l.forEach(x => delete x.pop));
   bindRepRuler(screen);
   bindCalSwipe(screen);
@@ -4279,6 +4290,7 @@ const A = {
     if (P.onb === 2){ if (P.scanStage === 'reading') return;
       if (!(+P.body.h >= 100 && +P.body.w >= 30)){ toast('Enter your height and weight'); return; } }
     P.onb = Math.min(ONB.length - 1, P.onb + 1); },
+  onbGo(i){ if (+i >= 2 && +i < P.onb) P.onb = +i; },
   onbBack(){ if (P.onb > 0) P.onb--; else Object.assign(P, { route:'signin', signinStep:'phone' }); },
   // Sign in: Get code routes by what the number is (prototype panel: Phone number)
   signinGo(){ if (P.signinCase === 'new') Object.assign(P, { route:'onb', onb:0 }); else P.signinStep = ['member','wrong','trainer','owner'].includes(P.signinCase) ? 'code' : 'none'; },
@@ -4458,6 +4470,7 @@ function bindRepRuler(screen){
 /* collapsing sticky header: hysteresis avoids flicker when the header height changes */
 const headRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const sc = e.target.closest('.scroll'); if (sc) syncPanel(sc); })) : null;
 function syncSticky(sc){
+  const ah = sc.querySelector('.amx-head'); if (ah) ah.classList.toggle('scrolled', sc.scrollTop > 4);
   const h = sc.querySelector('.home-top'); if (!h) return;
   const on = h.classList.contains('compact'), t = sc.scrollTop;
   if (!on && t > 24) h.classList.add('compact');

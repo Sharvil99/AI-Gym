@@ -134,7 +134,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - Members upload a DEXA or InBody report as a PDF or photo.
   - The file is kept encrypted and visible only to the member and their trainer.
   - Documents are fine; only body photos were the concern.
-- **Onboarding has 4 steps** (3 until 2 Dec, when the warning signs became their own step):
+- **Onboarding has 4 steps** (3 until 2 Dec, when the warning signs became their own step). **Step bars like Add member (user, 2 Dec):** "the bar on the top, don't you think we should follow the same style as the add member form? the top bars and animation." The header has four thin glowing segments between the back button and "1/4" (done solid, current glowing, future dim); a done segment can be tapped to go back to that step; Building your plan shows all four done. The current segment sweeps in from the left when the step changes, in onboarding, Add member and Add trainer alike (a re-render on the same step doesn't replay it). The old single grey bar (which still divided by 3) is gone. **The step header stays on screen (user, 2 Dec: "the top section should be sticky to the top, what's the point of the bars if it's not visible to the user all the time"):** sticky like Home's header, covering the status bar area; clear at rest, frosted with a hairline once content scrolls under it. Same in Add member and Add trainer.
   1. Body: one screen with Upload body scan, Height & weight, and optional Body composition. The user called separate scan and manual screens pointless.
   2. Goal & schedule: goal, experience, days per week, session length, and diet as one tap (Veg / Eggetarian / Non-veg / Vegan).
   3. Your health: medical conditions and injuries.
