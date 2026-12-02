@@ -1351,6 +1351,100 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 
 /* ---------- owner/manager: trainer picker ---------- */
 .am-pick{width:100%;text-align:left}
+/* Membership (1 Dec): length chips, the Home notice, the member record card */
+.am-dur{display:flex;gap:8px;margin-top:10px}
+.am-dc{flex:1;min-width:0;height:36px;padding:0 4px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);font:inherit;font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;white-space:nowrap}
+.am-dc.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 16px -4px color-mix(in srgb,var(--accent) 80%,transparent)}
+.mem-note{margin:12px 16px 0;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.mem-note .t{font-size:15px;font-weight:700}
+.mem-note .s{font-size:12px;color:var(--text-2);margin-top:2px}
+.mem-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.theme-light .mem-ic{color:#B85E00}
+.mem-note.end .mem-ic{background:var(--raised);color:var(--text-2)}
+.mem-soon{color:var(--orange)}
+.theme-light .mem-soon{color:#B85E00}
+/* Add member in steps (1 Dec): big type, no boxes (the user's pick). Thin glowing step segments in the header.
+   Next / Add member stay off until the step has something in it. (The live membership pass is parked in Feature Bank, section B.) */
+.amx-head{display:flex;align-items:center;gap:14px;padding:6px 16px;height:56px}
+.amx-head .am-steps{flex:1;display:grid;gap:6px;padding:0}
+.am-step{display:block;padding:12px 0;background:none;border:0;font:inherit;color:inherit}
+button.am-step{cursor:pointer}
+.am-step .bar{display:block;height:3px;border-radius:2px;background:var(--raised-2);transition:background .3s,box-shadow .3s}
+.am-step.done .bar{background:color-mix(in srgb,var(--accent) 70%,transparent)}
+.am-step.now .bar{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.amx-n{min-width:28px;text-align:right;font-size:13px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
+.amx{margin-top:26px}
+.amx-eb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.amx-h{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:38px;margin-top:4px}
+.amx-f{display:flex;align-items:center;gap:12px;margin-top:22px;padding-bottom:10px;border-bottom:2px solid var(--line-2);transition:border-color .2s,box-shadow .2s;cursor:text}
+.amx-f.focus{border-bottom-color:var(--accent);box-shadow:0 12px 16px -14px var(--accent)}
+.amx-f.err{border-bottom-color:var(--orange);box-shadow:0 12px 16px -14px var(--orange)}
+.amx-f input{flex:1;min-width:0;background:none;border:0;outline:none;padding:0;font:inherit;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--text);caret-color:var(--accent)}
+.amx-f input::placeholder{color:var(--text-3);font-weight:500}
+.amx-f .cc{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--text-3)}
+.amx .am-err{margin-top:10px}
+.am-dates{margin-top:14px}
+.am-date{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0 12px;background:none;border:0;border-bottom:2px solid var(--line-2);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.am-date+.am-date{margin-top:6px}
+.am-date .k{display:block;font-size:12px;font-weight:600;color:var(--text-3)}
+.am-date .v,.am-date .am-ph{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.am-date .am-ph{color:var(--text-3);font-weight:500}
+.am-date>.ic{margin-left:auto;color:var(--text-2);flex:none}
+.am-date.err{border-bottom-color:var(--orange)}
+.amx .am-dur{margin-top:18px}
+.am-date-f{width:100%;text-align:left;gap:12px;cursor:pointer}
+.am-date-f>.ic{color:var(--text-2);flex:none}
+.am-date-f .v,.am-date-f .am-ph{flex:1;min-width:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-date-f .v{font-weight:500;color:var(--text)}
+.am-date-f .am-ph{color:var(--text-3)}
+.amx-list .tr-co{border-bottom:1px solid var(--line-2);padding:14px 0}
+.amx-list .tr-co:last-child{border-bottom:0}
+.amx-list{margin-top:10px}
+.cta:disabled{background:var(--raised);color:var(--text-3);box-shadow:none;cursor:default}
+/* Member added (1 Dec): big type like the steps; rows for the trainer, the membership (length + range) and the sign-in number */
+.amd{padding:28px 16px 0}
+.amd-ok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.amd-h{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:38px;margin-top:20px}
+.amd-sub{font-size:15px;color:var(--text-2);margin-top:6px}
+.amd-rows{margin-top:24px}
+.amd-row{padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
+.amd-row:last-child{border-bottom:0}
+.amd-k{font-size:12px;font-weight:600;color:var(--text-3)}
+.amd-v{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.amd-v small{font-size:16px;font-weight:600;color:var(--text-2);letter-spacing:0;font-variant-numeric:tabular-nums}
+.amd-v.bl{align-items:baseline}
+.amd-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.amd-dates b{display:block;margin-top:3px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+/* the phone's keyboard, drawn (keys type into the field in the prototype) */
+:root{--kb-bg:#1E1E20;--kb-key:#4B4B4F;--kb-fn:#323235;--kb-ink:#FFFFFF;--kb-sh:rgba(0,0,0,.45)}
+.theme-light{--kb-bg:#D2D5DB;--kb-key:#FFFFFF;--kb-fn:#ABB0BA;--kb-ink:#000000;--kb-sh:rgba(0,0,0,.28)}
+.kb{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--kb-bg);padding:9px 3px 38px}
+.kr{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.kr:last-child{margin-bottom:0}
+.kr.r2{padding:0 18px}
+.kk{flex:1;max-width:34px;height:42px;border:0;border-radius:6px;background:var(--kb-key);color:var(--kb-ink);font:inherit;font-size:22px;font-weight:400;display:grid;place-items:center;box-shadow:0 1px 0 var(--kb-sh);cursor:pointer;padding:0}
+.kk.fn{background:var(--kb-fn);max-width:44px;font-size:15px}
+.kk.w2{max-width:none;flex:1.35;font-size:15px}
+.kk.sp{max-width:none;flex:5;font-size:15px}
+.kb.num{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 6px 38px}
+.kb.num .kk{max-width:none;height:47px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.kb.num .kk b{font-size:25px;font-weight:400;line-height:28px}
+.kb.num .kk small{font-size:10px;font-weight:600;letter-spacing:.14em;line-height:12px}
+.kb.num .blank,.kb.num .kk.fn{background:transparent;box-shadow:none}
+/* calendar sheet in the app's style */
+.amc-mh{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
+.amc-mh b{font-size:17px;font-weight:700}
+.amc-nav{display:flex;gap:8px}
+.amc-nav .btn-ic{width:36px;height:36px}
+.amc{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
+.amc .cl{font-size:11px;font-weight:600;color:var(--text-3);padding-bottom:6px}
+.amc .cd{height:42px;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;border:0;background:none;padding:0;font-family:inherit;cursor:pointer;position:relative}
+.amc .cd i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.amc .cd.t i{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.amc .cd.rng{background:var(--accent-soft)}
+.amc .cd.a i{box-shadow:inset 0 0 0 1.5px var(--text-3)}
+.amc .cd.sel i{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.amc .cd.off{color:var(--text-3);opacity:.45;cursor:default}
 .am-pick .am-ph,.am-pick .v{flex:1;min-width:0;font-size:17px}
 .am-pick .am-ph{color:var(--text-3)}
 .am-pick .v{font-weight:500;color:var(--text)}
@@ -1914,6 +2008,8 @@ function freshState(){
     // trainer side: plan review (notes → Jod.ai rebuilds → approve), help, members
     trn:'plans', trnSheet:null, trnFor:null, exPick:null, exNote:'', draftNotes:{}, trnNote:'', sent:null, drafts:null, verNotes:null,
     planFilter:'review', memFilter:'all', resolveOutcome:null,
+    // Arjun's membership term (1 Dec): Ending soon within 7 days, Ended after the end date; staff can Renew from his record
+    memStart:'2026-08-14', memEnd:'2027-02-13', renew:null, renewErr:null,
     // trainer or manager adds a member by name and phone; the member then signs in with that number (an Invited row until then)
     invited:INVITED.map(x => ({ ...x })), newMem:null, codeLeft:3, codeErr:false, noShift:false, planNew:false, units:{ w:'kg', h:'cm' }, notif:{ help:true, plan:true, msg:true }, memErr:null, invFor:null, amEdit:null, addedLast:null,
     // who is signed in to the trainer app: a trainer (Coach Ravi) or the owner/manager (sees every trainer and member, assigns trainers)
@@ -2105,6 +2201,9 @@ S.pending = (s) => {
 
 /* ---------- Home / today (MEM-06) ---------- */
 // Once, after the trainer approves the plan the member was waiting for (push notification too)
+// Membership ending within 7 days, or ended: a notice on Home. Ended also stops Start workout.
+const memCard = (s) => { const st = memState(s.memEnd); if (st === 'active') return ''; const n = daysLeft(s.memEnd);
+  return `<div class="card mem-note${st === 'ended' ? ' end' : ''}"><span class="mem-ic">${icon('cal',18)}</span><div style="flex:1;min-width:0"><div class="t">${st === 'ended' ? 'Membership ended' : n === 0 ? 'Membership ends today' : `Membership ends in ${n} day${n === 1 ? '' : 's'}`}</div><div class="s">${st === 'ended' ? 'Ended ' : 'Ends '}${amDate(s.memEnd)} · Renew at the front desk</div></div></div>`; };
 const planNewCard = (s) => !s.planNew ? '' : `<div class="card" style="margin:12px 16px 0;padding:16px 18px">
   <div class="row gap12">${C.avatar('coach', 40)}<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">Your plan is ready</div><div class="t12 muted" style="margin-top:2px">Approved by Coach ${COACH.first} · today</div></div><button class="pn-x" data-act="planSeen" aria-label="Dismiss">${icon('x',16)}</button></div>
   <button class="btn sec block mt12" data-act="planView">View plan</button></div>`;
@@ -2114,6 +2213,7 @@ S.home = (s) => {
   const done = 1 + (s.completed ? 1 : 0), m = metrics(s);
   const status = s.completed ? `<span class="tag good">${icon('check',12,'stroke-width="2.6"')}Done</span>` : s.running ? `<span class="tag acc">In progress</span>` : '';
   const cta = s.running ? `<button class="btn pri" style="flex:1.15" data-act="resume">${icon('play',16)}Resume</button>`
+    : memState(s.memEnd) === 'ended' ? `<button class="btn off" style="flex:1.15" disabled>${icon('play',16)}Start workout</button>`
     : `<button class="btn pri" style="flex:1.15" data-act="start">${icon('play',16)}Start workout</button>`;
   const todayBlock = s.completed ? `
       <div class="row gap8 mt16"><span class="st-done" style="width:32px;height:32px">${icon('check',16,'stroke-width="2.5"')}</span><div><div style="font-weight:600">Completed · ${fmt(m.duration)}</div><div class="t13 muted">${m.exDone} of ${m.exTotal} exercises · ${m.rated} rated</div></div></div>
@@ -2127,7 +2227,7 @@ S.home = (s) => {
     ${calStrip(s, sel, wk)}
     </div>
 
-    ${planNewCard(s)}${sel !== CAL.today || calDay(sel).rest ? dayCard(s, calDay(sel)) : `<div class="card today-card" style="margin:12px 16px 0">
+    ${memCard(s)}${planNewCard(s)}${sel !== CAL.today || calDay(sel).rest ? dayCard(s, calDay(sel)) : `<div class="card today-card" style="margin:12px 16px 0">
       <div class="row" style="justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
         <div>
           <div class="row gap8" style="flex-wrap:wrap"><span class="pill"><i class="d" style="background:var(--green)"></i>Today</span>${status}</div>
@@ -2842,8 +2942,8 @@ const ROSTER = [
   { n:'Rohan Mehta', c:'#4F7A9C', coach:'Sana', last:0, gym:'Rower 1' },
   { n:'Farah Khan', c:'#B5654A', coach:'Ravi', last:0, flag:'redo' },
   { n:'Karthik Rao', c:'#3E7CB1', coach:'Ravi', last:1, flag:'review' },
-  { n:'Meera Nair', c:'#4F8A6B', coach:'Ravi', last:1 },
-  { n:'Divya Menon', c:'#A0577A', coach:'Sana', last:1 },
+  { n:'Meera Nair', c:'#4F8A6B', coach:'Ravi', last:1, end:'2026-11-22' },
+  { n:'Divya Menon', c:'#A0577A', coach:'Sana', last:1, end:'2026-11-21' },
   { n:'Arvind Pillai', c:'#4A5E8C', coach:'Imran', last:1 },
   { n:'Vikram Singh', c:'#6B6F9C', coach:'Imran', last:2 },
   { n:'Kavya Reddy', c:'#8C5E4A', coach:'Imran', last:2 },
@@ -2854,14 +2954,67 @@ const ROSTER = [
   { n:'Pooja Patel', c:'#8C4A6E', coach:'Sana', last:5 },
   { n:'Siddharth Rao', c:'#4A6E8C', coach:'Ravi', last:6 },
   { n:'Neha Joshi', c:'#8C4A4A', coach:'Ravi', last:7 },
-  { n:'Harsh Gupta', c:'#6E8C4A', coach:'Imran', last:9 },
+  { n:'Harsh Gupta', c:'#6E8C4A', coach:'Imran', last:9, end:'2026-11-25' },
   { n:'Ishita Bose', c:'#4A8C7E', coach:'Ravi', last:12 },
-  { n:'Tanvi Shah', c:'#8C7E4A', coach:'Ravi', last:15 },
-  { n:'Yash Thakur', c:'#4A8C5E', coach:'Sana', last:20 },
+  { n:'Tanvi Shah', c:'#8C7E4A', coach:'Ravi', last:15, end:'2026-11-10' },
+  { n:'Yash Thakur', c:'#4A8C5E', coach:'Sana', last:20, end:'2026-11-02' },
 ];
 // added by name and phone, not signed in yet (invites last 48 hours, see Invite & verify)
-const INVITED = [{ n:'Rhea Kapoor', c:'#5B7DB5', phone:'98765 10442', at:'yesterday, 7:05 PM', by:'Imran', coach:'Imran' }];
-const NEW_MEM = { n:'Rohit Saxena', c:'#3E8C8C', phone:'98661 20457', at:'today, 6:20 PM', by:'Ravi', coach:'Ravi' };
+const INVITED = [{ n:'Rhea Kapoor', c:'#5B7DB5', phone:'98765 10442', at:'yesterday, 7:05 PM', by:'Imran', coach:'Imran', start:'2026-11-18', end:'2027-11-17' }];
+const NEW_MEM = { n:'Rohit Saxena', c:'#3E8C8C', phone:'98661 20457', at:'today, 6:20 PM', by:'Ravi', coach:'Ravi', start:'2026-11-19', end:'2027-02-18' };
+// Membership dates on Add member (user, 1 Dec): kept as YYYY-MM-DD, shown as "19 Nov 2026". Start defaults to today.
+const AM_TODAY = '2026-11-19';
+const AM_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const amDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} ${AM_MON[m - 1]} ${y}`; };
+const amRange = m => m && m.start && m.end ? `${amDate(m.start)} – ${amDate(m.end)}` : '';
+// Membership states (1 Dec): Ending soon = 7 days or fewer left; Ended = past the end date. Lengths: 1, 3, 6 or 12 months,
+// ending the day before the same date N months later (19 Nov + 3 months → 18 Feb).
+const isoT = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const toIso = t => { const d = new Date(t); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; };
+const addDays = (iso, n) => toIso(isoT(iso) + n * 864e5);
+const addMonths = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); return addDays(toIso(Date.UTC(y, m - 1 + n, Math.min(d, last))), -1); };
+const daysLeft = end => Math.round((isoT(end) - isoT(AM_TODAY)) / 864e5);
+const MEM_SOON = 7, MEM_LEN = [1, 3, 6, 12];
+const memState = end => !end ? 'active' : daysLeft(end) < 0 ? 'ended' : daysLeft(end) <= MEM_SOON ? 'soon' : 'active';
+const memLine = end => { const n = daysLeft(end); return n < 0 ? `Ended ${amDate(end)}` : n === 0 ? 'Ends today' : `Ends in ${n} day${n === 1 ? '' : 's'}`; };
+const memTag = end => { const st = memState(end); return st === 'soon' ? `<span class="tag warn">Ends ${amDate(end).replace(/ \d{4}$/, '')}</span>` : st === 'ended' ? '<span class="tag">Ended</span>' : ''; };
+const lenOf = (start, end) => MEM_LEN.find(n => start && end && addMonths(start, n) === end) || null;
+const lenChips = (act, start, end) => `<div class="am-dur">${MEM_LEN.map(n => `<button class="am-dc${lenOf(start, end) === n ? ' on' : ''}" data-act="${act}" data-arg="${n}">${n} ${n === 1 ? 'month' : 'months'}</button>`).join('')}</div>`;
+const renewFrom = s => memState(s.memEnd) === 'ended' ? AM_TODAY : addDays(s.memEnd, 1);
+ICONS.backspace = '<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>';
+ICONS.shift = '<path d="M9 18v-6H5l7-7 7 7h-4v6H9z"/>';
+// Add member steps: Name → Phone → Membership (→ Trainer for the owner and managers)
+const amStepNames = s => isMgr(s) ? ['Name', 'Phone', 'Membership', 'Trainer'] : ['Name', 'Phone', 'Membership'];
+const amStepsBar = s => { const L = amStepNames(s), cur = s.amStep || 0, edit = s.amEdit != null;
+  return `<div class="am-steps" style="grid-template-columns:repeat(${L.length},1fr)">${L.map((l, i) => { const st = i === cur ? 'now' : (i < cur || edit) ? 'done' : '', go = i !== cur && (i < cur || edit);
+    return `<${go ? `button data-act="amGo" data-arg="${i}"` : 'div'} class="am-step ${st}" aria-label="Step ${i + 1} · ${l}"><span class="bar"></span></${go ? 'button' : 'div'}>`; }).join('')}</div>`; };
+// a step has something in it (Next / Add member stay off until then); the checks on press explain anything else
+const amFilled = s => { const m = s.newMem || {}, st = s.amStep || 0;
+  return st === 0 ? !!(m.name || '').trim() : st === 1 ? phoneDigits(m.phone).length > 0 : st === 2 ? !!(m.start && m.end) : !!m.coach; };
+const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+const amKeyboard = (type, up, act = 'kb', next = 'amNext') => type === 'num'
+  ? `<div class="kb num">${[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['',''],['0',''],['del','']].map(([d, l]) => d === '' ? '<span class="kk blank"></span>' : d === 'del' ? `<button class="kk fn" data-act="${act}" data-arg="del" aria-label="Delete">${icon('backspace',24)}</button>` : `<button class="kk" data-act="${act}" data-arg="${d}"><b>${d}</b>${l ? `<small>${l}</small>` : ''}</button>`).join('')}</div>`
+  : `<div class="kb abc">${KB_ROWS.map((r, i) => `<div class="kr${i === 1 ? ' r2' : ''}">${i === 2 ? `<button class="kk fn" data-act="${act}" data-arg="shift" aria-label="Shift">${icon('shift',20)}</button>` : ''}${[...r].map(ch => `<button class="kk" data-act="${act}" data-arg="${ch}">${up ? ch.toUpperCase() : ch}</button>`).join('')}${i === 2 ? `<button class="kk fn" data-act="${act}" data-arg="del" aria-label="Delete">${icon('backspace',22)}</button>` : ''}</div>`).join('')}
+      <div class="kr"><span class="kk fn w2">123</span><button class="kk sp" data-act="${act}" data-arg="space">space</button><button class="kk fn w2" data-act="${next}">next</button></div></div>`;
+const amDateBtn = (k, v, err, label) => label
+  ? `<button class="am-date${err ? ' err' : ''}" data-act="amCal" data-arg="${k}"><span><span class="k">${label}</span><span class="${v ? 'v' : 'am-ph'}">${v ? amDate(v) : 'Choose'}</span></span>${icon('cal',20)}</button>`
+  : `<button class="field am-f am-date-f${err ? ' err' : ''}" data-act="amCal" data-arg="${k}">${icon('cal',18)}<span class="${v ? 'v' : 'am-ph'}">${v ? amDate(v) : 'Choose'}</span></button>`;
+// the calendar sheet: one month, Monday first; the end date shows the range from the start
+const AM_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function trnCalSheet(s){
+  const c = s.amCal || {}, m = s.newMem || {}, k = c.k;
+  const val = k === 'renew' ? (s.renew || {}).end : m[k], min = k === 'end' ? m.start : k === 'renew' ? renewFrom(s) : null, anchor = k === 'end' ? m.start : k === 'renew' ? renewFrom(s) : null;
+  const y = c.y, mo = c.m, lead = (new Date(Date.UTC(y, mo, 1)).getUTCDay() + 6) % 7, n = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+  let cells = ['M','T','W','T','F','S','S'].map(d => `<span class="cl">${d}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= n; d++){ const iso = `${y}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, off = min && iso < min;
+    const cls = [iso === val ? 'sel' : '', iso === AM_TODAY ? 't' : '', off ? 'off' : '', anchor && val && iso > anchor && iso < val ? 'rng' : '', anchor && iso === anchor && iso !== val ? 'a' : ''].filter(Boolean).join(' ');
+    cells += off ? `<span class="cd ${cls}"><i>${d}</i></span>` : `<button class="cd ${cls}" data-act="amPick" data-arg="${iso}"><i>${d}</i></button>`; }
+  const title = { start:'Start date', end:'End date', renew:'New end date' }[k];
+  return `<div class="backdrop" data-act="amCalClose"></div><div class="sheet"><div class="grabber"></div>
+    <div class="sheet-head" style="padding-bottom:10px"><div><div class="h2">${title}</div><div class="t13 muted" style="margin-top:2px">${val ? amDate(val) : 'Not set'}</div></div>${C.closeBtn('amCalClose')}</div>
+    <div class="amc-mh"><b>${AM_MONTHS[mo]} ${y}</b><div class="amc-nav"><button class="btn-ic" data-act="amCalNav" data-arg="-1" aria-label="Previous month">${icon('chev-l',18)}</button><button class="btn-ic" data-act="amCalNav" data-arg="1" aria-label="Next month">${icon('chev-r',18)}</button></div></div>
+    <div class="amc">${cells}</div></div>`;
+}
 // the gym's trainers and its owner (owner from the admin: Iron Temple's point of contact)
 const TRAINERS = [
   { k:'Ravi', n:COACH.name, role:COACH.role, shift:`On shift ${COACH.shift}`, on:true, phone:'98485 66021' },
@@ -2909,7 +3062,7 @@ const reqOpen = (s) => s.req && s.req.status !== 'resolved' ? s.req : null;
 const helpOpen = (s) => [...(reqOpen(s) ? [s.req.by ? { ...s.req, n:ME.name, av:'me', t:REQ_T.accepted } : { me:true, ...s.req }] : []), ...(s.allClear ? [] : OTHER_REQ)];
 const holdOn = (s) => Object.keys(s.holds).find(k => s.holds[k]);
 const inGym = (s) => s.running && s.where === 'gym';
-const arjunRow = (s) => ({ me:true, n:ME.name, coach:s.arjunCoach || 'Ravi', last:inGym(s) || s.completed ? 0 : 3, gym:inGym(s) ? liveEx(s).station : null,
+const arjunRow = (s) => ({ me:true, n:ME.name, coach:s.arjunCoach || 'Ravi', end:s.memEnd, last:inGym(s) || s.completed ? 0 : 3, gym:inGym(s) ? liveEx(s).station : null,
   flag:s.planStatus === 'pending' ? 'review' : s.planStatus === 'redo' ? 'redo' : holdOn(s) ? 'hold' : reqOpen(s) ? 'help' : null });
 // invited members (newest first) sit on top until they sign in
 // one place that changes trainers: Arjun, invited members and the sample roster each store it differently
@@ -3072,17 +3225,19 @@ const trnResolveSheet = (s) => {
 // one row per member; invited ones (added, not signed in yet) open their sheet
 const memRow = (s, m, coach) => m.inv != null
   ? `<button class="mrow2" data-name="${m.n.toLowerCase()}" data-act="trnInvited" data-arg="${m.inv}">${C.person(m, 44)}<div class="mn"><div class="t">${m.n}</div><div class="s">Invited ${m.at.split(',')[0]} · by ${byWho(s, m.by)}</div></div><span class="tag">Invited</span>${icon('chev-r',18)}</button>`
-  : `<button class="mrow2" data-name="${m.n.toLowerCase()}" ${m.me ? 'data-act="trnMember"' : ''}>${C.person(m, 44)}<div class="mn"><div class="t">${m.n}</div><div class="s">${m.gym ? `<i class="tr-in"></i>In the gym · ${m.gym}` : `Last visit ${dayLbl(m.last)}${coach && m.coach !== coach ? ` · Coach ${m.coach}` : ''}`}</div></div>${flagTag(m.flag)}${icon('chev-r',18)}</button>`;
+  : `<button class="mrow2" data-name="${m.n.toLowerCase()}" ${m.me ? 'data-act="trnMember"' : ''}>${C.person(m, 44)}<div class="mn"><div class="t">${m.n}</div><div class="s">${m.gym ? `<i class="tr-in"></i>In the gym · ${m.gym}` : `Last visit ${dayLbl(m.last)}${coach && m.coach !== coach ? ` · Coach ${m.coach}` : ''}`}</div></div>${flagTag(m.flag) || memTag(m.end)}${icon('chev-r',18)}</button>`;
 T.members = (s) => {
   const mgr = isMgr(s);
   const f = s.memFilter || 'all', list = roster(s);
-  const cnt = { all:list.length, mine:list.filter(m => m.coach === 'Ravi').length, gym:list.filter(m => m.gym).length, review:list.filter(m => m.flag === 'review').length, invited:s.invited.length };
-  const rows = list.filter(m => f === 'all' || (f === 'mine' ? m.coach === 'Ravi' : f === 'gym' ? m.gym : f === 'invited' ? m.inv != null : m.flag === 'review'));
+  const ms = m => m.inv != null ? '' : memState(m.end);
+  const cnt = { all:list.length, mine:list.filter(m => m.coach === 'Ravi').length, gym:list.filter(m => m.gym).length, review:list.filter(m => m.flag === 'review').length, soon:list.filter(m => ms(m) === 'soon').length, ended:list.filter(m => ms(m) === 'ended').length, invited:s.invited.length };
+  const pass = { all:() => true, mine:m => m.coach === 'Ravi', gym:m => m.gym, review:m => m.flag === 'review', soon:m => ms(m) === 'soon', ended:m => ms(m) === 'ended', invited:m => m.inv != null };
+  const rows = list.filter(pass[f] || pass.all);
   const q = (s.memQ || '').trim().toLowerCase(), hit = (m) => !q || m.n.toLowerCase().includes(q);
   const row = (m) => { const h = memRow(s, m, mgr ? '-' : COACH.first); return hit(m) ? h : h.replace('class="mrow2"', 'class="mrow2" style="display:none"'); };
   return { pb:128, body:`${trHead('Members', `<div class="row gap8"><button class="btn pri tr-add" data-act="amOpen" aria-label="Add member" title="Add member">${icon('user-plus',20)}</button>${meBtn(mgr ? mgrAv() : C.avatarDot('coach', 40))}</div>`, mgr ? 'Owner' : 'Trainer')}
     <div class="px" style="margin-top:14px"><label class="field tr-search">${icon('search',18)}<input data-msearch placeholder="Search ${list.length} members" autocomplete="off" value="${esc(s.memQ || '').replace(/"/g, '&quot;')}"></label></div>
-    ${fchips('memFilter', f, [['all','All',cnt.all], ...(mgr ? [] : [['mine','Mine',cnt.mine]]),['gym','In the gym',cnt.gym],['review','Review',cnt.review], ...(cnt.invited ? [['invited','Invited',cnt.invited]] : [])])}
+    ${fchips('memFilter', f, [['all','All',cnt.all], ...(mgr ? [] : [['mine','Mine',cnt.mine]]),['gym','In the gym',cnt.gym],['review','Review',cnt.review], ...(cnt.soon ? [['soon','Ending soon',cnt.soon]] : []), ...(cnt.ended ? [['ended','Ended',cnt.ended]] : []), ...(cnt.invited ? [['invited','Invited',cnt.invited]] : [])])}
     <div class="tr-sort" data-msort ${rows.some(hit) ? '' : 'style="visibility:hidden"'}>${f === 'gym' ? 'Name' : 'Last visit'}${icon('chev-d',14)}</div>
     <div class="card tr-list">${rows.map(row).join('')}<div class="tr-empty" data-mempty ${rows.some(hit) ? 'hidden' : ''}>${q ? `No members match “${esc(s.memQ.trim())}”` : 'No members'}</div></div>`,
     fixed:trTabs('members', s) };
@@ -3107,6 +3262,8 @@ T.member = (s) => {
     <div class="grid3 px mt16"><div class="stat sm"><span>Visits · Nov</span><b>${VISITS.length}</b></div><div class="stat sm"><span>This week</span><b>${wk}<small>/${PROGRAM.perWeek}</small></b></div><div class="stat sm"><span>Last visit</span><b style="font-size:18px">${g || s.completed ? 'Today' : '16 Nov'}</b></div></div>
     ${mgr ? `<div class="sec-title"><h3>Trainer</h3></div>
     <div class="card row gap12" style="margin:0 16px;padding:14px 16px">${trPerson(tr, 40)}<div style="flex:1;min-width:0"><div style="font-weight:700">${tr.n}</div><div class="t13 muted" style="margin-top:2px">${tr.shift}</div></div><button class="btn sec sm" data-act="coachPick" data-arg="arjun">Change</button></div>` : ''}
+    <div class="sec-title"><h3>Membership</h3></div>
+    <div class="card row gap12" style="margin:0 16px;padding:14px 16px"><span class="tile-ic">${icon('cal',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:700" class="${memState(s.memEnd) === 'soon' ? 'mem-soon' : ''}">${memLine(s.memEnd)}</div><div class="t13 muted" style="margin-top:2px">${amDate(s.memStart)} – ${amDate(s.memEnd)}</div></div><button class="btn ${memState(s.memEnd) === 'active' ? 'sec' : 'pri'} sm" data-act="renewOpen">Renew</button></div>
     <div class="sec-title"><h3>Plan</h3></div>
     <div class="card" style="margin:0 16px;padding:16px 18px">${plan}</div>
     <div class="sec-title"><h3>Attendance</h3><a>November · ${VISITS.length} visits</a></div>
@@ -3135,64 +3292,103 @@ T.member = (s) => {
       ${HELP_PAST.map(([d, t, o]) => `<div class="lrow2"><span class="tr-d">${d}</span><div class="mn"><div class="t" style="font-size:14px">${t}</div><div class="s">${o}</div></div></div>`).join('')}</div>` };
 };
 
-/* ---------- 3b · Add a member (trainers and managers): name + phone. The member signs in with that number and a code. ---------- */
+/* ---------- 3b · Add a member (trainers and managers), in steps: name, phone, membership dates (+ trainer for the owner).
+   The member signs in with that number and a code. ---------- */
+function amCheck(step){
+  const m = P.newMem || {}, d = phoneDigits(m.phone);
+  if (step === 0 && !(m.name || '').trim()) return { k:'name' };
+  if (step === 1){
+    if (d.length !== 10) return { k:'phone' };
+    if (!/^[6-9]/.test(d)) return { k:'phoneStart' };
+    if (d === ARJUN_PHONE) return { k:'member', who:ME.name };
+    const dup = P.invited.findIndex((x, i) => phoneDigits(x.phone) === d && i !== P.amEdit);
+    if (dup >= 0) return { k:'invited', who:P.invited[dup].n };
+  }
+  if (step === 2){ if (!m.start) return { k:'start' }; if (!m.end) return { k:'end' }; if (m.end < m.start) return { k:'endBefore' }; }
+  if (step === 3 && isMgr(P) && !m.coach) return { k:'coach' };
+  return null;
+}
 const amErrLine = (e) => {
-  const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', member:`Already a member · ${e.who}`, invited:`Already invited · ${e.who}`, coach:'Choose a trainer' }[e.k];
+  const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', phoneStart:'Mobile numbers start with 6, 7, 8 or 9', member:`Already a member · ${e.who}`, invited:`Already invited · ${e.who}`, start:'Choose a start date', end:'Choose an end date', endBefore:'End date is before the start date', coach:'Choose a trainer' }[e.k];
   return `<div class="am-err">${icon('alert',15)}<span>${t}</span>${e.k === 'member' ? '<button class="lnk" data-act="trnMember">View</button>' : ''}</div>`;
 };
 T.addMember = (s) => {
-  const m = s.newMem || { name:'', phone:'' }, e = s.memErr, edit = s.amEdit != null, pe = e && ['phone','member','invited'].includes(e.k);
-  const mgr = isMgr(s), ct = m.coach ? trainerOf(m.coach) : null;
-  return { pb:150, body:`${C.nav({ leftAct:'trnBackMembers', title:edit ? 'Edit member' : 'Add member', right:null })}
-    <div class="px" style="margin-top:20px">
-      <div class="am-l">Name</div>
-      <label class="field am-f${e && e.k === 'name' ? ' err' : ''}"><input data-am="name" value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words"></label>
-      ${e && e.k === 'name' ? amErrLine(e) : ''}
-      <div class="am-l" style="margin-top:20px">Phone number</div>
-      <label class="field am-f${pe ? ' err' : ''}"><span class="cc">+91</span><input data-am="phone" value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off"></label>
-      ${pe ? amErrLine(e) : ''}
-      ${mgr ? `<div class="am-l" style="margin-top:20px">Trainer</div>
-      <button class="field am-f am-pick${e && e.k === 'coach' ? ' err' : ''}" data-act="coachPick" data-arg="new">${ct ? `${trPerson(ct, 28)}<span class="v">${ct.n}</span>` : '<span class="am-ph">Choose</span>'}${icon('chev-d',18)}</button>
-      ${e && e.k === 'coach' ? amErrLine(e) : ''}` : ''}
-    </div>`,
-    fixed:`<button class="cta" data-act="amSave">${edit ? 'Save' : 'Add member'}</button>` };
+  const m = s.newMem || { name:'', phone:'' }, e = s.memErr, edit = s.amEdit != null;
+  const L = amStepNames(s), st = s.amStep || 0, last = L.length - 1;
+  const pe = e && ['phone','phoneStart','member','invited'].includes(e.k), de = e && ['start','end','endBefore'].includes(e.k) ? e.k : null;
+  const cta = st < last ? 'Next' : edit ? 'Save' : 'Add member', kbH = st === 0 ? 260 : 268;
+  let body = '';
+  if (st === 0) body = `<label class="amx-f focus${e && e.k === 'name' ? ' err' : ''}"><input data-am="name" data-autofocus value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words" aria-label="Name"></label>
+      ${e && e.k === 'name' ? amErrLine(e) : ''}`;
+  if (st === 1) body = `<label class="amx-f focus${pe ? ' err' : ''}"><span class="cc">+91</span><input data-am="phone" data-autofocus value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off" aria-label="Phone number"></label>
+      ${pe ? amErrLine(e) : ''}`;
+  if (st === 2) body = `<div class="am-dates">${amDateBtn('start', m.start, de === 'start', 'Start date')}${amDateBtn('end', m.end, de === 'end' || de === 'endBefore', 'End date')}</div>
+      ${lenChips('amLen', m.start || AM_TODAY, m.end)}
+      ${de ? amErrLine(e) : ''}`;
+  if (st === 3){ const list = roster(s);
+    body = `<div class="amx-list">${activeTr(s).map(t => `<button class="tr-co" data-act="amCoach" data-arg="${t.k}">${trPerson(t, 40)}<div class="mn"><div class="t">${t.n}</div><div class="s">${list.filter(x => x.coach === t.k).length} members · ${shiftS(t)}</div></div>${m.coach === t.k ? `<span class="tr-co-ck">${icon('check',14,'stroke-width="3"')}</span>` : ''}</button>`).join('')}</div>
+      ${e && e.k === 'coach' ? amErrLine(e) : ''}`; }
+  const kb = st === 0 ? amKeyboard('abc', !m.name || /\s$/.test(m.name) || s.kbShift) : st === 1 ? amKeyboard('num') : '';
+  return { pb:st < 2 ? 0 : 150, body:`<div class="amx-head"><button class="btn-ic" data-act="amBack" aria-label="Back">${icon('chev-l')}</button>${amStepsBar(s)}<span class="amx-n">${st + 1}/${L.length}</span></div>
+    <div class="px amx"><div class="amx-eb">${edit ? 'Edit member' : 'Add member'}</div><div class="amx-h">${['Name', 'Phone number', 'Membership', 'Trainer'][st]}</div>${body}</div>`,
+    fixed:`<button class="cta" data-act="amNext"${kb ? ` style="bottom:${kbH + 12}px"` : ''}${amFilled(s) ? '' : ' disabled'}>${cta}</button>${kb}` };
 };
 T.added = (s) => {
-  const m = s.invited[s.addedLast || 0] || NEW_MEM;
-  return { pb:150, body:`
-    <div style="text-align:center;padding:96px 28px 0"><div class="okico">${icon('check',34,'stroke-width="2.4"')}</div>
-      <div class="h1" style="margin-top:28px">${m.n} added</div>
-      <p class="muted" style="margin-top:10px">Signs in with <span style="white-space:nowrap">+91 ${m.phone}</span></p>
-      <div class="row" style="justify-content:center;margin-top:16px"><span class="pill">${trPerson(trainerOf(m.coach), 18)}Coach ${m.coach}</span></div></div>`,
+  const m = s.invited[s.addedLast || 0] || NEW_MEM, tr = trainerOf(m.coach), len = lenOf(m.start, m.end);
+  const days = m.start && m.end ? Math.round((isoT(m.end) - isoT(m.start)) / 864e5) + 1 : 0;
+  return { pb:150, body:`<div class="amd">
+    <div class="amd-ok">${icon('check',28,'stroke-width="2.4"')}</div>
+    <div class="amd-h">${m.n} added</div>
+    <div class="amd-sub">${m.at[0].toUpperCase() + m.at.slice(1)} · not signed in yet</div>
+    <div class="amd-rows">
+      <div class="amd-row"><div class="amd-k">Trainer</div><div class="amd-v">${trPerson(tr, 36)}<span>${tr.n}</span></div></div>
+      ${m.start && m.end ? `<div class="amd-row"><div class="amd-k">Membership</div><div class="amd-v bl"><span>${len ? `${len} ${len === 1 ? 'month' : 'months'}` : `${days} days`}</span>${len ? `<small>${days} days</small>` : ''}</div>
+        <div class="amd-dates"><div><div class="amd-k">Start date</div><b>${amDate(m.start)}</b></div><div><div class="amd-k">End date</div><b>${amDate(m.end)}</b></div></div></div>` : ''}
+      <div class="amd-row"><div class="amd-k">Signs in with</div><div class="amd-v"><span>+91 ${m.phone}</span></div></div>
+    </div></div>`,
     fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="amOpen">Add another</button><button class="btn pri" data-act="trnBackMembers">Done</button></div>` };
 };
 /* ---------- Add a trainer (owner): name + phone, like Add member. No shift yet; managers are added by our team in the admin ---------- */
 const atErrLine = (e) => {
-  const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', trainer:`Already a trainer · ${e.who}`, owner:'This is the owner’s number', member:`Already a member · ${e.who}`, invited:`Already invited as a member · ${e.who}` }[e.k];
+  const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', phoneStart:'Mobile numbers start with 6, 7, 8 or 9', trainer:`Already a trainer · ${e.who}`, owner:'This is the owner’s number', member:`Already a member · ${e.who}`, invited:`Already invited as a member · ${e.who}` }[e.k];
   return `<div class="am-err">${icon('alert',15)}<span>${t}</span></div>`;
 };
 T.addTrainer = (s) => {
-  const m = s.newTr || { name:'', phone:'' }, e = s.trErr, pe = e && e.k !== 'name';
-  return { pb:150, body:`${C.nav({ leftAct:'atBack', title:'Add trainer', right:null })}
-    <div class="px" style="margin-top:20px">
-      <div class="am-l">Name</div>
-      <label class="field am-f${e && e.k === 'name' ? ' err' : ''}"><input data-at="name" value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words"></label>
-      ${e && e.k === 'name' ? atErrLine(e) : ''}
-      <div class="am-l" style="margin-top:20px">Phone number</div>
-      <label class="field am-f${pe ? ' err' : ''}"><span class="cc">+91</span><input data-at="phone" value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off"></label>
-      ${pe ? atErrLine(e) : ''}
-    </div>`,
-    fixed:`<button class="cta" data-act="atSave">Add trainer</button>` };
+  const m = s.newTr || { name:'', phone:'' }, e = s.trErr, st = s.atStep || 0, pe = e && e.k !== 'name';
+  const filled = st === 0 ? !!(m.name || '').trim() : phoneDigits(m.phone).length > 0, kbH = st === 0 ? 260 : 268;
+  const bars = `<div class="am-steps" style="grid-template-columns:repeat(2,1fr)">${['Name', 'Phone number'].map((l, i) => { const c = i === st ? 'now' : i < st ? 'done' : '', go = i < st;
+    return `<${go ? `button data-act="atGo" data-arg="${i}"` : 'div'} class="am-step ${c}" aria-label="Step ${i + 1} · ${l}"><span class="bar"></span></${go ? 'button' : 'div'}>`; }).join('')}</div>`;
+  const field = st === 0
+    ? `<label class="amx-f focus${e && e.k === 'name' ? ' err' : ''}"><input data-at="name" data-autofocus value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words" aria-label="Name"></label>${e && e.k === 'name' ? atErrLine(e) : ''}`
+    : `<label class="amx-f focus${pe ? ' err' : ''}"><span class="cc">+91</span><input data-at="phone" data-autofocus value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off" aria-label="Phone number"></label>${pe ? atErrLine(e) : ''}`;
+  const kb = st === 0 ? amKeyboard('abc', !m.name || /\s$/.test(m.name) || s.kbShift, 'atKb', 'atNext') : amKeyboard('num', false, 'atKb', 'atNext');
+  return { pb:0, body:`<div class="amx-head"><button class="btn-ic" data-act="atBack" aria-label="Back">${icon('chev-l')}</button>${bars}<span class="amx-n">${st + 1}/2</span></div>
+    <div class="px amx"><div class="amx-eb">Add trainer</div><div class="amx-h">${st === 0 ? 'Name' : 'Phone number'}</div>${field}</div>`,
+    fixed:`<button class="cta" data-act="atNext" style="bottom:${kbH + 12}px"${filled ? '' : ' disabled'}>${st === 0 ? 'Next' : 'Add trainer'}</button>${kb}` };
 };
 T.trAdded = (s) => {
   const list = s.addedTr || [], t = list[list.length - 1]; if (!t) return T.trainers(s);
-  return { pb:150, body:`
-    <div style="text-align:center;padding:96px 28px 0"><div class="okico">${icon('check',34,'stroke-width="2.4"')}</div>
-      <div class="h1" style="margin-top:28px">${t.n} added</div>
-      <p class="muted" style="margin-top:10px">Signs in to the trainer app with <span style="white-space:nowrap">+91 ${t.phone}</span></p>
-      <div class="row" style="justify-content:center;margin-top:16px"><span class="pill">${trPerson(t, 18)}0 members</span></div></div>`,
+  return { pb:150, body:`<div class="amd">
+    <div class="amd-ok">${icon('check',28,'stroke-width="2.4"')}</div>
+    <div class="amd-h">${t.n} added</div>
+    <div class="amd-sub">Today · not signed in yet</div>
+    <div class="amd-rows">
+      <div class="amd-row"><div class="amd-k">Signs in to the trainer app with</div><div class="amd-v"><span>+91 ${t.phone}</span></div></div>
+      <div class="amd-row"><div class="amd-k">Members</div><div class="amd-v"><span>0</span></div></div>
+    </div></div>`,
     fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="atDone">Done</button><button class="btn pri" data-act="atAddMembers">Add members</button></div>` };
 };
+// Renew: a new term from the day after the current end (or from today once it has ended)
+function trnRenewSheet(s){
+  const st = memState(s.memEnd), from = renewFrom(s), r = s.renew || { end:'' }, err = s.renewErr;
+  return trSheet(`<div class="h2">Renew membership</div><div class="t13 muted" style="margin-top:2px">${ME.name} · ${st === 'ended' ? 'ended' : 'ends'} ${amDate(s.memEnd)}</div>
+    <div class="am-l" style="margin-top:20px">Length</div>${lenChips('renewLen', from, r.end)}
+    <div class="am-l" style="margin-top:18px">New end date</div>
+    ${amDateBtn('renew', r.end, !!err)}
+    ${err ? `<div class="am-err">${icon('alert',15)}<span>${err}</span></div>` : ''}
+    <div class="t13 muted" style="margin:8px 4px 0">From ${amDate(from)}</div>
+    <div class="btnrow mt16"><button class="btn sec" data-act="trnCloseSheet">Cancel</button><button class="btn pri" data-act="renewSave">Renew</button></div>`);
+}
 function trnInvitedSheet(s){
   const m = s.invited[s.invFor]; if (!m) return '';
   return trSheet(`<div class="row gap12">${C.ini(m.n, m.c, 52)}<div style="min-width:0"><div class="h2">${m.n}</div><div class="t13 muted" style="margin-top:2px">Not signed in yet</div></div></div>
@@ -3200,7 +3396,8 @@ function trnInvitedSheet(s){
       <div class="kv"><span>Phone</span><b>+91 ${m.phone}</b></div>
       <div class="kv"><span>Added</span><b>${m.at[0].toUpperCase() + m.at.slice(1)}</b></div>
       <div class="kv"><span>Added by</span><b>${m.by === meK(s) ? 'You' : m.by === MGR.first ? MGR.n : `Coach ${m.by}`}</b></div>
-      <div class="kv"><span>Trainer</span><b>Coach ${m.coach}</b></div></div>
+      <div class="kv"><span>Trainer</span><b>Coach ${m.coach}</b></div>
+      ${amRange(m) ? `<div class="kv"><span>Membership</span><b>${amRange(m)}</b></div>` : ''}</div>
     <div class="btnrow mt16"><button class="btn sec" data-act="invRemove">Remove</button><button class="btn sec" data-act="invEdit">Edit</button></div>`);
 }
 
@@ -3305,6 +3502,8 @@ function buildTrainer(s){
   if (s.trnSheet === 'changes') base.fixed += trnChangesSheet(s);
   if (s.trnSheet === 'resolve' && s.req) base.fixed += trnResolveSheet(s);
   if (s.trnSheet === 'invited') base.fixed += trnInvitedSheet(s);
+  if (s.trnSheet === 'renew') base.fixed += trnRenewSheet(s);
+  if (s.trnSheet === 'cal') base.fixed += trnCalSheet(s);
   if (s.trnSheet === 'coach') base.fixed += trnCoachSheet(s);
   if (s.trnSheet === 'account') base.fixed += trnAccountSheet(s);
   if (s.trnSheet === 'logout') base.fixed += trnLogoutSheet(s);
@@ -3339,12 +3538,21 @@ const TRN_ACTIONS = {
       if (left.length){ Object.assign(P, { moveSel:left, moveTo:null, trnSheet:null }); return; } // split across trainers: the rest stay selected
       Object.assign(P, { moveSel:null, moveTo:null, trnSheet:'rmTrainer', removing:false }); return; }
     Object.assign(P, { moveSel:null, moveTo:null, trnSheet:null }); },
-  atOpen(){ Object.assign(P, { trn:'addTr', newTr:{ name:'', phone:'' }, trErr:null, trnSheet:null }); },
-  atBack(){ Object.assign(P, { trn:'trainers', trErr:null }); },
+  atOpen(){ Object.assign(P, { trn:'addTr', atStep:0, kbShift:false, newTr:{ name:'', phone:'' }, trErr:null, trnSheet:null }); },
+  atBack(){ if ((P.atStep || 0) > 0){ P.atStep = 0; P.trErr = null; return; } Object.assign(P, { trn:'trainers', trErr:null }); },
+  atGo(i){ P.atStep = +i; P.trErr = null; },
+  atNext(){ const m = P.newTr || {}; if ((P.atStep || 0) === 0){ if (!(m.name || '').trim()){ P.trErr = { k:'name' }; return; } P.trErr = null; P.atStep = 1; P.kbShift = false; return; } A.atSave(); },
+  atKb(k){ const st = P.atStep || 0, m = { ...(P.newTr || { name:'', phone:'' }) };
+    if (k === 'shift'){ P.kbShift = !P.kbShift; return; }
+    if (st === 0){ let v = m.name || ''; if (k === 'del') v = v.slice(0, -1); else if (k === 'space'){ if (v && !/\s$/.test(v)) v += ' '; } else { v += (P.kbShift || !v || /\s$/.test(v)) ? k.toUpperCase() : k; P.kbShift = false; } m.name = v; }
+    else { let d = phoneDigits(m.phone); if (k === 'del') d = d.slice(0, -1); else if (/^\d$/.test(k) && d.length < 10) d += k; m.phone = fmtPhone(d); }
+    P.newTr = m; P.trErr = null; },
   atSave(){
     const m = P.newTr || {}, name = (m.name || '').trim().replace(/\s+/g, ' '), d = phoneDigits(m.phone);
-    if (!name){ P.trErr = { k:'name' }; return; }
-    if (!/^[6-9]\d{9}$/.test(d)){ P.trErr = { k:'phone' }; return; }
+    if (!name){ P.trErr = { k:'name' }; P.atStep = 0; return; }
+    P.atStep = 1;
+    if (d.length !== 10){ P.trErr = { k:'phone' }; return; }
+    if (!/^[6-9]/.test(d)){ P.trErr = { k:'phoneStart' }; return; }
     const tr = activeTr(P).find(t => phoneDigits(t.phone) === d); if (tr){ P.trErr = { k:'trainer', who:tr.n }; return; }
     if (d === phoneDigits(STAFF_PHONE.owner)){ P.trErr = { k:'owner' }; return; }
     if (d === ARJUN_PHONE){ P.trErr = { k:'member', who:ME.name }; return; }
@@ -3378,23 +3586,45 @@ const TRN_ACTIONS = {
   coachSet(k){ if (P.coachFor === 'new'){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), coach:k }; if (P.memErr && P.memErr.k === 'coach') P.memErr = null; }
     else if (P.coachFor === 'arjun' && P.arjunCoach !== k){ P.arjunCoach = k; toast('Trainer changed'); }
     P.trnSheet = null; },
-  amOpen(){ Object.assign(P, { trn:'add', newMem:{ name:'', phone:'', coach:null }, memErr:null, amEdit:null, trnSheet:null }); },
+  amOpen(){ Object.assign(P, { trn:'add', amStep:0, kbShift:false, newMem:{ name:'', phone:'', coach:null, start:AM_TODAY, end:'' }, memErr:null, amEdit:null, trnSheet:null }); },
+  // Next checks only the step on screen; Add member (or Save) checks every step and returns to the first one with a problem
+  amNext(){ const st = P.amStep || 0, err = amCheck(st); if (err){ P.memErr = err; return; } P.memErr = null;
+    if (st < amStepNames(P).length - 1){ P.amStep = st + 1; P.kbShift = false; return; } A.amSave(); },
+  amBack(){ if ((P.amStep || 0) > 0){ P.amStep--; P.memErr = null; return; } A.trnBackMembers(); },
+  amGo(i){ P.amStep = +i; P.memErr = null; },
+  kb(k){ const st = P.amStep || 0, m = { ...(P.newMem || { name:'', phone:'' }) };
+    if (k === 'shift'){ P.kbShift = !P.kbShift; return; }
+    if (st === 0){ let v = m.name || ''; if (k === 'del') v = v.slice(0, -1); else if (k === 'space'){ if (v && !/\s$/.test(v)) v += ' '; } else { v += (P.kbShift || !v || /\s$/.test(v)) ? k.toUpperCase() : k; P.kbShift = false; } m.name = v; }
+    if (st === 1){ let d = phoneDigits(m.phone); if (k === 'del') d = d.slice(0, -1); else if (/^\d$/.test(k) && d.length < 10) d += k; m.phone = fmtPhone(d); }
+    P.newMem = m; if (P.memErr && ['name','phone','phoneStart','member','invited'].includes(P.memErr.k)) P.memErr = null; },
+  amCoach(k){ P.newMem = { ...(P.newMem || {}), coach:k }; if (P.memErr && P.memErr.k === 'coach') P.memErr = null; },
+  amCal(k){ const m = P.newMem || {}, v = k === 'renew' ? (P.renew || {}).end || renewFrom(P) : m[k] || (k === 'end' ? m.start : null) || AM_TODAY, [y, mo] = v.split('-').map(Number);
+    P.amCal = { k, y, m:mo - 1, back:P.trnSheet }; P.trnSheet = 'cal'; },
+  amCalNav(n){ const c = P.amCal, t = c.m + (+n); P.amCal = { ...c, y:c.y + Math.floor(t / 12), m:((t % 12) + 12) % 12 }; },
+  amCalClose(){ P.trnSheet = (P.amCal || {}).back || null; },
+  amPick(iso){ const c = P.amCal || {}, m = { ...(P.newMem || {}) };
+    if (c.k === 'renew'){ if (iso < renewFrom(P)) return; P.renew = { end:iso }; P.renewErr = null; P.trnSheet = 'renew'; return; }
+    if (c.k === 'end' && m.start && iso < m.start) return;
+    if (c.k === 'start'){ const len = lenOf(m.start, m.end); m.start = iso; if (len) m.end = addMonths(iso, len); } else m.end = iso;
+    P.newMem = m; if (P.memErr && ['start','end','endBefore'].includes(P.memErr.k)) P.memErr = null; P.trnSheet = c.back || null; },
   amSave(){
     const m = P.newMem || {}, name = (m.name || '').trim().replace(/\s+/g, ' '), d = phoneDigits(m.phone);
-    if (!name){ P.memErr = { k:'name' }; return; }
-    if (!/^[6-9]\d{9}$/.test(d)){ P.memErr = { k:'phone' }; return; }
-    if (d === ARJUN_PHONE){ P.memErr = { k:'member', who:ME.name }; return; }
-    const dup = P.invited.findIndex((x, i) => phoneDigits(x.phone) === d && i !== P.amEdit);
-    if (dup >= 0){ P.memErr = { k:'invited', who:P.invited[dup].n }; return; }
+    for (let i = 0; i < amStepNames(P).length; i++){ const err = amCheck(i); if (err){ P.memErr = err; P.amStep = i; return; } }
     // a trainer who adds a member becomes their trainer; the owner picks one
     const mgr = isMgr(P), coach = mgr ? m.coach : null;
-    if (mgr && !coach){ P.memErr = { k:'coach' }; return; }
     P.memErr = null;
-    if (P.amEdit != null){ const x = P.invited[P.amEdit]; Object.assign(x, { n:name, phone:fmtPhone(d), coach:coach || x.coach }); P.amEdit = null; P.trn = 'members'; toast('Saved'); return; }
-    P.invited.unshift({ ...NEW_MEM, n:name, phone:fmtPhone(d), c:INV_COLORS[P.invited.length % INV_COLORS.length], by:meK(P), coach:coach || COACH.first });
+    if (P.amEdit != null){ const x = P.invited[P.amEdit]; Object.assign(x, { n:name, phone:fmtPhone(d), coach:coach || x.coach, start:m.start, end:m.end }); P.amEdit = null; P.trn = 'members'; toast('Saved'); return; }
+    P.invited.unshift({ ...NEW_MEM, n:name, phone:fmtPhone(d), c:INV_COLORS[P.invited.length % INV_COLORS.length], by:meK(P), coach:coach || COACH.first, start:m.start, end:m.end });
     P.addedLast = 0; P.trn = 'added'; },
   trnInvited(i){ P.invFor = +i; P.trnSheet = 'invited'; },
-  invEdit(){ const m = P.invited[P.invFor]; if (!m) return; Object.assign(P, { trn:'add', amEdit:P.invFor, newMem:{ name:m.n, phone:m.phone, coach:m.coach }, memErr:null, trnSheet:null }); },
+  amLen(n){ const m = P.newMem || { name:'', phone:'' }, start = m.start || AM_TODAY; P.newMem = { ...m, start, end:addMonths(start, +n) }; if (P.memErr && ['start','end','endBefore'].includes(P.memErr.k)) P.memErr = null; },
+  renewOpen(){ Object.assign(P, { renew:{ end:'' }, renewErr:null, trnSheet:'renew' }); },
+  renewLen(n){ P.renew = { end:addMonths(renewFrom(P), +n) }; P.renewErr = null; },
+  renewSave(){ const from = renewFrom(P), end = (P.renew || {}).end;
+    if (!end){ P.renewErr = 'Choose an end date'; return; }
+    if (end < from){ P.renewErr = 'End date is before the start date'; return; }
+    Object.assign(P, { memStart:from, memEnd:end, renew:null, renewErr:null, trnSheet:null }); toast(`Renewed until ${amDate(end)}`); },
+  invEdit(){ const m = P.invited[P.invFor]; if (!m) return; Object.assign(P, { trn:'add', amStep:0, kbShift:false, amEdit:P.invFor, newMem:{ name:m.n, phone:m.phone, coach:m.coach, start:m.start || AM_TODAY, end:m.end || '' }, memErr:null, trnSheet:null }); },
   invRemove(){ P.invited.splice(P.invFor, 1); P.invFor = null; P.trnSheet = null; toast('Invite removed'); },
   trnEx(i){ i = +i; const n = (P.draftNotes || {})[i]; P.trnFor = i; P.exPick = n ? n.k : null; P.exNote = n ? n.note : ''; P.trnSheet = 'ex'; },
   exPick(k){ P.exPick = P.exPick === k ? null : k; },
@@ -3422,8 +3652,9 @@ const TRN_ACTIONS = {
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return;
   if (t.hasAttribute('data-exnote')) P.exNote = t.value;
   if (t.hasAttribute('data-trnote')) P.trnNote = t.value;
-  if (t.hasAttribute('data-am')){ P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
-  if (t.hasAttribute('data-at')){ P.newTr = { ...(P.newTr || { name:'', phone:'' }), [t.dataset.at]:t.value }; const f = t.closest('.am-f'); if (f && f.classList.contains('err')){ f.classList.remove('err'); f.nextElementSibling?.classList.contains('am-err') && f.nextElementSibling.remove(); } }
+  if (t.hasAttribute('data-am')){ if (t.dataset.am === 'phone'){ const f = fmtPhone(phoneDigits(t.value).slice(0, 10)); if (t.value !== f) t.value = f; }
+    P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; P.memErr = null; renderProto(); return; }
+  if (t.hasAttribute('data-at')){ if (t.dataset.at === 'phone'){ const f = fmtPhone(phoneDigits(t.value).slice(0, 10)); if (t.value !== f) t.value = f; } P.newTr = { ...(P.newTr || { name:'', phone:'' }), [t.dataset.at]:t.value }; P.trErr = null; renderProto(); return; }
   if (t.hasAttribute('data-asearch')){ P.addQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let any = false;
     sc.querySelectorAll('[data-grp]').forEach(g => { let n = 0; g.querySelectorAll('.ms-row[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; }); g.style.display = n ? '' : 'none'; any = any || n > 0; });
     const e = sc.querySelector('[data-aempty]'); if (e){ e.style.display = any ? 'none' : ''; e.querySelector('.tr-empty').textContent = q ? `No members match “${t.value.trim()}”` : 'No members with other trainers'; } }
@@ -3464,6 +3695,8 @@ const IDX_FEAT = {
   '14f':'A past workout, read-only: time, exercises with reps and weights from that day’s plan, how each felt',
   '14g':'Preview of another day’s workout (upcoming or missed): muscles, exercises and weights; no Start',
   '14h':'Today is a rest day: the plan’s note and the next workout; no Start, no workout dot',
+  '14i':'Membership ending in 7 days or fewer: a notice on Home with the end date; everything still works',
+  '14j':'Membership ended: the notice says when; Start workout is off until the gym renews it. History, progress and scans stay',
   '15':'Opening the app inside the gym (location matches) offers today’s workout',
   '16':'Start tapped but location doesn’t match: Yes → visit counted, mismatch logged for review; No → not counted, trainer help hidden',
   '16a':'Phone location off: the same question; Yes counts the visit and logs it for review',
@@ -3534,13 +3767,21 @@ const IDX_FEAT = {
   '54':`Every member at the gym: search, filters with counts (All, Mine, In the gym, Plan to review, Invited), last visit, who trains them, flags; Add member`,
   '54a':'A search with no matches says so',
   '54b':'A new request while on another tab: a banner (pain marked) until it’s seen; tap opens the request',
+  '54c':'Ending soon (7 days or fewer) and Ended filters, with counts; rows show Ends [date] or Ended',
   '55':`Member record: status, visits, plan and next ${AI_NAME} update, onboarding profile`,
   '55a':'Plan waiting for review, with Review in the record',
   '55b':'Exercise on hold with the open request; the Help request tag opens it',
+  '55c':'Membership card on the member record: days left or when it ended, the term, and Renew (primary once ending soon or ended)',
+  '55d':'Renew: 1, 3, 6 or 12 months, or any end date; the new term starts the day after the current end, or today if it has ended',
   '56':`Body scans (reports open for the member's trainer), workouts this week and before, help requests`,
-  '57':`Trainers and managers add a member with name and phone number only; the member signs in with that number and a 6-digit code`,
+  '57':`Add member in steps, big type with no boxes: name (keyboard up), phone number, membership dates; Next stays off until the step has something in it; the member signs in with that number and a 6-digit code`,
+  '57b':`Step 2: the phone number with the number pad; a number that's taken is caught here`,
+  '57c':`Step 3: start and end dates stacked, 1 / 3 / 6 / 12-month lengths below; start defaults to today`,
+  '57d':`Dates open the app's calendar: one month, today ringed, the range from the start date tinted, days before the start off`,
+  '57e':`The owner and managers get a fourth step to pick the trainer; a trainer who adds a member becomes their trainer`,
+  '57a':`Both dates are required: Add member stays off until there's an end date, and the end can't be before the start`,
   '58':`A number that's already a member (or already invited) is caught before saving`,
-  '59':`Confirmation with the number to sign in with and the member's trainer (whoever added them); no expiry; Add another for a queue at the desk`,
+  '59':`Confirmation in big type: the trainer (whoever added them, or the owner's pick), the membership length with its start and end dates, and the number to sign in with; the invite has no expiry; Add another for a queue at the desk`,
   '60':`Invited members sit on top with who added them, until they sign in`,
   '61':`Invited member: phone, added when and by whom, trainer; Edit fixes a typo, Remove deletes the invite`,
   '62':`The owner or a manager signs in to the trainer app: Members (everyone, each with their trainer) and Trainers tabs`,
@@ -3566,12 +3807,12 @@ const MODULES = [
   ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or type height and weight); goal, experience, schedule and diet on one screen; limits and symptoms',['07','07a','07b','08','09','10','10a']],
   ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or sends notes and ${AI_NAME} rebuilds it`,['11','12','19','42','43','43a','44','45','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
-  ['M06','Today’s workout','Only approved plans start; readiness check and holds',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','17','18','20','22a','34a','13a']],
+  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14i','14j','17','18','20','22a','34a','13a']],
   ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','30b','30c','33','34','34b']],
   ['New','Exercise feedback',`Optional rating after each exercise, reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
   ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','28a','29','29a','29b','30','30a','31','32','32a','32b','50','50a','50b','51','51a','52','53','54b']],
-  ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name and phone',['43b','54','54a','55','55a','55b','56','57','58','59','60','61']],
+  ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name, phone and membership dates; ending soon and ended memberships, Renew',['43b','54','54a','54c','55','55a','55b','55c','55d','56','57','57b','57c','57a','57d','57e','58','59','60','61']],
   ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','38e','38f','38g','38h','39','40','40a','40b','41','42']],
   ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','65a','65b','65c','66','66a','66b','66c','66d','66e','66f','66g','67','68']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
@@ -3674,6 +3915,8 @@ const FRAMES = [
     ['14f','Past workout','MEM-06', ph({ route:'day', calDate:7 }), 'View summary on Mon 16'],
     ['14g','Workout · another day','MEM-09', ph({ route:'day', calDate:12 }), 'View workout · no Start'],
     ['14h','Home · rest day today','MEM-06', ph({ asOf:11, completed:true }), 'no Start'],
+    ['14i','Home · membership ending soon','MEM-06', ph({ memEnd:'2026-11-24' }), '7 days or fewer left'],
+    ['14j','Home · membership ended','MEM-06', ph({ memEnd:'2026-11-18' }), 'Start workout off'],
     ['15','At the gym','MEM-07', ph({ sheet:'atgym' }), 'app opened inside the gym'],
     ['16','Are you at the gym?','MEM-07', ph({ sheet:'where', loc:'out' }), 'location doesn’t match'],
     ['16a','Location off','MEM-07', ph({ sheet:'where', loc:'off' }), 'asks at Start'],
@@ -3750,13 +3993,21 @@ const FRAMES = [
     ['54','Members','TRN-02', trA({ trn:'members' }), 'scroll ↓'],
     ['54a','Members · no matches','TRN-02', trA({ trn:'members', memQ:'Karan' }), 'search'],
     ['54b','New help request','TRN-04', trA({ trn:'members', req:{ ...SPOT } }), 'banner on any tab'],
+    ['54c','Members · ending soon','TRN-02', trA({ trn:'members', memFilter:'soon' }), '7 days or fewer left · Ended filter too'],
     ['55','Member','TRN-02', trA({ trn:'member' }), 'scroll ↓'],
     ['55a','Member · plan to review','TRN-03', tr({ trn:'member', planStatus:'pending', planVer:1 }), 'Review button', 290],
     ['55b','Member · exercise on hold','TRN-04', trA({ trn:'member', holds:{ 1:true }, req:{ ...PAIN, status:'accepted' } }), 'pain request open'],
+    ['55c','Member · membership ended','TRN-02', trA({ trn:'member', memEnd:'2026-11-18', running:false, where:null }), 'Renew is the main action'],
+    ['55d','Renew membership','TRN-02', trA({ trn:'member', memEnd:'2026-11-18', running:false, where:null, trnSheet:'renew', renew:{ end:'2027-02-18' } }), 'new term from today, or from the day after the current end'],
     ['56','Member · scrolled','TRN-02', trA({ trn:'member' }), 'body, workouts, help', 1030],
-    ['57','Add member','TRN-02', trA({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone } }), 'you become the trainer'],
-    ['58','Add member · number in use','TRN-02', trA({ trn:'add', newMem:{ name:NEW_MEM.n, phone:'98480 12214' }, memErr:{ k:'member', who:ME.name } }), 'already a member'],
-    ['59','Member added','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'added', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))], addedLast:0 }), 'no expiry'],
+    ['57','Add member · name','TRN-02', trA({ trn:'add', amStep:0, newMem:{ name:NEW_MEM.n, phone:'', start:AM_TODAY, end:'' } }), 'step 1 of 3 · keyboard up · you become the trainer'],
+    ['57b','Add member · phone','TRN-02', trA({ trn:'add', amStep:1, newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, start:AM_TODAY, end:'' } }), 'step 2 · number pad'],
+    ['57c','Add member · membership','TRN-02', trA({ trn:'add', amStep:2, newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, start:NEW_MEM.start, end:NEW_MEM.end } }), 'step 3 · start defaults to today · lengths fill the end'],
+    ['57a','Add member · no end date yet','TRN-02', trA({ trn:'add', amStep:2, newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, start:AM_TODAY, end:'' } }), 'Add member stays off until there’s an end date'],
+    ['57d','Add member · calendar','TRN-02', trA({ trn:'add', amStep:2, newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, start:NEW_MEM.start, end:NEW_MEM.end }, trnSheet:'cal', amCal:{ k:'end', y:2027, m:1, back:null } }), 'the app’s calendar · days before the start are off'],
+    ['57e','Add member · trainer (owner)','TRN-02', trA({ staff:'manager', trn:'add', amStep:3, newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, start:NEW_MEM.start, end:NEW_MEM.end, coach:'Imran' } }), 'owner and managers: step 4 picks the trainer'],
+    ['58','Add member · number in use','TRN-02', trA({ trn:'add', amStep:1, newMem:{ name:NEW_MEM.n, phone:'98480 12214', start:AM_TODAY, end:'' }, memErr:{ k:'member', who:ME.name } }), 'already a member · 6–9 rule has its own message'],
+    ['59','Member added','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'added', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))], addedLast:0 }), 'membership dates · the invite doesn’t expire'],
     ['60','Members · invited','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'members', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))] }), 'not signed in yet'],
     ['61','Invited member','TRN-02', () => Object.assign(activeState(), { role:'trainer', trn:'members', invited:[{ ...NEW_MEM }, ...INVITED.map(x => ({ ...x }))], trnSheet:'invited', invFor:0 }), 'fix a typo or remove'],
   ]},
@@ -3765,8 +4016,8 @@ const FRAMES = [
     ['63','Add member · owner','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:'Imran' } }), 'the owner picks the trainer'],
     ['64','Choose a trainer','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:null }, trnSheet:'coach', coachFor:'new' }), 'members per trainer'],
     ['65','Trainers','OWN-02', mg({ trn:'trainers' }), 'green dot · in the gym'],
-    ['65a','Add trainer','OWN-02', mg({ trn:'addTr', newTr:{ name:'Rakesh Nair', phone:'98853 20761' } }), 'name and phone only'],
-    ['65b','Add trainer · in use','OWN-02', mg({ trn:'addTr', newTr:{ name:'Rakesh Nair', phone:'98490 11734' }, trErr:{ k:'trainer', who:'Imran Khan' } }), 'already a trainer'],
+    ['65a','Add trainer','OWN-02', mg({ trn:'addTr', atStep:0, newTr:{ name:'Rakesh Nair', phone:'' } }), 'name, then phone · same big type as Add member'],
+    ['65b','Add trainer · in use','OWN-02', mg({ trn:'addTr', atStep:1, newTr:{ name:'Rakesh Nair', phone:'98490 11734' }, trErr:{ k:'trainer', who:'Imran Khan' } }), 'already a trainer'],
     ['65c','Trainer added','OWN-02', mg({ trn:'trAdded', addedTr:[{ k:'Rakesh', n:'Rakesh Nair', c:'#3E8C8C', role:'Trainer', shift:'Added today', on:false, fresh:true, phone:'98853 20761' }] }), 'Add members next'],
     ['66','Trainer','OWN-02', mg({ trn:'trainer', coachView:'Ravi' }), 'their members'],
     ['66a','Trainer · off today','OWN-02', mg({ trn:'trainer', coachView:'Sana' }), 'Sana'],
@@ -3836,6 +4087,7 @@ function renderCanvas(){
   requestAnimationFrame(() => {
     document.querySelectorAll('#canvas .frame:not(.is-proto) .scroll[data-end]').forEach(el => el.scrollTop = el.scrollHeight);
     document.querySelectorAll('#canvas .frame[data-scrollto]').forEach(f => { const sc = f.querySelector('.scroll'); sc.scrollTop = +f.dataset.scrollto; syncSticky(sc); });
+    chipsShowOn(document.getElementById('canvas'));
   });
   renderSwatches();
 }
@@ -3873,7 +4125,10 @@ function renderProto(){
   if (same && P.calDate !== lastCal){ const c = screen.querySelector('.today-card'); if (c && c.animate) c.animate([{ opacity:.3, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:240, easing:'cubic-bezier(.2,.8,.2,1)' }); }
   lastCal = P.calDate;
   if (sc) syncSticky(sc);
+  chipsShowOn(screen);
+  const af = screen.querySelector('[data-autofocus]'); if (af && !screen.querySelector('.sheet')){ af.focus({ preventScroll:true }); const n = af.value.length; try { af.setSelectionRange(n, n); } catch (_) {} }
 }
+function chipsShowOn(root){ root.querySelectorAll('.tr-chips').forEach(c => { const on = c.querySelector('.tr-fc.on'); if (!on) return; const d = on.getBoundingClientRect().right - c.getBoundingClientRect().right; if (d > 0) c.scrollLeft += d + 16; }); }
 function toast(msg){ P.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { P.toast = null; renderProto(); }, 2200); }
 const req = (type, station) => ({ status:'sent', type, station, ex:P.ex });
 
@@ -3924,6 +4179,7 @@ const A = {
   whereElse(){ P.where = 'outside'; P.sheet = null; P.tab = 'workout'; P.route = 'ready'; },          // not counted as a visit; trainer help hidden
   painReq(){ P.req = { status:'sent', type:'discomfort', station:'Front desk', ex:0 }; P.sheet = 'called'; },
   start(){ if (P.running) return A.resume(); if (P.planStatus !== 'approved'){ P.sheet = null; return; }
+    if (memState(P.memEnd) === 'ended'){ P.sheet = null; toast('Membership ended · renew at the front desk'); return; }
     if (P.loc === 'in'){ P.where = 'gym'; P.sheet = null; P.tab = 'workout'; P.route = 'ready'; } else P.sheet = 'where'; },
   begin(){ if (P.planStatus !== 'approved'){ P.route = 'home'; return; } if (!P.running){ Object.assign(P, { running:true, elapsed:0, ex:0, completed:false }); } P.tab = 'workout'; P.route = 'active'; P.sheet = null; },
   resume(){ P.tab = 'workout'; P.route = 'active'; },
@@ -4089,7 +4345,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.matches('#protoDevice [data-wlog]')) P.weighVal = e.target.value; });
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return; if (t.dataset.scanv && P.scanDraft) P.scanDraft[t.dataset.scanv] = t.value; if (t.dataset.bind) P.body[t.dataset.bind] = t.value; });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-wlog]')){ A.weighSave(); renderProto(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amSave(); renderProto(); } if (e.key === 'Enter' && e.target.matches('#protoDevice [data-at]')){ A.atSave(); renderProto(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amNext(); renderProto(); } if (e.key === 'Enter' && e.target.matches('#protoDevice [data-at]')){ A.atNext(); renderProto(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-input]')){ if (P.tab === 'ai' && P.role === 'member') A.aiSend(); else A.send(); renderProto(); scrollChat(); } });
 
 /* Home week strip: drag (or swipe on a trackpad) and the weeks slide; right = previous 7 days, left = next.

@@ -1246,6 +1246,71 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .bk-mr em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#15803D}
 .bk-proto{margin-bottom:64px}
 .bk-git{display:inline-block;font-size:12px;font-weight:600;color:#9CA3AF;padding:5px 11px}
+
+/* ===== B · Live membership pass (Gym Jodi Add member, 1 Dec 2026). Parked: Gym Jodi uses big type without it. ===== */
+.pb-head{display:flex;align-items:center;gap:14px;padding:6px 16px;height:56px}
+.pb-steps{flex:1;display:grid;gap:6px}
+.pb-steps i{display:block;height:3px;border-radius:2px;background:var(--raised-2)}
+.pb-steps i.done{background:color-mix(in srgb,var(--accent) 70%,transparent)}
+.pb-steps i.now{background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.pb-n{min-width:28px;text-align:right;font-size:13px;font-weight:600;color:var(--text-3)}
+.pb-x{margin-top:24px;padding:0 16px}
+.pb-eb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.pb-h{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:38px;margin-top:4px}
+.pb-f{display:flex;align-items:center;gap:12px;margin-top:22px;padding-bottom:10px;border-bottom:2px solid var(--accent);box-shadow:0 12px 16px -14px var(--accent)}
+.pb-f input{flex:1;min-width:0;background:none;border:0;outline:none;padding:0;font:inherit;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--text);caret-color:var(--accent)}
+.pb-f input::placeholder{color:var(--text-3);font-weight:500}
+.pb-f .cc{font-size:28px;font-weight:600;color:var(--text-3)}
+.pb-err{margin:10px 2px 0;font-size:13px;font-weight:500;color:var(--orange)}
+.pb-d{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:2px solid var(--line-2)}
+.pb-d .k{display:block;font-size:12px;font-weight:600;color:var(--text-3)}
+.pb-d .v{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.pb-d .v.e{color:var(--text-3);font-weight:500}
+.pb-d>.ic{margin-left:auto;color:var(--text-2)}
+.pb-len{display:flex;gap:8px;margin-top:18px}
+.pb-len button{flex:1;height:36px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);font:inherit;font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;white-space:nowrap}
+.pb-len button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 16px -4px color-mix(in srgb,var(--accent) 80%,transparent)}
+.pb-cta:disabled{background:var(--raised);color:var(--text-3);box-shadow:none}
+.pb-pass{position:relative;overflow:hidden;margin:2px 16px 0;border-radius:22px;padding:16px 18px 14px;color:#fff;
+  background:radial-gradient(120% 95% at 100% 0%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 58%),linear-gradient(160deg,#1C1D1A,#0C0C0D 72%);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,rgba(255,255,255,.08));box-shadow:0 18px 36px -20px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.08)}
+.pb-pass::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 13px);pointer-events:none}
+.pb-pass>*{position:relative}
+.pb-top{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.pb-gym{display:flex;align-items:center;gap:6px}
+.pb-gym svg{color:var(--accent)}
+.pb-tag{padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);letter-spacing:.08em}
+.pb-name{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-ph{font-size:14px;font-weight:600;color:rgba(255,255,255,.78);margin-top:3px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.pb-dim{color:rgba(255,255,255,.3)}
+.pb-pass .cur::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.1em;background:var(--accent);animation:blink 1s steps(1) infinite}
+.pb-dates{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.pb-bar{flex:1;height:2px;border-radius:1px;position:relative;background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 4px,transparent 4px 8px)}
+.pb-bar.on{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#fff));box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.pb-bar::before,.pb-bar::after{content:"";position:absolute;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);background:#0C0C0D;border:2px solid rgba(255,255,255,.45)}
+.pb-bar::before{left:-3px}
+.pb-bar::after{right:-3px}
+.pb-bar.on::before,.pb-bar.on::after{background:var(--accent);border-color:var(--accent)}
+.pb-dates.cur .pb-bar{animation:blink 1.6s ease-in-out infinite}
+.pb-dates.cur::after{display:none}
+.pb-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;font-weight:600;color:rgba(255,255,255,.56)}
+.pb-kb{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#1E1E20;padding:9px 3px 38px}
+.theme-light .pb-kb{background:#D2D5DB}
+.pb-kr{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.pb-kr:last-child{margin-bottom:0}
+.pb-kr.r2{padding:0 18px}
+.pb-k{flex:1;max-width:34px;height:42px;border:0;border-radius:6px;background:#4B4B4F;color:#fff;font:inherit;font-size:22px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.45);cursor:pointer;padding:0}
+.theme-light .pb-k{background:#fff;color:#000;box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.pb-k.fn{background:#323235;max-width:44px;font-size:15px}
+.theme-light .pb-k.fn{background:#ABB0BA}
+.pb-k.w2{max-width:none;flex:1.35;font-size:15px}
+.pb-k.sp{max-width:none;flex:5;font-size:15px}
+.pb-kb.num{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 6px 38px}
+.pb-kb.num .pb-k{max-width:none;height:47px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pb-kb.num .pb-k b{font-size:25px;font-weight:400;line-height:28px}
+.pb-kb.num .pb-k small{font-size:10px;font-weight:600;letter-spacing:.14em}
+.pb-kb.num .blank,.pb-kb.num .pb-k.fn{background:transparent;box-shadow:none}
+.bk-shot{display:block;max-width:100%;border-radius:16px;border:1px solid #DDE0E5;margin-top:12px}
 </style>
 </head>
 <body class="theme-dark">
@@ -2972,6 +3037,8 @@ function renderCanvas(){
     <div class="cv-row bk-frames">${frames}</div>
   </section>
 
+  ${pbSection()}
+
   <section class="cv-section" id="elsewhere"><h2>Parked in other files</h2>
     <div class="idx"><div class="idx-h"><h3>Screens kept elsewhere</h3><span>${ELSEWHERE.length} features · links open the file at the frame</span></div>
       <table><tr><th style="width:250px">Feature</th><th style="width:180px">Where</th><th>Replaced by</th><th>Why</th><th style="width:110px"></th></tr>${rows}</table></div>
@@ -2981,6 +3048,155 @@ function renderCanvas(){
     document.querySelectorAll('#canvas .frame[data-scrollto]').forEach(f => { const sc = f.querySelector('.scroll'); sc.scrollTop = +f.dataset.scrollto; syncSticky(sc); });
   });
 }
+
+/* ===== B · Live membership pass (Gym Jodi Add member, 1 Dec 2026) =====
+   Parked at the product designer's request: Gym Jodi's Add member uses big type with no boxes; the pass lives here with
+   its own small prototype. Self-contained (this file's code is frozen at 26 Nov, before Add member existed). */
+const PB_TODAY = '2026-11-19', PB_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], PB_LENS = [1, 3, 6, 12];
+const pbT = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const pbIso = t => { const d = new Date(t); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; };
+const pbDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${PB_MON[m - 1]} ${y}`; };
+const pbMonths = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); return pbIso(Date.UTC(y, m - 1 + n, Math.min(d, last)) - 864e5); };
+const pbLenOf = (a, b) => PB_LENS.find(n => a && b && pbMonths(a, n) === b) || null;
+const pbDigits = v => String(v || '').replace(/\D/g, '').slice(0, 10);
+const pbFmt = d => d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d;
+const PB_ICON = { bs:'<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>', sh:'<path d="M9 18v-6H5l7-7 7 7h-4v6H9z"/>' };
+const pbSvg = (k, z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${PB_ICON[k]}</svg>`;
+// the pass: name, number, date range with length, trainer; the line for the current step shows a caret (dates: the bar pulses)
+function pbPass(m, cur){
+  const name = (m.name || '').trim(), d = pbDigits(m.phone), len = pbLenOf(m.start, m.end), days = m.start && m.end ? Math.round((pbT(m.end) - pbT(m.start)) / 864e5) + 1 : 0;
+  return `<div class="pb-pass"><div class="pb-top"><span class="pb-gym">${BRAND.logo(14)}${BRAND.name}</span><span class="pb-tag">${len ? `${len} ${len === 1 ? 'month' : 'months'}` : days ? `${days} days` : 'Member'}</span></div>
+    <div class="pb-name${name ? '' : ' pb-dim'}"><span class="${cur === 0 ? 'cur' : ''}">${name ? esc(name) : 'New member'}</span></div>
+    <div class="pb-ph${d ? '' : ' pb-dim'}"><span class="${cur === 1 ? 'cur' : ''}">+91 ${d ? pbFmt(d) : '····· ·····'}</span></div>
+    <div class="pb-dates${cur === 2 ? ' cur' : ''}"><span>${m.start ? pbDate(m.start) : 'Start'}</span><i class="pb-bar${m.start && m.end ? ' on' : ''}"></i><span>${m.end ? pbDate(m.end) : 'End'}</span></div>
+    <div class="pb-foot"><span>${m.coach ? `Coach ${m.coach}` : 'Trainer not set'}</span><span>${m.end ? `Valid till ${pbDate(m.end)}` : ''}</span></div></div>`;
+}
+function pbKb(type, up, live){
+  const b = (cls, inner, arg) => live ? `<button class="pb-k ${cls}" data-pbk="${arg}">${inner}</button>` : `<span class="pb-k ${cls}">${inner}</span>`;
+  if (type === 'num') return `<div class="pb-kb num">${[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['',''],['0',''],['del','']].map(([d, l]) => d === '' ? '<span class="pb-k blank"></span>' : d === 'del' ? b('fn', pbSvg('bs', 24), 'del') : b('', `<b>${d}</b>${l ? `<small>${l}</small>` : ''}`, d)).join('')}</div>`;
+  return `<div class="pb-kb">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div class="pb-kr${i === 1 ? ' r2' : ''}">${i === 2 ? b('fn', pbSvg('sh', 20), 'shift') : ''}${[...r].map(ch => b('', up ? ch.toUpperCase() : ch, ch)).join('')}${i === 2 ? b('fn', pbSvg('bs', 22), 'del') : ''}</div>`).join('')}
+    <div class="pb-kr">${b('fn w2', '123', 'none')}${b('sp', 'space', 'space')}${b('fn w2', 'next', 'next')}</div></div>`;
+}
+// one Add member step with the pass on top; live = the prototype (inputs and keys work)
+function pbScreen(st, m, live = false, err = ''){
+  const filled = st === 0 ? !!(m.name || '').trim() : st === 1 ? pbDigits(m.phone).length > 0 : !!(m.start && m.end);
+  let body = '';
+  if (st === 0) body = `<label class="pb-f"><input ${live ? 'data-pbf="name" data-pbfocus' : 'readonly'} value="${esc(m.name || '')}" placeholder="Full name" autocomplete="off"></label>`;
+  if (st === 1) body = `<label class="pb-f"><span class="cc">+91</span><input ${live ? 'data-pbf="phone" data-pbfocus' : 'readonly'} value="${esc(m.phone || '')}" placeholder="98765 43210" inputmode="numeric" autocomplete="off"></label>`;
+  if (st === 2) body = `<div class="pb-d"><span><span class="k">Start date</span><span class="v">${pbDate(m.start)}</span></span>${icon('cal',20)}</div>
+      <div class="pb-d"><span><span class="k">End date</span><span class="v${m.end ? '' : ' e'}">${m.end ? pbDate(m.end) : 'Choose'}</span></span>${icon('cal',20)}</div>
+      <div class="pb-len">${PB_LENS.map(n => `<button class="${pbLenOf(m.start, m.end) === n ? 'on' : ''}" ${live ? `data-pblen="${n}"` : ''}>${n} ${n === 1 ? 'month' : 'months'}</button>`).join('')}</div>`;
+  const kb = st === 0 ? pbKb('abc', !m.name || /\s$/.test(m.name), live) : st === 1 ? pbKb('num', false, live) : '', kbH = st === 0 ? 260 : 268;
+  return { pb:st < 2 ? 0 : 150, body:`<div class="pb-head"><button class="btn-ic" ${live ? 'data-pbgo="back"' : ''}>${icon('chev-l', 20)}</button><div class="pb-steps" style="grid-template-columns:repeat(3,1fr)">${[0, 1, 2].map(i => `<i class="${i < st ? 'done' : i === st ? 'now' : ''}"></i>`).join('')}</div><span class="pb-n">${st + 1}/3</span></div>
+    ${pbPass(m, st)}
+    <div class="pb-x"><div class="pb-eb">Add member</div><div class="pb-h">${['Name', 'Phone number', 'Membership'][st]}</div>${body}${err ? `<div class="pb-err">${err}</div>` : ''}</div>`,
+    fixed:`<button class="cta pb-cta" ${live ? 'data-pbgo="next"' : ''}${kb ? ` style="bottom:${kbH + 12}px"` : ''}${filled ? '' : ' disabled'}>${st < 2 ? 'Next' : 'Add member'}</button>${kb}` };
+}
+function pbAdded(m, live = false){
+  return { pb:150, body:`<div style="text-align:center;padding:72px 28px 0"><div style="width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)">${icon('check',26)}</div><div class="h1" style="margin-top:20px">${esc(m.name)} added</div></div>
+    <div style="margin-top:22px">${pbPass(m, -1)}</div><p class="muted" style="text-align:center;margin-top:18px">Signs in with +91 ${pbFmt(pbDigits(m.phone))}</p>`,
+    fixed:`<div style="position:absolute;left:24px;right:24px;bottom:34px;display:flex;gap:10px"><button class="btn sec" style="flex:1;height:56px" ${live ? 'data-pbgo="again"' : ''}>Add another</button><button class="btn pri" style="flex:1;height:56px" ${live ? 'data-pbgo="again"' : ''}>Done</button></div>` };
+}
+// the B0 prototype
+let PBS = null;
+const pbFresh = () => ({ st:0, done:false, err:'', m:{ name:'', phone:'', start:PB_TODAY, end:'', coach:'Ravi' } });
+function pbRender(){
+  const host = document.getElementById('passDevice'); if (!host) return; if (!PBS) PBS = pbFresh();
+  const scr = PBS.done ? pbAdded(PBS.m, true) : pbScreen(PBS.st, PBS.m, true, PBS.err);
+  host.innerHTML = C.device(C.phone(scr), { proto:true });
+  const f = host.querySelector('[data-pbfocus]'); if (f){ f.focus({ preventScroll:true }); const n = f.value.length; try { f.setSelectionRange(n, n); } catch (_) {} }
+}
+function pbNext(){
+  const m = PBS.m, d = pbDigits(m.phone); PBS.err = '';
+  if (PBS.st === 1){ if (d.length !== 10){ PBS.err = 'Enter a 10-digit mobile number'; return; } if (!/^[6-9]/.test(d)){ PBS.err = 'Mobile numbers start with 6, 7, 8 or 9'; return; } }
+  if (PBS.st < 2) PBS.st++; else PBS.done = true;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest || !e.target.closest('#passDevice')){ if (e.target.closest && e.target.closest('[data-pbreset]')){ PBS = pbFresh(); pbRender(); } return; }
+  const k = e.target.closest('[data-pbk]'), g = e.target.closest('[data-pbgo]'), l = e.target.closest('[data-pblen]'), m = PBS.m;
+  if (k){ const key = k.dataset.pbk;
+    if (key === 'next'){ if ((m.name || '').trim()) pbNext(); }
+    else if (PBS.st === 0){ let v = m.name || ''; if (key === 'del') v = v.slice(0, -1); else if (key === 'space'){ if (v && !/\s$/.test(v)) v += ' '; } else if (key.length === 1) v += (!v || /\s$/.test(v)) ? key.toUpperCase() : key; m.name = v; }
+    else if (PBS.st === 1){ let d = pbDigits(m.phone); if (key === 'del') d = d.slice(0, -1); else if (/^\d$/.test(key) && d.length < 10) d += key; m.phone = pbFmt(d); PBS.err = ''; }
+  }
+  if (l){ m.end = pbMonths(m.start, +l.dataset.pblen); }
+  if (g){ const a = g.dataset.pbgo; if (a === 'next' && !g.disabled) pbNext(); if (a === 'back'){ if (PBS.done) PBS.done = false; else if (PBS.st > 0) PBS.st--; PBS.err = ''; } if (a === 'again') PBS = pbFresh(); }
+  if (k || l || g) pbRender();
+});
+document.addEventListener('input', e => { const t = e.target; if (!t.matches || !t.matches('#passDevice [data-pbf]')) return;
+  if (t.dataset.pbf === 'phone') t.value = pbFmt(pbDigits(t.value)); PBS.m[t.dataset.pbf] = t.value; PBS.err = ''; pbRender(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('#passDevice [data-pbf]')){ e.preventDefault(); const st = PBS.st, m = PBS.m; if (st === 0 ? (m.name || '').trim() : pbDigits(m.phone)) { pbNext(); pbRender(); } } });
+function pbSection(){
+  const m = { name:'Rohit Saxena', phone:'98661 20457', start:PB_TODAY, end:'2027-02-18', coach:'Ravi' };
+  const fr = (n, label, hint, scr) => `<div class="frame" id="f${n}"><div class="frame-label"><span class="n">${n}</span>· ${label}<span class="hint">${hint}</span></div>${C.device(C.phone(scr))}</div>`;
+  const frames = fr('B1', 'Step 1 · name', 'the pass fills in as you type', pbScreen(0, { ...m, phone:'', end:'' }))
+    + fr('B2', 'Step 2 · phone', 'number pad', pbScreen(1, { ...m, end:'' }))
+    + fr('B3', 'Step 3 · membership', 'range and length on the pass', pbScreen(2, m))
+    + fr('B4', 'Member added', 'the finished pass', pbAdded(m));
+  return `<section class="cv-section" id="bank-b"><h2>B · Live membership pass · Gym Jodi Add member</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk">
+        <div class="bk-status"><span class="bk-pill">Parked</span>1 Dec 2026</div>
+        <h4>What it is</h4>
+        <p>A membership pass at the top of every Add member step that fills in as the trainer answers: the name (with a caret), the phone number, the date range with its length, and the trainer. The confirmation shows the finished pass.</p>
+        <h4>Why it was built</h4>
+        <p>Asked to make Add member “more futuristic”, three directions were sketched: this pass, big type with no boxes, and a timeline for the dates. The pass fills the empty space on the typing steps with the member’s own data.</p>
+        <h4>Why it’s parked</h4>
+        <p>The product designer picked big type with no boxes for Gym Jodi and asked for the pass to be kept here (1 Dec). It was in the app for part of that day by mistake.</p>
+      </div>
+      <div class="panel-card bk">
+        <h4>Rules (built)</h4>
+        <table class="bk-t">
+          <tr><td>Card</td><td>Dark in both themes, lit by the gym’s accent; gym name top left</td></tr>
+          <tr><td>Empty lines</td><td>Dimmed: “New member”, “+91 ····· ·····”, Start → End dashed</td></tr>
+          <tr><td>Current step</td><td>Its line shows a caret; on the dates step the bar pulses</td></tr>
+          <tr><td>Length badge</td><td>1 / 3 / 6 / 12 months when it matches, otherwise N days; “Member” before dates</td></tr>
+          <tr><td>Trainer</td><td>The trainer who adds; the owner’s pick (“Trainer not set” until then)</td></tr>
+          <tr><td>Footer</td><td>“Valid till [end date]”</td></tr>
+        </table>
+      </div>
+      <div class="panel-card bk">
+        <h4>Bringing it back</h4>
+        <ul class="bk-l">
+          <li><span>Decide where else it shows: the member’s own app as a membership card, the member record, the invited sheet.</span></li>
+          <li><span>Check space on small phones: with the keyboard up, the pass, heading and field must still fit.</span></li>
+          <li><span>The third direction, a timeline for dates, was sketched and not built.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="proto-wrap bk-proto">
+      <div class="frame is-proto"><div class="frame-label" style="justify-content:center;padding:0"><span class="n">B0</span>Interactive prototype</div><div id="passDevice"></div></div>
+      <div class="panel left">
+        <div class="panel-card"><h3>Things to try</h3><p class="sub">Add member with the pass, as built on 1 Dec.</p>
+          <ul class="tips">
+            <li><span>Type a <b>name</b> with the drawn keys or your keyboard: it appears on the pass.</span></li>
+            <li><span>Type the <b>number</b>: 10 digits, starting 6–9.</span></li>
+            <li><span>Pick <b>1, 3, 6 or 12 months</b>: the range and length light up on the pass.</span></li>
+            <li><span><b>Add member</b> shows the finished pass.</span></li>
+          </ul>
+          <div class="jump" style="margin-top:14px"><button data-pbreset class="dark">Reset</button></div></div>
+      </div>
+    </div>
+    <div class="cv-row bk-frames">${frames}</div>
+  </section>
+
+  <section class="cv-section" id="bank-c"><h2>C · Earlier Add member versions · Gym Jodi</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>1 Dec 2026</div>
+        <h4>One form with the dates side by side</h4>
+        <p>Name, phone, Start date and End date side by side (the phone’s own date picker), Trainer for the owner. Replaced when the user asked for the dates stacked, lengths below, and separate pages with the keyboard up. The name-and-phone form before the dates: <span style="white-space:nowrap">git show 135e885:"App/Gym Jodi.html"</span> (frames 57–58).</p>
+        <img class="bk-shot" src="feature-bank/add-member-dates-side-by-side.jpg" alt="Add member as one form with Start date and End date side by side, the added screen and the invited sheet">
+      </div>
+      <div class="panel-card bk">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>1 Dec 2026</div>
+        <h4>Steps with labelled bars</h4>
+        <p>The first stepped version: Add a gym-style bars labelled “Step 1 · Name”, boxed fields, the dates stacked with lengths below. Replaced the same day by big type with no boxes and thin glowing step segments.</p>
+        <img class="bk-shot" src="feature-bank/add-member-step-labels.jpg" alt="Add member in steps with labelled step bars: name with keyboard, phone with number pad, membership, calendar">
+      </div>
+    </div>
+  </section>`;
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-bjump]'); if (!b) return;
   P = b.dataset.bjump === 'complete' ? completedState() : activeState(); lastKey = ''; renderProto();
@@ -2989,6 +3205,7 @@ document.addEventListener('click', e => {
 renderCanvas();
 P = activeState();
 renderProto();
+pbRender();
 try { const t = localStorage.getItem('jodi-theme'); if (t) setTheme(t); } catch(e){}
 </script>
 </body>

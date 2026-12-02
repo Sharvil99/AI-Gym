@@ -117,6 +117,37 @@ Proposed details, not confirmed yet:
 
 ---
 
+### 22. Live membership pass · Gym Jodi Add member
+
+**Status:** Parked on 1 Dec 2026 at the product designer's request. Gym Jodi's Add member uses big type with no boxes; the pass lives only in the Feature Bank.
+
+**Screens**
+
+| Where | Frames |
+|---|---|
+| `App/Feature Bank.html`, section B | Prototype B0 and frames B1–B4 (name, phone, membership, member added) |
+
+**What it is:** a dark membership pass at the top of every Add member step that fills in as the trainer answers: the name (with a caret), the phone number, the date range with its length, and the trainer. The confirmation showed the finished pass.
+
+**Why it was built:** asked to make Add member "more futuristic" (1 Dec), I sketched three directions: this pass, big type with no boxes, and a timeline for the dates. The pass fills the empty space on the typing steps with the member's own data.
+
+**Who changed it and why:** the product designer chose big type with no boxes for Gym Jodi and asked for the pass in the Feature Bank. I first merged both into the app by mistake; it was taken out the same day.
+
+**Rules:** dark card in both themes, lit by the gym's accent, gym name top left. Empty lines are dimmed ("New member", "+91 ····· ·····", a dashed Start → End). The current step's line shows a caret; on the dates step the bar pulses. The badge says 1 / 3 / 6 / 12 months when the dates match one, otherwise N days ("Member" before dates). The footer names the trainer (the one who adds, or the owner's pick; "Trainer not set" until then) and "Valid till [end date]".
+
+**Rejected variants:** none built. The third direction, a timeline for the dates (a glowing bar dragged or snapped to 1 / 3 / 6 / 12 months), was sketched only.
+
+**To decide before bringing it back:** where else it shows (the member's own app as a membership card, the member record, the invited sheet); whether it still fits small phones with the keyboard up.
+
+## Replaced in Gym Jodi on 1 Dec (screens in the Feature Bank)
+
+| # | Feature | Replaced by | Why (who, when) | Screens |
+|---|---|---|---|---|
+| 23 | Add member as one form: name and phone (27 Nov), then Start date and End date side by side with the phone's own date picker, Trainer field for the owner | Steps: Name, Phone number, Membership (dates stacked, 1 / 3 / 6 / 12-month chips below), Trainer for the owner; the app's own calendar | The product designer (1 Dec): "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style" | `App/Feature Bank.html` section C (`App/feature-bank/add-member-dates-side-by-side.jpg`); name-and-phone form: `git show 135e885:"App/Gym Jodi.html"` frames 57–58 |
+| 24 | Add member steps with labelled bars ("Step 1 · Name", Add a gym style) and boxed fields | Big type with no boxes and thin glowing step segments with "1/3" | The product designer asked to make it "more futuristic" and picked big type from three sketched directions (1 Dec) | `App/Feature Bank.html` section C (`App/feature-bank/add-member-step-labels.jpg`) |
+
+**#23, to bring it back:** one form is quicker at a busy front desk when the trainer already knows everything. If that's needed, keep the steps for new staff and offer a single-page Edit.
+
 ## Replaced in Gym Jodi (screens kept in Gym Companion)
 
 Gym Jodi replaced these. Their screens still work in `App/Gym Companion.html` (GC = its frame number).

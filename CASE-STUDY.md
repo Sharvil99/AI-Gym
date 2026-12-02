@@ -249,7 +249,9 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
 ### 10. Who gets an account: the gym adds members
 - **The question:** how does a member get into a gym's app, and how do we stop strangers signing up?
 - **What we chose:**
-  - **Gym staff add members:** a trainer, the owner or a manager registers name and phone only (57). Don't add fields without a reason.
+  - **Gym staff add members:** a trainer, the owner or a manager registers name and phone (57). Don't add fields without a reason.
+  - **Membership dates (1 Dec):** the product designer added Start date and End date to Add member, so the app knows each member's term from day one. Start defaults to today and both are required. The same day, the product designer asked for the rest of the loop: 1 / 3 / 6 / 12-month length chips (Indian gyms mostly sell those), an Ending soon notice for the member at 7 days, Ending soon and Ended filters for staff, a Membership card on the member record, and Renew. An ended membership stops Start workout but keeps the member's history, so lapsed members have a reason to renew without losing anything.
+  - **Add member became steps (1 Dec):** with dates added, one form got long. It's now Name → Phone → Membership (→ Trainer for owners), with the keyboard shown on the typing steps and an in-app calendar instead of the system date picker. Asked to make it "more futuristic", the product designer chose big type with no boxes from three sketched directions for the app, and kept a second one, a live membership pass that fills in as each step is answered, in the Feature Bank. Buttons stay off until a step has something in it.
   - **Phone sign-in:** the member signs in with +91 and a 6-digit code. Three outcomes: invited, member, or "This number isn't linked to a gym" (01–05).
   - **Trainer assignment:** a trainer who adds a member becomes their trainer. The owner or a manager picks one and can change it later.
   - **No invite expiry:** an invite that expired after 48 hours only sent people back to the desk. The number is in the system once staff add it.

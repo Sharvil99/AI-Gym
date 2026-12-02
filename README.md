@@ -139,7 +139,8 @@ The trainer's three jobs, one tab each:
     - **Entry:** an icon-only add button in the Trainers header.
     - **Fields:** name and phone number only (no shift yet).
     - **Duplicates:** a number that's already a trainer, the owner, a member or invited is caught.
-    - **Confirmation:** the number the trainer signs in with, plus **Add members** to give them members straight away.
+    - **Steps (1 Dec):** the same big type as Add member: Name, then Phone number, with the keyboard up; the button stays off until the step has something in it.
+    - **Confirmation:** the number the trainer signs in with and their member count (0), plus **Add members** to give them members straight away.
     - **Managers:** added by our team in the admin, not by the owner.
   - **Removing a trainer (66e–66g).** A member is never left without a trainer.
     - **Where:** Remove trainer is a red row at the bottom of the trainer page.
@@ -156,12 +157,17 @@ The trainer's three jobs, one tab each:
     - the latest body scan with its change and the report files
     - recent workouts
     - help history
-  - **Add member (27 Nov 2026).** Trainers, the owner and managers register new members here, from the icon button (user-plus) next to their photo in the Members header: name and phone number (+91, 10 digits). The number stays in the system until the member signs in or someone removes it; there's no expiry.
+  - **Add member (27 Nov 2026).** Trainers, the owner and managers register new members here, from the icon button (user-plus) next to their photo in the Members header. Since 1 Dec it's a short flow of steps in big type with no boxes: **Name** (letter keyboard up), **Phone number** (+91, 10 digits, starting 6–9; number pad up), **Membership** (Start date and End date stacked, 1 / 3 / 6 / 12-month chips below; dates open the app's own calendar), and **Trainer** for the owner and managers. Thin glowing step segments sit in the header. Next and Add member stay off until the step has something in it; Add member checks every step (frames 57, 57b, 57c, 57a, 57d, 57e). A live membership pass that filled in as you went was sketched too; it's parked in the Feature Bank (section B). The number stays in the system until the member signs in or someone removes it; there's no expiry.
     - **Who becomes the trainer:** a trainer who adds a member becomes their trainer. The owner or a manager picks one (a Trainer field appears for them) and can change it later.
     - A number that already belongs to a member, or is already invited, is caught before saving ("Already a member · Arjun Reddy" with View).
-    - The confirmation shows the number the member signs in with and their trainer; Add another serves a queue at the desk.
+    - The confirmation (big type, 1 Dec) shows the trainer with their photo, the membership length ("3 months · 92 days") with its start and end dates, and the number the member signs in with; Add another serves a queue at the desk.
     - The member then signs in with that number and a 6-digit code, which is the existing "new number with an invite → Invite & verify" path. Until then they sit at the top of Members as Invited, with who added them.
-    - Tapping an invited row shows the phone, when and by whom it was added, and the trainer. Edit fixes a typo; Remove deletes the invite.
+    - Tapping an invited row shows the phone, when and by whom it was added, the trainer and the membership dates. Edit fixes a typo or the dates; Remove deletes the invite.
+  - **Membership (1 Dec 2026, frames 14i, 14j, 54c, 55c, 55d).**
+    - **Lengths:** 1 / 3 / 6 / 12-month chips under the dates in Add member and in Renew. A length ends the day before the same date N months later (19 Nov + 3 months → 18 Feb); any other end date goes in the date field.
+    - **Ending soon (7 days or fewer):** the member's Home shows a notice with the end date and "Renew at the front desk". Members gets Ending soon and Ended filters with counts; rows are tagged "Ends 22 Nov" or "Ended".
+    - **Ended:** the member still signs in and sees history, progress and scans, but Start workout is off and Home says "Membership ended".
+    - **Member record:** a Membership card (days left or when it ended, the term) with Renew. Renew opens a sheet with the length chips and a New end date; the new term starts the day after the current end, or today if it has ended. Trainers, the owner and managers can renew.
     - Frames 57–61.
   - **Attendance (27 Nov 2026).** The member record shows the November calendar of visits, the same one the member sees in Progress.
 - **Owner & manager (27 Nov 2026, frames 62–68).** The owner or a manager signs in to the same trainer app and gets two tabs:

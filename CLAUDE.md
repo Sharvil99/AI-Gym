@@ -12,13 +12,13 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 123 frames (78 member, 45 trainer app incl. 17 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
+| `App/Gym Jodi.html` | Beginner member app plus its trainer app: 133 frames (80 member, 53 trainer app incl. 17 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms: prototype, developer rules, 23 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
 | `research/` + `.claude/skills/ux-research/` | Research log (one dated findings file per study) and the skill that writes it: market and competitor research, plans for interviews, surveys and prototype tests, and synthesis of notes the team brings back | Add to it whenever research is run (added 30 Nov). Findings recommend; the user decides |
 | `CASE-STUDY.md` | Source pack for a UX case study, report or portfolio piece: the problem, people, process, timeline, every key decision against the brief, feature inventory, states audit, cuts, outcomes and gaps to fill before publishing | Update it when a feature or decision lands (added 30 Nov at the user's request) |
-| `FEATURE-BANK.md` + `App/Feature Bank.html` | Features we built and then cut or changed: the reasoning, plus screens and a working prototype | Add to it whenever a feature is cut (§2, rule 10) |
+| `FEATURE-BANK.md` + `App/Feature Bank.html` | Features we built and then cut or changed: the reasoning, plus screens and a working prototype. Sections: A sets & reps tracking, B live membership pass, C earlier Add member versions (screenshots in `App/feature-bank/`) | Add to it whenever a feature is cut (§2, rule 10) |
 | `Tech Primer.html` | The software, backend and process behind the whole app, written for the user as project lead (1 Dec). A local learning page, not part of the product | Reference |
 | `ROADMAP.md`, `Roadmap Presentation.html` | Feature roadmap from 19 Nov 2026 (P0–P2) | Older than the PRD; see §6 |
 
@@ -79,6 +79,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
     - Do this before removing anything from the live file.
 11. **A brief to share means a short message.** When the user asks for a brief for Slack or for developers, write a short paragraph or a few bullets in the reply, ready to paste. Don't create a doc or a page (30 Nov: "Not doc, I said small brief, a small paragraph or a set of bullet points to share on Slack").
 12. **Explanations stay in the chat.** When the user wants to learn or understand something, explain it in the reply so they can ask follow-ups. Don't publish an artifact or page unless they ask for one (1 Dec: "Why do you keep making artifacts? I wanted just an explanation here itself so I can ask doubts").
+13. **Put things exactly where the user says.** "In the Feature Bank" means `App/Feature Bank.html` (a section with screens and a prototype) plus `FEATURE-BANK.md`, not the live app. When the user splits options ("this one in the Feature Bank, that one in Jodi"), don't merge them; if a message is ambiguous, ask (1 Dec: the live membership pass went into the app instead of the Feature Bank).
 
 ---
 
@@ -186,7 +187,23 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - Search and filters, with counts derived from the list.
   - The member record covers the profile, plan, body scans with report files, workouts and help history.
 - **Add member (user, 27 Nov):** "the trainer app will also have owner/manager login"; trainers and managers register a new member's basic info so the member can sign in with that number by OTP.
-  - Fields: name and phone (+91) only, plus Trainer for the owner/manager. Don't add fields without the user's say-so.
+  - Fields: name, phone (+91), **Start date and End date** (user, 1 Dec: "in the add member form we need to add start date and end date, two fields"), plus Trainer for the owner/manager. Don't add more fields without the user's say-so.
+  - **Add member in steps (user, 1 Dec):** "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style." Then "make it more futuristic": the user picked **Big type, no boxes** for Gym Jodi and asked for the **live membership pass** (the other sketched direction) to go in the Feature Bank. I merged both into the app first; the user was angry ("I asked the card thing in feature bank and the other one in our jodi one"); the pass is now only in `App/Feature Bank.html` section B (`FEATURE-BANK.md` #22). Then "disabled add member button and next buttons when the fields are not filled at all".
+    - **Steps:** Name → Phone number → Membership, plus Trainer for the owner and managers. Thin glowing step segments in the header with "1/3"; done steps can be tapped to go back, and in Edit member every step can. (A labelled "Step 1 · Name" bar came first, the same day, and gave way to this.)
+    - **Big type, no boxes:** a small "Add member" eyebrow, a 32px heading, and the value typed at 28px on a glowing underline (orange with an error).
+    - **Keyboard up:** Name shows the letter keyboard (capitals at the start of each word), Phone the number pad; Next sits above the keyboard. In the prototype the drawn keys type, and so does the computer keyboard (the phone field keeps to 10 digits).
+    - **Membership step:** Start date and End date stacked as big rows, the 1 / 3 / 6 / 12-month chips below (accent when picked). Start defaults to today; End can't be before Start; changing the start keeps a chosen length.
+    - **Calendar:** dates open the app's own calendar sheet (one month, Monday first, ‹ › to change month, today ringed, the range from the start tinted, days before the start off). Renew's New end date uses it too.
+    - **Buttons and checks:** Next and Add member stay off until the step has something in it (a name, any digits, an end date, a trainer). Pressing them checks the rest: a short number says "Enter a 10-digit mobile number", one not starting 6–9 says "Mobile numbers start with 6, 7, 8 or 9" (the prototype bug the user hit, 1 Dec), taken numbers are caught. Add member (or Save) checks every step and returns to the first with a problem.
+    - **Member added (user, 1 Dec):** "coach name and subscription tenure is too small and the whole page is empty." Now in the same big type: the name and "Today, 6:20 PM · not signed in yet", then rows for Trainer (photo and full name), Membership ("3 months", "92 days", then Start date and End date side by side; user, 1 Dec: "the green line is a bit weird, just have the start date and end date") and Signs in with (the number only; "and a 6-digit code" was cut as not needed). Add another / Done stay.
+    - Frames 57 (name), 57b (phone), 57c (membership), 57a (no end date yet, button off), 57d (calendar), 57e (owner's trainer step), 58 (number in use), 59 (added). Earlier versions (one form with dates side by side; labelled step bars) are in the Feature Bank, section C (#23, #24).
+  - **Membership lengths and renewals (user, 1 Dec: "yes we should build this", "ability to select months would also be good"):**
+    - **Length chips** 1 / 3 / 6 / 12 months under the dates, in Add member and in Renew. A length ends the day before the same date N months later (19 Nov + 3 months → 18 Feb). Any other end date goes in the date field.
+    - **Ending soon** = 7 days or fewer left. The member's Home shows a notice ("Membership ends in 5 days", the date, "Renew at the front desk"; 14i). Staff get Ending soon and Ended filters on Members, with counts, and rows tagged "Ends 22 Nov" (orange) or "Ended" (neutral) (54c).
+    - **Ended:** the member can still sign in and see history, progress and scans; Home says "Membership ended" and Start workout is off (the button and the action) (14j).
+    - **Member record:** a Membership card with days left (or when it ended), the term, and Renew, which becomes the main button once ending soon or ended (55c). Arjun's sample term: 14 Aug 2026 – 13 Feb 2027.
+    - **Renew** (trainers, the owner and managers): a sheet with the length chips and a New end date; the new term starts the day after the current end, or today if it has ended (55d). "Renewed until 18 Feb 2027".
+    - Defaults I chose are in Open questions ("Membership defaults").
   - **Trainer (user, 27 Nov):** "could be whoever added them, and manager could assign one." A trainer who adds becomes the trainer; the owner/manager picks one and can change it from the member record.
   - **No expiry (user, 27 Nov):** the number stays in the system once added.
   - The Add member button is in the Members header: icon only (user-plus), next to your photo (user, 30 Nov: the labelled button was too big). A number that's already a member or already invited is caught on save.
@@ -214,6 +231,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
     - **Sign-in:** the trainer signs in to the trainer app with that number and a code.
     - **Managers are added only by our team in the admin** (user, 30 Nov: "No need to have that manager thing, only admin").
     - Frames 65a–65c.
+    - **Same big type as Add member (user, 1 Dec: "the trainer app has the old flow????"):** Add trainer is now two steps, Name → Phone number, with the keyboard up, glowing step segments, Next / Add trainer off until filled, and the 6–9 rule. The confirmation uses the same rows as Member added (Signs in to the trainer app with, Members 0) with Done / Add members. Frames 65a–65c.
   - The on-screen role word is "Owner" for the sample (Suresh Menon, Iron Temple's admin contact); managers get the same view.
 - **Not carried over from Gym Companion's trainer app:** Today queue, check-in logging (attention coverage), transfer/escalate. See `FEATURE-BANK.md` #9.
 - **Prototype limits:** only Arjun's rows open; the other members are sample rows.
@@ -253,6 +271,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 | Staff accounts | Mostly settled 30 Nov: our team adds the owner, managers and the first trainers in the admin; the owner adds trainers afterwards (Add trainer). Still open: can a manager be told apart from the owner on screen? |
 | Occupancy: when has a member left? | The user's rule: 1–1.5 h after Start when there's no Finish. Use session length plus a buffer, capped at 90 min? Since members see a level, not a count, the exact rule matters less |
 | New equipment: global or this gym only? | 30 Nov default: a new item joins the global catalog for every gym (our team owns it). Required fields: name + at least one muscle; should the AI description be required too? Is a Type field wanted? |
+| Membership defaults (1 Dec) | Built: Ending soon at 7 days or fewer; an ended membership stops Start workout but keeps sign-in, history and scans; any staff member (trainer, owner, manager) can renew; a renewal starts the day after the current end, or today. To confirm: the 7-day window; whether ended should block anything else (or give grace days); push reminders to the member at 7 days and on the last day (proposed, not drawn); should only the owner or front desk renew? |
 | A member who leaves the gym | Not built. Today only invited members can be removed. Proposed: Remove member in the member record (owner and manager), sign-in stops, the record moves to a Former filter and is kept for a set time. Who can do it, and how long is history kept? |
 | One app or two for staff? | 30 Nov default: one app; the role comes from the number (Trainer and Owner number cases in the prototype). If the trainer app ships separately, a member number there needs its own message |
 | Who sets shifts? | "On shift until 10 PM" shows in Help, the help sheet and the account, but nobody sets it yet (fixed sample data). Owner schedule, trainer toggle, or the admin? |
@@ -362,7 +381,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 
 The HTML files are design references, not production code; developers choose their own structure. Each file in `App/` is self-contained, with no build step, and it's the source of truth. Edit it directly.
 
-`App/Feature Bank.html` is a frozen copy of the Gym Jodi code from 26 Nov 2026, with its own canvas. To park another Jodi feature, add a section, and frames whose state shows it, to that file's canvas script at the end of the file.
+`App/Feature Bank.html` is a frozen copy of the Gym Jodi code from 26 Nov 2026, with its own canvas. To park another Jodi feature, add a section, and frames whose state shows it, to that file's canvas script at the end of the file. Features built after 26 Nov need their own self-contained code there (section B's pass and its B0 prototype use `pb`-prefixed CSS and JS; section C shows screenshots from `App/feature-bank/`).
 
 **Code structure inside each file**
 
