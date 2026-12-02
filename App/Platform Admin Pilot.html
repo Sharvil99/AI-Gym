@@ -917,6 +917,13 @@ button.lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;color
 .dtop{display:flex;align-items:center;gap:12px}
 .dtop h1{font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:30px}
 .dtop p{font-size:13px;color:var(--text-2);margin-top:2px}
+/* status sits beside the gym's name (2 Dec): top right holds actions only, so it isn't read as a button */
+.dtt{display:flex;align-items:center;gap:10px;min-width:0}
+/* the gym's equipment file (.md), for the dev team: View opens it; Copy and Download; ✕, Esc or a click outside closes */
+.mcard.mdm{width:720px;max-height:none;display:flex;flex-direction:column}
+.mdm .fhead h3{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:600}
+.mdpre{margin:0;max-height:440px;overflow:auto;padding:16px 18px;border-radius:12px;background:var(--card-2);border:1px solid var(--line-2);font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.theme-light .mdpre{background:var(--bg)}
 .dfilt{display:flex;gap:8px;margin-left:auto;align-items:center}
 .dfilt>span:not(.dbtn){height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
 .dfilt>span .ic{color:var(--text-2)}
@@ -1594,6 +1601,8 @@ Object.assign(ICONS, {
   search:'<circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/>',
   wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
   file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   ban:'<circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/>',
   cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
   mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m22 7-10 6L2 7"/>',
@@ -1932,8 +1941,19 @@ O.pShell = (active, title, sub, body, actions = '', tall = false, url = active, 
       <div class="nlab">After pilot</div>
       ${locked.map(([k, lb]) => `<div class="ni locked ${k === active ? 'on' : ''}">${icon('lock', 16)}${lb}</div>`).join('')}
       <div class="foot">${acctRow()}</div></aside>
-      <main class="dmain">${back ? `<span class="fback" style="margin:-6px 0 -4px">${icon('chev-l', 14)}${back}</span>` : ''}${title ? `<div class="dtop"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="dfilt">${actions}</div></div>` : ''}${body}</main></div></div>`;
+      <main class="dmain">${back ? `<span class="fback" style="margin:-6px 0 -4px">${icon('chev-l', 14)}${back}</span>` : ''}${title ? `<div class="dtop"><div>${(([tt, tg = '']) => `<div class="dtt"><h1>${tt}</h1>${tg}</div>`)(title.split(/(?=<span class="tag)/))}${sub ? `<p>${sub}</p>` : ''}</div><div class="dfilt">${actions}</div></div>` : ''}${body}</main></div></div>`;
 };
+// the gym's equipment as a Markdown file (the dev team's export, 2 Dec): IDs, then each item with what the catalog and the gym know about it
+const fakeId = (seed) => { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; let o = ''; for (let i = 0; i < 20; i++){ h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0; o += A[h % 62]; } return o; };
+const mdName = (gymName, branch) => `${`${gymName} ${branch}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-equipment.md`;
+const mdText = (gymName, branch, items) => [`# ${gymName} · ${branch}`, '', `- Gym ID: ${fakeId(gymName)}`, `- Branch ID: ${fakeId(gymName + branch)}`, `- Equipment items: ${items.length}`, '', '## Equipment details',
+  ...items.flatMap((x, i) => ['', `### ${i + 1}. ${x.name}`, `- Catalog ID: ${fakeId('cat:' + x.name)}`, `- Type: ${x.type}`, `- Quantity: ${x.qty}`, ...(x.load && x.load !== '—' ? [`- Weights: ${x.load}`] : []),
+    ...(x.desc ? [`- Description: ${x.desc}`] : []), ...(x.cues && x.cues.length ? ['- Form cues:', ...x.cues.map(c => `  - ${c}`)] : []), ...(x.mus && x.mus.length ? [`- Muscles worked: ${x.mus.join(', ')}`] : [])])].join('\n');
+const mdEsc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const mdModal = (name, text, live = false) => `<div class="pmodal"${live ? ' data-a="close-bg"' : ''}><div class="mcard mdm" role="dialog" aria-label="${name}"><div class="fhead"><h3 style="margin:0">${name}</h3><${live ? 'button' : 'span'} class="xbtn"${live ? ' data-a="close" title="Close (Esc)"' : ''}>${icon('x', 16)}</${live ? 'button' : 'span'}></div>
+  <pre class="mdpre">${mdEsc(text)}</pre>
+  <div class="mfoot"><${live ? 'button' : 'span'} class="dbtn sec"${live ? ' data-a="mdcopy"' : ''}>${icon('copy', 14)}Copy</${live ? 'button' : 'span'}><${live ? 'button' : 'span'} class="dbtn"${live ? ' data-a="mddl"' : ''}>${icon('download', 14)}Download</${live ? 'button' : 'span'}></div></div></div>`;
 const lockedList = (items) => `<div class="dcard"><div class="dhead" style="margin-bottom:4px"><h3>After pilot</h3></div>
   <div class="alist">${items.map(t => `<div class="al lockrow" style="padding:10px 0"><span style="color:var(--text-3);display:inline-flex">${icon('lock',14)}</span><div class="at" style="flex:1">${t}</div></div>`).join('')}</div></div>`;
 
@@ -2146,14 +2166,29 @@ O.pDetail = () => {
       ${step(0, 'Equipment', 'Site visit · 27 Nov', `${icon('plus',13)}Add equipment`, 1)}
       ${step(1, 'Trainers', '5 added · 23 Nov', 'Edit')}</div></div>
     <div class="stack gap16">
-      <div class="dcard"><div class="dhead"><h3>Gym</h3><span class="dbtn sec sm">Edit</span></div>
+      <div class="dcard"><div class="dhead"><h3>Details</h3><span class="dbtn sec sm">Edit</span></div>
         <div class="kv"><span>Brand</span><b><span class="dbtn sec sm">${icon('layers',13)}Muscle Factory · 1 branch</span></b></div>
         <div class="kv"><span>Owner</span><b>Prakash Varma · +91 98490 ••• 512</b></div><div class="kv"><span>Point of contact</span><b>Kiran Kumar · +91 99631 ••• 208</b></div><div class="kv"><span>Gym phone</span><b>+91 98661 ••• 471</b></div>
         <div class="kv"><span>Owner console</span><b class="row gap8"><span class="tag warn">Not signed in</span><span class="dbtn sec sm">Resend link</span></b></div>
         <div class="kv"><span>Location</span><b><span class="dbtn sec sm">${icon('pin',13)}Open in Maps</span></b></div><div class="kv"><span>Goes live</span><b>1 Dec 2026</b></div></div>
       ${lockedList(['Plan & billing','Support access log','AI spend'])}</div></div>`;
-  return O.pShell('gyms', 'Muscle Factory', 'Benz Circle · Vijayawada · added 22 Nov', body, `<span class="tag warn" style="height:30px;padding:0 10px">Setting up</span><span class="dbtn sec">${icon('phone',14)}Call contact</span>`, false, 'gyms/muscle-factory-benz-circle', 'Gyms');
+  return O.pShell('gyms', 'Muscle Factory<span class="tag warn ttag">Setting up</span>', 'Benz Circle · Vijayawada · added 22 Nov', body, `<span class="dbtn sec">${icon('phone',14)}Call contact</span>`, false, 'gyms/muscle-factory-benz-circle', 'Gyms');
 };
+// a live gym: Setup rows to edit, Details, and View for the equipment file
+O.pDetailLive = (overlay = '') => {
+  const L = EQ_SAMPLE.map(eqObj), row = (t, sub) => `<div class="al rl"><div style="flex:1"><div class="at">${t}</div><div class="as">${sub}</div></div><span class="dbtn sec sm">Edit</span></div>`;
+  const body = `<div class="dgrid" style="grid-template-columns:1.25fr 1fr;flex:1;align-items:start">
+    <div class="dcard"><div class="dhead"><h3>Setup</h3></div><div class="alist">${row('Equipment', `${L.length} items`)}${row('Trainers', '3 added')}${row('Logo', 'Added')}</div></div>
+    <div class="stack gap16">
+      <div class="dcard"><div class="dhead"><h3>Details</h3><span class="dbtn sec sm">Edit</span></div>
+        <div class="kv"><span>Brand</span><b><span class="dbtn sec sm">${icon('layers',13)}Pulse Fitness Studio · 1 branch</span></b></div>
+        <div class="kv"><span>Owner</span><b>Kavitha Rao · +91 98490 ••• 233</b></div><div class="kv"><span>Point of contact</span><b>Same as owner</b></div><div class="kv"><span>Gym phone</span><b>+91 98661 ••• 233</b></div>
+        <div class="kv"><span>Location</span><b><span class="dbtn sec sm">${icon('pin',13)}Open in Maps</span></b></div><div class="kv"><span>Owner console</span><b><span class="tag good">Signed in</span></b></div><div class="kv"><span>Live since</span><b>21 Nov 2026</b></div></div>
+      ${lockedList(['Plan & billing','Support access log','AI spend'])}</div></div>`;
+  const html = O.pShell('gyms', 'Pulse Fitness Studio<span class="tag good ttag">Live</span>', 'Kondapur · Hyderabad · added 18 Nov', body, `<span class="dbtn sec">${icon('file',14)}View</span><span class="dbtn sec">${icon('phone',14)}Call contact</span>`, false, 'gyms/pulse-fitness-kondapur', 'Gyms');
+  return overlay ? html.replace(/<\/div>\s*$/, overlay + '</div>') : html;
+};
+O.pMdFile = () => O.pDetailLive(mdModal(mdName('Pulse Fitness Studio', 'Kondapur'), mdText('Pulse Fitness Studio', 'Kondapur', EQ_SAMPLE.map(eqObj))));
 
 O.pLocked = () => {
   const card = (t, s) => `<div class="ocard"><b>${t}</b><div class="t12 muted" style="margin-top:6px;line-height:17px">${s}</div></div>`;
@@ -2219,7 +2254,9 @@ function renderSpec(){
       [['Text', '13px / 600 · text-2, text on hover · chevron 14px'], ['Place', 'above the title, 8–14px gap']]),
     card('Clickable rows',
       spc('Default', `<div class="alist" style="width:300px;padding:0 12px">${rlSpec(0)}</div>`) + spc('Hover', `<div class="alist" style="width:300px;padding:0 12px">${rlSpec(1)}</div>`),
-      ['Gym page: the setup rows (Gym details & logo, Equipment, Trainers) and a live gym’s rows (Equipment, Trainers, Logo). The whole row opens the same flow as its button. Enter or Space opens it from the keyboard.'],
+      ['Gym page: the setup rows (Gym details & logo, Equipment, Trainers) and a live gym’s rows (Equipment, Trainers, Logo). The whole row opens the same flow as its button. Enter or Space opens it from the keyboard.',
+       'Gym page header: the status (Live / Setting up) sits right after the gym’s name; the top right holds actions only: View (file icon, shown once the gym has equipment) and Call contact. Cards: Setup on the left, Details on the right.',
+       'View opens the equipment file in a pop-up: the file name ([brand]-[branch]-equipment.md) as the title, the Markdown in a scrolling box (monospace), then Copy (secondary) and Download (primary). ✕, Esc or a click outside closes it; there is no Close button. Copy shows “Copied”; Download saves the .md.'],
       [['Hover', 'card-2 fill (raised in light) · radius 12 · reaches 12px past the text'], ['Dividers', 'straight 1px lines in line with the text, never part of the rounded row · hidden next to a hovered row'], ['Cursor', 'pointer on the whole row'], ['Focus', '2px accent outline inside the row']]),
     card('Account & log out',
       spc('Profile row', `<div style="width:204px">${acctRow()}</div>`) + spc('Menu', `<div class="acmenu" style="position:static;width:204px">${acctMenu().replace(/^<div class="acmenu" role="menu">|<\/div>$/g, '')}</div>`) + spc('Log out button', `<span class="dbtn sec danger">Log out</span>`),
@@ -2585,15 +2622,15 @@ const PT = (() => {
       ${row(0, st[0], 'Gym details & logo', st[0] ? 'Logo added' : 'No logo yet', st[0] ? 'Replace logo' : `${icon('camera', 13)}Upload logo`, 'logo')}
       ${row(1, st[1], 'Equipment', st[1] ? `${g.eq.items.length} items` : g.visit ? `Site visit · ${g.visit}` : 'Not added', st[1] ? 'Edit' : `${icon('plus', 13)}Add equipment`, 'equip')}
       ${row(2, st[2], 'Trainers', st[2] ? `${g.trainers.length} added` : 'Not added', st[2] ? 'Edit' : `${icon('plus', 13)}Add trainers`, 'trainers')}</div></div>`;
-    const liveCard = g.live && done === 3 ? `<div class="dcard"><div class="dhead"><h3>Gym</h3></div><div class="alist">
+    const liveCard = g.live && done === 3 ? `<div class="dcard"><div class="dhead"><h3>Setup</h3></div><div class="alist">
       ${[['Equipment', `${g.eq.items.length} items`, 'equip'], ['Trainers', `${g.trainers.length} added`, 'trainers'], ['Logo', 'Added', 'logo']].map(([t, s, a]) => `<div class="al rl" data-a="${a}" role="button" tabindex="0"><div style="flex:1"><div class="at">${t}</div><div class="as">${s}</div></div><button class="dbtn sec sm" data-a="${a}">Edit</button></div>`).join('')}</div></div>` : '';
     const golive = g.live ? `<b>${fmt(g.liveFrom)}</b>` : `<input type="date" class="dinput" data-golive value="${iso(g.golive)}">`;
     const backB = S.gymBack && S.brands.find(x => x.id === S.gymBack);
     const back = backB ? `<button class="fback" data-a="brand" data-id="${backB.id}">${icon('chev-l', 14)}${esc(backB.n)}</button>` : `<button class="fback" data-a="nav" data-v="gyms">${icon('chev-l', 14)}Gyms</button>`;
-    return `${back}<div class="dtop"><div class="row gap12">${avatar(g, 44)}<div><h1>${esc(b.n)}</h1><p>${esc(g.branch)} · ${esc(g.city)} · added ${fmt(g.added)}</p></div></div>
-        <div class="dfilt"><span class="tag ${g.live ? 'good' : 'warn'}" style="height:30px;padding:0 10px">${g.live ? 'Live' : 'Setting up'}</span><button class="dbtn sec" data-a="call">${icon('phone', 14)}Call contact</button></div></div>
+    return `${back}<div class="dtop"><div class="row gap12">${avatar(g, 44)}<div><div class="dtt"><h1>${esc(b.n)}</h1><span class="tag ${g.live ? 'good' : 'warn'} ttag">${g.live ? 'Live' : 'Setting up'}</span></div><p>${esc(g.branch)} · ${esc(g.city)} · added ${fmt(g.added)}</p></div></div>
+        <div class="dfilt">${g.eq.items.length ? `<button class="dbtn sec" data-a="mdview" title="Equipment file (.md)">${icon('file', 14)}View</button>` : ''}<button class="dbtn sec" data-a="call">${icon('phone', 14)}Call contact</button></div></div>
       <div class="dgrid" style="grid-template-columns:1.25fr 1fr;flex:1;align-items:start">${setup || liveCard}
-      <div class="stack gap16"><div class="dcard"><div class="dhead"><h3>Gym</h3><button class="dbtn sec sm" data-a="edit">Edit</button></div>
+      <div class="stack gap16"><div class="dcard"><div class="dhead"><h3>Details</h3><button class="dbtn sec sm" data-a="edit">Edit</button></div>
         <div class="kv"><span>Brand</span><b><button class="dbtn sec sm" data-a="brand" data-id="${b.id}">${icon('layers', 13)}${esc(b.n)} · ${plural(branchesOf(b.id).length, 'branch', 'branches')}</button></b></div>
         <div class="kv"><span>Owner</span><b>${esc(o.name)} · +91 ${tel(o.mob)}</b></div>
         <div class="kv"><span>Point of contact</span><b>${g.poc.same ? 'Same as owner' : `${esc(p.name)} · +91 ${tel(p.mob)}`}</b></div>
@@ -2629,7 +2666,9 @@ const PT = (() => {
   };
 
   /* ---------- modals ---------- */
+  const mdOf = g => { const b = brandOf(g), cat = catList(); return { name:mdName(b.n, g.branch), text:mdText(b.n, g.branch, g.eq.items.map(x => { const c = cat.find(y => y.n === x.name) || {}; return { ...x, cues:c.cues, mus:c.mus, desc:x.desc || c.desc || '' }; })) }; };
   const vModal = () => {
+    if (S.modal === 'md'){ const m = mdOf(gym()); return mdModal(m.name, m.text, true); }
     if (S.modal === 'catalog'){ const n = S.cat.sel.length;
       return `<div class="pmodal" data-a="close-bg"><div class="mcard cbmodal"><div class="fhead"><h3 style="margin:0">Add equipment</h3><button class="xbtn" data-a="close" title="Close">${icon('x', 16)}</button></div>
         ${catBrowser({ list:catList(), q:S.cat.q, sel:S.cat.sel, added:ed().items.map(x => x.name), live:true })}
@@ -2871,6 +2910,9 @@ const PT = (() => {
         toast(wentLive ? `${dispName(g)} is live` : list.length ? `Invites sent to ${list.length} trainer${list.length === 1 ? '' : 's'}` : 'Trainers removed'); break; }
       case 'resend': toast(`Sign-in link sent to +91 ${tel(ownerOf(g).mob)}`); break;
       case 'call': { const p = poc(g); toast(`${p.name} · +91 ${tel(p.mob)}`); break; }
+      case 'mdview': S.modal = 'md'; render({ keep:true }); break;
+      case 'mdcopy': { const m = mdOf(g); try { navigator.clipboard.writeText(m.text).catch(() => {}); } catch (_) {} toast('Copied'); break; }
+      case 'mddl': { const m = mdOf(g); try { const u = URL.createObjectURL(new Blob([m.text], { type:'text/markdown' })), l = document.createElement('a'); l.href = u; l.download = m.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {} toast(`${m.name} downloaded`); break; }
       case 'edit': go('add', { wiz:newWiz('edit', g) }); break;
     }
   }
@@ -2995,7 +3037,9 @@ const OPS_PAGE = {
     ['09','Add a gym · contacts · existing brand','OPS-02.2','pAdd2b','same as brand owner'],
     ['10','Add a gym · equipment','OPS-02.3','pAdd3','step 3 · whole catalog, tick to add'],
     ['10a','Add a gym · equipment added','OPS-02.3','pAdd3b','newest at the top'],
-    ['11','Gym setup','OPS-03','pDetail','back to Gyms · each setup row opens its flow · Brand row links to the brand'],
+    ['11','Gym setup','OPS-03','pDetail','back to Gyms · each setup row opens its flow · status beside the name'],
+    ['11a','Gym · live','OPS-03','pDetailLive','Live beside the name · View opens the equipment file'],
+    ['11b','Equipment file','OPS-03','pMdFile','the .md for the dev team · Copy · Download · ✕ or Esc closes'],
     ['12','Equipment','OPS-04','pEquipIdle','gym page · Equipment · full width, read first'],
     ['12a','Equipment · editing a row','OPS-04','pEquipEdit','Edit turns one row into fields'],
     ['12b','Equipment · leaving a changed row','OPS-04','pEquipLeave','Edit on another row or a click elsewhere · asks first'],

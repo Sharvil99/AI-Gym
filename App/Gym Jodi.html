@@ -660,6 +660,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .theme-light .lift+.lift{border-color:var(--line)}
 .setrow2{display:flex;align-items:center;gap:14px;padding:14px 0}
 .setrow2+.setrow2{border-top:1px solid var(--line-2)}
+/* Theme (2 Dec): Dark / Light in Settings; the same switch as the prototype's top-right toggle. The value and the picked tile
+   follow the page theme in CSS, so frames drawn once still show the right one */
+.th-l{display:none}
+.theme-light .th-l{display:inline}
+.theme-light .th-d{display:none}
+.thg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.thc{display:flex;flex-direction:column;gap:12px;padding:10px 10px 14px;border-radius:20px;background:var(--card);border:1.5px solid var(--line-2);text-align:left;transition:border-color .2s}
+.theme-light .thc{border-color:rgba(0,0,0,.08)}
+.thc .thp{height:96px;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(127,127,127,.18)}
+.thc[data-arg="dark"] .thp{background:#121212}
+.thc[data-arg="light"] .thp{background:#F5F5F7}
+.thc .thp i{display:block;height:16px;border-radius:6px}
+.thc[data-arg="dark"] .thp i{background:#242424}
+.thc[data-arg="light"] .thp i{background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.thc .thp i.w{width:55%;height:8px;border-radius:4px}
+.thc[data-arg="dark"] .thp i.w{background:#3A3A3A}
+.thc[data-arg="light"] .thp i.w{background:#D9D9DE}
+.thc .thp i.a{width:38%;height:14px;border-radius:999px;margin-top:auto}
+.thc[data-arg="dark"] .thp i.a{background:#D7F45B}
+.thc[data-arg="light"] .thp i.a{background:#FF6B35}
+.thc .thl{display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:15px;font-weight:600}
+.thc .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;color:transparent}
+.theme-dark .thc[data-arg="dark"],.theme-light .thc[data-arg="light"]{border-color:var(--accent)}
+.theme-dark .thc[data-arg="dark"] .ck,.theme-light .thc[data-arg="light"] .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .theme-light .setrow2+.setrow2{border-color:var(--line)}
 .setrow2 .si{width:36px;height:36px;border-radius:12px;background:var(--raised);display:grid;place-items:center;flex:none;color:var(--text-2)}
 .theme-light .setrow2 .si{background:var(--card-2)}
@@ -2879,6 +2903,9 @@ const unitsSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Units
   <div class="qlabel" style="margin-top:4px">Weight</div><div class="chips">${['kg','lb'].map(u => `<button class="chip ${s.units.w === u ? 'on' : ''}" data-act="unit" data-arg="w:${u}">${u}</button>`).join('')}</div>
   <div class="qlabel">Height</div><div class="chips">${['cm','ft'].map(u => `<button class="chip ${s.units.h === u ? 'on' : ''}" data-act="unit" data-arg="h:${u}">${u}</button>`).join('')}</div>
   <button class="btn pri block mt24" data-act="closeSheet">Done</button>`);
+const themeSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Theme</div>${C.closeBtn()}</div>
+  <div class="thg">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button class="thc" data-act="theme" data-arg="${k}" aria-label="${l}"><span class="thp"><i class="w"></i><i></i><i></i><i class="a"></i></span><span class="thl">${l}<span class="ck">${icon('check', 12, 'stroke-width="3"')}</span></span></button>`).join('')}</div>
+  <button class="btn pri block mt24" data-act="closeSheet">Done</button>`);
 const dietSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Diet</div>${C.closeBtn()}</div>
   <div class="chips">${DIETS.map(([k, l]) => `<button class="chip ${(s.diet || ME.diet) === k ? 'on' : ''}" data-act="diet" data-arg="${k}">${l}</button>`).join('')}</div>
   <button class="btn pri block mt24" data-act="closeSheet">Done</button>`);
@@ -2946,6 +2973,7 @@ S.profile = (s) => {
     <div class="card" style="margin:0 16px;padding:2px 20px">
       <button class="setrow2" style="width:100%;text-align:left" data-act="privOpen"><span class="si">${icon('lock',18)}</span><span class="st">Privacy &amp; consent</span><span class="sv">Location ${s.consent.location ? 'on' : 'off'}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="units"><span class="si">${icon('scale',18)}</span><span class="st">Units</span><span class="sv">${s.units.w} · ${s.units.h}${icon('chev-r',16)}</span></button>
+      <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="theme"><span class="si">${icon('moon',18)}</span><span class="st">Theme</span><span class="sv"><span class="th-d">Dark</span><span class="th-l">Light</span>${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="diet"><span class="si">${icon('heart',18)}</span><span class="st">Diet</span><span class="sv">${(DIETS.find(d => d[0] === (s.diet || ME.diet)) || [0, 'Add'])[1]}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="notif"><span class="si">${icon('bell',18)}</span><span class="st">Notifications</span><span class="sv">${notifVal(s)}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="gym"><span class="si">${icon('building',18)}</span><span class="st">My gym</span><span class="sv">${BRAND.short}${icon('chev-r',16)}</span></button>
@@ -3872,6 +3900,7 @@ const IDX_FEAT = {
   '38d':'Delete account asks first and says what goes: plan, workouts, body scans',
   '38e':'Help requests, plan updates, trainer messages',
   '38f':'Weight in kg or lb, height in cm or ft',
+  '38i':'Theme: Dark or Light, each a small preview; it applies at once (the same switch as the prototype’s top-right toggle)',
   '38g':'Veg, Eggetarian, Non-veg, Vegan',
   '38h':'Gym, branch, trainer, member since, sign-in number, Directions',
   '40a':'The new report is being read; Save waits until it’s done',
@@ -3943,7 +3972,7 @@ const MODULES = [
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
   ['M08','Trainer help requests','Sent → accepted → on the way → resolved, pain holds; the trainer accepts, goes over and records the outcome',['28','28a','29','29a','29b','30','30a','31','32','32a','32b','50','50a','50b','51','51a','52','53','54b']],
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name, phone and membership dates; ending soon and ended memberships, Renew',['43b','54','54a','54c','55','55a','55b','55c','55d','56','57','57b','57c','57a','57d','57e','58','59','60','61']],
-  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','38e','38f','38g','38h','39','40','40a','40b','41','42']],
+  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','38e','38f','38i','38g','38h','39','40','40a','40b','41','42']],
   ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','65a','65b','65c','66','66a','66b','66c','66d','66e','66f','66g','67','68']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
 ];
@@ -3977,7 +4006,7 @@ function openFrame(n){
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
 const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbSigns, S.onbBuild];
-const SHEETS = { help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, diet:dietSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
+const SHEETS = { help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
   if (s.asOf != null){ const t = CAL.today; CAL.today = s.asOf; try { return build({ ...s, asOf:null }); } finally { CAL.today = t; } }
@@ -4098,6 +4127,7 @@ const FRAMES = [
     ['38d','Delete account','MEM-17', ph({ tab:'profile', route:'privacy', sheet:'delAcct' }), 'asks first'],
     ['38e','Notifications','MEM-17', ph({ tab:'profile', sheet:'notif' }), 'Settings', 2400],
     ['38f','Units','MEM-17', ph({ tab:'profile', sheet:'units' }), 'Settings', 2400],
+    ['38i','Theme','MEM-17', ph({ tab:'profile', sheet:'theme' }), 'Settings · Dark or Light', 2400],
     ['38g','Diet','MEM-17', ph({ tab:'profile', sheet:'diet' }), 'Settings', 2400],
     ['38h','My gym','MEM-17', ph({ tab:'profile', sheet:'gym' }), 'Settings', 2400],
     ['39','Log weight','MEM-17', ph({ tab:'profile', sheet:'weigh', weighVal:'85.0' }), 'one a day · prefilled'],
@@ -4312,6 +4342,7 @@ const A = {
   scanView(){ P.sheet = 'scan'; }, scanOpen(f){ toast(`Opening ${f}`); },
   diet(k){ P.diet = k; },
   consent(k){ P.consent[k] = !P.consent[k]; },
+  theme(t){ setTheme(t === 'light' ? 'light' : 'dark'); },
   unit(u){ P.unit = u; }, goal(g){ P.goal = g; }, exp(k){ P.exp = k; }, days(n){ P.days = +n; }, mins(n){ P.mins = +n; },
   area(k){ if (P.areas.includes(k)){ P.areas = P.areas.filter(a => a !== k); if (k === 'other') P.areaOther = ''; } else P.areas = [...P.areas, k]; },
   injury(v){ P.injury = v; if (v === 'no'){ P.areas = []; P.areaOther = ''; } },
