@@ -115,6 +115,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 | 26 Nov | Phone sign-in; trainer app for plans, help and members; Feature Bank (sets & reps tracking parked); admin gets brands and branches and email-code sign-in; Figma design system |
 | 27 Nov | Calendar day views with swipe; Add member for trainers and managers; owner and manager view; invites stop expiring |
 | 30 Nov | States audit (42 screens); log out and mid-workout confirmations; settings; staff sign-in; help history; moving members between trainers. Planned next: live gym occupancy, and wearable and nutrition integrations instead of in-house features |
+| 4 Dec | Client list: supervised tag and safety tips on exercises, health answers to the AI, no silent skip when the AI holds a plan, height and weight on a scroll picker with a cm / ft and kg / lb switch, days 1–7, custom session length to 180 min, Mark all done, Do later and Edit order in the app, missed workouts done on the next visit, Report a problem with an issue type; Settings sheets with big tiles and a vertical Diet list; faster help requests (Waiting → Resolve); trainer app gains Messages (own members, live with the member chat) and a Profile tab with Metrics, Equipment, Notifications, Theme |
 
 ---
 
@@ -160,10 +161,9 @@ Frame numbers refer to `App/Gym Jodi.html`. Quotes are the product designer's wo
 - **What we weighed:**
   - **Editing numbers in place:** this brings back data entry and makes the AI's next version ignore the reasoning.
   - **Free-text comments only:** easy to write, but hard to act on reliably.
-- **What we chose:** structured inputs per exercise, plus free text. The inputs are Lighter, Heavier, Fewer reps or More reps (Shorter or Longer for cardio), or Replace with an alternative the gym has, each with an optional note. Free-text instructions cover the whole plan (45–46).
-  - Once anything changes, Approve turns into **Request changes · N**.
-  - Jod.ai rebuilds the plan, and the next version shows **Changes from v1** with "was" values and the trainer's notes quoted (47–49).
-  - **Trade-off:** one more round trip, in exchange for an audit trail and a trainer who never edits numbers.
+- **What we chose first (26 Nov):** structured inputs per exercise, plus free text. Lighter, Heavier, Fewer reps or More reps (Shorter or Longer for cardio), or Replace with an alternative the gym has, each with an optional note; once anything changed, Approve turned into **Request changes · N**.
+- **What we changed (3 Dec):** **Approve or Regenerate**, where Regenerate is one paragraph for Jod.ai about the whole plan or any exercise in it (46). The product designer found the fixed inputs too narrow: one change per exercise couldn't say "heavier but fewer reps", and there was no way to say something about the whole plan without first picking an exercise. The paragraph is what a trainer would say out loud; the structure moved to the output, where **Changes from v1** quotes the instructions and then lists every exercise Jod.ai changed with its "was" values (47–49). The per-exercise version is in the Feature Bank (#30).
+  - **Trade-off:** one more round trip, in exchange for an audit trail and a trainer who never edits numbers. Free text puts more weight on Jod.ai reading it correctly, so the changes list is how the trainer checks it before approving.
 - **Details that followed:** the member sees "Being updated" while Jod.ai works (48). Approving applies the new weights to the member's workouts straight away.
 
 ### 3. Logging: members tap a set when it's done
@@ -241,10 +241,10 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
 ### 9. Onboarding a beginner in four steps
 - **The question:** how much do we need to know before the first plan, and how much can a beginner take before giving up?
 - **What we chose:**
-  1. **Body:** upload a body scan, or type height and weight, plus optional body composition, on one screen. Separate scan and manual screens were pointless.
+  1. **Body:** upload a body scan, then gender (Male / Female, added 3 Dec), height and weight (picked on a vertical scroll wheel with the unit switch at the top right, 4 Dec), plus optional body composition on the same wheel, on one screen. Separate scan and manual screens were pointless. Typing height in a small tile with a tiny cm / ft switch was hard to tap and cramped (product designer, 4 Dec).
   2. **Goal & schedule:** goal, experience, days per week, session length, and diet as one tap (Veg / Eggetarian / Non-veg / Vegan).
   3. **Health check:** injuries or problem areas (each Recent or Long-term until 2 Dec, when the product designer cut it as too much for onboarding; kept in the Feature Bank; the same day the screen was rebuilt in Goal & schedule's labels and tiles, without option groups, after "it looks like it's from another app" and "only legs has the somewhere else option"), medical conditions, and how the member feels today. Severe symptoms hold the plan until a trainer checks in (04–11). On 1 Dec the product designer asked for the chronic vs temporary distinction and a medical-conditions question, since a trainer plans very differently around a long-term knee problem, asthma or high blood pressure. A first pass listed body parts in no order and kept a "How do you feel today?" question; it was rejected. The rebuilt screen is about the member's health as a whole: conditions in groups, body areas head to toe with Somewhere else, Recent or Long-term per area, and warning signs during exercise that hold the plan. Today's pain moved to the pre-workout check, where it belongs.
-  4. **During exercise** (split out on 2 Dec): the four warning signs on their own screen, so the screening question isn't buried under the condition and injury lists; any of them holds the plan.
+  4. **Before you start** (split out on 2 Dec as During exercise): the four warning signs on their own screen, so the screening question isn't buried under the condition and injury lists; any of them holds the plan. On 3 Dec the product designer felt the step wasn't adding much on its own. Rather than drop the safety screening, it gained **"Anything your coach should know?"**, a free-text box for what no form asks (night shifts, an old surgery, nerves about machines). The trainer sees it quoted on plan review. On 4 Dec the product designer removed the warning-sign question and added a share consent under the note ("Share my health answers with Jod.ai and Coach Ravi"), required before Build my plan; the plan hold now comes from the health answers (prototype: Heart condition).
 - **Trade-off:** fewer questions upfront. The 4-week check-in and the trainer fill in the rest over time. Four short screens instead of three: the product designer chose a separate step for the warning signs over one long screen. The step bar now matches Add member's glowing segments, so every stepped form in the app shows progress the same way.
 
 ### 10. Who gets an account: the gym adds members
@@ -362,7 +362,7 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
   - phone and code, wrong code and lockout, number not linked
   - Invite & verify, consent
   - Body (with scan upload, reading and unreadable states)
-  - Goal & schedule, Health check (soreness, severe-symptom hold)
+  - Goal & schedule, Health check, Before you start (a note for the coach, the share consent)
   - Plan being built, Plan in review, Plan ready
 - **Home:**
   - today's workout
@@ -377,11 +377,11 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
   - ••• menu, Finish workout, the summary (complete or saved early)
 - **Help:** get help (and the no-trainer-on-shift version), sent, not accepted yet, accepted, on the way, resolved with "Did you get the help you needed?"
 - **Jod.ai and trainer chat:** gym-specific answers with sources, a daily-limit fallback, chat with the trainer.
-- **Progress:**
+- **Profile** (the tab was called Progress until 2 Dec):
   - visits calendar, weights over time
   - Log weight (one entry a day)
   - body scans with reports, 4-week check-in
-- **Settings:**
+- **Settings** (its own page behind the gear on Profile since 2 Dec; Theme added the same day):
   - Privacy & consent: consents with dates, location toggle, who can open scans, Delete account
   - Notifications, Units, Diet, My gym
   - Log out
@@ -389,8 +389,9 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 ### Trainer app (28 frames)
 - **Plans:**
   - a queue with filters and counts
-  - plan review with the member's onboarding facts, automatic checks, and every exercise with sets, reps and weights
-  - change an exercise, request changes, Jod.ai rebuilding, v2 with changes from v1
+  - plan review with the member's onboarding facts, automatic checks, and every exercise of both workouts with sets, reps and weights
+  - a 4-week update that shows each of Jod.ai's changes with its reason (3 Dec)
+  - Regenerate with a paragraph of instructions (3 Dec; replaced per-exercise changes), Jod.ai rebuilding, v2 with changes from v1
   - empty state
 - **Help:**
   - open requests (yours and those another trainer accepted)
@@ -454,6 +455,11 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 | Invites that expire after 48 hours | No expiry | The number is in the system once the gym adds it |
 | Today queue, check-in logging, transfer or escalate (trainer) | Not in Gym Jodi yet | Focus on the trainer's three jobs |
 | Streaks, recovery percentages | Muscle rings with honest data | The PRD rules out recovery percentages |
+| Days per week as 2 / 3 / 4 / 5 tiles | A dropdown, 1–7 days | Client list item 12 (4 Dec) |
+| Warning signs during exercise in onboarding (chest pain, dizziness, breathlessness, racing heartbeat; any held the plan) | A share consent on Before you start; the hold comes from the health answers | The product designer wanted it removed (4 Dec) |
+| Goal & schedule with five answer styles (emoji tiles, three tiles, a dropdown, five small time tiles, chips) | One style: 2-column tiles with a check ring, and two value tiles that open the scroll wheel | "All questions have different format of answering, it looks so random"; 20 min wasn't common (product designer, 4 Dec) |
+| Body values typed in small tiles (height with a tiny cm / ft switch) | A picker sheet with a vertical wheel for every value; cm / ft and kg / lb at the top right | Too small to tap, cramped inputs (product designer, 4 Dec) |
+| Per-exercise changes in plan review (one fixed change per exercise, Request changes · N) | Approve or Regenerate with one paragraph for Jod.ai | One change at a time couldn't say "heavier but fewer reps" or anything about the whole plan (product designer, 3 Dec) |
 
 **Rejected along the way** (from the Feature Bank):
 - **For Couldn't complete:** a number grid, a copy of the onboarding ruler, a live "next set" preview, and a red pain link (*"looks horrible"*).
@@ -528,6 +534,11 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 
 Two features the product designer added to the plan on 30 Nov. Neither is designed or built yet. The full write-ups, with open questions, are in `ROADMAP.md` (#21 and #17).
 
+### Edit exercise order and Do later (designed in the Feature Bank, 3 Dec)
+- **The idea:** when the next machine is taken, let the member change today's order, or push the exercise they're on to the end with Do later and come back to it.
+- **As drawn:** Edit order on the workout page and in the exercise's ••• menu (drag by a handle; done exercises, the one in progress and the warm-up stay put; Reset to plan order). Do later moves the current exercise to the end, opens the next and offers Undo. The plan itself doesn't change.
+- **Open:** to the end or one place back; whether a coach should block some orders; whether a changed order carries over; whether the AI could suggest an order from busy times (ties in with live occupancy below). Screens and a working prototype: `App/Feature Bank.html` section E.
+
 ### Live gym occupancy: how busy is the gym right now
 - **The idea:** "Since we have the info of the number of members in the gym through location, we can give all users that number so they know how busy or empty the gym is. This is really useful for spreading people across the whole day."
 - **Where the data comes from:** the location check at Start workout already records arrivals. There's no background tracking, so departures have to be estimated:
@@ -589,7 +600,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 | Story beat | Frames |
 |---|---|
 | Hero | 13 (Home), 22 (strength exercise), 44 (trainer reviews the plan) |
-| AI builds, trainer approves | 11, 43, 45, 46, 49, 13a |
+| AI builds, trainer approves | 11, 43, 46, 49, 13a |
 | Help on the floor | 28, 29, 30, 50, 51, 54b |
 | Pain handled calmly | 31, 32, 32a, 53 |
 | Privacy | 07, 08, 41, 38c |

@@ -1311,6 +1311,23 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .pb-kb.num .pb-k small{font-size:10px;font-weight:600;letter-spacing:.14em}
 .pb-kb.num .blank,.pb-kb.num .pb-k.fn{background:transparent;box-shadow:none}
 .bk-shot{display:block;max-width:100%;border-radius:16px;border:1px solid #DDE0E5;margin-top:12px}
+/* ===== E · Edit exercise order and Do later (3 Dec 2026), self-contained, ro- prefix ===== */
+.ro-edit{display:inline-flex;align-items:center;gap:6px}
+.ro-row{position:relative;transition:box-shadow .15s,border-color .15s}
+.ro-row.done{opacity:.5}
+.ro-row .ro-now{flex:none}
+.ro-row .ro-ok{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.ro-row .ro-lk{width:36px;display:grid;place-items:center;flex:none;color:var(--text-3);margin-right:-6px}
+.ro-grip{width:40px;height:48px;margin:-8px -10px -8px 0;display:grid;place-items:center;flex:none;color:var(--text-2);touch-action:none;cursor:grab;border-radius:12px}
+.ro-grip:active{cursor:grabbing}
+.ro-row.lift{z-index:5;border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:translateY(var(--dy,0px)) scale(1.02)}
+.theme-light .ro-row.lift{box-shadow:0 18px 40px rgba(16,16,24,.18)}
+.ro-reset{display:block;margin:16px auto 0;font-size:13px;font-weight:600;color:var(--text-2);padding:8px 12px}
+.ro-toast{position:absolute;left:16px;right:16px;bottom:112px;z-index:45;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 8px 8px 16px;border-radius:16px;background:var(--text);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.ro-toast span{flex:1;min-width:0}
+.ro-toast button{flex:none;height:36px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:600}
+.ro-mrow .mid .hs{font-size:13px;color:var(--text-2);margin-top:2px}
+.ro-mrow.off{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body class="theme-dark">
@@ -3038,6 +3055,29 @@ function renderCanvas(){
   </section>
 
   ${pbSection()}
+  ${roSection()}
+
+  <section class="cv-section" id="bank-f"><h2>F · Per-exercise changes in plan review · Gym Jodi trainer app</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>3 Dec 2026</div>
+        <h4>Change an exercise, then Request changes</h4>
+        <p>In the plan review the trainer tapped an exercise and picked <b>one</b> change: Lighter, Heavier, Fewer reps or More reps (Shorter / Longer for cardio), or Replace with an approved alternative, plus an optional note. Changed rows got a tag, Approve gave way to “Request changes · N”, and the sheet listed the changes above a box for other instructions. Replaced by <b>Regenerate</b>: one paragraph for ${AI_NAME}, about the whole plan or any exercise in it. The product designer (3 Dec): “what if there’s an overall suggestion the trainer wants to make, not some particular exercise … it is limited to one at a time … heavier but fewer reps, that option is not there; better to remove those options.” The code as it was: <span style="white-space:nowrap">git show 4170712:"App/Gym Jodi.html"</span> (frames 44–46).</p>
+        <img class="bk-shot" src="feature-bank/plan-review-exercise-changes.jpg" alt="Plan review with Lighter tags on two exercises and Request changes · 2, the Change an exercise sheet for Leg Press with four change tiles and two replacements, and the Request changes sheet listing the exercise changes above the instructions box">
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="bank-g"><h2>G · Body values typed in the tiles · Gym Jodi onboarding</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>4 Dec 2026</div>
+        <h4>A cm / ft switch inside the Height tile</h4>
+        <p>Built for client list item 11 (a ft / cm toggle on height): Height and Weight were typed in small tiles, the Height tile carried a tiny cm / ft switch, and ft gave two small inputs for feet and inches. Gender sat on its own at the top, above the scan. Replaced the same day by <b>a picker sheet</b>: Height and Weight open a vertical scroll wheel with cm / ft or kg / lb at the top right, and Gender moved down beside them; the body composition tiles followed (“do same for the fields below like lean mass bf etc”). The product designer (4 Dec): “male female randomly placed above the scanning button … the ft cm thing is so small, how can someone possibly tap those toggle buttons … the input is also so condensed … a scroll selection pop-up on the modal sheet, top right corner have the toggle for the units, weight and height both same logic, vertical scroll.” Never committed; this screenshot is the record.</p>
+        <img class="bk-shot" src="feature-bank/onboarding-height-typed.jpg" alt="Three Your body screens: Gender at the top above Upload body scan, Height and Weight as small typed tiles with a tiny cm / ft switch in the Height tile, one filled from a scan, and one in ft with small feet and inches inputs">
+      </div>
+    </div>
+  </section>
 
   <section class="cv-section" id="elsewhere"><h2>Parked in other files</h2>
     <div class="idx"><div class="idx-h"><h3>Screens kept elsewhere</h3><span>${ELSEWHERE.length} features · links open the file at the frame</span></div>
@@ -3213,10 +3253,147 @@ document.addEventListener('click', e => {
   P = b.dataset.bjump === 'complete' ? completedState() : activeState(); lastKey = ''; renderProto();
 });
 
+/* ===== E · Edit exercise order and Do later (Gym Jodi workout, 3 Dec 2026) =====
+   Asked for in the Feature Bank by the product designer: let a member change today's exercise order, and push an exercise
+   back with Do later (e.g. the leg press is busy). Self-contained: its own state, screens and E0 prototype. */
+const RO_ICON = { grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
+  later:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>', order:'<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/>' };
+const roSvg = (k, z, fill) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${RO_ICON[k]}</svg>`;
+// the app's nav, wired to this prototype (data-ro) instead of the main one
+const roNav = (left, la, title, sub, right, ra, live) => `<div class="nav"><button class="btn-ic" ${live && la ? `data-ro="${la}"` : ''}>${icon(left, 20)}</button><div class="title">${title}${sub ? `<small>${sub}</small>` : ''}</div>${right ? `<button class="btn-ic" ${live && ra ? `data-ro="${ra}"` : ''}>${icon(right, 20)}</button>` : '<span style="width:44px"></span>'}</div>`;
+const roFresh = () => ({ order:[0, 1, 2, 3, 4, 5, 6], done:[0], cur:1, view:'list', menu:false, toast:'', undo:null, edit:null, drag:null });
+// what can move: not done, not the one in progress, and the warm-up stays first
+const roMovable = (st, k) => !st.done.includes(k) && k !== st.cur && EX[k].tags !== 'Warm-up';
+const roNext = (st, order = st.order) => order.find(k => !st.done.includes(k) && k !== st.cur);
+function roList(st, live = false){
+  const editing = st.view === 'edit', order = editing ? st.edit : st.order, d = st.drag;
+  const changed = editing && st.edit.join() !== EX.map((_, i) => i).join();
+  const row = (k, pos) => { const e = EX[k], done = st.done.includes(k), now = k === st.cur, mov = editing && roMovable(st, k), lift = d && d.k === k;
+    const right = done ? `<span class="ro-ok">${icon('check', 14, 'stroke-width="2.8"')}</span>`
+      : editing ? (mov ? `<span class="ro-grip" ${live ? `data-rogrip="${k}"` : ''} aria-label="Drag ${e.name}">${roSvg('grip', 20, true)}</span>` : `<span class="ro-lk" title="${now ? 'In progress' : 'Warm-up stays first'}">${icon('lock', 15)}</span>`)
+      : now ? `<span class="tag acc ro-now">Now</span>` : `<span class="ex-idx">${pos + 1}</span>`;
+    return `<div class="ex-card ro-row${done ? ' done' : ''}${lift ? ' lift' : ''}" data-rok="${k}"${lift ? ` style="--dy:${d.off}px"` : ''}>${C.thumb(e.mus, e.view, 48)}<div style="flex:1;min-width:0">
+      <div class="row gap8" style="min-width:0"><span style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.name}</span>${e.kind === 'cardio' ? `<span class="tag">${e.tags}</span>` : ''}</div>
+      <div class="t13 muted" style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exMeta(e)}</div></div>${right}</div>`; };
+  const nav = editing ? roNav('x', 'cancel', 'Edit order', '', null, '', live) : roNav('chev-l', '', TODAY.title, TODAY.sub, null, '', live);
+  return { pb:130, body:`${nav}
+    <div class="sec-title" style="margin-top:12px"><h3>${EX.length} exercises</h3>${editing ? '' : `<a class="ro-edit" ${live ? 'data-ro="edit"' : ''}>${roSvg('order', 15)}Edit order</a>`}</div>
+    <div class="px">${order.map(row).join('')}</div>
+    ${changed ? `<button class="ro-reset" ${live ? 'data-ro="reset"' : ''}>Reset to plan order</button>` : ''}`,
+    fixed:`<div class="fade-b"></div>${editing ? `<button class="cta" ${live ? 'data-ro="save"' : ''}>Done</button>` : `<button class="cta" ${live ? 'data-ro="open"' : ''}>${icon('play', 18)}Resume workout</button>`}` };
+}
+function roEx(st, live = false){
+  const k = st.cur, e = EX[k], pos = st.order.indexOf(k), cardio = e.kind === 'cardio', nk = roNext(st), nx = nk == null ? null : EX[nk];
+  const segs = st.order.map(i => st.done.includes(i) ? '<i class="on"></i>' : i === k ? '<i class="cur" style="--p:0%"></i>' : '<i></i>').join('');
+  const main = cardio ? `<div class="ctarget">${icon('activity', 15)}${e.target}</div>`
+    : `<div class="rx"><div><span>Set</span><b>1<small> of ${e.plan.length}</small></b></div><div><span>Reps</span><b>${e.plan[0][1]}</b></div><div><span>Weight</span><b>${e.plan[0][0]}<small> ${e.unit === 'kg each' ? 'kg each' : 'kg'}</small></b></div></div>
+       <div class="setlist">${e.plan.map(([w, r], i) => `<div class="sl ${i === 0 ? 'cur' : ''}"><span class="sl-n">Set ${i + 1}</span><span class="sl-v">${r} reps · ${w} kg</span><span class="sl-ck"></span></div>`).join('')}</div>`;
+  const later = nk != null, menu = st.menu ? C.sheet(`<div class="sheet-head"><div><div class="h2">${e.name}</div></div>${C.closeBtn().replace('data-act="closeSheet"', live ? 'data-ro="menu-x"' : '')}</div>
+    <button class="hrow ro-mrow${later ? '' : ' off'}" style="width:100%;text-align:left" ${live ? 'data-ro="later"' : ''}><span class="hi">${roSvg('later', 20)}</span><span class="mid"><div class="ht">Do later</div><div class="hs">${later ? 'Moves to the end of today’s list' : 'Last one left'}</div></span>${icon('chev-r', 18)}</button>
+    <button class="hrow ro-mrow" style="width:100%;text-align:left" ${live ? 'data-ro="edit"' : ''}><span class="hi">${roSvg('order', 20)}</span><span class="mid"><div class="ht">Edit order</div></span>${icon('chev-r', 18)}</button>
+    <button class="hrow ro-mrow" style="width:100%;text-align:left"><span class="hi">${icon('alert', 20)}</span><span class="mid"><div class="ht">Report pain</div></span>${icon('chev-r', 18)}</button>
+    <button class="hrow ro-mrow" style="width:100%;text-align:left"><span class="hi">${icon('check', 20)}</span><span class="mid"><div class="ht">Finish workout</div></span>${icon('chev-r', 18)}</button>`).replace('data-act="closeSheet"', live ? 'data-ro="menu-x"' : '') : '';
+  return { pb:120, body:`
+    ${roNav('x', 'list', `Exercise ${pos + 1} of ${EX.length}`, TODAY.title, 'more', 'menu', live)}
+    <div class="segs">${segs}</div>
+    <div class="illus" style="height:132px">${bodyFig({ view:'front', on:e.mus, h:112 })}${bodyFig({ view:'back', on:e.mus, h:112 })}</div>
+    <div class="card" style="margin:8px 16px 0;padding:18px 20px 18px">
+      <div style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:28px">${e.name}</div>
+      <div class="row gap4 t13 muted" style="margin-top:6px">${icon('pin', 14)}${e.station}</div>
+      ${main}
+      <div class="qa three"><button><span class="qa-ic">${icon('video', 19)}</span>How to</button><button><span class="qa-ic">${icon('swap', 19)}</span>Swap</button><button class="qa-tr"><span class="qa-ic">${icon('headset', 19)}</span>Trainer</button></div>
+    </div>
+    ${nx ? `<div class="px mt16"><div class="t12 muted" style="font-weight:600;letter-spacing:.06em;margin:0 4px 8px">UP NEXT</div><div class="ex-card">${C.thumb(nx.mus, nx.view, 48)}<div style="flex:1;min-width:0"><div style="font-weight:600">${nx.name}</div><div class="t13 muted" style="margin-top:2px">${exMeta(nx)}</div></div>${icon('chev-r', 18)}</div></div>` : ''}`,
+    fixed:`<div class="fade-b" style="height:130px"></div><div class="logbar"><button class="btn cta-in" ${live ? 'data-ro="finish"' : ''}>${icon('check', 18, 'stroke-width="2.4"')}Finish exercise</button></div>${st.toast ? `<div class="ro-toast" role="status"><span>${st.toast}</span><button ${live ? 'data-ro="undo"' : ''}>Undo</button></div>` : ''}${menu}` };
+}
+const roScreen = (st, live) => st.view === 'ex' ? roEx(st, live) : roList(st, live);
+// the E0 prototype
+let ROS = null;
+function roRender(){ const host = document.getElementById('roDevice'); if (!host) return; if (!ROS) ROS = roFresh(); host.innerHTML = C.device(C.phone(roScreen(ROS, true)), { proto:true }); }
+let roToastT;
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('[data-roreset]')){ ROS = roFresh(); roRender(); return; }
+  const b = e.target.closest && e.target.closest('#roDevice [data-ro]'); if (!b) return; const st = ROS;
+  switch (b.dataset.ro){
+    case 'edit': st.edit = st.order.slice(); st.view = 'edit'; st.menu = false; st.toast = ''; break;
+    case 'cancel': st.edit = null; st.view = 'list'; break;
+    case 'save': st.order = st.edit; st.edit = null; st.view = 'list'; break;
+    case 'reset': { const fixed = st.edit.filter(k => !roMovable(st, k)), plan = EX.map((_, i) => i).filter(k => roMovable(st, k)); st.edit = [...fixed, ...plan]; break; }
+    case 'open': st.view = 'ex'; break;
+    case 'list': st.view = 'list'; st.menu = false; st.toast = ''; break;
+    case 'menu': st.menu = true; break;
+    case 'menu-x': st.menu = false; break;
+    case 'later': { const k = st.cur, nk = roNext(st); if (nk == null) break;
+      st.undo = { order:st.order.slice(), cur:k }; st.order = [...st.order.filter(i => i !== k), k]; st.cur = nk; st.menu = false;
+      st.toast = `${EX[k].name} moved to the end`; clearTimeout(roToastT); roToastT = setTimeout(() => { if (ROS) { ROS.toast = ''; ROS.undo = null; roRender(); } }, 5000); break; }
+    case 'undo': if (st.undo){ st.order = st.undo.order; st.cur = st.undo.cur; st.undo = null; st.toast = ''; } break;
+    case 'finish': { st.done = [...st.done, st.cur]; const nk = st.order.find(k => !st.done.includes(k)); st.toast = ''; if (nk == null){ st.view = 'list'; st.cur = -1; } else st.cur = nk; break; }
+  }
+  roRender();
+});
+// drag a row by its handle: the list reorders as it passes a neighbour; locked rows (done, in progress, warm-up) stay put
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest && e.target.closest('#roDevice [data-rogrip]'); if (!g || !ROS || ROS.view !== 'edit') return;
+  e.preventDefault(); const host = document.getElementById('roDevice'), rows = [...host.querySelectorAll('.ro-row')];
+  const k = +g.dataset.rogrip, pos = ROS.edit.indexOf(k), rowH = rows.length > 1 ? rows[1].offsetTop - rows[0].offsetTop : 80;
+  ROS.drag = { k, y0:e.clientY, start:pos, pos, rowH, off:0, min:ROS.edit.findIndex(i => roMovable(ROS, i)) };
+  try { host.setPointerCapture(e.pointerId); } catch (_) {} roRender();
+});
+document.addEventListener('pointermove', e => { const d = ROS && ROS.drag; if (!d) return;
+  const raw = (e.clientY - d.y0) / (typeof DZ === 'number' ? DZ : 1), want = Math.max(d.min, Math.min(ROS.edit.length - 1, d.start + Math.round(raw / d.rowH)));
+  if (want !== d.pos){ const a = ROS.edit.filter(i => i !== d.k); a.splice(want, 0, d.k); ROS.edit = a; d.pos = want; }
+  d.off = raw - (d.pos - d.start) * d.rowH; roRender(); });
+const roDrop = () => { if (ROS && ROS.drag){ ROS.drag = null; roRender(); } };
+document.addEventListener('pointerup', roDrop); document.addEventListener('pointercancel', roDrop);
+function roSection(){
+  const f = (n, label, hint, st) => `<div class="frame"><div class="frame-label"><span class="n">${n}</span>· ${label}${hint ? `<span class="hint">${hint}</span>` : ''}</div>${C.device(C.phone(roScreen(st, false)))}</div>`;
+  const base = roFresh(), lifted = Object.assign(roFresh(), { view:'edit', edit:[0, 1, 2, 4, 3, 5, 6], drag:{ k:4, off:-18 } });
+  const after = Object.assign(roFresh(), { view:'ex', order:[0, 2, 3, 4, 5, 6, 1], cur:2, toast:'Leg Press moved to the end' });
+  const frames = [f('E1', 'Workout · Edit order', 'Edit order beside the list', base),
+    f('E2', 'Edit order · dragging', 'drag by the handle · done, in progress and warm-up stay put', lifted),
+    f('E3', 'Exercise · ••• menu', 'Do later and Edit order at the top', Object.assign(roFresh(), { view:'ex', menu:true })),
+    f('E4', 'After Do later', 'next one opens · moved to the end · Undo', after)].join('');
+  return `<section class="cv-section" id="bank-e"><h2>E · Edit exercise order and Do later · Gym Jodi workout</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk">
+        <div class="bk-status"><span class="bk-pill alt">In the app since 4 Dec</span>Designed here 3 Dec 2026</div>
+        <h4>What it is</h4>
+        <p>Members change the order of today’s exercises, or push the one they’re on to the end with <b>Do later</b>, then come back to it.</p>
+        <h4>Why</h4>
+        <p>On a busy gym floor the next machine is often taken. Waiting wastes the session; skipping loses the exercise. Designed here first; on 4 Dec it moved into Gym Jodi as drawn (frames 20a, 20b, 30b, 30d), from the client list (“Do later”, “Flexible order”). This prototype stays as the record of the first design.</p>
+        <h4>Where it lives</h4>
+        <p><b>Edit order</b> on the workout page (beside “7 exercises”) and in the exercise’s ••• menu. <b>Do later</b> in the ••• menu, first item.</p>
+      </div>
+      <div class="panel-card bk">
+        <h4>Rules (as drawn)</h4>
+        <ul class="tips">
+          <li><span>Drag a row by its handle. Done exercises, the one in progress and the warm-up are locked.</span></li>
+          <li><span><b>Do later</b> moves the current exercise to the end and opens the next one. A toast offers <b>Undo</b> for 5 seconds.</span></li>
+          <li><span>Do later is off for the last exercise left (nothing to swap with).</span></li>
+          <li><span>Like Swap, both lock once a set is done or the cardio timer starts.</span></li>
+          <li><span>The plan doesn’t change: same exercises, sets and weights. ${AI_NAME} and the trainer see the order the member actually did.</span></li>
+          <li><span><b>Reset to plan order</b> appears once the order differs.</span></li>
+        </ul>
+      </div>
+      <div class="panel-card bk">
+        <h4>To decide before building</h4>
+        <ul class="tips">
+          <li><span>Do later: to the end (drawn) or one place back?</span></li>
+          <li><span>Should some orders be blocked (a heavy compound lift after the isolation work)? Needs the coach / physio review.</span></li>
+          <li><span>Does a changed order carry to the next time this workout comes round, or reset?</span></li>
+          <li><span>Should ${AI_NAME} learn busy times and suggest an order?</span></li>
+        </ul>
+        <div class="jump" style="margin-top:14px"><button data-roreset class="dark">Reset prototype</button></div>
+      </div>
+    </div>
+    <div class="cv-row bk-frames"><div class="frame is-proto"><div class="frame-label" style="justify-content:center;padding:0"><span class="n">E0</span>Interactive prototype</div><div id="roDevice"></div></div>${frames}</div>
+  </section>`;
+}
 renderCanvas();
 P = activeState();
 renderProto();
 pbRender();
+roRender();
 try { const t = localStorage.getItem('jodi-theme'); if (t) setTheme(t); } catch(e){}
 </script>
 </body>
