@@ -1,11 +1,24 @@
 # Gym Jodi: case study source pack
 
-Use this file to write a UX case study, a report or a portfolio piece about the product. It collects in one place what was designed, why each decision was made, how the work went, and what's still missing. It doesn't read like a finished case study; it's the material one is written from.
+Use this file to write a UX case study, a report or a portfolio piece about the product. It is the full record of the work: what was designed and why, how every feature changed from one iteration to the next, what the product designer pushed back on, what was tried and reverted, what was discussed and decided, and what is still missing. It doesn't read like a finished case study; it's the material one is written from.
 
-- **Last updated:** 30 Nov 2026.
-- **Built from:** `CLAUDE.md` (decisions and reasons), `README.md` (what each screen does), `FEATURE-BANK.md` (what was cut and why), `ROADMAP.md` (planned features), the HTML prototypes in `App/`, and the git history.
-- **Keep it current:** when a feature or decision lands, add it here too.
+- **Last updated:** 7 Dec 2026.
+- **Built from:** `CLAUDE.md` (decisions, with the product designer's words), `README.md` (what each screen does), `FEATURE-BANK.md` (what was cut and why), `ROADMAP.md` (planned features), `research/`, the HTML prototypes in `App/`, and the git history.
+- **Keep it current:** every iteration goes into the [Design log](#design-log-every-iteration-day-by-day) the same day: the ask, what was built, the pushback, and what was kept, cut or reverted. A feature's [Redesign history](#redesign-histories) gains a row whenever it changes. Settled decisions also update the sections above the log.
 - **Before anything goes public,** read [Before you publish](#before-you-publish).
+
+**How this file is organised**
+
+| Section | Use it for |
+|---|---|
+| At a glance → Business approach | The setting: product, people, brief, business |
+| Role and process, Timeline | How the work went, phase by phase and day by day |
+| Design principles, Ways of working | The rules the product follows, and the review corrections each one came from |
+| Thought process behind the features | The big decisions as question → options → choice → trade-off |
+| Design log | Every iteration, dated: asks, builds, pushback, reverts, discussions |
+| Redesign histories | One feature at a time: every version, why it changed, where the old one lives |
+| Feature inventory → Outcomes | What exists today, what was cut, the system, the files, what can be claimed |
+| What's next, Before you publish, Suggested outlines | Planned work, gaps to fill, ways to tell the story |
 
 All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjara Hills, Hyderabad) are sample data.
 
@@ -20,9 +33,9 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | The idea | An AI coach (Jod.ai) builds each member's plan from the gym's own equipment. A trainer approves it. The member follows it on the gym floor, with a trainer one tap away |
 | First audience | Beginners: people new to the gym who don't know what to do on the floor |
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
-| Dates | 19–30 Nov 2026, design and prototyping |
+| Dates | 19 Nov – 8 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | Gym Jodi: 123 screens (78 member, 45 trainer and owner) plus a working prototype phone and 134 automated checks. Admin pilot: 17 screens, prototype and developer rules. Earlier PRD version: 43 screens. Figma: 153 tokens, 80+ components, 71 icons |
+| Size of work | Gym Jodi: 187 frames (119 member, 44 trainer, 24 owner and manager) plus a working prototype phone and 165 automated checks. Feature Bank: 47 cut or changed features recorded, 10 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -45,8 +58,8 @@ Independent gyms in India sell memberships, but a new member walks onto a floor 
 | Person | What they need | Where they meet the product |
 |---|---|---|
 | **Member** (beginner first) | Know exactly what to do today, at this gym, on these machines. Get help without feeling awkward. Stay safe if something hurts | Member app: sign in, onboarding, Home, workout, help, progress |
-| **Trainer** | Approve plans quickly, answer help requests on the floor (spotting, pain, equipment) and know every member | Trainer app: Plans, Help, Members |
-| **Owner or manager** | See every member and trainer, attendance, and who trains whom. Add members and move them between trainers | The same trainer app, with an owner view: Members, Trainers |
+| **Trainer** | Approve plans quickly, answer help requests on the floor (spotting, pain, equipment), know every member and message their own | Trainer app: Plans, Help, Members, Messages, More |
+| **Owner or manager** | See every member and trainer, attendance, and who trains whom. Add members and trainers, move members between trainers, renew memberships | The same trainer app, with an owner view: Members, Trainers, More |
 | **Devpixel's ops team** | Onboard a gym in one go after a site visit: details, location, equipment, trainers | Admin console (pilot) |
 
 The product designer named the trainer's three jobs: approving AI plans (or sending instructions so the AI redoes them), answering help requests such as spotting, and a list of all members to check their info.
@@ -62,7 +75,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 - **The gym stays the brand.** Every gym gets its own branded app: its name, logo and accent colours come from one settings object. Members open their gym's app, not ours.
 - **Plans fit the gym's own machines.** Plans, swaps and alternatives only use the equipment that gym has, which generic fitness apps can't do.
 - **Visibility the owner never had.** Attendance from location-checked visits, each trainer's members and plans to review, and how fast help requests are resolved.
-- **It fits how Indian gyms already work.** Members are added at the desk by phone number, sign in with an OTP, and diet is a single Veg / Eggetarian / Non-veg / Vegan tap.
+- **It fits how Indian gyms already work.** Members are added at the desk by phone number, sign in with an OTP, and diet is a single Veg / Eggetarian / Non-veg / Pescatarian / Vegan tap.
 
 **Why it scales across many gyms:**
 - **Zero setup for the owner.** Devpixel's team onboards each gym in one go after one site visit. The gym goes live on a date, with no half-configured states.
@@ -94,6 +107,9 @@ The gym is the customer; members and trainers are the users. The product is desi
 4. **Stakeholder review.** Features that were cut or changed weren't deleted. They went into a *Feature Bank*: the reasoning, the rules, rejected variants, and the screens with a working prototype.
 5. **Design system (26 Nov).** A Figma file with tokens, components, icons and the screens in dark and light mode.
 6. **States audit (30 Nov).** A pass over every screen for missing states: errors, waiting, empty lists, confirmations, settings. 42 screens were added.
+7. **Close review loops (1–4 Dec).** Daily reviews on screenshots of every affected frame in both themes. Most changes came from the product designer's notes on the previous build, often within the hour: a version was built, reviewed, then kept, adjusted or reverted the same day. The [Design log](#design-log-every-iteration-day-by-day) records each loop, including the versions that didn't survive.
+8. **The client list (4 Dec).** A numbered list from the client (exercises and AI plan, member view) went in alongside the review notes: supervised tags, safety tips, health answers to the AI, no silent skip, unit pickers, Mark all done, Do later and Edit order, missed workouts, Report a problem.
+9. **Motivation and the trainer's tools (7 Dec).** The 2-week check-in with a streak, trainer profiles for members, and the member's health answers shown to trainers in the member's own words.
 
 **How the prototypes work:**
 - **One file per app.** Each prototype is a single HTML file with no build step.
@@ -108,14 +124,20 @@ The gym is the customer; members and trainers are the users. The product is desi
 
 | Date (2026) | What happened |
 |---|---|
-| 19 Nov | First member app mockup, feature roadmap and roadmap presentation |
-| 23 Nov | Gym Companion PRD v1.0 received |
-| 24 Nov | Gym Companion rebuilt to the PRD: member app, trainer app, owner console. Admin console for onboarding gyms: a pilot version and an after-pilot version |
-| 25 Nov | Gym Jodi, the beginner app: location-checked Start, set-by-set workout, instant swaps, body scans instead of photos, 3-step onboarding, calmer pain states, and the AI builds the plan with weights |
-| 26 Nov | Phone sign-in; trainer app for plans, help and members; Feature Bank (sets & reps tracking parked); admin gets brands and branches and email-code sign-in; Figma design system |
-| 27 Nov | Calendar day views with swipe; Add member for trainers and managers; owner and manager view; invites stop expiring |
-| 30 Nov | States audit (42 screens); log out and mid-workout confirmations; settings; staff sign-in; help history; moving members between trainers. Planned next: live gym occupancy, and wearable and nutrition integrations instead of in-house features |
-| 4 Dec | Client list: supervised tag and safety tips on exercises, health answers to the AI, no silent skip when the AI holds a plan, height and weight on a scroll picker with a cm / ft and kg / lb switch, days 1–7, custom session length to 180 min, Mark all done, Do later and Edit order in the app, missed workouts done on the next visit, Report a problem with an issue type; Settings sheets with big tiles and a vertical Diet list; faster help requests (Waiting → Resolve); trainer app gains Messages (own members, live with the member chat) and a Profile tab with Metrics, Equipment, Notifications, Theme |
+| Thu 19 Nov | First member app mockup (with streaks and muscle recovery percentages), feature roadmap (P0–P2) and roadmap presentation |
+| Mon 23 Nov | Gym Companion PRD v1.0 received |
+| Tue 24 Nov | Gym Companion rebuilt to the PRD: member app, trainer app, owner console, PRD screen IDs, a screen and feature index. Admin console: a full draft and a pilot version with prototype and developer rules; trainers stop verifying equipment |
+| Wed 25 Nov | Gym Jodi, the beginner app: location-checked Start, set-by-set workout, instant swaps, Log weight, Jod.ai chat, body scans instead of photos, 3-step onboarding, calmer red, and Jod.ai builds the plan with weights |
+| Thu 26 Nov | Phone sign-in; trainer app (plans, help, members); sets & reps tracking parked and the Feature Bank started; CLAUDE.md; admin email-code sign-in, brands and branches; Figma design system |
+| Fri 27 Nov | Home week strip with day cards and swipe; Add member; owner and manager view; invites stop expiring |
+| Sun 29 Nov | Admin brand page tidied |
+| Mon 30 Nov | States audit (42 screens); confirmations; settings; staff sign-in; moving, adding and removing members and trainers; Add trainer; first desk study; this case study pack; occupancy and integrations on the roadmap; admin equipment flow rebuilt (catalog list, nested scrolling, photos per machine; Bars & plates, Paste a list and Gym QR removed) |
+| Tue 1 Dec | Health check rebuilt twice; Add member in steps with big type; membership dates, lengths and renewals; Add trainer restyled; single-letter weekdays in the shrunk header; admin log out, equipment page redesign, clickable rows, back link; tech primer |
+| Wed 2 Dec | Health check simplified and restyled; onboarding in 4 steps with step bars and a sticky header; Home split into today and a week summary panel with a sticky title and week arrows; Profile tab with a Settings page; Theme; brighter secondary text; a fixed type scale; admin equipment file view |
+| Thu 3 Dec | Approve or Regenerate in plan review; every Plans row opens; a 4-week update with reasons; Gender; Before you start with a note for the coach; Edit order and Do later designed in the Feature Bank |
+| Fri 4 Dec | The client list (supervised tag, safety tips, health answers to the AI, no silent skip, Mark all done, Do later and Edit order in the app, missed workouts, Report a problem); every body value on a scroll picker; Goal & schedule in one answer style; warning signs replaced by a share consent; nothing pre-selected, visible empty and disabled states; faster help (Waiting → Resolve); Settings sheets with big tiles; trainer Messages and a More tab |
+| Mon 7 Dec | Health answers by category with "Other" quoted for the trainer; Profile without per-exercise weights and measurements; sticky workout header; Trainers in Settings; the 2-week check-in, rebuilt three times the same day into a streak pop-up with a streak save, plus a Workout streak page on Profile; this file expanded into a full iteration log; admin gym page in tabs, an Issues & feedback page and an exercise library; date of birth in onboarding and InBody only; check-in questions reworded; Add photo in Report a problem |
+| Tue 8 Dec | A trainer's profile details (degree, certificates, experience, joining month) entered in Add trainer and the admin, edited by the owner, shown to the trainer; the trainer app's More tab icon became a hamburger; the member's trainer chat opens over the tabs with a back button and a frosted top bar; the admin's gym page gained an Exercises tab that fills itself from the gym's equipment and the exercise library; Report a problem's photo button moved into the text box; the streak page gained a month calendar on glass and the longest streaks, and the streak now carries across plans |
 
 ---
 
@@ -128,9 +150,15 @@ Each principle came from a correction or a decision during reviews.
 3. **Plain facts, not targets.** Show counts and dates ("3 · 2 live, 1 setting up"), not programme goals ("Day 11 of 45"). Every list is designed for 4, 40 and 400 rows. A cell with several items shows the first, then +N.
 4. **Keep rich visuals, feed them honest data.** When a graphic broke a rule, its data was fixed and the graphic kept. Example: the muscle rings show the share of today's sets, not invented recovery percentages.
 5. **Red is for pain only.** One red (#E5534B dark, #CF222E light), used as an accent on calm, neutral cards. Form errors and warnings are orange or amber. The single exception, by request, is Log out (and Delete account next to it).
-6. **Honest status.** A help request says Sent until a trainer taps accept, then Accepted → On the way → Resolved, each with a time. If nobody accepts, it says so.
+6. **Honest status.** Help says what is true. A request is Waiting until someone resolves it (since 4 Dec; before that it was Sent → Accepted → On the way → Resolved, each with a time), and still waiting after 3 minutes says so, with Send again.
 7. **Never trash a feature.** Cut features go to the Feature Bank with their reasoning and screens, so they can come back.
 8. **No silent removals.** An existing feature is never removed or moved as part of a bigger change without its own yes.
+9. **Nothing assumed.** No answer is pre-picked in onboarding or the check-in, even optional ones ("we can't assume stuff", 4 Dec). Empty fields look empty (dashed outline, no fill); filled ones are solid cards.
+10. **A button that can't work looks off.** Continue, Next and Send stay off until the step is answered, and the off state is a solid grey that's still visible, not a faded one that "almost merges with the bg" (4 Dec).
+11. **One answer style per screen.** Questions on a screen are answered the same way: tiles with a check ring, or value tiles that open a wheel. Never five styles side by side (4 Dec).
+12. **One type scale.** Page heading 30, card title 22, section 19, card heading 17, list title 16, body 15, small 13, caption 12, tag 11, and nothing in between (the font check, 2 Dec).
+13. **Headers that carry controls stay on screen.** The onboarding step bars, Profile's title and gear, and the workout's ✕ and ••• stay pinned while content scrolls (2–7 Dec).
+14. **Encouraging copy only where it earns it.** The 2-week streak is the one place copy talks to the member; everything else stays terse (7 Dec).
 
 ---
 
@@ -215,18 +243,19 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
   - **Trade-off:** we trust the member at the margin. There's no hardware, no QR code and no tracking.
 
 ### 7. Help on the gym floor, with honest status
-- **The question:** a beginner who asks for help and hears nothing stops asking. How do we make help feel safe to request?
-- **What we weighed:** a floating help button was always visible, but it crowded the ••• button. Vague status ("A trainer will be with you soon") felt friendly, but it was untrue when nobody had seen the request.
-- **What we chose:**
+- **The question:** a beginner who asks for help and hears nothing stops asking. How do we make help feel safe to request, and quick for a trainer to answer?
+- **What we weighed:** a floating help button was always visible, but it crowded the ••• button. Vague status ("A trainer will be with you soon") felt friendly, but it was untrue when nobody had seen the request. A step for every stage was honest, but slow on a busy floor.
+- **What we chose first (26–30 Nov):**
   - **The Trainer button:** sits in the exercise card's action row (How to · Swap · Trainer). It's the accent item, and it shows the live request status (22).
-  - **Honest steps:** a request says Sent until a trainer taps accept, then Accepted → On the way → Resolved, each with a time (29–30a).
-  - **The trainer's side:** Accept, On my way and Resolve (50–53).
-- **The edge cases,** each told plainly:
-  - **No trainer on shift:** the call options are off, and Message Coach Ravi leads (28a).
-  - **Not accepted after 3 minutes:** the request says so, with Send again (29b).
-  - **Another trainer accepted first:** both phones name that trainer (51a).
-  - **On the trainer's other tabs:** a banner shows the new request until it's seen (54b).
-- **Details that followed:** after resolving, the member answers "Did you get the help you needed?" (30a). Help history shows the gym who resolved each request and how long it took (50b).
+  - **Honest steps:** a request said Sent until a trainer tapped accept, then Accepted → On the way → Resolved, each with a time; the trainer tapped Accept, On my way and Resolve.
+  - **The edge cases,** each told plainly: no trainer on shift (the call options are off and Message Coach Ravi leads, 28a); not accepted after 3 minutes, with Send again (29b); another trainer accepted first (51a); a banner on the trainer's other tabs until the request is seen (54b).
+- **What we changed (4 Dec):** "cut down the steps … no need for the steps, just show waiting and option to resolve for trainer, and resolve and cancel req for the user … if message is useful we can keep that too."
+  - **One state:** a request is **Waiting** until someone resolves it. Any trainer on shift can resolve any request. Spotting resolves in one tap; pain and equipment still ask for the outcome, because it lifts or keeps a hold or marks a machine out of order (29, 50–53).
+  - **The member's sheet:** Waiting, "Sent to trainers on shift", **Message Ravi** and **Resolve**, with a small **Cancel** top right in place of ✕ ("a cancel button (small) on top right in place of x … reduce the clicks to cancel"). "Stay near [station]" was removed ("that's obvious").
+  - **Pain is different:** a pain request has no member Resolve. Only a trainer in person can lift the hold, and Cancel keeps it.
+  - **Kept:** Accept and On my way are in the Feature Bank (#37) with their screens.
+  - **Trade-off:** with no Accept, two trainers can walk to the same request, and the member doesn't see who is coming (open question).
+- **Details that followed:** after resolving, the member answers "Did you get the help you needed?" (30a). Help history shows who resolved each request and how long it took (50b). "Cancel request" turned from red to grey (30 Nov), because red is for pain.
 
 ### 8. Pain: stop one exercise, not the workout
 - **The question:** what should happen when a member reports pain mid-workout?
@@ -245,7 +274,8 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
   2. **Goal & schedule:** goal, experience, days per week, session length, and diet as one tap (Veg / Eggetarian / Non-veg / Vegan).
   3. **Health check:** injuries or problem areas (each Recent or Long-term until 2 Dec, when the product designer cut it as too much for onboarding; kept in the Feature Bank; the same day the screen was rebuilt in Goal & schedule's labels and tiles, without option groups, after "it looks like it's from another app" and "only legs has the somewhere else option"), medical conditions, and how the member feels today. Severe symptoms hold the plan until a trainer checks in (04–11). On 1 Dec the product designer asked for the chronic vs temporary distinction and a medical-conditions question, since a trainer plans very differently around a long-term knee problem, asthma or high blood pressure. A first pass listed body parts in no order and kept a "How do you feel today?" question; it was rejected. The rebuilt screen is about the member's health as a whole: conditions in groups, body areas head to toe with Somewhere else, Recent or Long-term per area, and warning signs during exercise that hold the plan. Today's pain moved to the pre-workout check, where it belongs.
   4. **Before you start** (split out on 2 Dec as During exercise): the four warning signs on their own screen, so the screening question isn't buried under the condition and injury lists; any of them holds the plan. On 3 Dec the product designer felt the step wasn't adding much on its own. Rather than drop the safety screening, it gained **"Anything your coach should know?"**, a free-text box for what no form asks (night shifts, an old surgery, nerves about machines). The trainer sees it quoted on plan review. On 4 Dec the product designer removed the warning-sign question and added a share consent under the note ("Share my health answers with Jod.ai and Coach Ravi"), required before Build my plan; the plan hold now comes from the health answers (prototype: Heart condition).
-- **Trade-off:** fewer questions upfront. The 4-week check-in and the trainer fill in the rest over time. Four short screens instead of three: the product designer chose a separate step for the warning signs over one long screen. The step bar now matches Add member's glowing segments, so every stepped form in the app shows progress the same way.
+- **Trade-off:** fewer questions upfront. The 2-week check-in and the trainer fill in the rest over time. Four short screens instead of three: the product designer chose a separate step for the warning signs over one long screen. The step bar now matches Add member's glowing segments, so every stepped form in the app shows progress the same way.
+- **What came later (4–7 Dec):** every body value on a scroll picker with the unit switch at the top right; Goal & schedule in one answer style (see 20); nothing pre-selected and Continue off until required answers are in; the warning signs replaced by a share consent on step 4, and the duplicate Fitness assessment consent removed from the screen before step 1; "Other" instead of "Somewhere else" (see 21). The full chain of versions is in [Redesign histories](#redesign-histories).
 
 ### 10. Who gets an account: the gym adds members
 - **The question:** how does a member get into a gym's app, and how do we stop strangers signing up?
@@ -275,7 +305,7 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
   - **Start only on today's card,** so nobody starts the wrong day.
   - **Swipe** for other weeks, with ‹ › arrows as the non-swipe alternative.
   - **A Today button was built, then removed** at the product designer's request.
-  - **A missed day doesn't reschedule the plan** (still an open question).
+  - **Missed workouts (4 Dec):** the next visit does the missed one, even on a rest day, with a Missed tag and Start; every later workout moves back one session (14m, 14n). What happens after two or more misses is still open.
 
 ### 13. Owners: oversight, not approval
 - **The question:** owners want to see everything. Should they also approve plans and answer help requests?
@@ -335,7 +365,424 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
     - **Equipment page (1 Dec):** the gym's Equipment page had reused the Add a gym step: a narrow card with a field in every cell and a Save button at the bottom. People mostly read that page, so it now uses the full width, shows each machine as plain text with a bigger photo, and edits one row at a time (Edit → fields → Save). A Description field was added. Changes save as they're made, with Undo for removals. The gym page's setup rows also open their flow from anywhere on the row.
     - **Photos:** a bulk Upload photos button gave photos to machines in list order, so a photo could land on the wrong machine. File names can't fix that, because the team takes photos on a phone. It was removed. Each machine now takes up to 3 photos on its own row, and the card header shows the item count and how many have no photo.
 
+### 18. Today and the week: splitting Home (2 Dec)
+- **The question:** Home stacked today's workout, the week strip, the training programme, the week's stats, the muscle rings and a trainer card in one scroll. "The summary for the whole week should be disconnected or separated a bit from the calendar and the workout card for the day."
+- **What we weighed:** asked before building: what stays on top, what moves, whether the trainer card stays. A merged programme + stats card was tried and rejected ("this card was fine the way it was … the bar with the 1/3 looked so good … revert").
+- **What we chose:** the top is today: header, week strip, today's card and **Up next**. Below sits a **week summary panel** on a raised surface (rounded top, a shade lighter, a soft shadow, loosely modelled on a fleet app the product designer shared): the Training programme card, the Workouts and month tiles, and sets By muscle. It follows the week picked in the strip. The Your trainer card left Home ("that's done in the message tab"; Feature Bank #26).
+  - **Trade-off:** today's job is above the fold; looking back takes a scroll.
+- **Details that followed:** type moved up the scale ("the font sizes of all those cards are looking too small"). The panel title pins under the header and the panel joins the screen ("the section cover radius should go away on the top"). Swiping between weeks wasn't obvious, so the title gained ‹ date range › arrows and the week strip folds away while it's pinned. The title kept the week's name ("this week last week is def the practical one") and went down to weight 500, and 17px once pinned. Moving the title 36px in, onto the card text, was tried and reverted (14k, 14l).
+
+### 19. A trainer app shaped like the member app: Messages and More (4 Dec)
+- **The question:** "the trainer app needs to follow the pattern of the member app, the profile tab on the bottom nav bar would be better … messages should be there too." Until then the account sat behind the trainer's photo in every header.
+- **What we weighed:** discussed first ("How do we tackle this? let's discuss first"). Who can a trainer message? Their own members only. Does the owner get Messages? Not for now. What goes on Profile? "like the member's settings page … a separate page, so I could add pages there too like equipment page, report/feedback, metrics, notification, theme, logout."
+- **What we chose, in three passes the same day:**
+  1. A **Profile** tab like the member's Settings page: account card, then Metrics, Equipment, Notifications, Theme, Report a problem, Log out. "Profile feels like the wrong place to have equipment, but I don't know where else to put it."
+  2. **Equipment on Help:** an untitled card, then a titled section ("not really convinced … it feels forced"), then below Resolved today ("resolved and open go together, how does it sandwich the equipment???"). Then: "help is the wrong place, it doesn't relate to help and spotting and disturbs the flow."
+  3. A **More** tab: a compact card (photo, name, phone, today's shift) that opens **Profile** (the full card, then This week's metrics), then Equipment, Notifications, Theme, Report a problem, Log out (71, 71b, 72, 73). **Messages** lists the trainer's own members; Arjun's row is live with his Trainer tab (69, 69a, 70).
+  - **Trade-off:** one more tap to reach Profile, in exchange for a tab with room to grow: "later shift check-in / check-out, attendance can go in the more tab."
+- **Details that followed:** the header photo and its account sheet went to the Feature Bank (#39). The owner gets Members · Trainers · More.
+
+### 20. Onboarding answers: one style, nothing assumed (4 Dec)
+- **The question:** "On that page all questions have different format of answering, it looks so random." Goal & schedule mixed emoji tiles, three tiles, a dropdown, five small time tiles and chips. Then: "schedule shouldn't have the inputs pre-selected, even though they are optional, we can't assume stuff."
+- **What we weighed:** two layouts were shown; the product designer picked tiles + wheel tiles. Schedule side by side (recommended at first) against stacked ("didn't I tell you to put the schedule options vertically"). A lactose switch and a full-width Vegan tile were built and rejected ("what kind of designing are you doing").
+- **What we chose:** every choice is a 2-column tile with a check ring; Days per week and Time per session are two 48px rows that open the scroll wheel; Gym experience is a duration (None yet · Under 3 months · 3–12 months · Over a year); Diet is five equal tiles, Pescatarian included. Nothing starts picked; Continue stays off until Main goal and Gym experience are answered; empty fields are dashed (09, 09a, 09b; Feature Bank #31, #34, #36).
+  - **Trade-off:** a few more taps for members whose answers we could have guessed, in exchange for data the trainer can trust.
+
+### 21. The trainer reads the member's health in their own words (7 Dec)
+- **The question:** "wherever we take a text input from the user it should be shown accordingly in the plan review." Everything the member typed sat in one Health check line.
+- **What we chose:** plan review and the member record show **Medical conditions** and **Injuries or pain** as two rows, each with the picked items, and the member's typed **Other** answer under them as a small title and a quote, styled like "Note from Arjun". A first version put it in the list as "Other: “…”" and was rejected: "the other should look exactly like Notes, title and below it the text the user put explaining their issue." "Somewhere else" became **Other** ("sounds too casual"). Quotes went from 13 to 15px ("too small") (10e, 10f, 44c).
+- **Why it matters:** before approving a beginner's plan, a trainer reads "Had a hernia before" as the member wrote it, in the right category.
+
+### 22. Motivation without targets: the 2-week check-in and the streak (7 Dec)
+- **The question:** "an assessment progress indicator page, like a 2-week or 1-week check-in, where we show if they maintained the streak or didn't, and then ask for their body assessment again."
+- **What we weighed:** every week or every 2 weeks (2: weeks 2 and 4 of each plan, so the week-4 one feeds Jod.ai's rebuild and replaces the 4-week check-in); plain week dots or a streak counter (the product designer chose the counter, reversing the 19 Nov call that left gamification out); how much to ask (weight, plus optional body composition).
+- **What we chose, in three versions the same day:**
+  1. **A card:** a 🔥 emoji, "2-week streak" or "Streak broken", dot rows per week, then the form. "This reads like a boring report … like a duolingo streak encouraging the user … multiple scenarios … good and fun content copy … this looks so basic."
+  2. **A hero:** a drawn, flickering flame, the count of workouts in a row, a headline, a line and a nudge for each mood (every workout done, back on it, so close, out), and day circles per week.
+  3. **A pop-up in two steps** when the two weeks end. Step 1 is the streak: the six workouts in one row ("compact it into a single row"), the best streak in the fire tag (the nudge sentence was "useless"), copy that doesn't repeat the numbers ("the content copy is repetitive"), no due date ("I don't understand what due date is here"). Step 2 is the new info ("like a second step"): "Has your weight changed?", pre-filled from the last log and optional, since Profile has Log weight (asked; the product designer picked optional). A **streak save**: one missed workout is forgiven if the member is back for the next, then it takes 3 in a row to earn another, so missing every other workout breaks it ("but if he is missing every alternate workout this shouldn't apply"). From Profile, the card opens a **Workout streak** page with the same hero and no steps ("if I go through the Profile page … it's just the workout streak page") (42–42h).
+  - **Trade-off:** the one place in the app where copy talks to the member, accepted for motivation. The streak rules need the coach review like every other rule table.
+- **Still open:** the fire is a placeholder ("we need to think of something for our app, Jodi or link related"); does the streak carry across plans; is 3 the right recharge?
+
 ---
+
+## Ways of working: rules that came from corrections
+
+These rules shaped every screen. Most came from a correction in review; the date is when the rule was first written down.
+
+| Rule | Since | The correction or decision behind it |
+|---|---|---|
+| Discussion is not a build request | 26 Nov | Thinking aloud got built; questions now get answers and a recommendation first |
+| No silent removals | 26 Nov | How to and Swap were moved into a ••• menu as one item of a "cleanup" list |
+| Practical v1 beats the PRD | 26 Nov | Every PRD rule tested with three questions; deviations written in README for the Director of Engineering |
+| Terse UI copy | 26 Nov | "Optional · self-reported" became a Log weight button |
+| Plain facts, not targets | 26 Nov | "3 of 3 · target reached" and "Day 11 of 45" became counts and dates |
+| Keep rich visuals | 26 Nov | The muscle rings stayed, fed with the share of today's sets |
+| Self-review every frame in both themes | 26 Nov | Alignment, casing and meaningless fields caught in review |
+| Summaries name experience changes | 26 Nov | Replies that listed internal refactors |
+| Never trash a feature | 26 Nov | Sets & reps tracking parked; the Feature Bank created |
+| The trainer never sets weights in Jodi | 25 Nov | Getting this wrong made the product designer angry |
+| Brands next to gyms, never instead | 26 Nov | The gyms list was replaced with brand rows and had to come back |
+| A brief to share is a short message | 30 Nov | "Not doc, I said small brief, a small paragraph or a set of bullet points to share on Slack" |
+| Explanations stay in the chat | 1 Dec | "Why do you keep making artifacts? I wanted just an explanation here itself so I can ask doubts" |
+| Put things exactly where asked | 1 Dec | The live membership pass went into the app instead of the Feature Bank |
+| One type scale | 2 Dec | "We need to do a font check … you have been making mistakes" |
+| Ask before simplifying the health check further | 2 Dec | Recent / Long-term removed as too complex |
+| Log every iteration in this file | 7 Dec | "It needs to be an extensive document" |
+| Design for the device it's used on: no phone actions in the laptop admin | 7 Dec | "How will a person call the gym using their laptop" (Call contact removed from the gym page) |
+| Don't draw features the product doesn't have | 8 Dec | "There is no call feature in the app anyway" (a Call button in the chat that only showed a toast) |
+
+---
+
+## Design log: every iteration, day by day
+
+Everything that happened to the product, in order: what was asked, what was built, what the product designer pushed back on, what was kept, cut or reverted, and what was only discussed. Quotes are the product designer's words from reviews (typos fixed). Frame numbers are in `App/Gym Jodi.html` unless the entry says admin; "FB #" is the entry in `FEATURE-BANK.md`, where every cut or changed version is kept.
+
+Each entry reads: **what it's about** → the ask → what was built → what changed after review → where it ended up.
+
+### Thu 19 Nov · First mockup and roadmap
+- **First member app mockup** ("AI Gym App"): a workout app with streaks and muscle recovery percentages. Both went later: recovery percentages are ruled out by the PRD, and gamification is left out of it; the muscle rings stayed, fed with real data (FB #12).
+- **Feature roadmap** (`ROADMAP.md`), P0–P2: nutrition tracker (P0), payments and UPI renewals, WhatsApp, shop, referrals and more, ranked by member value, gym value and effort. A roadmap presentation, with its navigation improved the same day.
+
+### Mon 23 Nov · The brief
+- **Gym Companion PRD v1.0** from the Director of Engineering: an AI drafts each plan without weights; the trainer sets every weight; swaps wait for trainer approval; progress photos; QR check-in; a rest timer; an owner console with an attention dashboard; the red #FF5A5F.
+
+### Tue 24 Nov · Built to the brief
+- **Gym Companion:** the mockup rebuilt as member app, trainer app and owner console, every screen labelled with its PRD screen ID, plus an onboarding flow and a screen and feature index. The muscle graphics came back the same day after the rebuild (the start of "keep rich visuals").
+- **Admin console:** a full draft for after the pilot, then a pilot version with a working prototype and developer rules.
+- **Equipment verification cut:** trainers verifying equipment, Draft states and invites gated on 80% verified all went. Trainers have nothing to verify in their own gym, and half-done states leave gyms stuck; Devpixel's team now adds the full list in one go after a site visit (FB #11).
+
+### Wed 25 Nov · Gym Jodi, the practical v1
+- **A second app for beginners:** Gym Jodi, built on Gym Companion but tested rule by rule: who does this step in real life, is it needed, what happens if it's left half done.
+- **Location instead of QR:** one location check at Start workout against the gym's Google Maps link, 100 m; "Are you at Iron Temple?" when it doesn't match (FB #5).
+- **No logging:** members tap a set when it's done and never type weights or reps (FB #2). The rest timer and the workout clock went ("pointless"; FB #6); only cardio keeps a countdown. "How did it feel?" is optional.
+- **Instant swaps:** approval per swap was "impractical and time wasting"; the alternatives and their weights are approved with the plan, and "Back to …" restores the original (FB #3).
+- **Log weight** (one entry a day) and **Jod.ai** chat with gym-specific answers.
+- **Body scans instead of photos:** photos were a privacy problem, since even Devpixel staff could see them. DEXA or InBody reports, encrypted, visible only to the member and their trainer (FB #4).
+- **Onboarding to 3 steps:** Body, Goal & schedule, Health check; the weight ruler went (FB #7).
+- **A calmer red:** the old pink-red and the "too red" pain screens gave way to #E5534B / #CF222E as an accent on neutral cards.
+- **Jod.ai builds the plan with weights; the trainer approves** (FB #8). Writing anywhere that the trainer sets weights in Jodi made the product designer angry; it became a hard rule.
+- **Sets & reps tracking built:** "Couldn't complete" opens a number scroller starting at plan − 1; the next sets adjust (miss 1–2 reps: same weight; 3 or more: about 10% lighter); "How did it feel?" only after a full exercise. Rejected along the way: "Fewer reps" as the wording, a number grid, a copy of the onboarding ruler, a live next-set preview, a red pain link ("looks horrible").
+
+### Early Jodi reviews (25–26 Nov; the exact day wasn't recorded)
+- **Set taps:** tapping a done set toggled it back; the product designer called it "broken". Undo became an explicit small grey button.
+- **The current set:** a green tint, no badge or border.
+- **Rep colours:** orange for short reps ("32/36"), green for full reps ("36/36"), weights and feelings neutral.
+- **The help button:** a floating button crowded the ••• button; Trainer moved into the exercise card's action row (How to · Swap · Trainer).
+- **A "cleanup" that moved How to and Swap into a ••• menu:** rejected, angrily; it became the no-silent-removals rule.
+
+### Thu 26 Nov · Trainer app, Feature Bank, design system
+- **Phone sign-in:** +91 and a 6-digit code; three outcomes (invited, member, "This number isn't linked to a gym").
+- **Trainer app** for the three jobs the product designer named: approve plans (Approve, or per-exercise changes: Lighter / Heavier / Fewer reps / More reps / Replace, each with a note, then "Request changes · N"), help requests (Accept, On my way, Resolve), and every member with a record. Gym Companion's Today queue, check-in logging and transfer / escalate were left out (FB #9).
+- **Sets & reps tracking parked:** the manager felt it asked too much of members. It stays in the app until the next phase, and the **Feature Bank** was created so cut work can come back with its reasoning, screens and a working prototype (FB #1, section A).
+- **CLAUDE.md:** the team works from different Claude accounts, so every decision, with the product designer's words, is written into the repo.
+- **Admin:** sign-in with a team email and a 6-digit code. **Brands and branches:** replacing the gyms list with brand rows was rejected, angrily; Brands became its own tab next to Gyms, with a brand page, Brand and Branch always asked, and the branch owner "Same as brand owner" unless it's a franchisee.
+- **Figma design system** (file "Gym"): tokens in dark and light, components, 71 icons, 39 member and 14 trainer screens.
+
+### Fri 27 Nov · Calendar, Add member, owners
+- **Other days on Home:** tapping a day in the week strip switches the day card (done, rest, upcoming, missed); only today has Start. Swiping was asked for ("swipe option needs to be there to go to previous 7 days"), with ‹ › arrows as the alternative. A Today button was built, then removed at the product designer's request.
+- **Add member:** "the trainer app will also have owner/manager login"; trainers and managers register name and phone so the member can sign in by OTP. Whoever adds becomes the trainer; a manager can assign one.
+- **No invite expiry:** "No need to expire it and their number is in the system once the manager or trainer puts it" (FB #16).
+- **Owner and manager view:** Members (each with their trainer) and Trainers (each with their members). "Their plan and their calendar attendance" was read as each member's; it's still an open question whether trainer attendance was meant.
+- **Sample data made consistent:** Thu 12 Nov missed, Full Body B with its own exercise list.
+
+### Sun 29 Nov
+- **Admin:** the brand page's contact column shortened.
+
+### Mon 30 Nov · States audit and owner tools
+- **States audit:** "which states and screens are missing?" Group 1 (states the prototype had but no frame showed), then group 2 ("do group 2 next"), then group 3 ("if everything goes well in 2 do 3 as well"): 42 screens in all (see Edge cases and states).
+- **Confirmations from that review:** Log out asks first and stays red ("Log out stays red, but a pop-up should come up"); the mid-workout guard ("identify the actions": logging out and finishing with exercises left; ✕ only minimises, so it doesn't ask). "Cancel request" went from red to grey.
+- **Soreness is amber** on the health check, not red.
+- **Moving members:** "select multiple members and move to a trainer; right now it's shifting all members or one at a time." Then **Add members** from a trainer's page, grouped by current trainer, after a desk study on how platforms assign members (research/2026-11-30-assigning-members-to-trainers.md).
+- **Removing a trainer:** "no member without trainer at any point … move members first … minimising new screens"; the removal reuses the Move members flow.
+- **Add trainer:** "Go ahead with add trainer." Name and phone only; "No need to add shifts now"; managers are added only by Devpixel's team in the admin. The Add member button became icon-only (the labelled one was too big).
+- **Roadmap:** live gym occupancy ("with level we can get away with approx": Quiet / Usual / Busy, not a headcount); health devices and nutrition apps through integrations; the nutrition tracker, food photo logging and recipes moved to P2.
+- **This case study pack** started; the ux-research skill and research log added.
+- **Admin equipment, in rounds:**
+  - "Now it's a search and the equipment add goes to the very bottom" → the whole catalog to tick at setup, an Add equipment pop-up later, new items on top, and New equipment for gaps (FB #17).
+  - "Inside a weird div that looks just like a search dropdown container" → the list joins the card.
+  - "The search should stick to the top … the create gym buttons should also be stuck to the bottom" → then "the whole box should be stuck, the scroll of the list should be within it, nested" → then "the titles are scrolling separately" → only the rows scroll.
+  - "No need to have the bar plates box at all" (FB #18). "Remove paste list" (FB #19). "qr not required" (FB #20).
+  - Bulk Upload photos: "how the hell will the admin upload photos universally" → up to 3 photos per machine on its row ("for a single machine we can add multiple photos maybe 3 max").
+  - "need to incorporate number of items in the list better" → the count in the card header.
+  - "the indicator that shows which step we are on gets scrolled up, what's the point then" → the same fixed layout on every Add a gym step.
+  - "disable the field required, I can't check stuff fast" → a Check required fields switch in the prototype toolbar.
+- **Light-mode faint text darker** across the admin, Gym Jodi and Figma ("too light", then "darker in white mode").
+- **Process:** a brief for Slack means a short message, not a document ("Not doc, I said small brief").
+
+### Tue 1 Dec · Health check, Add member in steps, admin pages
+- **Health check, round 1:** "improve the wording and refine the questions … chronic injury or temporary … ask do you have medical condition, if yes give options asthma, diabetes, low BP, high BP etc." Built; then "the screens you made are really bad … body parts listed randomly, arranged poorly … what about a body part we don't mention? … how are you feeling today is weird in onboarding." **Round 2:** Your health with three cards: conditions in groups with Something else, injuries head to toe with Somewhere else and Recent / Long-term per area, and warning signs during exercise that hold the plan. Today's pain moved to the pre-workout check (FB #25).
+- **Add member, four rounds:**
+  1. "In the add member form we need to add start date and end date, two fields."
+  2. "Have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style" → steps with labelled bars (FB #23).
+  3. "Make it more futuristic" → three sketched directions; the product designer picked **big type, no boxes** for the app and the **live membership pass** for the Feature Bank. Both went into the app at first; "I asked the card thing in feature bank and the other one in our jodi one" → the pass moved to Feature Bank section B (FB #22, #24). It became the rule "put things exactly where the user says".
+  4. "Disabled add member button and next buttons when the fields are not filled at all"; the 6–9 mobile number rule after a prototype bug; Member added rebuilt in big type ("the whole page is empty"; "the green line is a bit weird, just have the start date and end date").
+- **Membership lengths and renewals:** "yes we should build this", "ability to select months would also be good" → 1 / 3 / 6 / 12-month chips, Ending soon at 7 days, Ended (sign-in and history kept, Start workout off), a Membership card and Renew.
+- **Add trainer restyled:** "the trainer app has the old flow????" → the same big-type steps.
+- **Home:** in the shrunk header the day names became single letters (M T W T F S S); the collapse animation stayed ("really good").
+- **Admin:** Log out with a confirmation (and Keep editing / Discard when work isn't saved); "there is no button hover in the pop-up, the alignment is lazy too" → a centred card and hover on every button. "The 3 items need a hover state, even on clicking the line we should open the add and edit flows" → whole rows open. "Gym detail page has no back button" → "‹ Gyms" or "‹ [brand]".
+- **Admin equipment page redesign:** "use the width … the photos icon can be bigger … give edit button in line … add one more field there, description." Then "only icons … close button x and check mark", "delete should come up only after pressing edit", and "pop-up when I have opened a line in edit mode and I click edit somewhere else" → read-first rows, one row in edit at a time, Save changes? when leaving, saves as you go (FB #21).
+- **Figma:** admin equipment and log out frames synced.
+- **Tech primer** for the product designer as project lead, and a process rule: explanations stay in the chat ("Why do you keep making artifacts? I wanted just an explanation here itself").
+
+### Wed 2 Dec · Onboarding style, the Home split, Profile and Settings
+- **Health check, round 3:** "too much complexity … remove the long term short term for now. Add the current flows to the feature bank" (FB #27).
+- **Health check, round 4:** "the onboarding questionnaire is a mess, why are you categorising the options, also the buttons are so small … it makes it look like only legs has the somewhere else option … the whole style looks like it's from another app" → rebuilt with Goal & schedule's pieces: No / Yes tiles, one flat list of two-column tiles, no groups or chips (FB #28).
+- **Health check, round 5:** "question font size … it's too small; the option buttons can be made sleek and modern; overall I like it; the last question should be a separate step" → 17/600 questions, 48px tiles with a check ring, and a fourth step for the warning signs. Body and Goal & schedule matched ("yes match them").
+- **Step bars:** "don't you think we should follow the same style as the add member form? the top bars and animation" → four glowing segments, done ones tappable. Then "the top section should be sticky to the top, what's the point of the bars if it's not visible" → a sticky step header, also in Add member and Add trainer.
+- **Home split** (see Thought process 18), in rounds on the same day: the panel and Up next; the trainer card removed ("remove message coach completely"; FB #26); a merged programme card reverted; "what is the main title of this section? there needs to be info hierarchy"; "the font sizes of all those cards are looking too small"; the sticky title that joins the screen; "swipe and switch the week is not obvious to users. Give arrows"; the title kept as This week / Last week, weight 700 → 600 → 500 ("looking too thick", "font weight reduce"), 17px when pinned; moved 36px in, then reverted ("remove that, align it like before").
+- **Profile and Settings:** "the settings part should be behind the settings button you have given on the top right corner of the progress page … the progress tab name needs to be revised, simple, You or Profile will be better" → the Profile tab and a Settings page.
+- **Theme:** "add the option in the progress in the settings part, theme dark and light."
+- **Contrast:** "this grey you are using everywhere … looks like a disabled state text" → dark-mode secondary text #9A9A9A → #B4B4B4.
+- **Font check:** "we need to do a font check … you have been making mistakes" → one type scale for the app (see Design system).
+- **A bug:** the removed rest timer's `.rest` class made rest-day rows float over the weekly plan; renamed.
+- **Admin:** the dev team's equipment Markdown file brought into the design ("the live tag is disconnected from the gym title … feels like a button"; "view is simple … equipment word is too long") → status beside the name, View opens the file with Copy and Download; cards named Setup and Details.
+
+### Thu 3 Dec · Regenerate, the coach note
+- **Plan review:** "what if there's an overall suggestion the trainer wants to make … it is limited just one at a time … heavier but less reps, that option is not there; it is better to remove those options" → **Approve or Regenerate** with one paragraph for Jod.ai (FB #30).
+- **Review checked:** "I can't select a member in the prototype … check the review flow" → every Plans row opens with a sample plan; Full Body B listed; a 4-week update shows each change with its reason (44a).
+- **Gender:** "the onboarding flow needs to have male female option" → Male / Female, required.
+- **Step 4:** "the 4 step in onboarding isn't really adding much value" plus "a field to ask if there is anything that your coach needs to know" → renamed Before you start, with "Anything your coach should know?". (The product designer had meant the step's warning signs should go; that happened the next day.)
+- **Edit order and Do later** designed in Feature Bank section E with its own prototype.
+
+### Fri 4 Dec · The client list and a long review day
+- **Client list:** supervised tag on the exercise screen (22b); safety tips per exercise; health answers to Jod.ai; no silent skip when a condition holds the plan, with a trainer step to Clear to train or Advise a doctor (12a, 44b); height in cm or ft; days per week 1–7; session length to 180 min; Mark all done (20a, 30e); Do later and Edit order moved into the app as drawn; missed workouts done on the next visit (14m, 14n); Report a problem in Settings.
+- **Body step:** "male female randomly placed above the scanning button … the ft cm thing is so small, how can someone possibly tap those toggle buttons … input is also so condensed … a scroll selection pop-up on the modal sheet, top right corner have the toggle for the units, weight and height both same logic, vertical scroll" → picker sheets with wheels; then "do same for the fields below like lean mass bf etc" (FB #32).
+- **Discussed:** why visceral fat stops where it does on the wheel (0–9 kg, two decimals), and whether members should be able to type into the wheels or find a split whole / decimal wheel odd. The wheels stayed, and session length moved onto the same wheel "to maintain the consistency".
+- **Settings sheets:** "I like the style of bigger buttons like the theme selection. The veg non veg can be vertical list not like filter tags" → Units as big preview tiles, Diet as a vertical list.
+- **Report a problem:** "problem and feedback doesn't have to be like that … a drop down to select issue type" → App or technical issue · Gym issue · Trainer issue · Other (FB #33).
+- **Home day card:** "the title of the workout … that font is too big and thick" → 26/700 to 22/600, two lines at most.
+- **Sticky Profile header:** "the profile title and the settings button should be sticky to the top."
+- **Goal & schedule:** "use better words for training so far … 20 option doesn't feel common, and 4 buttons stuck together is not looking good … all questions have different format of answering" → two layouts shown; tiles + wheel tiles picked; Gym experience as a duration (FB #34). Then "didn't I tell you to put the schedule options vertically" → stacked rows.
+- **Diet:** "add lactose intolerant, pescatarian" → built → "remove the lactose option, just add pescatarian and keep the buttons consistent" ("Vegan is covering the whole width … what kind of designing are you doing") → five equal tiles (FB #36).
+- **Warning signs:** "During exercise, do you ever get any of these? I told you to remove this" → removed (FB #35); the plan hold now comes from Heart condition. **Consent:** "I wanted to add a consent check like you are aware this info will be shared with our AI and trainers … keep it here." Discussed where the coach note and the consent belong; recommended both stay on step 4 and the duplicate Fitness assessment consent leave the screen before step 1: "yeah that works too" (FB #38).
+- **Faster help:** Waiting → Resolve (see Thought process 7; FB #37). Then "the close button should be the cancel request … or a cancel button (small) on top right in place of x … remove the wait near machine, that's obvious."
+- **Consent looks:** "looks like an input box that is filled" → a plain checkbox line.
+- **Nothing assumed:** "schedule shouldn't have the inputs pre-selected, even though they are optional, we can't assume stuff" → applied to every step-2 question. "All input fields don't seem to have a default and filled state" → dashed empty fields.
+- **Continue:** "why do we even have the continue button active when the info is not filled in the first step?" → off until answered. "The disabled state of the continue button is too dark, it's almost merging with bg" → a solid grey pill.
+- **Trainer app:** Messages and a Profile tab, then Equipment on Help three ways, then the More tab (see Thought process 19; FB #39).
+- **Team update** written as a short list for the team.
+- **Edit order:** "reset button in the workout order changing should be top right corner."
+
+### Mon 7 Dec · Health answers for trainers, streaks, trainers for members
+- **Plan review by category:** "we don't have categorising for the somewhere else in injury, medical issue … somewhere else and stuff like that sounds too casual, 'other' is a much better choice" → two rows and Other. "Show example of multiple body parts or disease selected and also the user selected other and gave a note" → "Where is it?" → the requested example (Knee, Shoulder, Other "Had a hernia before"; Asthma, Other "Kidney stone last year"). "No not good … the other should look exactly like Notes … the note quote text is too small" → title-and-quote blocks, 15px quotes (10e, 10f, 44c).
+- **Committed and pushed** the work since 2 Dec.
+- **Profile:** "remove the progress for particular exercises and also the measurement of body parts; keep those in the feature bank prototype" → Feature Bank section H with live frames (FB #40).
+- **Workout header:** "the top bar should be floating sticky, that's so basic" → ✕, Exercise N of 7 and ••• pinned.
+- **Trainers in Settings:** "a place to have the list of trainers … photo, experience, degree, working since, on shift or not … just above My gym." Then "make it proper with search, and why are you fitting experience in the list item?" → search, rows with photo, name and shift only. Then "remove the 2 on shifts thing, the font is too big and thick" → a green "● 2 on shift" tag top right; "the number of trainers could be on the left … above the list" (38n, 38o).
+- **The 2-week check-in, three versions** (see Thought process 22): asked three questions (how often, streak or dots, what to ask) and built a card; "this reads like a boring report … like a duolingo streak"; then the hero with four moods; then "Fire is good for now … unfreeze the streak … if he is missing every alternate workout this shouldn't apply … compact it into a single row … the content copy is repetitive … I don't understand what due date is here … the new info should be like a second step … a pop-up the users will get on intervals." "In the profile page the users anyway have the option to add their new weight" → asked; weight pre-filled and optional. "If I go through the profile page the page title shouldn't be 2-week check-in … add a button on the left menu to access the pop-up version" → a Workout streak page on Profile, and the prototype's left-menu button (which still said "4-week check-in") now opens the pop-up (42–42h; FB #41).
+- **This file:** "is the case study making a log of everything … every iteration we discuss and redesigns and day to day improvement of the whole product? It needs to be an extensive document" → this Design log and the Redesign histories. Then, firmly: "I told you clearly every day we discuss features and redesign all these things should be recorded in the case study, because how else will I have the info to create a good case study … it needs to be a raw log. I told you every time, every day, everything." → a standing rule in CLAUDE.md (§2, rule 14) and Ways of working: log every iteration the same turn.
+- **Admin gym page:** "remove the locked feature block and we need to have the list of members in the gym in a table and we should probably break down the page into tabs, this additional info is also there" (a screenshot of the live build), plus "when the data of the gym is not collected while going live … we need to think of how we'll design this state." Asked three questions:
+  - **Tabs:** Overview · Members · Equipment · Trainers · Details (the recommended set) → built: Overview (setup and going live, or counts that open their tab), Members (a read-only table with filters and search), Equipment (the equipment page as a tab), Trainers (a table, Edit trainers), Details (Gym, Contacts, More details). The After pilot block went to the Feature Bank (FB #42).
+  - **The live build's extra fields:** my question was confusing ("I didn't understand where is short name? and why does this page have add gym?"); the answer: "whatever is in the screenshot we need that to be part of the add gym form obviously" → Add a gym asks Short name, Gym type, Days open, Hours, Break, Website, Instagram (step 1) and the Manager (step 2), and Details shows them.
+  - **A live gym with missing data:** "Don't allow it" → no such state: a gym turns Live only when logo, equipment and trainers are in (already the rule); the Overview says what going live waits on; a live gym can't drop its last machine or trainer.
+  - Frames 06b, 11c, 11d, 11e new; 08, 09, 11, 11a, 12 changed.
+  - **Follow-up answers:** keep the sidebar's After pilot items ("no need to remove"); Manager and Point of contact are one person ("Yes merge" → one Manager field with Same as owner; Call contact and the brand page's column use it; FB #43); the required / optional split stays as built ("yes add those things, some are optional").
+
+- **Profile body section:** "we don't show the height and age of the person in the app, I think below the weight card we should have these 2. The DEXA change to InBody. And even that card needs to be better, I think vertically showing those info would look better instead of the 4 block format" → Height (178 cm / 5 ft 10 in) and Age (28 years) tiles under Body weight; the scan's four values as rows with the change since the first scan under each label; the sample scans became InBody. A class-name clash with the set list (`.sl-v`) first pushed the values against the labels; caught in the screenshots and renamed. Raised for decision: age isn't asked anywhere yet, and InBody gives visceral fat as a level, not kg.
+- **Date of birth and InBody:** "Yes date of birth is required there. For now InBody scan is the way we are going so change everything logically; in the developed app we have only manual weight and height and age, that's it, so this is low priority, so we can keep it as it is in the design for now" → onboarding step 1 asks the date of birth (required) on a three-wheel sheet; the trainer and Profile show the age; the upload rows say InBody only; the values (visceral fat in kg) stay as designed. Two fixes after the screenshots: the wheels sat too close ("Jan2000"), and "Date of birth" was both the question and the tile label, so the question became "Age". A first run of the tests crashed on constants used before they were defined (the same slip as the minutes picker on 4 Dec).
+- **Admin Issues & feedback:** "we need a page on the admin screen to handle the issues and feedback." Asked two things: which reports (every report, every gym, picked over app-and-other only, which would have needed an owner inbox) and what the team can do (a status and team notes, picked over replying in the app or status only). Built: Issues in the sidebar with the open count; status tabs, type chips, a gym filter, search; the list and the open report side by side with the screenshot, who sent it, the device, a status switch, team notes and activity (frames 15, 15a, 15b). Fixed from the screenshots: the sidebar label wrapped ("Issues & feedback" → "Issues", the page keeps the full title), the search wrapped onto its own row, the screenshot thumbnail was squashed, and the empty state wasn't centred.
+- **Check-in step 2, reworded:** "the questions are too bad, the framing is too casual as well, I can't believe Claude's English and understanding of the use of language is so bad." The fragments ("How's your progress?", "Enough help from your trainer?", "Any pain or new limits?") became two sections: Body measurements (optional) and The last two weeks, with four complete questions whose answers sit on one scale: how the workouts felt (Too easy · About right · Too hard, a new question for Jod.ai's rebuild), progress noticed (Clear progress · Some progress · No change yet), whether Coach Ravi was available (Always · Sometimes · Rarely), and how the body felt (No pain · Mild discomfort · Pain or injury). The weight heading that repeated the tile label went; the tile says "Logged 16 Nov".
+- **Admin exercise library:** "Need to add an exercise page in the admin. Like a library where the exercise name, the muscle groups, the equipments, the corresponding video can be mapped or uploaded. Edit and delete options." Built straight away, no questions, on stated defaults: one library for every gym (our team owns it, like the equipment catalog); Exercises in the sidebar; a table (video thumb with length or a dashed Add tile, name with the video source, muscle groups and equipment as first +N, Edit; the whole row opens Edit) with All / No video chips, muscle and equipment selects and search; a two-column Add / Edit pop-up (name, the 14 muscle chips, equipment searched from the catalog or No equipment, and a video by YouTube / Vimeo link or upload up to 100 MB); Delete only inside Edit, following the user's 1 Dec rule for equipment rows, with a confirm that counts the current plans using it. Kept to the four fields the user named; How-to steps, safety tips, a per-gym video and what happens to plans on delete went to Open questions. Self-review fixes before showing: the search placeholder was cut off ("Search exercise, muscle or equip…" → "Search name or equipment"), and the link's preview line repeated the URL already in the field (now just "YouTube" with Open). 52 sample exercises (Jodi's own included), 6 without a video. Frames 16, 16a–16e; admin frames 32 → 38; 9 new prototype checks.
+- **Exercise video: one link field:** "Save this in feature bank and then in the main pilot admin remove the option for youtube and to upload video, we will buy an API or a library, only a link field is required, not upload." Saved first: Feature Bank #44 and section I (a 4-frame screenshot of Link / Upload and a working copy of the admin as it was). Then the live admin: one optional Video link field with Open; no Link / Upload switch, YouTube / Vimeo check, player preview or upload; the pop-up became one column; rows lost the video length and source line (a library link carries neither until we know the API). A helper name clashed in the prototype (two functions called exOpen) and was renamed before showing.
+- **Call contact questioned:** "why do you keep adding call contact to the gym details page, how will a person call the gym using their laptop." It came from the first admin draft (24 Nov) and only showed a number in a toast. Asked which Call buttons go (both, show the number instead, or the gym page only); the user picked **gym page only**: the header holds View alone; the numbers stay as text on Overview → Contacts and Details; the Issues report keeps Call. FB #45.
+- **Photo in Report a problem:** "you have given the screenshot in the feedback of the pilot admin so we should have upload photo in the mobile app feedback form." It existed as a small "Add a screenshot" row that was easy to miss → an Add photo tile, and the attached photo as a row with ✕, in both apps; disabled sheet buttons became the same solid grey as the bottom button.
+---
+
+### Tue 8 Dec · Trainer profile details, More icon, trainer chat
+- **Trainer degree:** "Also the trainer degree is mentioned in their profile right, I think we need to add that field in the onboarding forms and admin screen as well." Built without questions, Degree only (as asked) and optional (not every trainer has one):
+  - **Trainer app, owner's Add trainer:** a third step, Degree, with a small "optional", "e.g. B.P.Ed." on the glowing line, the letter keyboard with a new . key (b.p.ed. types B.P.Ed.), and Add trainer always on. The phone checks moved to Next on the phone step so a number in use is caught before the degree; the confirmation shows the degree. Frames 65a–65c changed, 65d new.
+  - **Admin:** a Degree column in the gym page's Trainers tab (— when none) and a Degree (optional) field per row in the trainers pop-up, now 760px wide; frame 11f (Edit trainers) new. Sample degrees match the member app's (Ravi: B.Sc. Physical Education; Imran: Diploma in Sports Science).
+  - Left open (asked in the reply): experience and "At Iron Temple since" also show on the profile with nowhere to enter them; the owner can't edit a degree after adding; whether trainers see it on their own Profile.
+  - Checks: one test caught "DEGREE" in an uppercase table heading (CSS text-transform), fixed in the test.
+- **The rest of the trainer profile:** my three questions got: "Yes" (experience and joining month in the same two places), "Yes owner should be able to edit and yes trainer can see in the profile. Also it's optional in the onboarding for now."
+  - **Add trainer → 5 steps:** Experience became a fourth step (two big rows like Add member's dates, Years as a trainer 1–40 and At Iron Temple since on wheels, Choose until set). Then the certificates ask (below) made it Name, Phone, Degree, Certificates, Experience. Steps 3–5 optional. The confirmation's single "5 years · at Iron Temple since Jul 2024" line wrapped in big type, so it became two rows.
+  - **Owner:** the trainer page gained a Profile card with Edit → Edit profile (degree, certificates, years, joining month; Cancel / Save). The degree field first used the search-field style (15px) beside 17px picker rows; it now matches them.
+  - **Trainer:** Profile in More shows the same rows, read only. **Members:** the trainer profile reads the edited values.
+  - **Admin:** Experience ("years", digits) and At gym since (a month field, not in the future) in the trainers pop-up and as table columns.
+- **Certificates:** "Add certificates of the trainer too, it can be vertical like the degree column, we can show number of certificates which is clickable and then a modal sheet will show the certificates." Built without questions: names only, a list per trainer.
+  - **App:** a Certificates row under Degree on every profile view (member, trainer, owner) showing the count with a chevron; tapping it opens a sheet (badge icon per certificate). Entered in Add trainer's new Certificates step (Add or the keyboard's next; what's left in the field is kept) and in Edit profile.
+  - **Admin:** a Certificates column (a small button with the count; — when none) opening a modal with the list (11g); in the trainers pop-up, a Certificates button per row (the count, or Add) opening a small editor with ×, Add and Done back to the trainers (11h). The table went to nine columns, and the header and rows (two tables) drifted apart, so both use fixed widths now; a long degree ends in … with the full text on hover.
+  - Checks: 163 app checks (a new one: the owner edits Ravi, then the trainer's Profile, the member's view and the certificates sheet show it), 25 admin checks.
+- **Trainer chat:** "in the trainer chat we need to hide the nav bar and also give back button, I think the title can be smaller and sleek here", then "of course make the top bar floating" → the member's chat with Ravi has no tab bar, a back button to where they came from, "My Trainer" at nav size (was a 28px heading), and a frosted top block (bar and Ravi's card) that messages scroll under; the message bar moved to the bottom. Frame 37. A new check covers back from Profile and from Workout.
+- **Ravi's card folded into the chat's top bar:** "I think that coach block, on shift and strength & conditioning card, is taking too much space, all that info is not needed, rest can be in the top bar." Asked which buttons stay (Call only, or Call and Message); the answer: "There is no call feature in the app anyway and we are anyway in the chat, so chat is not required." → the bar is back · photo (green dot on shift) and name · •••; the role, the shift line, Call and Message are gone (FB #46). The Call button had been a phone in idle (it only toasted "Calling Ravi…") and a hand during a workout (it opened the help sheet); help stays on the exercise card.
+- **ⓘ instead of •••:** "the info you had can be in the more option, I mean take the user to their profile, give an i icon" → the chat bar's ••• is now ⓘ; it (and the photo or name) opens Ravi's profile, where the role and shift already are, plus experience, degree and certificates; back returns to the chat. Frame 37 (and 38o, opened from it).
+- **"And are we keeping the 3 dots for more?"** Answered: no, the More tab is the hamburger since this morning; ••• stays only on action menus (the workout's ••• menu, the My Trainer header, the admin's account row).
+- **More tab icon:** "Also change the more icon, shouldn't it be the hamburger menu option" → the trainer and owner tab bars' More uses three lines instead of •••. The ••• stays where it means "more actions on this" (the workout's ••• menu, the admin's account row).
+- **A gym's Exercises tab (discussed, not built):** "my developer is saying add exercise tab for the gyms as well. A library of exercise possible in that gym. I am saying that if the global list of exercise properly mentions the equipment … whenever we add the equipment to a gym all the exercises possible with that equipment should load in the exercise tab. In case an exercise requires multiple equipment then the exercise should be added when both equipments are added … He is saying we'll also map from the gym exercise tab the equipments. I don't get it." Answered in chat:
+  - The product designer's rule works with what the admin already stores: library exercises pick their equipment from the same catalog the gym's Equipment tab uses, and an exercise needs all of its equipment. So a gym's list is a match (every exercise whose equipment the gym has all of, plus the no-equipment ones); add Dumbbells and curls appear, add a bench and the bench presses join.
+  - Three readings of the developer's "map from the gym exercise tab": (1) picking exercises adds their equipment to the gym (I advised against it: equipment is what the site visit found); (2) linking an exercise to this gym's own machine (station, out of order), which the catalog link already gives; (3) how the link is saved in the database, his call, no screen change. The product designer is to ask him which.
+  - Recommended: the library is the only place exercise ↔ equipment is set; the gym tab fills itself and is read only, showing which of the gym's equipment each exercise uses; at most a per-gym Hide. Left to settle: "either one" equipment (goblet squat with a dumbbell or a kettlebell: two entries or an any-one group), new equipment no exercise uses yet, removed or out-of-order equipment, weight ranges.
+  - **Dumbbells as one type (the product designer, the same conversation):** "also all dumbbells of different weights which have different equipment IDs under the gym should be clubbed under that exercise in global." Agreed and answered: two levels, the equipment **type** in the global library (Dumbbells) and the gym's **items** with their own IDs (the 2.5 kg pair … the 40 kg pair), each belonging to a type. Exercises point to types only; an exercise appears once the gym has at least one item of every type it needs. Separate items still help: Jod.ai plans only weights the gym has, and a missing pair takes out that weight, not the exercise. The same goes for kettlebells, fixed barbells, plates, medicine balls, bands and duplicate machines (Treadmill 2 out of order). Flagged: our admin's Equipment table shows Dumbbells as one row ("2.5–40 kg pairs", qty 16), which doesn't say which weights exist; to check how the live build lists them.
+- **A gym's Exercises tab, built:** "Okay so move add a exercise tabs to the gym as well." Built as discussed, without questions (admin frame 11i):
+  - **Tab:** Exercises after Equipment (its list comes from the equipment), with the count. Every library exercise whose equipment the gym has all of, plus the no-equipment ones; matched by catalog item. Read only: no Edit, rows don't open, nothing mapped per gym.
+  - **Card:** "N exercises", "N without a video" under it, Muscle group and Equipment selects and search as on the library page; Video, Exercise, Muscle groups, Equipment (first, then +N; all on hover). A missing video shows a dashed "No video" tile, not the library's "Add" (no actions here).
+  - **The product designer's example works in the prototype:** Muscle Factory (no equipment) shows the 3 no-equipment exercises; add Dumbbells → "1 item added · 2 new exercises" (Goblet Squat, Dumbbell Lunge); add an Adjustable bench → Dumbbell Shoulder Press joins. Editing an exercise in the library changes every gym's tab.
+  - **Real-world fixes to the sample data:** the reference gym's equipment used two non-catalog names (Adjustable incline bench, Seated cable row), so nothing matched them; they now use catalog names. Barbell Back Squat needed Power rack + Olympic barbell, so a gym with only a rack (whose catalog entry includes the 20 kg bar) couldn't squat; it needs the rack only. Pulse's Overview said 2 without a photo while its Equipment tab said 1.
+  - **Found while building, left open:** combined catalog items: a gym with "Flat bench + Olympic bar" doesn't count as having a Flat bench, so Dumbbell Bench Press doesn't appear at Iron Temple. Not built (suggested earlier, no yes yet): a per-gym Hide, a flag for equipment that unlocks nothing.
+  - Checks: 27 admin checks (two new: the add-equipment flow on Muscle Factory, and a library change reaching a gym). The first run failed on counts left by earlier tests (an exercise they add), so the checks count relative to the start.
+- **Report a problem photo, in the box:** "I think the feedback adding image option should be a neat upload or plus icon in the input field itself, on adding the image should come below." → the Add photo tile (7 Dec) is gone; an image-plus button sits inside the What happened? box at the bottom right (the text wraps before it), and the attached photo shows under the box as a 72px thumbnail with ✕ on its corner; the button leaves the box while a photo is attached (still one photo). Member and trainer apps. Found on the way: the attached state drew an `image` icon that didn't exist, so its thumbnail was an empty tile; the icon is in now. Frame 38k.
+- **"The 2 weeks are not even complete there?? How is that view even possible"** (the 2-week check-in in the prototype). Answered: it can't happen in the product; the pop-up only comes once the two weeks end (after Sat 21). The canvas frames show it that way, but the prototype runs on Thu 19, and the left menu's 2-week check-in button (and the pop-up after today's workout) open it early, with Thu 19 ringed and Sat 21 still to come. Recommended: open it from the menu as it would come on Sun 22 (Thu 19 and Sat 21 done, Arjun's own history), and drop the after-today's-workout pop-up mid-cycle. Waiting on a yes.
+- **Streak calendar and longest streaks:** "In the profile page > streak page the calendar view of the streak should be below and below that a list of longest streaks as well. The bg should remain same, the calendar could have a glass type effect with option to swipe through months and also pick months and year through drop down." Built without questions (frames 42h, 42i, 42j, 42k):
+  - **Calendar:** under the unchanged hero, on the page's own background, a glass card (translucent fill, blur, a light top edge). Done orange, saved ice blue, missed grey, today ringed, to come dashed; a soft orange band joins each streak's workouts across rest days. A key under it. ‹ › and a sideways swipe (trackpad too) step a month with a slide; the month button opens one dropdown of every month since the first plan under year headings (one list for month and year, because Arjun's history is all in 2026 and a year dropdown would have one option; offered to split).
+  - **Longest streaks:** the five longest, "15 workouts · 17 Aug – 21 Sep", "13 workouts · 28 Sep – 28 Oct", "6 workouts · Since 2 Nov" tagged Current.
+  - **The calendar exposed a data problem, fixed:** the streak counted only the check-in's two weeks (3) beside a fixed "best 9", yet Mon 2, Wed 4 and Fri 6 Nov were done right before; a calendar would have shown 6 in a row under a big 3. Now one history (every planned workout since Mon 17 Aug) drives the hero, the calendar, the list and Profile, and the streak carries across plans: Arjun's streak is 6, his best 15; the check-in frames read 8 (saved, frozen), 9 (every workout), 2 (restarted), 0 (lost). The history adds up to Profile's 34 workouts (40 planned, 6 missed), so Plan done went from 91% to 85%; Home's previous-program weeks now show Mon 26 and Fri 30 Oct as missed (the break before 2 Nov).
+  - **Also:** the streak page's top bar stays on screen, frosted once the calendar scrolls under it (as on Profile and the workout); a streak band cut at a month's edge is rounded there.
+  - Checks: 165 app checks (a new one walks the calendar: November's marks and band, the dropdown, September's two misses, August's save and the first-plan days, October; the list; Profile's 34 and 85%). Seven streak numbers in the existing checks were updated to the carried-in streak.
+- **The check-in opens as on Sun 22, and a shorter message on the streak page:** "yes fix the check-in to open as Sun 22 and also the Streak saved! You missed Thu 12 and came straight back. this line should be placed above or should be modified, taking too much vertical space."
+  - **Check-in:** the left menu's 2-week check-in now opens the pop-up as it comes once the two weeks are over: Thu 19 and Sat 21 done, Arjun's own history, Streak saved! and 8, with no today ring and nothing still to come. Closing it returns the prototype to Thu 19. The Workout streak page stays on today. (Nothing else opened the pop-up mid-cycle, so the after-workout part of my recommendation needed no change.)
+  - **Streak page message:** both: placed above and modified. The 22px headline and the line under the six workouts became one 15px paragraph under the best-streak tag, above the row: "**Streak saved!** You missed Thu 12 and came straight back." (two lines instead of about four, so the calendar starts higher). The check-in pop-up keeps the big headline, since it has the room. "Thu 12" was breaking across lines, so a day now stays with its date in every mood's copy.
+  - Checks: 165 app checks (the check-in now expects 8 with all six done and the big headline; the streak page expects the paragraph above the row).
+- **Check-in step 2, only what the AI needs:** "in the assessment question ask current weight and then no need for that InBody scan portion, the 3 questions are enough, did the trainer respond not required. Here we are only taking info that the AI model requires to update the plan."
+  - Saved first: the old step 2 (top, scrolled) and the sent screen as a screenshot in Feature Bank J, `FEATURE-BANK.md` #47.
+  - Now: **What's your current weight?** (empty until set; the wheel starts at the last weight, which the tile shows as "Last 85.0 kg · 16 Nov"), then The last two weeks: how the workouts felt, progress noticed, how the body felt. Gone: Upload InBody report, Body fat, Lean mass, Fat mass, Visceral fat, and "Was Coach Ravi available when you needed help?" with "Iron Temple will follow up". The sent line reads "Weight 84.6 kg · how the two weeks felt".
+  - My call, flagged: "ask" read as a real question, so the weight is no longer pre-filled (the 7 Dec version was pre-filled and optional at the product designer's pick), and Send stays off until all four are answered, like every other step since 4 Dec ("why do we even have the continue button active when the info is not filled"). Checked that a scan can still be uploaded: Profile's Upload new scan stays.
+  - Checks: 165 app checks (step 2: four questions, no scan or composition, no trainer question, Send off until the weight and the three answers; the scan test now checks the check-in has none and Profile does).
+  - Confirmed: "Yes great": the weight starts empty and Send waits for all four answers.
+
+## Redesign histories
+
+One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
+
+**Who builds the plan**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 23–24 Nov | PRD: the AI drafts a plan without weights; the trainer types every weight | One trainer per dozens of members; typing weights is the slowest data entry in the product | Gym Companion |
+| 2 | 25 Nov | Jod.ai builds every set, rep and weight; the trainer approves each version; members never type | Current | Gym Jodi |
+
+**How a trainer changes a plan**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 26 Nov | Per exercise: Lighter / Heavier / Fewer reps / More reps / Shorter / Longer / Replace, plus a note; "Request changes · N" | One change at a time couldn't say "heavier but fewer reps", or anything about the whole plan | FB #30, Feature Bank F |
+| 2 | 3 Dec | Approve or Regenerate: one paragraph for Jod.ai; "Changes from v1" quotes it and lists every change | Current | 44, 46–49 |
+
+**Logging a workout**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 24 Nov | PRD: log actual weight and reps for every set, rest timer, workout clock | Too much typing for beginners; timers "pointless" | Gym Companion |
+| 2 | 25 Nov | Tap a set when it's done; cardio countdown only | Current core | 22 |
+| 3 | 25–26 Nov | Sets & reps tracking on top: Couldn't complete, rep scroller, lighter next sets | Parked: asks too much of members (manager) | FB #1, Feature Bank A (still in the app until the next phase) |
+| + | 4 Dec | Mark all done; Do later; Edit order with Reset top right | Client list | 20a, 20b, 30b, 30d, 30e |
+
+**Help on the floor**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 25 Nov | A floating help button | Crowded the ••• button | — |
+| 2 | 26–30 Nov | Trainer in the action row; Sent → Accepted → On the way → Resolved; edge-case screens; Cancel request red, then grey | Too many steps on a busy floor | FB #37 |
+| 3 | 4 Dec | Waiting → Resolve; any trainer resolves; member Message, Resolve and a small Cancel top right | Current | 29, 29b, 50–53 |
+
+**Progress and check-ins**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 24 Nov | Progress photos | Privacy | Gym Companion, FB #4 |
+| 2 | 25 Nov | Body scans, Log weight, per-exercise weights, body measurements, a 4-week check-in | Weights and measurements removed from Profile (7 Dec) | FB #40, Feature Bank H |
+| 3 | 7 Dec | 2-week check-in card with a streak counter and weekly dots | "Reads like a boring report" | FB #41 (the 4-week check-in) |
+| 4 | 7 Dec | Duolingo-style hero, four moods, a nudge, week rows | Repetitive copy, two rows, a due date, the form on the same page | — |
+| 5 | 7 Dec | A 2-step pop-up: the streak (one row, best streak, save rule), then the new info with weight pre-filled; a Workout streak page from Profile | Kept | 42–42h, 42b |
+| 6 | 7 Dec | Step 2 reworded: Body measurements (optional), then The last two weeks with four complete questions on one scale each | "No need for that InBody scan portion … did the trainer respond not required" | FB #47 |
+| 7 | 8 Dec | The Workout streak page gains a month calendar on glass (swipe, ‹ ›, a month dropdown) and the five longest streaks; the streak carries across plans from one history (Arjun 6, best 15) | Kept | 42h–42k |
+| 8 | 8 Dec | The streak page's headline and line as one short paragraph above the six workouts; the prototype's check-in opens as on Sun 22 | Current ("taking too much vertical space"; "how is that view even possible") | 42h, 42 |
+| 9 | 8 Dec | Step 2 is the current weight and three questions; no scan, body composition or trainer question; Send waits for all four | Current ("only taking info that the AI model requires") | 42g, 42b; FB #47 |
+
+**Onboarding**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 24 Nov | Long onboarding with a weight ruler and separate steps | Fatigue | Gym Companion, FB #7 |
+| 2 | 25 Nov | 3 steps: Body (scan or manual), Goal & schedule, Health check ("How do you feel today?") | Health questions too thin; "how are you feeling today is weird in onboarding" | FB #25 |
+| 3 | 1 Dec | Your health: grouped condition cards, injuries head to toe with Recent / Long-term, warning signs | "Too much complexity" | FB #27, Feature Bank D |
+| 4 | 2 Dec | Flat tiles in the onboarding style, larger questions, 4 steps with During exercise, step bars, sticky header | Kept; then refined | FB #28 (grouped cards) |
+| 5 | 3 Dec | Gender; step 4 renamed Before you start with a coach note | Kept | 07, 10c, 10d |
+| 6 | 4 Dec | Picker wheels for body values; one answer style; Pescatarian; warning signs out, share consent in; Fitness assessment consent merged; nothing pre-selected; Continue off until answered | Kept | FB #31–#36, #38 |
+| 7 | 7 Dec | "Other" instead of "Somewhere else"; the trainer sees typed answers by category | Kept | 10e, 10f, 44c |
+| 8 | 7 Dec | Date of birth, required, on a day · month · year wheel (the question reads Age); InBody reports only | Current | 07, 08e |
+
+**Add member and Add trainer**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 27 Nov | One form: name and phone (and trainer for owners) | Membership dates needed | FB #23 |
+| 2 | 1 Dec | The form with Start and End dates side by side | Asked for stacked dates, month chips and one step per page | FB #23, Feature Bank C |
+| 3 | 1 Dec | Steps with labelled bars and boxed fields | "Make it more futuristic" | FB #24, Feature Bank C |
+| 4 | 1 Dec | Big type, no boxes, glowing step segments, keyboard up, the app's own calendar; Add trainer the same | Add trainer gained a step | 57–59, 65a–65c |
+| 5 | 8 Dec | Add trainer: Name → Phone number → Degree (optional), a . key on the keyboard, the degree on the confirmation | "Add them to the same two places" (experience, joining month) | 65a–65d |
+| 6 | 8 Dec | Add trainer in 5 steps: + Certificates (a list) and Experience (years and joining month on wheels), all three optional; the confirmation lists them | Current | 57–59, 65a–65g |
+| alt | 1 Dec | Live membership pass that fills in step by step | Chosen for the Feature Bank, not the app | FB #22, Feature Bank B |
+
+**Home**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 25 Nov | Today's workout, the week's stats, muscle rings, the trainer card | — | — |
+| 2 | 27 Nov | Week strip with a card for every kind of day, swipe and arrows; a Today button, then removed | Kept | 14a–14g |
+| 3 | 1 Dec | Single-letter weekdays in the shrunk header | Kept | 14 |
+| 4 | 2 Dec | Today on top, a week summary panel below with a sticky title and week arrows; trainer card removed | Current | 14k, 14l; FB #26 |
+| + | 4 Dec | Workout name 22/600 on the day card; missed workouts done on the next visit | Current | 13, 14m, 14n |
+
+**Profile and Settings**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 25 Nov | A Progress tab with settings rows at the bottom | "The settings part should be behind the settings button" | — |
+| 2 | 2 Dec | Profile tab; Settings page behind the gear; Theme | Kept | 38, 38j, 38i |
+| 3 | 4 Dec | Sticky header; Settings sheets as big tiles; Report a problem with an issue type | Kept | 38m, 38f, 38g, 38k, 38l; FB #33 |
+| 4 | 7 Dec | Trainers list and profiles; no per-exercise weights or measurements; Workout streak card | Kept | 38n, 38o, 42h; FB #40 |
+| 5 | 7 Dec | Height and Age tiles under the weight card; the body scan as a vertical list; InBody sample scans | Current | 38 |
+
+**Trainer app structure**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 26 Nov | Plans · Help · Members; your photo in the header opens an account sheet | "Follow the pattern of the member app" | FB #39 |
+| 2 | 4 Dec | + Messages; a Profile tab with Metrics, Equipment and settings | Equipment felt wrong on Profile | — |
+| 3 | 4 Dec | Equipment on Help (untitled card, titled section, below Resolved today) | "Help is the wrong place" | — |
+| 4 | 4 Dec | More tab: compact card → Profile with this week's metrics; Equipment, Notifications, Theme, Report a problem, Log out | — | 69–73 |
+| 5 | 8 Dec | The More tab's icon: ••• → a hamburger | Current ("shouldn't it be the hamburger menu option") | every trainer frame |
+
+**Owner tools**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 27 Nov | Members and Trainers; Change trainer on the record | Moving was all or one at a time | — |
+| 2 | 30 Nov | Move members (select some), Add members (grouped by trainer), Remove trainer via Move members first, Add trainer | Current | 65a–66g |
+
+**Admin equipment**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 24–26 Nov | Search with a dropdown, items added one at a time to the bottom; Bars & plates; Paste a list; bulk photo upload | Slow at setup; boxes and buttons nobody needed | FB #17–#19 |
+| 2 | 30 Nov | The whole catalog to tick, Add equipment pop-up, New equipment, nested scrolling, 3 photos per machine | The gym's page reused the setup editor | — |
+| 3 | 1 Dec | Equipment page read first, edit one row inline with icon buttons, saves as you go, Description | Kept | FB #21; admin 12, 12a, 12b |
+| + | 2 Dec | View the equipment file (Markdown) with Copy and Download | Current | admin 11b |
+
+**Admin gyms and brands**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 24 Nov | Gyms list; a gym page with setup rows and locked after-pilot features | — | — |
+| 2 | 26 Nov | Brands tab next to Gyms (replacing the list was rejected), brand page | Kept | admin 03–05 |
+| 3 | 1–2 Dec | Back link, clickable rows, status beside the name, View, Setup and Details cards; an After pilot block | "Remove the locked feature block … members in a table … tabs" | FB #42; admin 11, 11a in git |
+| 4 | 7 Dec | Tabs: Overview · Members · Equipment · Trainers · Details; a members table; the live build's fields in Add a gym; no live gym with missing data | Kept | admin 06b, 08, 11–11e, 12 |
+| 5 | 8 Dec | + an Exercises tab after Equipment that fills itself from the equipment and the library (an exercise appears once the gym has all of its equipment), read only | Current (the developer's idea, the product designer's rule) | admin 11i |
+
+**Report a problem and where it goes**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 4 Dec | Member Settings → Report a problem: Problem / Feedback chips, then tiles | "Maybe it can have a drop down to select issue type" | FB #33 |
+| 2 | 4 Dec | An issue-type dropdown (App or technical, Gym, Trainer, Other) in the member app; the same in the trainer app's More (Member issue) | Reports had nowhere to land | 38k, 38l, trainer More |
+| 3 | 7 Dec | Admin Issues & feedback: every report from every gym, status and team notes | Kept | admin 15, 15a, 15b |
+| 4 | 7 Dec | Add photo tile in the app's form (it was a small "Add a screenshot" row), the attached photo with ✕ | "a neat upload or plus icon in the input field itself" | git |
+| 5 | 8 Dec | An image-plus button inside the What happened? box; the photo below the box as a thumbnail with ✕ | Current | 38k |
+
+**Exercise library (admin)**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 0 | 24 Nov – 7 Dec | No exercise data in the admin: the equipment catalog held form cues, muscles and an AI description per machine; exercises, their videos and safety tips existed only as sample data in the member app | "Need to add an exercise page in the admin … a library" | Jodi sample data (How to, Swap) |
+| 1 | 7 Dec | Exercises page: one library for every gym; table with video (length, source), muscle groups, equipment; a two-column Add / Edit pop-up with a YouTube / Vimeo link or an upload; Delete inside Edit with a confirm | "Remove the option for YouTube and to upload video, we will buy an API or a library, only a link field is required" | FB #44, Feature Bank section I |
+| 2 | 7 Dec | One Video link field with Open; a one-column pop-up; rows show a play tile or Add | Current | admin 16, 16a–16e |
+
+**Colour and type**
+| Change | Date | Why |
+|---|---|---|
+| Old red #FF5A5F → calmer red as an accent | 25 Nov | Pink-red and "too red" pain screens |
+| Soreness in amber | 30 Nov | A warning, not pain |
+| Light-mode faint text darker (#AEAEB5 → #76767E) | 30 Nov | "Too light" |
+| Dark-mode secondary text brighter (#9A9A9A → #B4B4B4) | 2 Dec | "Looks like a disabled state text" |
+| One type scale | 2 Dec | The font check |
+| Visible disabled buttons | 4 Dec | The faded state "almost merges with the bg" |
+| Quotes 13 → 15px | 7 Dec | "Too small" |
+| Fire orange and ice blue as illustration colours in the streak | 7 Dec | The Duolingo-style streak |
 
 ---
 
@@ -357,12 +804,13 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 
 ## Feature inventory
 
-### Member app: Gym Jodi (78 frames)
+### Member app: Gym Jodi (119 frames)
 - **Sign in and onboarding:**
   - phone and code, wrong code and lockout, number not linked
   - Invite & verify, consent
   - Body (with scan upload, reading and unreadable states)
-  - Goal & schedule, Health check, Before you start (a note for the coach, the share consent)
+  - Body (gender, height, weight and body composition on scroll pickers with a unit switch), Goal & schedule (tiles and wheel rows, nothing pre-picked), Your health (conditions and injuries, with Other), Before you start (a note for the coach, the share consent)
+  - a plan held for a health answer (No plan yet, trainer check)
   - Plan being built, Plan in review, Plan ready
 - **Home:**
   - today's workout
@@ -375,48 +823,63 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
   - pain report and hold, cleared and kept-on-hold outcomes
   - offline saving
   - ••• menu, Finish workout, the summary (complete or saved early)
-- **Help:** get help (and the no-trainer-on-shift version), sent, not accepted yet, accepted, on the way, resolved with "Did you get the help you needed?"
+- **In the workout (4 Dec):** a Supervised tag and safety tips on the exercise, Mark all done, Do later, Edit order with Reset, a missed workout done on the next visit; the workout header stays pinned (7 Dec).
+- **Help:** get help (and the no-trainer-on-shift version), Waiting with Message, Resolve and a small Cancel, still waiting after 3 minutes, resolved with "Did you get the help you needed?"; pain requests resolved only by a trainer
 - **Jod.ai and trainer chat:** gym-specific answers with sources, a daily-limit fallback, chat with the trainer.
 - **Profile** (the tab was called Progress until 2 Dec):
-  - visits calendar, weights over time
+  - visits calendar, body weight (the per-exercise weights went to the Feature Bank on 7 Dec)
   - Log weight (one entry a day)
-  - body scans with reports, 4-week check-in
+  - Height and Age under the weight card; the body scan's values as a list (7 Dec)
+  - body scans with reports
+  - Workout streak card → the streak on its own page (7 Dec)
+  - 2-week check-in (7 Dec): a pop-up when the two weeks end, in two steps. Step 1, a Duolingo-style streak: a drawn flame, planned workouts done in a row with one save (a miss is forgiven if the member is back for the next, but not every other workout), the best streak, the six workouts in one row, and copy for each way it went. Step 2: has your weight changed (pre-filled, optional), body composition and three questions
 - **Settings** (its own page behind the gear on Profile since 2 Dec; Theme added the same day):
   - Privacy & consent: consents with dates, location toggle, who can open scans, Delete account
-  - Notifications, Units, Diet, My gym
-  - Log out
+  - Units and Diet as big-tile sheets, Theme (Dark / Light), Notifications
+  - Trainers (search, who's on shift, each trainer's profile with experience, degree and since when), My gym
+  - Report a problem (issue type, what happened, optional screenshot)
+  - Log out (asks first; guarded mid-workout)
 
-### Trainer app (28 frames)
+### Trainer app (44 frames)
 - **Plans:**
   - a queue with filters and counts
   - plan review with the member's onboarding facts, automatic checks, and every exercise of both workouts with sets, reps and weights
   - a 4-week update that shows each of Jod.ai's changes with its reason (3 Dec)
   - Regenerate with a paragraph of instructions (3 Dec; replaced per-exercise changes), Jod.ai rebuilding, v2 with changes from v1
+  - the member's health answers by category, with typed Other answers and the coach note quoted (7 Dec)
+  - a plan Jod.ai held for a health answer: Advise a doctor or Clear to train
   - empty state
 - **Help:**
-  - open requests (yours and those another trainer accepted)
-  - Accept, On my way, Resolve with outcomes
-  - taken by another trainer, a new-request banner on other tabs
+  - every open request shows Waiting and one Resolve (4 Dec; Accept and On my way are in the Feature Bank)
+  - outcomes for pain and equipment
+  - a new-request banner on other tabs
   - history by day with who resolved each request and how long it took, empty state
 - **Members:**
   - every member, with search and filters (All, Mine, In the gym, Review, Invited)
   - the member record: profile, plan, body scans, workouts, help history, attendance
   - Add member, number in use, member added, invited member (edit, remove), no-results state
-- **Account:** your photo opens the account (sign-in number, branch, shift) with Log out.
+- **Messages (4 Dec):** the trainer's own members, search, All / Unread; Arjun's chat is live with his Trainer tab.
+- **More (4 Dec):** a compact card that opens Profile (the account, then this week's metrics), Equipment (stations by type, out of order first, mark a station out of order), Notifications, Theme, Report a problem, Log out.
 
-### Owner and manager view (17 frames)
+### Owner and manager view (18 frames)
 - **Members:** every member with their trainer; Add member with a trainer picker.
 - **Trainers:** each trainer with member count and plans to review; a trainer's page (including one who's off today); Add trainer (name and phone, then Add members).
 - **Member record:** trainer with Change, plan read-only, attendance calendar.
 - **Moving members:** on a trainer's page, Move members (select some or all, pick a trainer) and Add members (members from other trainers, grouped by their current trainer, with search). Remove trainer only once they have no members: Move members first starts the same move flow.
+- **Memberships:** Ending soon and Ended filters, a Membership card with Renew.
+- **More:** the compact card, Equipment, Theme, Report a problem, Log out.
 
-### Admin console: pilot (17 frames, prototype and developer rules)
+### Admin console: pilot (42 frames, prototype and developer rules)
 - **Sign in:** team email and a 6-digit code.
 - **Gyms:** the Gyms tab (every gym, filters, search) and the Brands tab (each brand, its branches, owner, members); a brand page.
 - **Add a gym:** a 3-step wizard (details including the Google Maps link, contacts, setup). Brand and branch are always asked.
 - **Equipment:** the whole catalog to tick at setup (search filters it), an Add equipment pop-up later, new items at the top, and New equipment for items not in the catalog (name, form cues, primary muscles, AI description). Up to 3 photos per machine, added on its row.
-- **Gym setup:** done by Devpixel in one go after a site visit (details and logo, equipment, trainers). Equipment is picked from the whole catalog list.
-- **After-pilot features:** shown locked (leads, billing, agreements, usage, support access).
+- **Gym setup:** done by Devpixel in one go after a site visit (details and logo, equipment, trainers). Equipment is picked from the whole catalog list. A gym goes live only when all three are in.
+- **Gym page in tabs (7 Dec):** Overview, Members (every member in a read-only table with filters and search), Equipment, Trainers, Details (including short name, gym type, opening hours, website, Instagram and the manager, all asked in Add a gym).
+- **Issues & feedback (7 Dec):** every report from every gym; filters by status, type and gym; the report beside the list with a status switch, team notes and activity.
+- **Exercises (7 Dec):** one library for every gym: each exercise's muscle groups, the catalog equipment it needs (or none) and a video link (from a library or API to be bought), with filters, search, Add, Edit and Delete (inside Edit, asks first).
+- **A gym's exercises (8 Dec):** an Exercises tab on the gym page that fills itself: every library exercise whose equipment the gym has all of, plus no-equipment ones; read only, with filters and search; adding equipment says how many exercises it unlocked.
+- **After-pilot features:** shown locked in the sidebar (leads, billing, usage, support access, ops team); the gym page's After pilot block was removed on 7 Dec.
 - **Developer rules:** every component state, validation message and token.
 
 ### Earlier version: Gym Companion (43 frames)
@@ -454,12 +917,28 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 | Trainer fills in every weight | AI sets weights, trainer approves | Trainer time |
 | Invites that expire after 48 hours | No expiry | The number is in the system once the gym adds it |
 | Today queue, check-in logging, transfer or escalate (trainer) | Not in Gym Jodi yet | Focus on the trainer's three jobs |
-| Streaks, recovery percentages | Muscle rings with honest data | The PRD rules out recovery percentages |
+| Streaks, recovery percentages (first mockup) | Muscle rings with honest data; a streak came back on 7 Dec in the 2-week check-in | The PRD rules out recovery percentages and leaves out gamification; the product designer chose the streak counter on 7 Dec |
 | Days per week as 2 / 3 / 4 / 5 tiles | A dropdown, 1–7 days | Client list item 12 (4 Dec) |
+| 4-week check-in (stepper weight, optional everything, pre-picked answers) | A 2-step pop-up every 2 weeks: a Duolingo-style streak (workouts in a row with one save, a flame and copy per scenario), then the new info with the last weight pre-filled | The product designer wanted a progress indicator and the body assessment every 2 weeks (7 Dec) |
 | Warning signs during exercise in onboarding (chest pain, dizziness, breathlessness, racing heartbeat; any held the plan) | A share consent on Before you start; the hold comes from the health answers | The product designer wanted it removed (4 Dec) |
 | Goal & schedule with five answer styles (emoji tiles, three tiles, a dropdown, five small time tiles, chips) | One style: 2-column tiles with a check ring, and two value tiles that open the scroll wheel | "All questions have different format of answering, it looks so random"; 20 min wasn't common (product designer, 4 Dec) |
 | Body values typed in small tiles (height with a tiny cm / ft switch) | A picker sheet with a vertical wheel for every value; cm / ft and kg / lb at the top right | Too small to tap, cramped inputs (product designer, 4 Dec) |
 | Per-exercise changes in plan review (one fixed change per exercise, Request changes · N) | Approve or Regenerate with one paragraph for Jod.ai | One change at a time couldn't say "heavier but fewer reps" or anything about the whole plan (product designer, 3 Dec) |
+| Live membership pass in Add member (a card filling in step by step) | Big type, no boxes; the pass kept in the Feature Bank | The product designer picked it for the Feature Bank, not the app (1 Dec; FB #22) |
+| Add member as one form, then steps with labelled bars | Steps in big type with glowing segments | Dates, then "more futuristic" (1 Dec; FB #23, #24) |
+| "How do you feel today?" in onboarding, soreness option | Today's pain asked in the pre-workout check | "Weird in onboarding" (1 Dec; FB #25) |
+| Your trainer card on Home | Messaging in the Trainer tab | "That's done in the message tab" (2 Dec; FB #26) |
+| Recent / Long-term per injury area | Areas as picked | "Too much complexity" (2 Dec; FB #27) |
+| Health check as grouped cards with pill chips | Flat tiles in the onboarding style | "Looks like it's from another app" (2 Dec; FB #28) |
+| Report a problem: Problem / Feedback | An issue-type dropdown | 4 Dec (FB #33) |
+| Lactose intolerant switch | Pescatarian only | Built and removed minutes later (4 Dec; FB #36) |
+| Help steps: Accept → On my way → Resolve | Waiting → Resolve | "No need for the steps" (4 Dec; FB #37) |
+| Fitness assessment consent before step 1 | One share consent on step 4 | Duplicate consent (4 Dec; FB #38) |
+| Trainer account sheet behind the header photo | More tab with Profile | "Follow the pattern of the member app" (4 Dec; FB #39) |
+| Your weights and body measurements on Profile | Removed; kept in Feature Bank H | 7 Dec (FB #40) |
+| Admin: dropdown equipment search, Bars & plates, Paste a list, Gym QR, the equipment editor page | Catalog list, read-first equipment page, location instead of QR | 30 Nov – 1 Dec (FB #17–#21) |
+| Admin: the After pilot block on the gym page | Removed; the gym page in tabs | "Remove the locked feature block" (7 Dec; FB #42) |
+| Admin: Point of contact as its own person | Merged into Manager | "Yes merge" (7 Dec; FB #43) |
 
 **Rejected along the way** (from the Feature Bank):
 - **For Couldn't complete:** a number grid, a copy of the onboarding ruler, a live "next set" preview, and a red pain link (*"looks horrible"*).
@@ -476,8 +955,10 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
   - success green #3DDC84
   - warning orange/amber #FF9F43
   - pain red #E5534B (dark) and #CF222E (light), used as an accent only
+  - secondary text #B4B4B4 dark (raised from #9A9A9A, 2 Dec) and #5E5E66 light; faint text #76767E light (30 Nov)
+  - the streak's fire orange and ice blue are illustration colours, not status colours (7 Dec)
 - **Type and shape:**
-  - Inter; 800 for titles, 700 for stats
+  - Inter on one scale (2 Dec): page heading 30/36 800, card title 22/28 700, section 19/700, card heading and buttons 17/600, list title 16/600, body 15, small 13, caption 12, eyebrow and tag 11/600; display numbers (stats 44, the streak 64) are the only exceptions
   - 24px card radius, 44px round icon buttons, 8pt grid
 - **Icons and visuals:**
   - Lucide icons (open source, 1.75 stroke), plus custom dumbbell and play/pause icons
@@ -487,6 +968,8 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
   - 25 text styles, 6 effect styles, 71 icons
   - 55 mobile, 7 trainer and 20 desktop components
   - the Gym Jodi screens in dark and light, and the admin pilot
+- **States as a system (4 Dec):** empty fields have a dashed outline and no fill; filled ones are solid cards; disabled buttons are a solid grey pill, never faded.
+- **Motion:** step segments sweep in; the streak pops, counts up and flickers; all of it is off with reduced motion.
 - **Accessibility details:** icon-only buttons have labels (for example "Add member"). Text inside graphics avoids contrast-poor colours: the check on amber is dark, and warnings in light mode use a darker orange.
 
 ---
@@ -495,7 +978,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 
 | File | What it is |
 |---|---|
-| `App/Gym Jodi.html` | The member app, trainer app and owner view: 123 frames plus the working prototype phone, dark and light |
+| `App/Gym Jodi.html` | The member app, trainer app and owner view: 178 frames plus the working prototype phone, dark and light, 162 automated checks |
 | `App/Platform Admin Pilot.html` | Admin console for the pilot: prototype, developer rules, reference screens |
 | `App/Platform Admin.html` | Admin after the pilot (reference) |
 | `App/Gym Companion.html` | The PRD version (reference) |
@@ -503,6 +986,8 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 | `ROADMAP.md`, `Roadmap Presentation.html` | Early feature roadmap (P0–P2) |
 | Figma file "Gym" | Design system and screens |
 | `README.md`, `CLAUDE.md` | What every screen does; every decision with who made it and why |
+| `research/` | Dated research studies (one desk study so far) |
+| `Tech Primer.html` | The software and process behind the app, written for the project lead (1 Dec; a learning page, not product) |
 
 ---
 
@@ -511,22 +996,24 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 **Nothing has been measured yet.** The product is at prototype stage and hasn't been piloted, so this is no place for invented numbers.
 
 **What can be said today:**
-- **Scope:** 123 screens in Gym Jodi, covering every role. Each screen exists in dark and light mode and has its error, waiting, empty and confirmation states.
+- **Scope:** 176 frames in Gym Jodi, covering every role. Each screen exists in dark and light mode and has its error, waiting, empty and confirmation states.
 - **Fewer steps:** removed for each role, compared with the brief:
   - the trainer never types a weight
   - the member never logs
-  - onboarding is 4 short steps
+  - onboarding is 4 short steps, with nothing pre-picked
   - swaps don't wait
+  - a help request is one state and one tap to resolve
 - **Privacy by design:** no body photos; scan reports are encrypted and visible only to the member and their trainer. There's no background location tracking.
 - **Work kept, not lost:** every cut feature can come back with its reasoning.
 
 **Worth measuring in the pilot.** The prototype already records most of these:
 - **Plans:** time from plan built to approved, and the share approved without changes.
-- **Help:** time from Sent to Accepted to Resolved, the share with no reply within 3 minutes, and the share answered "Yes" to "Did you get the help you needed?".
+- **Help:** time from Waiting to Resolved, the share still waiting after 3 minutes, and the share answered "Yes" to "Did you get the help you needed?".
 - **Visits and workouts:** visits per week against the plan, completed against saved-early workouts, and the location mismatch rate.
 - **Safety:** pain reports and their outcomes.
 - **Onboarding:** completion rate, and the share who upload a body scan.
 - **Swaps:** swaps per workout, and which exercises get swapped most.
+- **Streaks:** the share of members on a streak at each check-in, how often the save is used, and whether streaks move visits per week.
 
 ---
 
@@ -534,7 +1021,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 
 Two features the product designer added to the plan on 30 Nov. Neither is designed or built yet. The full write-ups, with open questions, are in `ROADMAP.md` (#21 and #17).
 
-### Edit exercise order and Do later (designed in the Feature Bank, 3 Dec)
+### Edit exercise order and Do later (designed in the Feature Bank 3 Dec, in the app since 4 Dec)
 - **The idea:** when the next machine is taken, let the member change today's order, or push the exercise they're on to the end with Do later and come back to it.
 - **As drawn:** Edit order on the workout page and in the exercise's ••• menu (drag by a handle; done exercises, the one in progress and the warm-up stay put; Reset to plan order). Do later moves the current exercise to the end, opens the next and offers Undo. The plan itself doesn't change.
 - **Open:** to the end or one place back; whether a coach should block some orders; whether a changed order carries over; whether the AI could suggest an order from busy times (ties in with live occupancy below). Screens and a working prototype: `App/Feature Bank.html` section E.
@@ -577,7 +1064,9 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 - **Plan changes between reviews:** can the plan change weights between the 4-week reviews?
 - **Finish workout and the ••• menu:** the product designer wants to rethink both.
 - **Next phase:** remove sets & reps tracking (the screens are already in the Feature Bank).
-- **Before launch:** a certified coach or physio reviews every rule table.
+- **Before launch:** a certified coach or physio reviews every rule table, including the streak save and the plan hold.
+- **The streak's look:** fire is a placeholder; a metaphor of Jodi's own ("Jodi or link related") is wanted.
+- **Admin gym fields:** do opening hours change anything in the member app; does the admin's Manager become the manager account in the trainer app?
 
 ---
 
@@ -587,6 +1076,8 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 - **The PRD:** an internal document. Describe it in general terms, not by quoting it.
 - **Names:** "Gym Jodi", "Jod.ai" and "Iron Temple" may be working names. Check with the team.
 - **Client and pilot details:** don't publish them without approval.
+
+**Quotes.** The product designer's words in this file are raw review notes with typos fixed; a few are blunt. Tidy or paraphrase them before publishing.
 
 **Gaps to fill.** These aren't in the repo and can't be inferred:
 - **Research:** interviews, gym visits, observations. If there was any, add who, how many and what was learned. If not, say the work was based on the brief and domain review. New studies go through the `ux-research` skill into `research/` and the Research and evidence section above.
@@ -599,7 +1090,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 
 | Story beat | Frames |
 |---|---|
-| Hero | 13 (Home), 22 (strength exercise), 44 (trainer reviews the plan) |
+| Hero | 13 (Home), 22 (strength exercise), 44 (trainer reviews the plan), 42a (the streak) |
 | AI builds, trainer approves | 11, 43, 46, 49, 13a |
 | Help on the floor | 28, 29, 30, 50, 51, 54b |
 | Pain handled calmly | 31, 32, 32a, 53 |
@@ -608,6 +1099,9 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 | Owner oversight | 62, 65, 67, 66b |
 | Rigor: states and edge cases | 02a, 28a, 29b, 43a, 30c, 38b |
 | Before and after the brief | Gym Companion frames next to the Gym Jodi equivalents (trainer sets weights vs approve; photos vs scans; QR vs location) |
+| Iteration in public | Feature Bank sections next to today's frames: per-exercise changes (F) vs Regenerate (46); grouped health cards (D) vs 10; the account sheet (FB #39) vs More (71) |
+| Motivation | 42a, 42, 42e, 42f, 42c (the streak's moods), 42g (the new info), 42h (Workout streak), 42i–42k (streak calendar, longest streaks) |
+| Home split | 14k, 14l |
 
 ---
 
@@ -622,8 +1116,25 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 3. Five decisions that shaped the product, told as thought process (question, options, choice, trade-off): the AI builds and the trainer approves; no logging for beginners; instant swaps; body scans instead of photos; location instead of QR
 4. Designing for the floor: help, pain and honest status
 5. Owners and staffing: oversight without approval
-6. Rigor: 123 screens, every state, dark and light, a working prototype
+6. Rigor: 178 frames, every state, dark and light, a working prototype, 162 automated checks
 7. What we cut, and why it's kept
 8. What's next (occupancy, integrations instead of in-house features), and what the pilot will measure
 
 **Report (internal):** At a glance → Problem → Business approach → Thought process behind the features → Feature inventory → States audit → What's next → Pilot metrics.
+
+**The iteration story (long, process-led):** built from the Design log and the Redesign histories.
+1. One brief, two apps: Gym Companion to the letter (24 Nov), Gym Jodi in practice (25 Nov)
+2. Reviews as a design tool: a version a day, often several; what got kept, cut and reverted, and the Feature Bank that made cutting safe
+3. Four features told through their versions: how a trainer changes a plan (per exercise → one paragraph), help (four steps → one), onboarding (seven versions), the check-in (five versions in two weeks, three on one day)
+4. Rules born from corrections (Ways of working), and how they show up on screen
+5. What the next round should test with real members, trainers and owners
+
+---
+
+## Keeping this file current
+
+This file is the raw record the case study is written from, so nothing is too small for it.
+- **Every working day, every iteration:** add the day to the Design log the same turn as the work. Log the ask (with the product designer's words), what was built, the pushback, what was kept, cut or reverted, and what was only discussed or answered.
+- **Every redesign:** add a row to the feature's table in Redesign histories, with where the old version lives (Feature Bank entry, git commit or frame).
+- **Every settled decision:** update the sections above the log (thought process, inventory, cuts, principles) and the numbers in At a glance.
+- **Every new rule from a correction:** a row in Ways of working.

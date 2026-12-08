@@ -590,7 +590,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .inputbar input::placeholder{color:var(--text-3)}
 .inputbar .send{background:var(--accent);color:var(--accent-ink)}
 
-.coach-top{position:absolute;top:0;left:0;right:0;padding-top:54px;padding-bottom:16px;background:linear-gradient(var(--bg) 86%,transparent);z-index:38}
+.coach-top{position:absolute;top:0;left:0;right:0;padding-top:48px;padding-bottom:14px;z-index:38;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line-2)}
+.coach-top + .inputbar,.coach-top ~ .inputbar{bottom:28px}
+.coach-nav{gap:10px;justify-content:flex-start}
+.coach-nav > .btn-ic:last-child{margin-left:auto}
+.cn-who{display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;color:inherit;cursor:pointer}
+.cn-n{font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* profile */
 .pf-av{width:96px;height:96px;margin:0 auto;border-radius:50%;padding:4px;background:conic-gradient(var(--accent) 0 80%,var(--raised) 80%)}
 .pf-av>div{width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);overflow:hidden}
@@ -738,6 +743,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .btn.sm{height:42px;font-size:14px;padding:0 16px}
 .btn.danger{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 .btn[disabled]{opacity:.45}
+.btn.pri[disabled]{opacity:1;background:var(--raised-2);color:color-mix(in srgb,var(--text-2) 70%,var(--raised-2));box-shadow:none}
+.theme-light .btn.pri[disabled]{background:#DCDCE1;color:#7A7A84}
 .btn.off{background:var(--raised);color:var(--text-3)}
 .theme-light .btn.off{background:var(--raised-2)}
 .btnrow{display:flex;gap:8px}
@@ -1353,9 +1360,159 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .sv-t.ed input{width:100%;min-width:0;background:none;border:0;outline:0;color:var(--text);font-family:inherit;font-size:20px;font-weight:700;letter-spacing:-.02em;padding:0;font-variant-numeric:tabular-nums}
 .sv-t.ed input::placeholder{color:var(--text-3);font-weight:500;font-size:14px;letter-spacing:0}
 .scan-grid.two.tight{gap:8px}
+.scan-list{display:flex;flex-direction:column}
+.scl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line-2);box-sizing:border-box}
+.theme-light .scl-row{border-color:var(--line)}
+.scl-row:first-child{border-top:0}
+.scl-l{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--text)}
+.scl-l small{font-size:12px;color:var(--text-2)}
+.scl-v{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.scl-v b{font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--text)}
+.scl-v em{font-style:normal;font-size:13px;font-weight:600;color:var(--text-2);min-width:20px}
 /* height in cm or ft (4 Dec): a small switch in the tile; ft takes feet and inches */
 /* Body step (4 Dec): height and weight are picked in a sheet; composition is typed. Same surface as the gender tiles */
 .bm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bm-grid.one{grid-template-columns:1fr}
+/* the check-in's streak (7 Dec, the product designer: "like a duolingo streak … encouraging … multiple scenarios … good and fun copy"; then "compact it into
+   a single row … the copy is repetitive … no due date … a pop-up on intervals … the new info as a second step"). Step 1 is this hero; the flame's mood
+   follows the two weeks: fire (none missed) · saved (one miss, back for the next) · lit (lost it, back on it) · frozen (the last one missed, the save
+   waiting on the next workout) · out. Then the count, the best streak, the workouts as one row of circles, a headline and one line */
+@property --ci-n{syntax:'<integer>';inherits:false;initial-value:0}
+.ci-stage{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:36px 20px 8px;--g1:#2E2E33;--g2:#3B3B41;--g3:#4A4A51;--fl:#FF9A3C;--ice:#5AB0F0}
+.theme-light .ci-stage{--g1:#E2E2E7;--g2:#D2D2D9;--g3:#C2C2CB;--fl:#E8590C;--ice:#1F7AC4}
+.ci-amb{position:absolute;left:50%;top:50%;width:420px;height:340px;margin:-150px 0 0 -210px;z-index:-2;background:radial-gradient(closest-side,rgba(255,138,30,.26),rgba(255,138,30,0));pointer-events:none}
+.theme-light .ci-amb{background:radial-gradient(closest-side,rgba(255,138,30,.18),rgba(255,138,30,0))}
+.ci-stage.lit .ci-amb{opacity:.65}
+.ci-stage.frozen .ci-amb{background:radial-gradient(closest-side,rgba(90,176,240,.24),rgba(90,176,240,0))}
+.ci-stage.out .ci-amb{display:none}
+/* step 1 fills the screen between the header and Continue, the hero centred in it */
+.ci-fill{min-height:100%;display:flex;flex-direction:column}
+/* the streak page (8 Dec): the hero, then the calendar on glass and the longest streaks, on the page's own background */
+.st-page .ci-stage{padding-top:8px;padding-bottom:4px}
+.ci-msg{max-width:320px;margin:14px auto 0;font-size:15px;line-height:21px;color:var(--text-2);text-wrap:balance}
+.ci-msg b{font-weight:700;color:var(--text)}
+.ci-stage.compact .ci-row{margin-top:16px}
+.sc-card{position:relative;z-index:2;margin:24px 16px 0;padding:14px 14px 16px;border-radius:24px;background:color-mix(in srgb,var(--card) 58%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px -10px rgba(0,0,0,.45)}
+.theme-light .sc-card{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 10px 30px -12px rgba(16,16,24,.18)}
+.sc-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sc-ddw{flex:1;min-width:0}
+.sc-dd{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border-radius:12px;font-size:17px;font-weight:600;color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.sc-dd .ic{color:var(--text-2);transition:transform .2s}
+.sc-dd.open .ic{transform:rotate(180deg)}
+.sc-menu{top:44px;right:auto;width:220px;max-height:300px;overflow:auto;z-index:8}
+.sc-yr{padding:8px 12px 4px;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.sc-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;touch-action:pan-y;user-select:none;transition:transform .15s}
+.sc-w{height:22px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--text-2)}
+.sc-d{position:relative;height:40px;display:grid;place-items:center}
+.sc-d b{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-size:13px;font-weight:600;color:var(--text-2)}
+.sc-d.pre b,.sc-d.fut b{color:var(--text-3);font-weight:500}
+.sc-d.done b{background:linear-gradient(180deg,#FFB547,#FF6A1A);color:#fff}
+.sc-d.saved b,.sc-d.frozen b{background:linear-gradient(180deg,#9AD8FF,#4BA3F0);color:#fff}
+.sc-d.missed b{background:var(--raised);color:var(--text-3)}
+.sc-d.today b{border:2px solid #FF8A1F;color:var(--text)}
+.sc-d.due b{border:1.5px dashed var(--text-3);color:var(--text-2)}
+.sc-d[class*=" b"]::before{content:"";position:absolute;top:5px;bottom:5px;left:0;right:0;background:color-mix(in srgb,#FF8A1F 20%,transparent)}
+.sc-d.bs::before{left:50%}
+.sc-d.be::before{right:50%}
+.sc-d.rl::before{left:3px;border-radius:17px 0 0 17px}
+.sc-d.rr::before{right:3px;border-radius:0 17px 17px 0}
+.sc-d.bs.rr::before,.sc-d.be.rl::before{display:none}
+.sc-inr{animation:scInR .32s cubic-bezier(.2,.9,.25,1)}
+.sc-inl{animation:scInL .32s cubic-bezier(.2,.9,.25,1)}
+@keyframes scInR{from{transform:translateX(40px);opacity:0}}
+@keyframes scInL{from{transform:translateX(-40px);opacity:0}}
+.sc-key{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:12px;color:var(--text-2)}
+.sc-key span{display:inline-flex;align-items:center;gap:6px}
+.sc-key i{width:10px;height:10px;border-radius:50%;box-sizing:border-box}
+.sc-key .done i{background:#FF8A1F}
+.sc-key .saved i{background:#4BA3F0}
+.sc-key .missed i{background:var(--raised);border:1px solid var(--line-2)}
+.sc-key .due i{border:1.5px dashed var(--text-3)}
+.sl-list{margin:0 16px;padding:4px 16px}
+.sl-row{display:flex;align-items:center;gap:12px;min-height:64px}
+.sl-row + .sl-row{border-top:1px solid var(--line-2)}
+.sl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sl-t b{font-size:16px;font-weight:600}
+.sl-t span{font-size:13px;color:var(--text-2)}
+.sl-cur{color:#FF8A1F;background:color-mix(in srgb,#FF8A1F 15%,transparent)}
+.theme-light .sl-cur{color:#C2410C}
+.ci-fill .ci-stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:8px;padding-bottom:24px}
+.ci-fill .ci-tag{align-self:center}
+/* Profile's Workout streak card (7 Dec: from Profile it's the streak page, not the check-in) */
+.pf-streak{margin:24px 16px 0}
+.tile-ic.fl{background:color-mix(in srgb,#FF8A1F 16%,transparent);color:#FF8A1F}
+.theme-light .tile-ic.fl{color:#E8590C}
+.ci-fire{position:relative;width:112px;height:134px;margin:0 auto}
+.ci-stage.lit .ci-fire{width:100px;height:120px;margin-top:14px}
+.ci-fire svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ci-fire::before{content:'';position:absolute;left:50%;bottom:-4px;width:124px;height:124px;margin-left:-62px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,160,50,.5),rgba(255,160,50,0));animation:ciGlow 2.2s ease-in-out infinite alternate}
+.ci-stage.lit .ci-fire::before{opacity:.55;animation:none}
+.ci-stage.frozen .ci-fire::before{background:radial-gradient(closest-side,rgba(120,195,250,.45),rgba(120,195,250,0));animation:none}
+.ci-stage.out .ci-fire::before{display:none}
+/* every workout done: slow light rays turn behind the flame */
+.ci-stage.fire .ci-fire::after{content:'';position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-133px 0 0 -125px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(rgba(255,170,60,.16) 0deg 8deg,rgba(255,170,60,0) 8deg 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 35%,transparent);mask:radial-gradient(closest-side,#000 35%,transparent);animation:ciSpin 30s linear infinite}
+.theme-light .ci-stage.fire .ci-fire::after{background:repeating-conic-gradient(rgba(255,140,40,.13) 0deg 8deg,rgba(255,140,40,0) 8deg 22.5deg)}
+.ci-fire .fo,.ci-fire .fm,.ci-fire .fc{transform-box:fill-box;transform-origin:50% 100%}
+.ci-stage.fire .fo,.ci-stage.saved .fo{animation:ciFlick 1.7s ease-in-out infinite alternate}
+.ci-stage.fire .fm,.ci-stage.saved .fm{animation:ciFlick 1.25s ease-in-out -.5s infinite alternate-reverse}
+.ci-stage.fire .fc,.ci-stage.saved .fc{animation:ciFlick .9s ease-in-out -.3s infinite alternate}
+.ci-stage.lit .fo{animation:ciFlick 2.6s ease-in-out infinite alternate}
+.ci-stage.lit .fm{animation:ciFlick 2s ease-in-out -.6s infinite alternate-reverse}
+.ci-stage.lit .fc{animation:ciFlick 1.6s ease-in-out infinite alternate}
+.ci-stage.out .fo{fill:var(--g1)}
+.ci-stage.out .fm{fill:var(--g2)}
+.ci-stage.out .fc{fill:var(--g3)}
+.ci-smoke{fill:none;stroke:var(--text-3);stroke-width:3;stroke-linecap:round;opacity:.5;animation:ciSmoke 3s ease-in-out infinite}
+.ci-smoke.s2{stroke-width:2.4;animation-delay:-1.5s}
+.ci-sp{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#FFD255;box-shadow:0 0 8px 2px rgba(255,170,40,.7);opacity:.85;animation:ciRise var(--d) ease-out var(--dl) infinite}
+.ci-sp.sn{width:5px;height:5px;background:#E6F6FF;box-shadow:0 0 6px 1px rgba(150,210,255,.8);animation-name:ciSnow}
+/* saved: a small ice badge on the flame (the save that kept it going) */
+.ci-badge{position:absolute;right:2px;bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#9AD8FF,#4BA3F0);box-shadow:0 0 0 3px var(--bg),0 6px 14px -4px rgba(75,163,240,.7)}
+.ci-num{display:block;margin-top:2px;font-size:64px;line-height:68px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;counter-reset:cin var(--ci-n)}
+.ci-num::after{content:counter(cin);background:linear-gradient(180deg,#FFC94D,#FF6A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ci-stage.frozen .ci-num::after{background:linear-gradient(180deg,#BFE8FF,#4FA3E8);-webkit-background-clip:text;background-clip:text}
+.theme-light .ci-stage.frozen .ci-num::after{background:linear-gradient(180deg,#6BB8F2,#1F6FB8);-webkit-background-clip:text;background-clip:text}
+.ci-stage.out .ci-num::after{background:none;color:var(--text-2)}
+.ci-unit{font-size:15px;line-height:20px;font-weight:700;color:var(--fl)}
+.ci-stage.frozen .ci-unit{color:var(--ice)}
+.ci-stage.out .ci-unit{color:var(--text-2)}
+.ci-tag{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border-radius:999px;font-size:13px;line-height:18px;font-weight:600;color:var(--fl);background:color-mix(in srgb,#FF8A1F 15%,transparent)}
+.ci-stage.out .ci-tag{color:var(--text);background:var(--raised)}
+/* the two weeks in one row: a circle per planned workout, a hairline between the weeks */
+.ci-row{display:grid;grid-template-columns:repeat(3,1fr) 1px repeat(3,1fr);align-items:start;margin:24px 0 0;padding:14px 8px 12px;border-radius:20px;background:var(--card);box-shadow:var(--card-shadow)}
+.ci-row .sep{align-self:stretch;margin:4px 0 18px;background:var(--line-2)}
+.theme-light .ci-row .sep{background:var(--line)}
+.ci-day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;line-height:14px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.ci-day i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box}
+.ci-day.done i{background:linear-gradient(180deg,#FFB547,#FF6A1A);color:#fff;box-shadow:0 4px 12px -4px rgba(255,106,26,.65)}
+.ci-day.saved i{background:linear-gradient(180deg,#9AD8FF,#4BA3F0);color:#fff;box-shadow:0 4px 12px -4px rgba(75,163,240,.6)}
+.ci-day.frozen i{border:2px solid var(--ice);color:var(--ice)}
+.ci-day.saved,.ci-day.frozen{color:var(--ice)}
+.ci-day.missed i{background:var(--raised);color:var(--text-2)}
+.ci-day.today i{border:2px solid #FF8A1F}
+.ci-day.due i{border:1.5px dashed var(--text-3)}
+.ci-head{margin-top:24px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em}
+.ci-line{max-width:300px;margin:6px auto 0;text-wrap:balance;font-size:15px;line-height:21px;color:var(--text-2)}
+@keyframes ciPop{from{transform:scale(.3);opacity:0}}
+@keyframes ciSpin{to{transform:rotate(1turn)}}
+@keyframes ciFlick{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(.96,1.05) skewX(-2.5deg)}70%{transform:scale(1.03,.97) skewX(2deg)}100%{transform:scale(.98,1.03) skewX(-1deg)}}
+@keyframes ciGlow{from{transform:scale(.92);opacity:.75}to{transform:scale(1.08);opacity:1}}
+@keyframes ciRise{0%{transform:translateY(24px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-44px) scale(.2);opacity:0}}
+@keyframes ciSnow{0%{transform:translateY(-20px);opacity:0}30%{opacity:1}100%{transform:translateY(36px);opacity:0}}
+@keyframes ciCount{from{--ci-n:0}}
+@keyframes ciUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes ciDot{from{transform:scale(0)}}
+@keyframes ciSmoke{0%{transform:translateY(6px);opacity:0}40%{opacity:.55}100%{transform:translateY(-14px);opacity:0}}
+@keyframes ciSheet{from{transform:translateY(48px);opacity:0}}
+/* the entrance plays in the prototype phone only (canvas frames show the end state): the pop-up slides up, the flame pops, the number counts up, the
+   circles pop in turn. A re-render on the same step (picking a tile) doesn't replay it; the flame keeps flickering */
+#protoDevice .ci-in{animation:ciSheet .45s cubic-bezier(.2,.8,.2,1) both}
+#protoDevice .ci-fire{animation:ciPop .7s cubic-bezier(.3,1.5,.5,1) .15s both}
+#protoDevice .ci-num{animation:ciCount 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+#protoDevice .ci-txt{animation:ciUp .5s ease-out .5s both}
+#protoDevice .ci-day i{animation:ciDot .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.5s + var(--k, 0) * 70ms)}
+.settled .ci-in,.settled .ci-fire,.settled .ci-num,.settled .ci-txt,.settled .ci-day i{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ci-stage *,.ci-stage *::before,.ci-stage *::after,.ci-in{animation:none!important}}
 .bm-t{min-height:80px;padding:13px 16px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line-2);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;transition:border-color .2s}
 .theme-light .bm-t{border-color:transparent}
 .bm-l{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--text-2)}
@@ -1364,6 +1521,7 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .bm-v b{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bm-v em{font-style:normal;font-size:15px;font-weight:600;color:var(--text-2)}
 .bm-v em:not(:last-child){margin-right:6px}
+.bm-cap{margin-left:auto;font-style:normal;font-size:13px;font-weight:500;color:var(--text-2)}
 .bm-ph{font-size:17px;line-height:28px;font-weight:500;color:var(--text-3)}
 /* the picker sheet: unit switch top right, a vertical wheel per column, the selected row on a lens */
 .pk-tog{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--raised);flex:none}
@@ -1425,6 +1583,7 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .tr-list{margin:0 16px;padding:2px 16px}
 .tr-list>*+*{border-top:1px solid var(--line)}
 .tr-empty{padding:18px 0;font-size:14px;color:var(--text-2);text-align:center}
+.tr-list>.tr-empty{border-top:0}
 .tr-x{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;text-align:left}
 .tr-x .mn,.tr-dr .mn,.tr-file .mn,.tr-rt .mn{flex:1;min-width:0}
 .tr-x .t,.tr-dr .t,.tr-rt .t{font-size:15px;font-weight:600}
@@ -1464,9 +1623,12 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .ro-mrow.off{opacity:.45;pointer-events:none}
 .sec-links{display:flex;align-items:center;gap:16px}
 /* Report a problem (4 Dec) */
-.rep-shot{width:100%;display:flex;align-items:center;gap:10px;margin-top:8px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line-2);color:var(--text-2);font-size:15px;text-align:left}
-.rep-shot.on{border-style:solid;color:var(--text)}
-.rep-shot.on .ic{color:var(--green)}
+.rep-box{position:relative}
+.rep-box .onb-ta{padding-right:58px}
+.rep-att{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--raised);color:var(--text-2)}
+.rep-ths{display:flex;gap:10px;margin-top:12px}
+.rep-th{position:relative;width:72px;height:72px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,#6B7A8F,#3E4A5C);color:rgba(255,255,255,.75)}
+.rep-thx{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--card);box-shadow:0 0 0 2px var(--card)}
 .tr-q{font-size:15px;line-height:22px;color:var(--text);margin-top:6px;padding-left:12px;border-left:2px solid var(--line-2)}
 /* a 4-week update: why Jod.ai changed each exercise */
 .tr-why{display:flex;align-items:flex-start;gap:6px;font-size:13px;line-height:18px;color:var(--text-2);margin-top:4px}
@@ -1512,6 +1674,12 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .tr-d{width:52px;flex:none;font-size:12px;font-weight:600;color:var(--text-2)}
 .tr-tabs .tbadge{background:var(--accent);color:var(--accent-ink)}
 /* Messages, chat, Profile pages (4 Dec) */
+.tr-count{margin:16px 20px 8px;font-size:13px;font-weight:500;color:var(--text-2)}
+.tr-onshift{flex:none;position:relative;z-index:1;margin-bottom:0}
+.tr-sh{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);margin-top:3px}
+.tr-sh i{width:6px;height:6px;border-radius:50%;background:var(--text-3);flex:none}
+.tr-sh.on i{background:var(--green)}
+.pill .tr-sh{margin-top:0;color:inherit}
 .me-card{margin:8px 16px 0;padding:14px 16px;width:calc(100% - 32px);display:flex;align-items:center;gap:12px;text-align:left;color:var(--text-3)}
 .me-card .mn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .me-card .t{font-size:16px;font-weight:600;color:var(--text)}
@@ -1625,6 +1793,8 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
    covering the status bar area; clear at rest, frosted with a hairline once the content scrolls under it */
 .amx-head{position:sticky;top:-54px;z-index:5;margin-top:-54px;padding-top:60px;height:110px;border-bottom:1px solid transparent;transition:border-color .2s,background-color .2s}
 /* Profile's title and Settings button stay on screen (4 Dec: "the profile title and the settings button should be sticky to the top"), like the step header */
+.act-head{position:sticky;top:-54px;z-index:5;margin-top:-54px;padding-top:58px;height:108px;border-bottom:1px solid transparent;transition:border-color .2s,background-color .2s}
+.act-head.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--line-2)}
 .pf-head{position:sticky;top:-54px;z-index:5;margin-top:-54px;padding-top:58px;height:108px;border-bottom:1px solid transparent;transition:border-color .2s,background-color .2s}
 .pf-head.scrolled,.amx-head.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--line-2)}
 .amx-head .am-steps{flex:1;display:grid;gap:6px;padding:0}
@@ -1640,6 +1810,21 @@ button.am-step{cursor:pointer}
 .amx{margin-top:26px}
 .amx-eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
 .amx-h{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:36px;margin-top:4px}
+.kv-btn{width:100%;background:none;border:0;border-top:1px solid var(--line-2);font:inherit;color:inherit;cursor:pointer;align-items:center}
+.kv:first-child.kv-btn{border-top:0}
+.kv-btn b{display:inline-flex;align-items:center;gap:4px}
+.kv-btn b .ic{color:var(--text-3)}
+.cert-list{margin:4px 0 8px;padding:2px 18px}
+.cert-row{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:15px;line-height:20px}
+.cert-row+.cert-row{border-top:1px solid var(--line-2)}
+.cert-row > span:nth-child(2){flex:1;min-width:0}
+.cert-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--raised);color:var(--accent)}
+.theme-light .cert-ic{color:color-mix(in srgb,var(--accent) 85%,#000)}
+.cert-ed{margin:12px 0 6px}
+.cert-x{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--text-3);flex:none}
+.cert-in .cert-add{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--raised);font-size:14px;font-weight:600;color:var(--text)}
+.amx-f.cert-in input{min-width:0}
+.amx-opt{font-size:13px;font-weight:500;letter-spacing:0;color:var(--text-3);margin-left:10px;vertical-align:4px}
 .amx-f{display:flex;align-items:center;gap:12px;margin-top:22px;padding-bottom:10px;border-bottom:2px solid var(--line-2);transition:border-color .2s,box-shadow .2s;cursor:text}
 .amx-f.focus{border-bottom-color:var(--accent);box-shadow:0 12px 16px -14px var(--accent)}
 .amx-f.err{border-bottom-color:var(--orange);box-shadow:0 12px 16px -14px var(--orange)}
@@ -1836,7 +2021,7 @@ const AI_NAME = 'Jod.ai'; // the AI coach: builds the plan on day one, restructu
 // a fuller set of health answers for the example frames (10e, 44c): several areas and conditions, Other typed in both, and a note
 const HC_EX = { injury:'yes', areas:['shoulder', 'knee', 'other'], areaOther:'Had a hernia before', medical:'yes', conditions:['asthma', 'other'], condOther:'Kidney stone last year',
   coachNote:'Night shifts on weekdays, so I train after 11 AM.' };
-const ME = { name:'Arjun Reddy', first:'Arjun', age:28, since:'Aug 2026', heightCm:178, phone:'+91 98480 ••214', diet:'veg', gender:'male', goal:'lose', exp:'new', days:3, mins:45,
+const ME = { name:'Arjun Reddy', first:'Arjun', age:28, dob:19980314, since:'Aug 2026', heightCm:178, phone:'+91 98480 ••214', diet:'veg', gender:'male', goal:'lose', exp:'new', days:3, mins:45,
   note:'Desk job, I sit most of the day. My right shoulder clicks when I lift overhead.' }; // diet, gender, goal, experience, schedule, note: from his onboarding in Aug
 const GENDER_L = { male:'Male', female:'Female' };
 // what the member wrote for their coach in onboarding: this session's answer once onboarding has been through, else Arjun's from August
@@ -1919,7 +2104,8 @@ const WEEK = [ // week 2: 16–22 Nov 2026
 // Workouts on Mon, Thu and Sat, alternating Full Body A and B. Today is day 10 (Thu 19 Nov).
 // Mon 9, Sat 14 and Mon 16 were done; Thu 12 was missed, so Sat 14 did Thursday's Full Body A (4 Dec rule). Past workouts ran on plan v1.
 // Negative days are the previous program (Mon 12 Oct – Sun 8 Nov): Mon, Wed and Fri, all done, lighter weights.
-const CAL = { start:[2026, 10, 9], today:10, min:-28, days:28, slots:[0, 3, 5], prevSlots:[0, 2, 4], missed:[3] };
+// missed: Thu 12 Nov (3); in the previous program Mon 26 Oct (−14, saved) and Fri 30 Oct (−10, too soon after it, so the streak before 2 Nov ended)
+const CAL = { start:[2026, 10, 9], today:10, min:-28, days:28, slots:[0, 3, 5], prevSlots:[0, 2, 4], missed:[-14, -10, 3] };
 const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const REST_SUB = { 1:'Easy walk if you feel like it', 2:'Full rest', 4:'Mobility · 10 min (optional)', 6:'Full rest' }; // by weekday, Mon = 0
 const REST_PREV = { 1:'Easy walk if you feel like it', 3:'Easy walk if you feel like it', 5:'Mobility · 10 min (optional)', 6:'Full rest' };
@@ -1942,17 +2128,17 @@ const DONE_DAYS = { // past workouts: time, and how each exercise felt (exercise
   7:{ time:'38:12', fb:{ 1:'easy', 2:'right', 3:'right', 4:'right', 5:'hard' } },
 };
 const WEIGHTS = [88.2,88.0,87.6,87.7,87.1,86.8,86.9,86.2,85.9,85.6,85.4,85.0]; // weekly weigh-ins, Sun 31 Aug → Sun 16 Nov
-// Body scans (DEXA or InBody). The report file is kept, encrypted; only the member and their trainer can open it.
-// Change is only compared between scans of the same type (DEXA and InBody read differently).
+// Body scans: InBody reports (7 Dec, the product designer: "for now InBody scan is the way we are going"; DEXA was accepted until then).
+// The report file is kept, encrypted; only the member and their trainer can open it. Change is compared between scans of the same type.
 const SCAN_FIELDS = [['w','Weight','kg',1],['bf','Body fat','%',1],['lean','Lean mass','kg',1],['fat','Fat mass','kg',1],['vat','Visceral fat','kg',2]];
 // Body step values: label and decimals shown. Height, weight and composition are all picked on the same wheel (4 Dec)
 const BODY_F = { h:['Height', 0], w:['Weight', 1], bf:['Body fat', 1], lean:['Lean mass', 1], fat:['Fat mass', 1], vat:['Visceral fat', 2] };
 const SCANS = [
-  { d:'30 Aug', type:'DEXA', file:'DEXA_30Aug2026.pdf', size:'1.4 MB', h:178, w:88.0, bf:28.9, lean:59.6, fat:25.4, vat:1.31 },
-  { d:'11 Oct', type:'DEXA', file:'DEXA_11Oct2026.pdf', size:'1.3 MB', w:86.8, bf:27.6, lean:59.8, fat:24.0, vat:1.22 },
-  { d:'8 Nov',  type:'DEXA', file:'DEXA_08Nov2026.pdf', size:'1.4 MB', w:85.4, bf:26.6, lean:59.7, fat:22.7, vat:1.12 },
+  { d:'30 Aug', type:'InBody', file:'InBody_30Aug2026.pdf', size:'1.4 MB', h:178, w:88.0, bf:28.9, lean:59.6, fat:25.4, vat:1.31 },
+  { d:'11 Oct', type:'InBody', file:'InBody_11Oct2026.pdf', size:'1.3 MB', w:86.8, bf:27.6, lean:59.8, fat:24.0, vat:1.22 },
+  { d:'8 Nov',  type:'InBody', file:'InBody_08Nov2026.pdf', size:'1.4 MB', w:85.4, bf:26.6, lean:59.7, fat:22.7, vat:1.12 },
 ];
-const SCAN_TODAY = { d:'19 Nov', type:'DEXA', file:'IMG_2041.jpg', size:'2.1 MB', w:85.0, bf:26.2, lean:59.7, fat:22.3, vat:1.08 };
+const SCAN_TODAY = { d:'19 Nov', type:'InBody', file:'IMG_2041.jpg', size:'2.1 MB', w:85.0, bf:26.2, lean:59.7, fat:22.3, vat:1.08 };
 const DIETS = [['veg','Veg'],['egg','Eggetarian'],['nonveg','Non-veg'],['pesc','Pescatarian'],['vegan','Vegan']];
 const dietTxt = (s, d) => (DIETS.find(x => x[0] === d) || [0, '—'])[1];
 
@@ -2001,6 +2187,9 @@ const ICONS = {
   'chev-l':'<path d="m15 18-6-6 6-6"/>','chev-r':'<path d="m9 18 6-6-6-6"/>','chev-d':'<path d="m6 9 6 6 6-6"/>',
   x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   more:'<circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/><circle cx="5" cy="12" r="1.2" fill="currentColor"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  'image-plus':'<path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   dumbbell:'<rect x="5" y="6" width="3.2" height="12" rx="1.2"/><rect x="15.8" y="6" width="3.2" height="12" rx="1.2"/><path d="M2.5 9.5v5M21.5 9.5v5M8.2 12h7.6"/>',
   chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
@@ -2316,7 +2505,7 @@ function freshState(){
     sheet:null, holds:{}, overrides:{}, offline:false, pendingSync:0,
     req:null, chips:{ sore:false, joint:false, tired:false }, completed:false,
     chat:CHAT_DEFAULT.slice(), ai:AI_DEFAULT.slice(), aiCapped:false,
-    ev:{ weight:null, progress:'some', support:'good', sore:'none', saved:false },
+    ev:{ w:'', bf:'', lean:'', fat:'', vat:'', feel:null, progress:null, support:null, sore:null, saved:false }, ciStep:1, ciFrom:null,
     toast:null,
   };
 }
@@ -2409,13 +2598,15 @@ function onbHead(step, done = false){
   return `<div class="amx-head">${done ? '<span style="width:44px;flex:none"></span>' : `<button class="btn-ic" data-act="onbBack" aria-label="Back">${icon('chev-l')}</button>`}${bars}<span class="amx-n">${done ? '' : `${step}/${ONB_STEPS.length}`}</span></div>`;
 }
 
+ICONS.image = '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>';
+ICONS.cake = '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>';
 ICONS.grip = '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>';
 ICONS.later = '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>';
 ICONS.order = '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/>';
 ICONS['check-check'] = '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>';
 ICONS.flag = '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>';
 ICONS.upload = '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/>';
-const onbReady = { 2:(s) => !!s.gender && +s.body.h >= 100 && +s.body.w >= 30 && s.scanStage !== 'reading', 3:(s) => !!s.goal && !!s.exp };
+const onbReady = { 2:(s) => !!s.gender && !!s.dob && +s.body.h >= 100 && +s.body.w >= 30 && s.scanStage !== 'reading', 3:(s) => !!s.goal && !!s.exp };
 const fmtV = (v, dp) => v == null || v === '' || isNaN(+v) ? '' : (+v).toFixed(dp);
 // Value tiles: read-only (Profile) or inputs (scan check, manual entry). Inputs bind to scanDraft, or to state with data-bind.
 // Body values on a picker (4 Dec, the product designer: "a scroll selection pop up … top right corner have the toggle for the units, weight and
@@ -2424,6 +2615,12 @@ const fmtV = (v, dp) => v == null || v === '' || isNaN(+v) ? '' : (+v).toFixed(d
 const ftIn = (cm) => { if (!+cm) return ['', '']; let f = Math.floor(cm / 30.48), i = Math.round((cm - f * 30.48) / 2.54); if (i === 12){ f++; i = 0; } return [f, i]; };
 const LB = 2.20462, WH_ROW = 48;
 const MIN_LO = 15, MIN_HI = 180, MIN_STEP = 5; // time per session: the wheel's range
+// date of birth as yyyymmdd; the wheel is day · month · year (1940–2012), and a day past the month's end lands on its last day
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DOB_Y0 = 1940, DOB_YN = 73;
+const SINCE_Y0 = 1995, SINCE_YN = 32, SINCE_MAX = 202611, TR_PICK = ['trExp', 'trSince']; // a trainer's years and joining month (8 Dec); the prototype's today is Nov 2026
+const dobParts = (v) => [Math.floor(v / 1e4), Math.floor(v / 100) % 100, v % 100];
+const dobTxt = (v) => { const [y, m, d] = dobParts(v); return `${d} ${MON3[m - 1]} ${y}`; };
+const ageOf = (v) => { const [y, m, d] = dobParts(v); return 2026 - y - (m > 11 || (m === 11 && d > 19) ? 1 : 0); }; // the prototype runs on Thu 19 Nov 2026
 const clampI = (v, n) => Math.max(0, Math.min(n - 1, v));
 // a whole-number wheel, a fixed point, then a wheel for the decimals (dp 1 or 2); conv turns the stored unit into the one shown
 const decSpec = (lo, hi, dp, u, conv = 1) => { const m = 10 ** dp, n = hi - lo + 1;
@@ -2441,33 +2638,42 @@ const PICK = {
   fat:{ kg:decSpec(1, 120, 1, 'kg'), lb:decSpec(2, 265, 1, 'lb', LB) },
   vat:{ kg:decSpec(0, 9, 2, 'kg'), lb:decSpec(0, 20, 2, 'lb', LB) },
   days:{ d:{ cols:[{ n:7, lab:i => i + 1, u:'days', u1:'day', w:52 }], to:a => a + 1, from:v => [clampI(Math.round(v) - 1, 7)] } },
+  dob:{ date:{ cols:[{ n:31, lab:i => i + 1, w:60 }, { n:12, lab:i => MON3[i], w:84 }, { n:DOB_YN, lab:i => DOB_Y0 + i, w:84 }],
+    to:(d, m, y) => { const Y = DOB_Y0 + y, M = m + 1; return Y * 1e4 + M * 100 + Math.min(d + 1, new Date(Y, M, 0).getDate()); },
+    from:v => { const [y, m, d] = dobParts(v); return [d - 1, m - 1, clampI(y - DOB_Y0, DOB_YN)]; } } },
   mins:{ min:{ cols:[{ n:(MIN_HI - MIN_LO) / MIN_STEP + 1, lab:i => MIN_LO + i * MIN_STEP, u:'min', w:84 }], to:a => MIN_LO + a * MIN_STEP, from:v => [clampI(Math.round((v - MIN_LO) / MIN_STEP), (MIN_HI - MIN_LO) / MIN_STEP + 1)] } },
 };
-const PICK_T = { mins:'Time per session', days:'Days per week' };
-const SCHED = ['days', 'mins']; // picked into state, not into the body values
+PICK.trExp = { y:{ cols:[{ n:40, lab:i => i + 1, u:'years', u1:'year', w:60 }], to:a => a + 1, from:v => [clampI(Math.round(v) - 1, 40)] } };
+PICK.trSince = { ym:{ cols:[{ n:12, lab:i => MON3[i], w:84 }, { n:SINCE_YN, lab:i => SINCE_Y0 + i, w:84 }], to:(m, y) => Math.min(SINCE_MAX, (SINCE_Y0 + y) * 100 + m + 1),
+  from:v => [clampI(v % 100 - 1, 12), clampI(Math.floor(v / 100) - SINCE_Y0, SINCE_YN)] } };
+const PICK_T = { mins:'Time per session', days:'Days per week', dob:'Date of birth', trExp:'Years as a trainer', trSince:`At ${BRAND.short} since` };
+const SCHED = ['days', 'mins', 'dob']; // picked into state, not into the body values
 // height has cm / ft; body fat is a percentage with no switch; every mass follows the weight setting (kg / lb)
-const unitsOf = (k) => k === 'h' ? ['cm', 'ft'] : k === 'bf' || SCHED.includes(k) ? [] : ['kg', 'lb'];
-const unitOf = (s, k) => k === 'h' ? s.units.h : k === 'bf' ? '%' : k === 'mins' ? 'min' : k === 'days' ? 'd' : s.units.w;
+const unitsOf = (k) => k === 'h' ? ['cm', 'ft'] : k === 'bf' || SCHED.includes(k) || TR_PICK.includes(k) ? [] : ['kg', 'lb'];
+const unitOf = (s, k) => k === 'trExp' ? 'y' : k === 'trSince' ? 'ym' : k === 'h' ? s.units.h : k === 'bf' ? '%' : k === 'mins' ? 'min' : k === 'days' ? 'd' : k === 'dob' ? 'date' : s.units.w;
 const pickSpec = (s) => PICK[s.pick.k][unitOf(s, s.pick.k)];
 const pickIdx = (s) => pickSpec(s).from(s.pick.v);
 const PICK_DEF = { h:{ male:170, female:158, x:165 }, w:{ male:70, female:58, x:65 }, bf:{ male:20, female:28, x:24 }, lean:{ male:55, female:40, x:48 }, fat:{ male:15, female:17, x:16 }, vat:{ male:1, female:.6, x:.8 } };
 const bmSet = (v) => v !== '' && v != null && !isNaN(+v);
 // the value as the tile shows it, in the member's unit
-const bmVal = (s, k) => { const v = s.body[k], u = unitOf(s, k); if (!bmSet(v)) return '';
+const bmVal = (s, k, src = s.body) => { const v = src[k], u = unitOf(s, k); if (!bmSet(v)) return '';
   return k === 'h' ? (u === 'ft' ? (([f, i]) => `<b>${f}</b><em>ft</em><b>${i}</b><em>in</em>`)(ftIn(+v)) : `<b>${Math.round(+v)}</b><em>cm</em>`)
     : `<b>${(u === 'lb' ? +v * LB : +v).toFixed(BODY_F[k][1])}</b><em>${u}</em>`; };
-const bmTiles = (s, keys) => `<div class="bm-grid">${keys.map(k => { const v = bmVal(s, k);
-  return `<button class="bm-t${v ? '' : ' empty'}" data-act="bodyPick" data-arg="${k}"><span class="bm-l">${BODY_F[k][0]}${icon('chev-d', 16)}</span>${v ? `<span class="bm-v">${v}</span>` : '<span class="bm-ph">Select</span>'}</button>`; }).join('')}</div>`;
-const bodyPickSheet = (s) => { const k = s.pick.k, spec = pickSpec(s), idx = pickIdx(s), units = unitsOf(k), clear = !['h', 'w', ...SCHED].includes(k) && bmSet(s.body[k]);
+const bmTiles = (s, keys, o = {}) => `<div class="bm-grid${o.one ? ' one' : ''}">${keys.map(k => { const v = bmVal(s, k, o.src || s.body);
+  return `<button class="bm-t${v ? '' : ' empty'}" data-act="${o.act || 'bodyPick'}" data-arg="${k}"><span class="bm-l">${BODY_F[k][0]}${icon('chev-d', 16)}</span>${v ? `<span class="bm-v">${v}</span>` : '<span class="bm-ph">Select</span>'}</button>`; }).join('')}</div>`;
+const wheelHTML = (spec, idx) => `<div class="wh"><i class="wh-lens"></i>${spec.cols.map((c, ci) => `<div class="wh-col${c.l ? ' l' : ''}" style="width:${c.w}px" data-wh="${ci}" data-max="${c.n - 1}">
+      <div class="wh-track" style="transform:translateY(${-idx[ci] * WH_ROW}px)">${Array.from({ length:c.n }, (_, i) => `<span class="wh-n d${Math.min(3, Math.abs(i - idx[ci]))}" data-n="${i}" style="top:${i * WH_ROW}px">${c.lab(i)}</span>`).join('')}</div></div>${c.u ? `<span class="wh-u${c.u === '.' ? ' pt' : ''}"${c.u1 ? ` data-u1="${c.u1}" data-un="${c.u}"` : ''}>${c.u1 && idx[ci] === 0 ? c.u1 : c.u}</span>` : ''}`).join('')}</div>`;
+const bodyPickSheet = (s) => { const k = s.pick.k, spec = pickSpec(s), idx = pickIdx(s), units = unitsOf(k), clear = !['h', 'w', ...SCHED].includes(k) && bmSet((s.pick.into === 'ev' ? s.ev : s.body)[k]);
   return C.sheet(`<div class="sheet-head" style="align-items:center;min-height:56px"><div class="h2">${PICK_T[k] || BODY_F[k][0]}</div>
       ${units.length ? `<div class="pk-tog" role="group" aria-label="Unit">${units.map(u => `<button class="${unitOf(s, k) === u ? 'on' : ''}" data-act="pickUnit" data-arg="${u}">${u}</button>`).join('')}</div>` : ''}</div>
-    <div class="wh"><i class="wh-lens"></i>${spec.cols.map((c, ci) => `<div class="wh-col${c.l ? ' l' : ''}" style="width:${c.w}px" data-wh="${ci}" data-max="${c.n - 1}">
-      <div class="wh-track" style="transform:translateY(${-idx[ci] * WH_ROW}px)">${Array.from({ length:c.n }, (_, i) => `<span class="wh-n d${Math.min(3, Math.abs(i - idx[ci]))}" data-n="${i}" style="top:${i * WH_ROW}px">${c.lab(i)}</span>`).join('')}</div></div>${c.u ? `<span class="wh-u${c.u === '.' ? ' pt' : ''}"${c.u1 ? ` data-u1="${c.u1}" data-un="${c.u}"` : ''}>${c.u1 && idx[ci] === 0 ? c.u1 : c.u}</span>` : ''}`).join('')}</div>
+    ${wheelHTML(spec, idx)}
     ${clear ? `<div class="row gap8 mt24"><button class="btn sec" style="flex:1" data-act="pickClear">Clear</button><button class="btn pri" style="flex:1" data-act="pickSave">Save</button></div>`
       : '<button class="btn pri block mt24" data-act="pickSave">Save</button>'}`); };
 const valTiles = (d, fields, o = {}) => `<div class="scan-grid${o.two ? ' two' : ''}${o.edit && o.two ? ' tight' : ''}">${fields.map(([k, l, u, dp]) => o.edit
   ? `<label class="sv-t ed"><span class="lr">${l}<i>${u}</i></span><input ${o.bind ? `data-bind="${k}"` : `data-scanv="${k}"`} inputmode="decimal" value="${fmtV(d[k], dp)}" placeholder="${(o.ph && o.ph[k]) || ''}"/></label>`
   : `<div class="sv-t"><span>${l}</span><div><b>${fmtV(d[k], dp) || '—'}</b><em>${u}</em></div>${o.delta ? o.delta(k, dp) : ''}</div>`).join('')}</div>`;
+// body scan values as a list (7 Dec, the product designer: "vertically showing those info would look better instead of the 4 block format")
+const scanList = (d, fields, delta) => `<div class="scan-list">${fields.map(([k, l, u, dp]) => `<div class="scl-row"><span class="scl-l">${l}${delta ? delta(k, dp) : ''}</span><span class="scl-v"><b>${fmtV(d[k], dp) || '—'}</b><em>${u}</em></span></div>`).join('')}</div>`;
 const fileCard = (d, o = {}) => `<div class="fcard${o.fail ? ' fail' : ''}"><span class="fi">${icon(o.fail ? 'alert' : 'file',20)}</span><div style="flex:1;min-width:0"><div class="ft">${d.file}</div><div class="fs">${o.reading ? 'Reading the report…' : o.fail ? 'Couldn’t read this report' : `${d.type} · ${d.d} · ${d.size}`}</div></div>${o.reading ? '<i class="spin"></i>' : o.change ? `<button class="t13" style="font-weight:600;padding:8px 0 8px 8px" ${o.change}>${o.fail ? 'Try another' : 'Change'}</button>` : ''}</div>
   ${o.fail ? '' : `<div class="row t12 muted" style="gap:6px;margin:10px 4px 0">${icon('lock',12)}Encrypted · you and Coach ${COACH.first}</div>`}`;
 
@@ -2475,11 +2681,12 @@ const fileCard = (d, o = {}) => `<div class="fcard${o.fail ? ' fail' : ''}"><spa
 // Every value opens the picker sheet. Everything stays editable.
 S.onbBody = (s) => {
   const reading = s.scanStage === 'reading', f = s.onbScan;
-  const upload = `<button class="goal" style="width:100%;text-align:left" data-act="bodyUpload"><span class="em">${icon('upload',24)}</span><span style="flex:1;min-width:0"><div class="t">Upload body scan</div><div class="s">DEXA or InBody · PDF or photo</div></span><span style="color:var(--text-3)">${icon('chev-r',20)}</span></button>`;
+  const upload = `<button class="goal" style="width:100%;text-align:left" data-act="bodyUpload"><span class="em">${icon('upload',24)}</span><span style="flex:1;min-width:0"><div class="t">Upload body scan</div><div class="s">InBody report · PDF or photo</div></span><span style="color:var(--text-3)">${icon('chev-r',20)}</span></button>`;
   const gender = `<div class="choice two">${Object.entries(GENDER_L).map(([k, l]) => `<button class="${s.gender === k ? 'on' : ''}" data-act="gender" data-arg="${k}"><b>${l}</b></button>`).join('')}</div>`;
   return { pb:130, body:`${onbHead(1)}<div class="onb-title"><div class="h1">Your body</div></div>
     <div class="px mt24">${f ? fileCard(f, { reading, fail:s.scanStage === 'fail', change:'data-act="bodyUpload"' }) : upload}</div>
     <div class="px"><div class="onb-q">Gender</div>${gender}
+      <div class="onb-q">Age</div><div class="bm-grid one"><button class="bm-t${s.dob ? '' : ' empty'}" data-act="pickOpen" data-arg="dob"><span class="bm-l">Date of birth${icon('chev-d', 16)}</span>${s.dob ? `<span class="bm-v"><b>${dobTxt(s.dob)}</b><em>· ${ageOf(s.dob)} years</em></span>` : '<span class="bm-ph">Select</span>'}</button></div>
       <div class="onb-q">Height &amp; weight</div>${bmTiles(s, ['h', 'w'])}
       <div class="onb-q">Body composition <span>optional</span></div>${bmTiles(s, ['bf', 'lean', 'fat', 'vat'])}</div>`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext" ${onbReady[2](s) ? '' : 'disabled'}>Continue</button>` };
@@ -2949,7 +3156,7 @@ S.active = (s) => {
   else if (allDone) bottom = `<div class="logbar"><button class="btn cta-in" data-act="finishEx">${icon('check',18,'stroke-width="2.4"')}Finish exercise</button></div>`;
   else bottom = `<div class="logbar row gap8"><button class="btn sec cant" data-act="shortOpen">Couldn’t complete</button><button class="btn cta-in" style="flex:1" data-act="setDone" data-arg="${cur}">${icon('check',18,'stroke-width="2.4"')}Set ${cur + 1} done</button></div>`;
   return { pb:120, body:`
-    ${C.nav({ left:'x', leftAct:'closeActive', title:`Exercise ${posOf(s) + 1} of ${EX.length}`, sub:TODAY.title, right:'more', rightAct:'menu' })}
+    ${C.nav({ left:'x', leftAct:'closeActive', title:`Exercise ${posOf(s) + 1} of ${EX.length}`, sub:TODAY.title, right:'more', rightAct:'menu' }).replace('<div class="nav">', '<div class="nav act-head">')}
     <div class="segs">${segs}</div>
     ${s.offline ? `<div class="offline">${icon('wifi-off',18)}<span><b>No signal.</b> Your progress is saved on this phone and syncs when you’re back online.</span></div>` : ''}
     <div class="illus" style="height:132px">${bodyFig({ view:'front', on:ex.mus, h:112 })}${bodyFig({ view:'back', on:ex.mus, h:112 })}</div>
@@ -2986,14 +3193,17 @@ const repPicker = (val, max, o = {}) => { const st = o.step || REP_STEP, lab = o
     <div class="rp-track" style="transform:translateX(${-val * st}px)">${Array.from({ length:max + 1 }, (_, v) => `<span class="rp-n d${repDist(v, val)}" data-n="${v}" style="left:${v * st}px">${lab(v)}</span>`).join('')}</div></div>`; };
 // Report a problem (4 Dec, the product designer: "a drop down to select issue type: app related technical issue, gym issue, trainer issues,
 // other"; it replaced Problem / Feedback). Send stays off until a type is picked and something is written.
+// The photo (8 Dec, the product designer: "the feedback adding image option should be a neat upload or plus icon in the input field itself, on adding
+// the image should come below"): an image-plus button inside the box, bottom right; the attached photo as a thumbnail under the box, × to remove.
 const REPORT_T = [['app', 'App or technical issue'], ['gym', 'Gym issue'], ['trainer', 'Trainer issue'], ['other', 'Other']];
 const reportTypes = (s) => s.role === 'trainer' ? REPORT_T.map(([v, l]) => v === 'trainer' ? ['member', 'Member issue'] : [v, l]) : REPORT_T;
 const reportSheet = (s) => { const k = s.reportKind, cur = reportTypes(s).find(([v]) => v === k);
   return C.sheet(`<div class="sheet-head"><div class="h2">Report a problem</div>${C.closeBtn()}</div>
     <div class="dd-wrap"><button class="dd${s.reportOpen ? ' open' : ''}${cur ? '' : ' empty'}" data-act="reportDD" aria-expanded="${!!s.reportOpen}"><span class="${cur ? '' : 'dd-ph'}">${cur ? cur[1] : 'Issue type'}</span>${icon('chev-d',18)}</button>
       ${s.reportOpen ? `<div class="dd-menu" role="listbox">${reportTypes(s).map(([v, l]) => `<button class="${k === v ? 'on' : ''}" role="option" data-act="reportKind" data-arg="${v}"><span>${l}</span>${k === v ? icon('check',16,'stroke-width="2.6"') : ''}</button>`).join('')}</div>` : ''}</div>
-    <textarea class="onb-ta mt12" rows="4" data-report placeholder="What happened?">${esc(s.reportTxt || '')}</textarea>
-    <button class="rep-shot${s.reportShot ? ' on' : ''}" data-act="reportShot">${icon(s.reportShot ? 'check' : 'camera', 18)}${s.reportShot ? 'Screenshot added' : 'Add a screenshot'}</button>
+    <div class="rep-box mt12"><textarea class="onb-ta" rows="4" data-report placeholder="What happened?">${esc(s.reportTxt || '')}</textarea>
+      ${s.reportShot ? '' : `<button class="rep-att" data-act="reportShot" aria-label="Add photo" title="Add photo">${icon('image-plus', 20)}</button>`}</div>
+    ${s.reportShot ? `<div class="rep-ths"><span class="rep-th" title="Screenshot_1119.png">${icon('image', 24)}<button class="rep-thx" data-act="reportShot" aria-label="Remove photo">${icon('x', 12, 'stroke-width="3"')}</button></span></div>` : ''}
     <button class="btn pri block mt16" data-act="reportSend" ${k && (s.reportTxt || '').trim() ? '' : 'disabled'}>Send</button>`); };
 const shortSheet = (s) => {
   const ex = liveEx(s), x = s.log[s.ex][s.shortFor], unit = ex.unit === 'kg each' ? 'kg each' : 'kg';
@@ -3159,15 +3369,16 @@ S.coach = (s) => {
       <div class="row gap8 mt12" style="padding-top:12px;border-top:1px solid var(--line-2)">${C.avatar('coach', 22)}<span class="t13"><span class="muted">${COACH.first}, reviewed:</span> Good first week. Keep rating each exercise.</span></div></div>`;
     return '';
   }).join('');
-  return { pb: run ? 250 : 190, scrollEnd:true, body:`<div style="height:206px"></div><div class="chat">${msgs}</div>`,
+  // the chat opens over the tabs (8 Dec, the product designer: "in the trainer chat we need to hide the nav bar and also give back button … the title can be smaller
+  // and sleek … make the top bar floating"): no tab bar, a back button to where the member came from, a frosted top bar that stays put. Then ("that coach block …
+  // is taking too much space … rest can be in the top bar"; "there is no call feature … we are anyway in the chat"): the bar is back · Ravi's photo and name · ⓘ
+  // ("the info you had can be in the more option … take the user to their profile, give an i icon"): ⓘ, or the photo and name, opens Ravi's profile; back returns here
+  return { pb: run ? 180 : 110, scrollEnd:true, body:`<div style="height:126px"></div><div class="chat">${msgs}</div>`,
     fixed:`<div class="coach-top">
-      <div class="nav" style="height:48px;padding-top:0"><div class="h1" style="font-size:28px">My Trainer</div><button class="btn-ic">${icon('more')}</button></div>
-      <div class="card" style="margin:4px 16px 0;padding:14px 16px">
-        <div class="trainer" style="gap:12px">${C.avatarDot('coach', 52)}<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap">Coach ${COACH.name}</div><div class="t12 muted" style="margin-top:1px">${COACH.role}</div>
-          <div class="row gap8" style="margin-top:4px;white-space:nowrap"><span class="onfloor"><i></i>On shift ${COACH.shift}</span></div></div>
-          <button class="btn-ic" style="background:var(--accent);color:var(--accent-ink);border:0" data-act="callFromCoach" title="${run ? 'Call to my station' : 'Call'}">${icon(run ? 'hand' : 'phone',19)}</button>
-          <button class="btn-ic" data-act="focusInput" title="Message">${icon('chat',19)}</button></div></div></div>
-      <div class="inputbar"><button class="ib">${icon('clip',20)}</button><input placeholder="Message ${COACH.first}…" data-input /><button class="ib">${icon('camera',20)}</button><button class="ib send" data-act="send">${icon('send',18)}</button></div>${run ? C.miniBar(s).replace('class="minibar"', 'class="minibar" style="bottom:168px"') : ''}${C.tabBar('coach')}` };
+      <div class="nav coach-nav"><button class="btn-ic" data-act="coachBack" aria-label="Back">${icon('chev-l', 20)}</button>
+        <button class="cn-who" data-act="coachInfo">${trainerOf(COACH.first, s).on ? C.avatarDot('coach', 36) : C.avatar('coach', 36)}<span class="cn-n">Coach ${COACH.name}</span></button>
+        <button class="btn-ic" data-act="coachInfo" aria-label="Coach ${COACH.first}’s profile" title="Profile">${icon('info', 20)}</button></div></div>
+      <div class="inputbar"><button class="ib">${icon('clip',20)}</button><input placeholder="Message ${COACH.first}…" data-input /><button class="ib">${icon('camera',20)}</button><button class="ib send" data-act="send">${icon('send',18)}</button></div>${run ? C.miniBar(s).replace('class="minibar"', 'class="minibar" style="bottom:96px"') : ''}` };
 };
 
 /* ---------- Profile (MEM-17; the tab was called Progress until 2 Dec) ---------- */
@@ -3213,9 +3424,31 @@ S.settings = (s) => ({ pb:60, body:`${C.nav({ leftAct:'settingsBack', title:'Set
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="theme"><span class="si">${icon('moon',18)}</span><span class="st">Theme</span><span class="sv"><span class="th-d">Dark</span><span class="th-l">Light</span>${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="diet"><span class="si">${icon('heart',18)}</span><span class="st">Diet</span><span class="sv">${dietTxt(s, s.diet || ME.diet)}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="notif"><span class="si">${icon('bell',18)}</span><span class="st">Notifications</span><span class="sv">${notifVal(s)}${icon('chev-r',16)}</span></button>
+      <button class="setrow2" style="width:100%;text-align:left" data-act="gymTrOpen"><span class="si">${icon('users',18)}</span><span class="st">Trainers</span><span class="sv">${(l => `${l.length} · ${l.filter(t => t.on).length} on shift`)(activeTr(s))}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="gym"><span class="si">${icon('building',18)}</span><span class="st">My gym</span><span class="sv">${BRAND.short}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="report"><span class="si">${icon('flag',18)}</span><span class="st">Report a problem</span><span class="sv">${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="logoutAsk"><span class="si" style="color:var(--red)">${icon('logout',18)}</span><span class="st" style="color:var(--red)">Log out</span></button></div>` });
+// the gym's trainers (Settings → Trainers): yours first, then whoever is on shift
+const shiftDot = (t) => `<span class="tr-sh${t.on ? ' on' : ''}"><i></i>${t.shift}</span>`;
+S.gymTrainers = (s) => { const list = activeTr(s).slice().sort((a, b) => (b.k === COACH.first) - (a.k === COACH.first) || b.on - a.on);
+  // 7 Dec: the big "2 on shift" heading is gone ("font too big and thick"); on shift is the green tag top right, the total a small line on the left
+  return { pb:60, body:`${C.nav({ leftAct:'gymTrBack', title:'Trainers', sub:`${BRAND.name}`, right:null }).replace('<span style="width:44px"></span>', `<span class="tag good tr-shift tr-onshift"><i></i>${list.filter(t => t.on).length} on shift</span>`)}
+    <div class="px" style="margin-top:8px"><label class="field tr-search">${icon('search',18)}<input data-filter placeholder="Search trainers" autocomplete="off"></label></div>
+    <div class="tr-count">${list.length} trainers</div>
+    <div class="card tr-list" style="margin:0 16px">${list.map(t => `<button class="mrow2" data-act="trProfOpen" data-arg="${t.k}" data-fname="${t.n.toLowerCase()}" style="width:100%;text-align:left">${trPerson(t, 48)}
+      <div class="mn"><div class="t">${t.n}</div>${shiftDot(t)}</div>${t.k === COACH.first ? '<span class="tag acc">Your trainer</span>' : ''}${icon('chev-r', 18)}</button>`).join('')}
+      <div class="tr-empty" data-fempty hidden></div></div>` }; };
+// a trainer's profile: photo, experience, degree, how long they've been at the gym, today's shift
+S.trProfile = (s) => { const t = trainerOf(s.trView || COACH.first, s), mine = t.k === COACH.first, ti = trI(s, t.k);
+  return { pb:60, body:`${C.nav({ leftAct:'trProfBack', title:'Trainer', right:null })}
+    <div style="text-align:center;margin-top:4px"><div style="display:inline-block">${trPerson(t, 88)}</div>
+      <div class="h2" style="margin-top:12px">${t.n}</div><div class="t13 muted" style="margin-top:2px">${t.role}</div>
+      <div class="row gap8 mt12" style="justify-content:center;flex-wrap:wrap">${mine ? '<span class="tag acc">Your trainer</span>' : ''}<span class="pill">${shiftDot(t)}</span></div></div>
+    <div class="card" style="margin:20px 16px 0;padding:4px 20px">
+      <div class="kv"><span>Experience</span><b>${expTxt(ti.exp) || '—'}</b></div>
+      <div class="kv"><span>Degree</span><b>${esc(ti.degree) || '—'}</b></div>
+      ${certRow(ti.certs.length, 'trCertsM', t.k)}
+      <div class="kv"><span>At ${BRAND.short} since</span><b>${sinceTxt(ti.since) || '—'}</b></div></div>` }; };
 S.privacy = (s) => {
   const rows = [['terms','file','Terms & privacy','Required · agreed 12 Aug',true],['assess','clipboard','Health answers',`Required · shared with ${AI_NAME} and Coach ${COACH.first} · agreed 12 Aug`,true],['location','pin','Location','Checked at Start workout · no background tracking',false]];
   return { pb:60, body:`${C.nav({ leftAct:'privBack', title:'Privacy & consent', right:null })}
@@ -3281,8 +3514,8 @@ S.profile = (s) => {
   const delta = (k, dp) => { if (!fs || fs === ls || ls[k] == null || fs[k] == null) return ''; const v = Math.round((ls[k] - fs[k]) * 10 ** dp) / 10 ** dp; return `<small>${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.abs(v).toFixed(dp)} since ${fs.d.split(' ')[1]}</small>`; };
   const scanCard = ls ? `<div class="card" style="margin:8px 16px 0;padding:16px 18px">
       <button class="row gap12" style="width:100%;text-align:left" data-act="scanView"><span class="tile-ic">${icon('file',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:600">${ls.type} scan</div><div class="t12 muted" style="margin-top:2px">${ls.d} · ${sc.length} ${sc.length === 1 ? 'scan' : 'scans'}</div></div>${icon('chev-r',18)}</button>
-      <div class="mt16">${valTiles(ls, SCAN_FIELDS.slice(1), { two:true, delta })}</div>
-      <button class="btn sec sm block mt16" data-act="scanUp">${icon('upload',16)}Upload new scan</button></div>`
+      <div class="mt8">${scanList(ls, SCAN_FIELDS.slice(1), delta)}</div>
+      <button class="btn sec sm block mt12" data-act="scanUp">${icon('upload',16)}Upload new scan</button></div>`
     : `<div class="card row gap12" style="margin:8px 16px 0;padding:14px 16px"><span class="tile-ic">${icon('file',18)}</span><div style="flex:1;min-width:0;font-weight:600;font-size:15px">No body scan yet</div><button class="btn sec sm" data-act="scanUp">${icon('upload',16)}Upload</button></div>`;
   return { body:`
     <div class="nav pf-head"><div class="h1" style="font-size:28px">Profile</div><button class="btn-ic" data-act="settingsOpen" aria-label="Settings">${icon('settings')}</button></div>
@@ -3290,60 +3523,181 @@ S.profile = (s) => {
       <div class="h2" style="margin-top:12px">${ME.name}</div><div class="t13 muted" style="margin-top:2px">Member since ${ME.since}</div>
       <span class="pill mt12" style="padding-left:4px;height:32px"><span class="logo" style="width:24px;height:24px;border-radius:8px">${BRAND.logo(14)}</span>${BRAND.name} · ${BRANCH}</span></div>
 
-    <div class="card" style="margin:24px 16px 0" data-act="go" data-arg="evaluation">
-      <div class="row gap12"><span class="tile-ic acc">${icon('clipboard',18)}</span><div style="flex:1;min-width:0"><div style="font-weight:700">4-week check-in</div><div class="t13 muted" style="margin-top:2px">Due Sun 6 Dec · reviewed by ${COACH.first}</div></div><span class="tag acc">Open</span></div></div>
+    ${(c => `<button class="card me-card pf-streak" data-act="streakOpen"><span class="tile-ic fl">${icon('flame',18)}</span><span class="mn"><span class="t">Workout streak</span><span class="s">${c.run} in a row · best ${c.best}</span></span>${icon('chev-r',18)}</button>`)(ciStreak(s))}
 
     <div class="sec-title"><h3>November</h3><a>${VISITS.length} visits · 7 workouts</a></div>
     <div class="card" style="margin:0 16px;padding:16px">${visitCal()}</div>
     <div class="grid2" style="margin:8px 16px 0">
       <div class="stat"><span>${icon('dumbbell',15)}Workouts</span><b>34</b></div>
-      <div class="stat"><span>${icon('clipboard',15)}Plan done</span><b>91<small>%</small></b></div>
+      <div class="stat"><span>${icon('clipboard',15)}Plan done</span><b>85<small>%</small></b></div>
       <div class="stat"><span>${icon('activity',15)}Cardio</span><b>8.5<small> h</small></b></div>
       <div class="stat"><span>${icon('headset',15)}Trainer help</span><b>6<small> times</small></b></div></div>
-
-    <div class="sec-title"><h3>Your weights</h3></div>
-    <div class="card" style="margin:0 16px;padding:4px 20px">${SET_WEIGHTS.map(l => `<div class="lift"><div style="flex:1"><div style="font-weight:600">${l.k}</div><div class="t12" style="color:var(--green);font-weight:600;margin-top:2px">${l.d}</div></div>${C.spark(l.data)}<div style="width:86px;text-align:right"><b style="font-size:18px;font-weight:700;letter-spacing:-.02em">${l.v}</b></div></div>`).join('')}</div>
 
     <div class="sec-title"><h3>Body</h3><button class="btn sec xs" data-act="weigh">${icon('plus',15,'stroke-width="2.2"')}Log weight</button></div>
     <div class="card" style="margin:0 16px">
       <div class="row between"><div><div class="t13 muted">Body weight</div><div class="row gap4" style="align-items:baseline;margin-top:2px"><b style="font-size:30px;font-weight:700;letter-spacing:-.03em" data-bw>${cur.v.toFixed(1)}</b><span class="muted">kg</span></div></div>${since}</div>
       <div class="mt16">${chart}</div></div>
-    ${scanCard}
-    <div class="card" style="margin:8px 16px 0;padding:8px 20px">
-      <table class="mtable"><tr><td class="muted">Chest</td><td>102.0 cm</td><td class="dn">−1.5</td></tr><tr><td class="muted">Waist</td><td>91.0 cm</td><td class="dn">−4.0</td></tr><tr><td class="muted">Arms</td><td>36.5 cm</td><td class="up">+0.8</td></tr></table></div>`,
+    ${(h => `<div class="grid2" style="margin:8px 16px 0"><div class="stat"><span>${icon('ruler',15)}Height</span><b>${s.units.h === 'ft' ? (([f, i]) => `${f}<small> ft </small>${i}<small> in</small>`)(ftIn(h)) : `${h}<small> cm</small>`}</b></div>
+      <div class="stat"><span>${icon('cake',15)}Age</span><b>${ageOf(s.dob || ME.dob)}<small> years</small></b></div></div>`)(Math.round(+s.body.h || ME.heightCm))}
+    ${scanCard}`,
     fixed:`${s.running && !s.completed ? C.miniBar(s) : ''}${C.tabBar('profile')}`, pb: s.running ? 200 : 128 };
 };
 
-/* ---------- 4-week check-in (MEM-18) ---------- */
+/* ---------- Check-in every 2 weeks (MEM-18) ----------
+   7 Dec, the product designer: "an assessment progress indicator page, like a 2-week or 1-week check-in, where we show if they maintained the streak or
+   didn't, and then ask for their body assessment again". Picked: every 2 weeks (week 2 and week 4; the week-4 one also feeds Jod.ai's rebuild, so it
+   replaces the 4-week check-in), a streak counter, and weight (required) + optional body composition. */
+// the two weeks this check-in covers (prototype: weeks 1–2 of the plan; the sample history missed Thu 12). Workout days Mon, Thu, Sat
+const CI = { range:'9–22 Nov', next:'Sun 6 Dec', after:'Mon 23', lastLog:'16 Nov',
+  weeks:[[['Mon 9','done'],['Thu 12','missed'],['Sat 14','done']],[['Mon 16','done'],['Thu 19','today'],['Sat 21','due']]] };
+// how the two weeks can end, for the frames (seen when the pop-up comes, after Sat 21). saved is Arjun's own history once Thu 19 and Sat 21 are done
+const CI_CASES = { saved:[['done','missed','done'],['done','done','done']], fire:[['done','done','done'],['done','done','done']],
+  lit:[['done','missed','done'],['missed','done','done']], frozen:[['done','done','done'],['done','done','missed']],
+  close:[['done','done','done'],['done','missed','missed']], out:[['done','missed','missed'],['done','missed','missed']] };
+// ciEnd (8 Dec, the product designer: "fix the check-in to open as Sun 22"): the pop-up only comes once the two weeks are over, so the prototype opens it
+// as on Sun 22, with Thu 19 and Sat 21 done; the Workout streak page stays on today (Thu 19, Sat 21 to come)
+const ciWeeks = (s) => CI.weeks.map((w, i) => w.map(([d, st], j) => [d, CI_CASES[s.ciCase] ? CI_CASES[s.ciCase][i][j] : (s.ciEnd && ['today', 'due'].includes(st)) || (st === 'today' && s.completed) ? 'done' : st]));
+/* The streak = planned workouts done in a row. The save (7 Dec, the product designer: "unfreeze the streak if the user is back after only missing one
+   workout, but if he is missing every alternate workout this shouldn't apply"): one missed workout doesn't break the streak if the next one is done.
+   After a save, or any miss, it takes 3 workouts done in a row before a miss can be saved again, so every-other-workout breaks it. A miss whose next
+   workout hasn't come yet leaves the streak frozen. */
+/* The whole history behind the streak (8 Dec, for the streak calendar): every planned workout since Arjun's first plan (Mon 17 Aug).
+   Before Mon 12 Oct (outside the Home strip) it's this list, Mon / Wed / Fri; from 12 Oct the Home calendar (CAL). It adds up to Profile's numbers:
+   40 planned before today, 6 missed, 34 done (85%); the streaks were 15 (17 Aug – 21 Sep, 28 Aug saved), 13 (28 Sep – 28 Oct, 26 Oct saved) and the
+   one running since 2 Nov (Thu 12 saved). The streak carries across plans: a new plan doesn't start a new streak. */
+const ST_FIRST = [2026, 7, 17], ST_EARLY_MISSED = ['2026-08-28', '2026-09-23', '2026-09-25'];
+const stKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const calDate = i => new Date(CAL.start[0], CAL.start[1], CAL.start[2] + i);
+const stHist = (s) => { const out = [], c0 = calDate(CAL.min);
+  for (let d = new Date(...ST_FIRST); d < c0; d.setDate(d.getDate() + 1)){ if (![1, 3, 5].includes(d.getDay())) continue; out.push({ d:new Date(d), k:stKey(d), st:ST_EARLY_MISSED.includes(stKey(d)) ? 'missed' : 'done' }); }
+  for (let i = CAL.min; i < CAL.days; i++){ const c = calDay(i); if (c.rest) continue; const d = calDate(i);
+    out.push({ d, k:stKey(d), i, st:c.st === 'today' ? (s.completed ? 'done' : 'today') : c.st === 'next' ? 'due' : c.st }); }
+  return out; };
+/* The streak = planned workouts done in a row. The save (7 Dec, the product designer: "unfreeze the streak if the user is back after only missing one
+   workout, but if he is missing every alternate workout this shouldn't apply"): one missed workout doesn't break the streak if the next one is done.
+   After a save, or any miss, it takes 3 workouts done in a row before a miss can be saved again, so every-other-workout breaks it. A miss whose next
+   workout hasn't come yet leaves the streak frozen. o: the streak coming in (run, charge). runs: each streak's first and last workout (indexes). */
+const stEngine = (sts, o = {}) => {
+  let run = o.run || 0, charge = o.charge ?? 3, top = run, lost = false, restart = null, save = null, frozen = null, cur = run ? { from:-1, to:-1, n:run } : null;
+  const runs = [], marks = sts.map((st, i) => {
+    if (st === 'done'){ run++; charge++; top = Math.max(top, run); if (lost && run === 1) restart = i; if (!cur) cur = { from:i, to:i, n:0 }; cur.to = i; cur.n = run; return st; }
+    if (st !== 'missed') return st;
+    const nx = i + 1 < sts.length ? sts[i + 1] : 'later';
+    if (run && charge >= 3 && nx !== 'missed'){ charge = 0; if (nx === 'done'){ save = i; return 'saved'; } frozen = i; return 'frozen'; }
+    if (cur) runs.push(cur); cur = null; lost = true; run = 0; charge = 0; return st; });
+  if (cur) runs.push(Object.assign(cur, { live:true }));
+  return { marks, run, charge, top, lost, restart, save, frozen, runs }; };
+// where the streak stood when this plan began (Mon 9 Nov): carried into the check-in's two weeks
+const stBefore = (s) => { const H = stHist(s).filter(x => x.d < calDate(0)), e = stEngine(H.map(x => x.st)); return { run:e.run, charge:e.charge, best:Math.max(0, ...e.runs.map(r => r.n)) }; };
+const ciStreak = (s) => { const w = ciWeeks(s), all = w.flat(), h = stBefore(s), e = stEngine(all.map(x => x[1]), h);
+  const done = all.filter(x => x[1] === 'done').length, past = all.filter(x => ['done', 'missed'].includes(x[1])).length, up = all.filter(x => ['today', 'due'].includes(x[1]));
+  const mood = e.frozen != null ? 'frozen' : e.lost ? (e.run ? 'lit' : 'out') : e.save != null ? 'saved' : e.run ? 'fire' : 'out', lab = i => i == null ? null : all[i][0];
+  return { w, marks:e.marks, run:e.run, best:Math.max(h.best, e.top), newBest:e.top > h.best && e.run === e.top, done, past, up, save:lab(e.save), frozen:lab(e.frozen), restart:lab(e.restart), mood }; };
+// one headline and one line per way it went; the numbers are in the count and the row, so the words don't repeat them
+// a day stays with its date (“Thu 12” never breaks across lines)
+const ciCopy = (c0) => { const nb = x => x == null ? x : String(x).replace(/ /g, '\u00a0'), c = { ...c0, save:nb(c0.save), restart:nb(c0.restart) };
+  const next = nb(c.up.length ? (c.up[0][1] === 'today' ? 'today’s workout' : c.up[0][0]) : CI.after);
+  return { fire:[`Unstoppable, ${ME.first}!`, 'Every workout, two weeks straight.'],
+    saved:['Streak saved!', `You missed ${c.save} and came straight back.`],
+    lit:['Back on fire!', `Your streak restarted on ${c.restart}. Keep it rolling.`],
+    frozen:['Your streak is frozen', `Make it to ${next} and it’s back.`],
+    out:c.done * 2 >= c.past ? [`So close, ${ME.first}`, 'Your next workout starts a new streak.'] : ['Let’s get you going again', 'One workout lights the fire.'] }[c.mood]; };
+// the flame: three layers that flicker on their own beats; ice when frozen; grey with smoke when out
+const CI_FLAME = { o:'M50 4C58 22 79 34 82 60C85 88 70 112 50 116C30 112 15 92 18 66C20 52 27 44 32 36C34 47 38 53 44 56C40 40 42 20 50 4Z',
+  m:'M52 40C58 52 70 62 70 80C70 97 61 108 50 108C38 108 30 98 30 84C30 73 36 66 40 60C42 68 46 72 50 72C46 62 46 52 52 40Z',
+  c:'M50 70C56 78 62 86 62 94C62 102 56 108 50 108C44 108 38 102 38 95C38 86 44 80 50 70Z' };
+const ciFlame = (mood) => { const g = mood === 'out' ? null : mood === 'frozen' ? 'I' : 'F', f = (k) => g ? ` fill="url(#ci${g}${k})"` : '';
+  const dots = (cls, list) => list.map(([x, y, d, dl]) => `<i class="ci-sp${cls}" style="--x:${x}%;--y:${y}%;--d:${d}s;--dl:-${dl}s"></i>`).join('');
+  return `<div class="ci-fire"><i class="ci-amb"></i><svg viewBox="0 0 100 120" aria-hidden="true">${mood === 'out' ? '<path class="ci-smoke" d="M47 8c-5-7 5-11 0-18s5-11 0-18"/><path class="ci-smoke s2" d="M56 12c-4-6 4-9 0-15s4-9 0-15"/>' : ''}
+    <path class="fo" d="${CI_FLAME.o}"${f('o')}/><path class="fm" d="${CI_FLAME.m}"${f('m')}/><path class="fc" d="${CI_FLAME.c}"${f('c')}/></svg>
+    ${mood === 'fire' ? dots('', [[12, 58, 2.2, 0], [84, 40, 2.6, .7], [28, 18, 2, 1.3], [72, 70, 2.4, .4], [92, 84, 2.8, 1.8], [4, 30, 2.5, 1]]) : ''}
+    ${mood === 'frozen' ? dots(' sn', [[10, 30, 3.2, 0], [86, 22, 3.6, 1.2], [20, 70, 3, 2], [80, 64, 3.4, .6]]) : ''}
+    ${mood === 'saved' ? `<span class="ci-badge">${icon('snow', 18, 'stroke-width="2.4"')}</span>` : ''}</div>`; };
+// the gradients live once on the page (not inside a frame, so a hidden frame can't take them with it)
+if (!document.getElementById('ciDefs')) document.body.insertAdjacentHTML('afterbegin', `<svg id="ciDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="ciFo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB23E"/><stop offset=".55" stop-color="#FF7A1F"/><stop offset="1" stop-color="#F2541B"/></linearGradient>
+  <linearGradient id="ciFm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#FF9A2E"/></linearGradient>
+  <linearGradient id="ciFc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset="1" stop-color="#FFD54A"/></linearGradient>
+  <linearGradient id="ciIo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFFF"/><stop offset=".55" stop-color="#7CC4F5"/><stop offset="1" stop-color="#4A90D9"/></linearGradient>
+  <linearGradient id="ciIm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF8FF"/><stop offset="1" stop-color="#9AD3FA"/></linearGradient>
+  <linearGradient id="ciIc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4EEFF"/></linearGradient></defs></svg>`);
+ICONS.snow = '<path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>';
+// o.compact (the Workout streak page, 8 Dec, the product designer: "this line should be placed above or should be modified, taking too much vertical space"):
+// the headline and its line become one short paragraph under the best-streak tag, above the six workouts
+const ciHero = (s, unit = 'workout streak', o = {}) => { const c = ciStreak(s), [head, line] = ciCopy(c);
+  const day = ([d], i) => { const st = c.marks[i];
+    return `<span class="ci-day ${st}" style="--k:${i}"><i>${st === 'done' ? icon('check', 16, 'stroke-width="3"') : st === 'missed' ? icon('x', 14, 'stroke-width="2.6"') : ['saved', 'frozen'].includes(st) ? icon('snow', 16, 'stroke-width="2.4"') : ''}</i>${d}</span>`; };
+  const all = c.w.flat();
+  return `<div class="ci-stage ${c.mood}${o.compact ? ' compact' : ''}">${ciFlame(c.mood)}
+    <b class="ci-num" style="--ci-n:${c.run}" aria-label="${c.run}"></b><div class="ci-unit">${unit}</div>
+    <span class="ci-tag">${icon('flame', 14)}${c.newBest ? 'New best!' : `Your best · ${c.best}`}</span>${o.compact ? `<div class="ci-msg ci-txt"><b>${head}</b> ${line}</div>` : ''}
+    <div class="ci-row">${all.slice(0, 3).map(day).join('')}<span class="sep"></span>${all.slice(3).map((x, k) => day(x, k + 3)).join('')}</div>
+    ${o.compact ? '' : `<div class="ci-txt"><div class="ci-head">${head}</div><div class="ci-line">${line}</div></div>`}</div>`; };
+/* Workout streak (7 Dec, the product designer: "if I go through the Profile page the page title shouldn't be 2-week check-in, it's just the workout
+   streak page then; if it's a pop-up it should be the check-in"): Profile opens the streak on its own, with no steps */
+// The calendar and the longest streaks under it (8 Dec, the product designer: "the calendar view of the streak should be below and below that a list of
+// longest streaks … the bg should remain same, the calendar could have a glass type effect with option to swipe through months and also pick months and
+// year through drop down"). One dropdown lists every month since the first plan, grouped by year; ‹ › and a swipe step a month.
+const stMonths = (s) => { const H = stHist(s), a = H[0].d, t = calDate(CAL.today), L = [];
+  for (let y = a.getFullYear(), m = a.getMonth(); y < t.getFullYear() || (y === t.getFullYear() && m <= t.getMonth()); m === 11 ? (y++, m = 0) : m++) L.push([y, m]);
+  return L; };
+const stMonIdx = (s) => { const L = stMonths(s); return s.scMon == null ? L.length - 1 : Math.max(0, Math.min(L.length - 1, s.scMon)); };
+const stRange = (a, b, live) => { const f = d => `${d.getDate()} ${MON[d.getMonth()]}`; if (live) return `Since ${f(a)}`;
+  return a.getMonth() === b.getMonth() ? `${a.getDate()} – ${f(b)}` : `${f(a)} – ${f(b)}`; };
+const stCal = (s) => { const H = stHist(s), E = stEngine(H.map(x => x.st)), L = stMonths(s), mi = stMonIdx(s), [y, m] = L[mi], by = {}, band = {}, today = stKey(calDate(CAL.today)), first = stKey(H[0].d);
+  H.forEach((x, i) => { by[x.k] = E.marks[i]; });
+  E.runs.filter(r => r.n >= 2).forEach(r => { const a = H[r.from].d, b = H[r.to].d; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) band[stKey(d)] = +d === +a ? 's' : +d === +b ? 'e' : 'm'; });
+  const n = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7;
+  let cells = ['M','T','W','T','F','S','S'].map(d => `<span class="sc-w">${d}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= n; d++){ const k = stKey(new Date(y, m, d)), st = by[k], wd = (lead + d - 1) % 7, b = band[k];
+    const cls = [st || (k > today ? 'fut' : k < first ? 'pre' : 'rest'), b ? 'b' + b : '', b && (wd === 0 || d === 1) ? 'rl' : '', b && (wd === 6 || d === n) ? 'rr' : ''].filter(Boolean).join(' ');
+    cells += `<span class="sc-d ${cls}"><b>${d}</b></span>`; }
+  const anim = s.scAnim && Date.now() - s.scAnim.t < 400 ? ` sc-in${s.scAnim.dir > 0 ? 'r' : 'l'}` : '';
+  const menu = s.scOpen ? `<div class="dd-menu sc-menu" role="listbox">${[...new Set(L.map(x => x[0]))].map(yr => `<div class="sc-yr">${yr}</div>${L.map(([yy, mm], i) => yy !== yr ? '' : `<button class="${i === mi ? 'on' : ''}" role="option" data-act="scPick" data-arg="${i}"><span>${AM_MONTHS[mm]}</span>${i === mi ? icon('check', 16, 'stroke-width="2.6"') : ''}</button>`).join('')}`).join('')}</div>` : '';
+  return `<div class="sc-card"><div class="sc-head"><div class="dd-wrap sc-ddw"><button class="sc-dd${s.scOpen ? ' open' : ''}" data-act="scDD" aria-expanded="${!!s.scOpen}">${AM_MONTHS[m]} ${y}${icon('chev-d', 18)}</button>${menu}</div>
+      <button class="cb-arrow" data-act="scStep" data-arg="-1" aria-label="Previous month" ${mi > 0 ? '' : 'disabled'}>${icon('chev-l', 16)}</button><button class="cb-arrow" data-act="scStep" data-arg="1" aria-label="Next month" ${mi < L.length - 1 ? '' : 'disabled'}>${icon('chev-r', 16)}</button></div>
+    <div class="sc-grid${anim}" data-scswipe>${cells}</div>
+    <div class="sc-key"><span class="done"><i></i>Done</span><span class="saved"><i></i>Saved</span><span class="missed"><i></i>Missed</span><span class="due"><i></i>To come</span></div></div>`; };
+// the longest streaks, most workouts first (the five longest), the one running tagged Current
+const stLongest = (s) => { const H = stHist(s), E = stEngine(H.map(x => x.st)), R = E.runs.filter(r => r.n >= 2).sort((a, b) => b.n - a.n || b.to - a.to).slice(0, 5);
+  return R.length ? `<div class="sec-title"><h3>Longest streaks</h3></div><div class="card sl-list">${R.map(r => `<div class="sl-row"><span class="tile-ic fl">${icon('flame', 18)}</span>
+    <span class="sl-t"><b>${r.n} workouts</b><span>${stRange(H[r.from].d, H[r.to].d, r.live)}</span></span>${r.live ? '<span class="tag sl-cur">Current</span>' : ''}</div>`).join('')}</div>` : ''; };
+S.streak = (s) => { const c = ciStreak(s);
+  return { pb:48, body:`<div class="st-page">${C.nav({ leftAct:'streakBack', title:'Workout streak', right:null }).replace('<div class="nav">', '<div class="nav act-head">')}${ciHero(s, c.run === 1 ? 'workout in a row' : 'workouts in a row', { compact:true })}${stCal(s)}${stLongest(s)}</div>` }; };
+/* A pop-up every 2 weeks (7 Dec, the product designer: "a pop-up the users will get on intervals, not just sitting in the Profile page"): it comes up when
+   the two weeks end (after that last workout, or the next time the app opens); ✕ puts it off, and the Profile card still opens it. Step 1 is the
+   streak, step 2 the new info ("taking the user's new info should be like a second step"): the weight today and three questions, what Jod.ai needs
+   to rebuild the plan (8 Dec); the weight becomes today's weigh-in */
+const ciReady = (ev) => bmSet(ev.w) && ev.feel && ev.progress && ev.sore;
 S.evaluation = (s) => {
-  const ev = s.ev;
-  if (ev.saved) return { pb:130, body:`${C.nav({ title:'4-week check-in', sub:'Due Sun 6 Dec', right:null })}
+  const ev = s.ev, sub = CI.range;
+  if (ev.saved) return { pb:150, body:`${C.nav({ left:'x', leftAct:'ciClose', title:'2-week check-in', sub, right:null })}
     <div class="px mt8"><div class="okhero"><span class="ico">${icon('send',20)}</span><div><div style="font-weight:700;font-size:16px">Sent to Coach ${COACH.first}</div><div class="t13 muted" style="margin-top:2px">Today, 7:05 PM</div></div></div></div>
     <div class="card" style="margin:16px 16px 0">${C.vtl([
-      ['ok','Check-in submitted', (s.scans.some(x => x.today) ? 'Scan added · ' : '') + (ev.weight ? `Weight ${kg(ev.weight)} kg · progress: ${ {yes:'improving', some:'some', no:'not yet'}[ev.progress] }` : `No weight entered · progress: ${ {yes:'improving', some:'some', no:'not yet'}[ev.progress] }`)],
-      ['now',`${COACH.first} reviews it with your workouts`,'Workouts, how each exercise felt and anything you flagged'],
-      ['fut','New 4-week plan',`${AI_NAME} rebuilds it from your progress and feedback · ${COACH.first} approves it`]])}</div>
-    ${ev.support === 'no' ? `<div class="px mt12">${C.info('users', `You said you need more help. ${BRAND.short} has been asked to follow up with you.`)}</div>` : ''}`,
-    fixed:`<button class="cta" data-act="evEdit">Edit answers</button>` };
-  const pick = (f, opts) => `<div class="choice three">${opts.map(([k, l]) => `<button class="${ev[f] === k ? 'on' : ''}" data-act="ev" data-arg="${f}:${k}"><b>${l}</b></button>`).join('')}</div>`;
-  return { pb:130, body:`${C.nav({ title:'4-week check-in', sub:'Due Sun 6 Dec', right:null })}
-    <div class="px mt8"><div class="h2">How’s it going?</div><p class="t13 muted" style="margin-top:6px">About a minute. Everything except how you feel is optional.</p></div>
-    <div class="card" style="margin:16px 16px 0;padding:16px 18px"><div class="eyebrow">From your workouts · 9–19 Nov</div>
-      <div class="grid3 mt12" style="gap:12px"><div><b style="font-size:20px">4/5</b><div class="t12 muted">workouts</div></div><div><b style="font-size:20px">23</b><div class="t12 muted">exercises rated</div></div><div><b style="font-size:20px">${VISITS.filter(d => d >= 9).length}</b><div class="t12 muted">visits</div></div></div></div>
+      ['ok','Check-in sent', `Weight ${kg(ev.w)} kg · how the two weeks felt`],
+      ['now',`${COACH.first} sees it with your workouts`,'Your streak, how each exercise felt and anything you flagged'],
+      ['fut',`Next check-in · ${CI.next}`,`${AI_NAME} rebuilds your 4-week plan from both check-ins · ${COACH.first} approves it`]])}</div>
+    `,
+    fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="evEdit">Edit answers</button><button class="btn pri" data-act="ciClose">Done</button></div>` };
+  if ((s.ciStep || 1) === 1) return { pb:130, body:`<div class="ci-fill ci-in">${C.nav({ left:'x', leftAct:'ciClose', title:'2-week check-in', sub, right:null })}${ciHero(s)}</div>`,
+    fixed:`<div class="fade-b"></div><button class="cta" data-act="ciNext">Continue</button>` };
+  const q = (f, opts) => onbTiles('ev', ev[f] ? `${f}:${ev[f]}` : null, opts.map(([k, l]) => [`${f}:${k}`, l]), 'even');
+  // 8 Dec, the product designer: "ask current weight and then no need for that InBody scan portion, the 3 questions are enough, did the trainer respond
+  // not required. Here we are only taking info that the AI model requires to update the plan." So: the weight today, then three questions about the
+  // two weeks. The scan, body composition and "Was Coach Ravi available" are Feature Bank #47 (a scan can still be added on Profile).
+  // Nothing is pre-filled: the weight wheel starts at the last one logged, shown on the tile; Send stays off until all four are answered.
+  const last = lastWeigh(s), wset = bmSet(ev.w);
+  return { pb:130, body:`${C.nav({ leftAct:'ciBack', title:'2-week check-in', sub, right:null })}
     <div class="px">
-      <div class="qlabel">Weight today <span style="font-weight:500">Optional</span></div>
-      ${ev.weight == null ? `<button class="hrow" style="width:100%;text-align:left" data-act="evAddW"><span class="hi">${icon('scale',20)}</span><span class="mid"><div class="ht">Add your weight</div><div class="hs">For your progress chart only</div></span>${icon('plus',18)}</button>`
-        : `<div class="stepper" style="background:var(--card)"><button data-act="evW" data-arg="-0.1">−</button><div class="sv"><b>${kg(ev.weight)}</b><span>kg</span></div><button data-act="evW" data-arg="0.1">+</button></div>`}
-      <div class="qlabel">Body scan <span style="font-weight:500">Optional</span></div>
-      ${s.scans.some(x => x.today) ? scanRows(s.scans.filter(x => x.today)).replace('class="hi"', 'class="hi" style="color:var(--green)"').replace(icon('file',20), icon('check',20))
-        : `<button class="hrow" style="width:100%;text-align:left" data-act="scanUp"><span class="hi">${icon('upload',20)}</span><span class="mid"><div class="ht">Upload body scan</div><div class="hs">DEXA or InBody · PDF or photo</div></span>${icon('plus',18)}</button>`}
-      <div class="qlabel">How’s your progress?</div>${pick('progress', [['yes','Improving'],['some','Some'],['no','Not yet']])}
-      <div class="qlabel">Enough help from your trainer?</div>${pick('support', [['good','Yes'],['some','Sometimes'],['no','Need more']])}
-      ${ev.support === 'no' ? `<div class="mt8">${C.info('users', `Thanks for saying so. ${BRAND.short} will follow up with you.`)}</div>` : ''}
-      <div class="qlabel">Any pain or new limits?</div>${pick('sore', [['none','None'],['mild','Mild'],['pain','Pain']])}
-      ${ev.sore === 'pain' ? `<div class="mt8">${C.hold('A trainer will check in first', `Before your next workout, ${COACH.first} will talk to you about it.`)}</div>` : ''}
-      <div class="mt16">${C.info('shield', `${COACH.first} reviews this with your workouts. Your plan only changes when ${COACH.first} approves a new version.`)}</div></div>`,
-    fixed:`<div class="fade-b"></div><button class="cta" data-act="evSubmit">Send to Coach ${COACH.first}</button>` };
+      <div class="onb-q" style="margin-top:16px">What’s your current weight?</div>
+      <div class="bm-grid one"><button class="bm-t${wset ? '' : ' empty'}" data-act="ciPick" data-arg="w"><span class="bm-l">Weight${icon('chev-d', 16)}</span><span class="bm-v">${wset ? bmVal(s, 'w', ev) : '<span class="bm-ph">Select</span>'}<i class="bm-cap">Last ${bmVal(s, 'w', { w:last }).replace(/<\/?[a-z]+>/g, ' ').replace(/\s+/g, ' ').trim()} · ${CI.lastLog}</i></span></button></div></div>
+    <div class="sec-title" style="margin-top:32px"><h3>The last two weeks</h3></div>
+    <div class="px">
+      <div class="onb-q" style="margin-top:0">How did your workouts feel overall?</div>${q('feel', [['easy','Too easy'],['right','About right'],['hard','Too hard']])}
+      <div class="onb-q">How much progress have you noticed?</div>${q('progress', [['yes','Clear progress'],['some','Some progress'],['no','No change yet']])}
+      <div class="onb-q">How has your body felt during workouts?</div>${q('sore', [['none','No pain'],['mild','Mild discomfort'],['pain','Pain or injury']])}
+      ${ev.sore === 'pain' ? `<div class="mt8">${C.hold(`Coach ${COACH.first} will check in first`, 'Before your next workout')}</div>` : ''}</div>`,
+    fixed:`<div class="fade-b"></div><button class="cta" data-act="evSubmit" ${ciReady(ev) ? '' : 'disabled'}>Send to Coach ${COACH.first}</button>` };
 };
 
 /* =========================================================
@@ -3564,10 +3918,10 @@ const amStepsBar = s => { const L = amStepNames(s), cur = s.amStep || 0, edit = 
 const amFilled = s => { const m = s.newMem || {}, st = s.amStep || 0;
   return st === 0 ? !!(m.name || '').trim() : st === 1 ? phoneDigits(m.phone).length > 0 : st === 2 ? !!(m.start && m.end) : !!m.coach; };
 const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
-const amKeyboard = (type, up, act = 'kb', next = 'amNext') => type === 'num'
+const amKeyboard = (type, up, act = 'kb', next = 'amNext') => type === 'num'  // 'deg' is the letter keyboard with a '.' key
   ? `<div class="kb num">${[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['',''],['0',''],['del','']].map(([d, l]) => d === '' ? '<span class="kk blank"></span>' : d === 'del' ? `<button class="kk fn" data-act="${act}" data-arg="del" aria-label="Delete">${icon('backspace',24)}</button>` : `<button class="kk" data-act="${act}" data-arg="${d}"><b>${d}</b>${l ? `<small>${l}</small>` : ''}</button>`).join('')}</div>`
   : `<div class="kb abc">${KB_ROWS.map((r, i) => `<div class="kr${i === 1 ? ' r2' : ''}">${i === 2 ? `<button class="kk fn" data-act="${act}" data-arg="shift" aria-label="Shift">${icon('shift',20)}</button>` : ''}${[...r].map(ch => `<button class="kk" data-act="${act}" data-arg="${ch}">${up ? ch.toUpperCase() : ch}</button>`).join('')}${i === 2 ? `<button class="kk fn" data-act="${act}" data-arg="del" aria-label="Delete">${icon('backspace',22)}</button>` : ''}</div>`).join('')}
-      <div class="kr"><span class="kk fn w2">123</span><button class="kk sp" data-act="${act}" data-arg="space">space</button><button class="kk fn w2" data-act="${next}">next</button></div></div>`;
+      <div class="kr"><span class="kk fn w2">123</span><button class="kk sp" data-act="${act}" data-arg="space">space</button>${type === 'deg' ? `<button class="kk" data-act="${act}" data-arg=".">.</button>` : ''}<button class="kk fn w2" data-act="${next}">next</button></div></div>`;
 const amDateBtn = (k, v, err, label) => label
   ? `<button class="am-date${err ? ' err' : ''}" data-act="amCal" data-arg="${k}"><span><span class="k">${label}</span><span class="${v ? 'v' : 'am-ph'}">${v ? amDate(v) : 'Choose'}</span></span>${icon('cal',20)}</button>`
   : `<button class="field am-f am-date-f${err ? ' err' : ''}" data-act="amCal" data-arg="${k}">${icon('cal',18)}<span class="${v ? 'v' : 'am-ph'}">${v ? amDate(v) : 'Choose'}</span></button>`;
@@ -3589,9 +3943,9 @@ function trnCalSheet(s){
 }
 // the gym's trainers and its owner (owner from the admin: Iron Temple's point of contact)
 const TRAINERS = [
-  { k:'Ravi', n:COACH.name, role:COACH.role, shift:`On shift ${COACH.shift}`, on:true, phone:'98485 66021' },
-  { k:'Imran', n:'Imran Khan', c:'#5E7A4A', role:'Personal trainer', shift:'On shift until 9 PM', on:true, phone:'98490 11734' },
-  { k:'Sana', n:'Sana Qureshi', c:'#8C4A7A', role:'Personal trainer', shift:'Off today', on:false, phone:'98660 45218' },
+  { k:'Ravi', n:COACH.name, role:COACH.role, shift:`On shift ${COACH.shift}`, on:true, phone:'98485 66021', exp:6, degree:'B.Sc. Physical Education', since:202203, certs:['ACE Certified Personal Trainer', 'K11 Sports Nutrition', 'First Aid & CPR'] },
+  { k:'Imran', n:'Imran Khan', c:'#5E7A4A', role:'Personal trainer', shift:'On shift until 9 PM', on:true, phone:'98490 11734', exp:4, degree:'Diploma in Sports Science', since:202308, certs:['ISSA Strength & Conditioning', 'First Aid & CPR'] },
+  { k:'Sana', n:'Sana Qureshi', c:'#8C4A7A', role:'Personal trainer', shift:'Off today', on:false, phone:'98660 45218', exp:3, degree:'B.P.Ed.', since:202401, certs:['Yoga Alliance RYT 200'] },
 ];
 const MGR = { n:'Suresh Menon', first:'Suresh', c:'#4F6B8C' };
 // Messages (4 Dec): a trainer's conversations with their own members. Arjun's is the live chat from the member app; the rest are sample rows.
@@ -3616,6 +3970,21 @@ const trPerson = (t, size) => t.k === COACH.first ? C.avatar('coach', size) : C.
 const shiftS = (t) => t.fresh ? 'added today' : t.on ? t.shift.replace('On shift ', '') : t.shift.toLowerCase(); // '13 members · until 10 PM'
 let TR_S = null; // the state being rendered (set in build), so trainers the owner added are found too
 const allTr = (s) => [...TRAINERS, ...((s && s.addedTr) || [])];
+// a trainer's profile details (degree, years as a trainer, at the gym since): entered in Add trainer, edited by the owner on the trainer page (8 Dec)
+const expTxt = (n) => n === '' || n == null ? '' : `${n} year${+n === 1 ? '' : 's'}`;
+const sinceTxt = (v) => v ? `${MON3[v % 100 - 1]} ${Math.floor(v / 100)}` : '';
+const trI = (s, k) => { const t = trainerOf(k, s), o = ((s && s.trInfo) || {})[k] || {}; return { degree:o.degree ?? t.degree ?? '', exp:o.exp ?? t.exp ?? '', since:o.since ?? t.since ?? '', certs:o.certs ?? t.certs ?? [] }; };
+// Certificates (8 Dec, the product designer: "add certificates of the trainer too … show the number of certificates, clickable, and then a modal sheet will show the certificates")
+const certRow = (n, act, k) => n ? `<button class="kv kv-btn" data-act="${act}" data-arg="${k}"><span>Certificates</span><b>${n}${icon('chev-r', 16)}</b></button>` : '<div class="kv"><span>Certificates</span><b>—</b></div>';
+const trInfoRows = (i, k) => `<div class="kv"><span>Degree</span><b>${esc(i.degree) || '—'}</b></div>${certRow(i.certs.length, 'trCerts', k)}<div class="kv"><span>Experience</span><b>${expTxt(i.exp) || '—'}</b></div><div class="kv"><span>At ${BRAND.short} since</span><b>${sinceTxt(i.since) || '—'}</b></div>`;
+// the list, as a sheet: member app (C.sheet) and trainer app (trSheet)
+const certList = (t, certs, close) => `<div class="sheet-head"><div><div class="h2">Certificates</div><div class="t13 muted" style="margin-top:2px">${t.n} · ${certs.length}</div></div>${C.closeBtn(close)}</div>
+  <div class="card cert-list">${certs.map(c => `<div class="cert-row"><span class="cert-ic">${icon('badge', 18)}</span><span>${esc(c)}</span></div>`).join('')}</div>`;
+const trCertsSheetM = (s) => { const t = trainerOf(s.trView || COACH.first, s); return C.sheet(certList(t, trI(s, t.k).certs, 'closeSheet')); };
+function trnCertsSheet(s){ const t = trainerOf(s.certFor || COACH.first, s); return trSheet(certList(t, trI(s, t.k).certs, 'trnCloseSheet')); }
+// typing a list: picked certificates as rows with ×, then a field with Add
+const certEditor = (list, inAttr, val, addAct, rmAct, big) => `${list.length ? `<div class="cert-ed">${list.map((c, i) => `<div class="cert-row"><span class="cert-ic">${icon('badge', 18)}</span><span>${esc(c)}</span><button class="cert-x" data-act="${rmAct}" data-arg="${i}" aria-label="Remove ${esc(c)}">${icon('x', 16)}</button></div>`).join('')}</div>` : ''}
+  <label class="${big ? 'amx-f focus cert-in' : 'field am-f cert-in'}"><input ${inAttr}${big ? ' data-autofocus' : ''} value="${esc(val || '')}" placeholder="e.g. ACE Personal Trainer" autocomplete="off" aria-label="Certificate"><button class="cert-add" data-act="${addAct}">Add</button></label>`;
 const trainerOf = (k, s = TR_S || P) => allTr(s).find(t => t.k === k) || TRAINERS[0];
 const activeTr = (s) => allTr(s).filter(t => !(s.removedTr || []).includes(t.k));
 const INV_COLORS = ['#3E8C8C', '#8C6B3E', '#5E4A8C', '#4A8C6B'];
@@ -3677,8 +4046,8 @@ const mgrAv = () => C.ini(MGR.n, MGR.c, 40);
 const trSheet = (content) => `<div class="backdrop" data-act="trnCloseSheet"></div><div class="sheet"><div class="grabber"></div>${content}</div>`;
 const trTabs = (active, s) => {
   const t = (k, ic, lb, n) => `<button class="tab ${active === k ? 'on' : ''}" data-act="trnGo" data-arg="${k}">${icon(ic, 21)}${lb}${n ? `<i class="tbadge">${n}</i>` : ''}</button>`;
-  if (isMgr(s)) return `<nav class="tabbar tr-tabs">${t('members','users','Members')}${t('trainers','dumbbell','Trainers')}${t('more','more','More')}</nav>`;
-  return `<nav class="tabbar tr-tabs">${t('plans','clipboard','Plans', planCount(s, 'review'))}${t('help','headset','Help', reqOpen(s) && s.req.status === 'sent' ? 1 : 0)}${t('members','users','Members')}${t('msgs','chat','Messages', trUnread(s))}${t('more','more','More')}</nav>`;
+  if (isMgr(s)) return `<nav class="tabbar tr-tabs">${t('members','users','Members')}${t('trainers','dumbbell','Trainers')}${t('more','menu','More')}</nav>`;
+  return `<nav class="tabbar tr-tabs">${t('plans','clipboard','Plans', planCount(s, 'review'))}${t('help','headset','Help', reqOpen(s) && s.req.status === 'sent' ? 1 : 0)}${t('members','users','Members')}${t('msgs','chat','Messages', trUnread(s))}${t('more','menu','More')}</nav>`;
 };
 const trHead = (title, right, role = 'Trainer') => `<div class="tr-head"><div><div class="eyebrow">${BRAND.short} · ${role}</div><div class="h1">${title}</div></div>${right || ''}</div>`;
 const meBtn = (av) => `<button class="tr-me" data-act="trnAccount" aria-label="Account">${av}</button>`;
@@ -3716,7 +4085,7 @@ T.review = (s) => {
   const who = me ? ME.name : sj.n;
   const status = view ? `Approved ${sj.approvedAt || '9 Nov'} · week ${me ? PROGRAM.week : sj.week} of ${PROGRAM.weeks}` : made && !made.ai ? 'Rebuilt today 9:41 AM' : me ? 'New member · today 9:13 AM' : sj.since;
   const b = s.body.h ? s.body : SCANS[0], sc = s.onbScan || SCANS[0], lim = (s.areas || []).map(a => AREA_L[a]);
-  const facts = me ? [['Goal', GOAL_L[s.goal || ME.goal]], ['Experience', EXP_L[s.exp || ME.exp]], ['Schedule', `${s.days || ME.days} days · ${s.mins || ME.mins} min`], ['Diet', dietTxt(s, s.diet || ME.diet)], ['Gender', GENDER_L[s.gender || ME.gender]], ['Body', `${kg(b.h)} cm · ${kg(b.w)} kg · ${kg(sc.bf)}% fat`]] : sj.facts;
+  const facts = me ? [['Goal', GOAL_L[s.goal || ME.goal]], ['Experience', EXP_L[s.exp || ME.exp]], ['Schedule', `${s.days || ME.days} days · ${s.mins || ME.mins} min`], ['Diet', dietTxt(s, s.diet || ME.diet)], ['Gender', GENDER_L[s.gender || ME.gender]], ['Age', `${ageOf(s.dob || ME.dob)} years`], ['Body', `${kg(b.h)} cm · ${kg(b.w)} kg · ${kg(sc.bf)}% fat`]] : sj.facts;
   const note = me ? noteOf(s) : sj.note;
   const hc = me ? hcItems(s) : sj.health;
   const warns = me ? [...(s.injury !== 'no' && lim.includes('Shoulder') ? [['Shoulder injury or pain', `${plan[5].name} · you watch the first set`]] : []),
@@ -3868,6 +4237,7 @@ T.member = (s) => {
       <div class="kv"><span>Diet</span><b>${dietTxt(s, s.diet || ME.diet)}</b></div>
       ${hcRows(s)}
       <div class="kv"><span>Gender</span><b>${GENDER_L[s.gender || ME.gender]}</b></div>
+      <div class="kv"><span>Age</span><b>${ageOf(s.dob || ME.dob)} years · born ${dobTxt(s.dob || ME.dob)}</b></div>
       <div class="kv"><span>Height</span><b>${ME.heightCm} cm</b></div>
       ${noteOf(s) ? `<div class="kv-note"><span>Note from ${ME.first}</span><div class="tr-q">“${esc(noteOf(s))}”</div></div>` : ''}</div>
     <div class="sec-title"><h3>Body</h3><a>${last.type} · ${last.d}</a></div>
@@ -3943,22 +4313,36 @@ T.added = (s) => {
     fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="amOpen">Add another</button><button class="btn pri" data-act="trnBackMembers">Done</button></div>` };
 };
 /* ---------- Add a trainer (owner): name + phone, like Add member. No shift yet; managers are added by our team in the admin ---------- */
+// Add trainer's phone checks: 10 digits, starts 6–9, not already a trainer, the owner, a member or invited
+const atPhoneErr = (st, phone) => { const d = phoneDigits(phone);
+  if (d.length !== 10) return { k:'phone' }; if (!/^[6-9]/.test(d)) return { k:'phoneStart' };
+  const tr = activeTr(st).find(t => phoneDigits(t.phone) === d); if (tr) return { k:'trainer', who:tr.n };
+  if (d === phoneDigits(STAFF_PHONE.owner)) return { k:'owner' }; if (d === ARJUN_PHONE) return { k:'member', who:ME.name };
+  const inv = st.invited.find(x => phoneDigits(x.phone) === d); return inv ? { k:'invited', who:inv.n } : null; };
 const atErrLine = (e) => {
   const t = { name:'Enter a name', phone:'Enter a 10-digit mobile number', phoneStart:'Mobile numbers start with 6, 7, 8 or 9', trainer:`Already a trainer · ${e.who}`, owner:'This is the owner’s number', member:`Already a member · ${e.who}`, invited:`Already invited as a member · ${e.who}` }[e.k];
   return `<div class="am-err">${icon('alert',15)}<span>${t}</span></div>`;
 };
+// Degree (8 Dec, the product designer: "the trainer degree is mentioned in their profile … we need to add that field in the onboarding forms and admin screen as well"):
+// a third step, optional, so Add trainer works without it; members see it on the trainer's profile (Settings → Trainers)
+const AT_STEPS = ['Name', 'Phone number', 'Degree', 'Certificates', 'Experience'];
+// a big row like Add member's dates: label, value or Choose; opens the wheel
+const atRow = (k, label, val, ic) => `<button class="am-date" data-act="trPick" data-arg="${k}"><span><span class="k">${label}</span><span class="${val ? 'v' : 'am-ph'}">${val || 'Choose'}</span></span>${icon(ic, 20)}</button>`;
 T.addTrainer = (s) => {
-  const m = s.newTr || { name:'', phone:'' }, e = s.trErr, st = s.atStep || 0, pe = e && e.k !== 'name';
-  const filled = st === 0 ? !!(m.name || '').trim() : phoneDigits(m.phone).length > 0, kbH = st === 0 ? 260 : 268;
-  const bars = `<div class="am-steps" data-k="at:${st}" style="grid-template-columns:repeat(2,1fr)">${['Name', 'Phone number'].map((l, i) => { const c = i === st ? 'now' : i < st ? 'done' : '', go = i < st;
+  const m = s.newTr || { name:'', phone:'', degree:'', certs:[], certIn:'', exp:'', since:'' }, e = s.trErr, st = s.atStep || 0, pe = e && e.k !== 'name';
+  const filled = st === 0 ? !!(m.name || '').trim() : st === 1 ? phoneDigits(m.phone).length > 0 : true, kbH = st === 1 ? 268 : 260;
+  const bars = `<div class="am-steps" data-k="at:${st}" style="grid-template-columns:repeat(5,1fr)">${AT_STEPS.map((l, i) => { const c = i === st ? 'now' : i < st ? 'done' : '', go = i < st;
     return `<${go ? `button data-act="atGo" data-arg="${i}"` : 'div'} class="am-step ${c}" aria-label="Step ${i + 1} · ${l}"><span class="bar"></span></${go ? 'button' : 'div'}>`; }).join('')}</div>`;
   const field = st === 0
     ? `<label class="amx-f focus${e && e.k === 'name' ? ' err' : ''}"><input data-at="name" data-autofocus value="${esc(m.name)}" placeholder="Full name" autocomplete="off" autocapitalize="words" aria-label="Name"></label>${e && e.k === 'name' ? atErrLine(e) : ''}`
-    : `<label class="amx-f focus${pe ? ' err' : ''}"><span class="cc">+91</span><input data-at="phone" data-autofocus value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off" aria-label="Phone number"></label>${pe ? atErrLine(e) : ''}`;
-  const kb = st === 0 ? amKeyboard('abc', !m.name || /\s$/.test(m.name) || s.kbShift, 'atKb', 'atNext') : amKeyboard('num', false, 'atKb', 'atNext');
-  return { pb:0, body:`<div class="amx-head"><button class="btn-ic" data-act="atBack" aria-label="Back">${icon('chev-l')}</button>${bars}<span class="amx-n">${st + 1}/2</span></div>
-    <div class="px amx"><div class="amx-eb">Add trainer</div><div class="amx-h">${st === 0 ? 'Name' : 'Phone number'}</div>${field}</div>`,
-    fixed:`<button class="cta" data-act="atNext" style="bottom:${kbH + 12}px"${filled ? '' : ' disabled'}>${st === 0 ? 'Next' : 'Add trainer'}</button>${kb}` };
+    : st === 1 ? `<label class="amx-f focus${pe ? ' err' : ''}"><span class="cc">+91</span><input data-at="phone" data-autofocus value="${esc(m.phone)}" placeholder="98765 43210" inputmode="numeric" autocomplete="off" aria-label="Phone number"></label>${pe ? atErrLine(e) : ''}`
+    : st === 2 ? `<label class="amx-f focus"><input data-at="degree" data-autofocus value="${esc(m.degree || '')}" placeholder="e.g. B.P.Ed." autocomplete="off" autocapitalize="words" aria-label="Degree"></label>`
+    : st === 3 ? certEditor(m.certs || [], 'data-at="certIn"', m.certIn, 'atCertAdd', 'atCertRm', true)
+    : `<div class="am-dates">${atRow('trExp', 'Years as a trainer', expTxt(m.exp), 'chev-d')}${atRow('trSince', `At ${BRAND.short} since`, sinceTxt(m.since), 'cal')}</div>`;
+  const dg = st === 3 ? m.certIn || '' : m.degree || '', kb = st === 0 ? amKeyboard('abc', !m.name || /\s$/.test(m.name) || s.kbShift, 'atKb', 'atNext') : st === 1 ? amKeyboard('num', false, 'atKb', 'atNext') : st <= 3 ? amKeyboard('deg', !dg || /[\s.]$/.test(dg) || s.kbShift, 'atKb', st === 3 ? 'atCertNext' : 'atNext') : '';
+  return { pb:0, body:`<div class="amx-head"><button class="btn-ic" data-act="atBack" aria-label="Back">${icon('chev-l')}</button>${bars}<span class="amx-n">${st + 1}/5</span></div>
+    <div class="px amx"><div class="amx-eb">Add trainer</div><div class="amx-h">${AT_STEPS[st]}${st >= 2 ? '<span class="amx-opt">optional</span>' : ''}</div>${field}</div>`,
+    fixed:`<button class="cta" data-act="atNext"${kb ? ` style="bottom:${kbH + 12}px"` : ''}${filled ? '' : ' disabled'}>${st === 4 ? 'Add trainer' : 'Next'}</button>${kb}` };
 };
 T.trAdded = (s) => {
   const list = s.addedTr || [], t = list[list.length - 1]; if (!t) return T.trainers(s);
@@ -3968,6 +4352,10 @@ T.trAdded = (s) => {
     <div class="amd-sub">Today · not signed in yet</div>
     <div class="amd-rows">
       <div class="amd-row"><div class="amd-k">Signs in to the trainer app with</div><div class="amd-v"><span>+91 ${t.phone}</span></div></div>
+      ${t.degree ? `<div class="amd-row"><div class="amd-k">Degree</div><div class="amd-v"><span>${esc(t.degree)}</span></div></div>` : ''}
+      ${(t.certs || []).length ? `<div class="amd-row"><div class="amd-k">Certificates</div><div class="amd-v"><span>${t.certs.length}</span></div></div>` : ''}
+      ${t.exp ? `<div class="amd-row"><div class="amd-k">Experience</div><div class="amd-v"><span>${expTxt(t.exp)}</span></div></div>` : ''}
+      ${t.since ? `<div class="amd-row"><div class="amd-k">At ${BRAND.short} since</div><div class="amd-v"><span>${sinceTxt(t.since)}</span></div></div>` : ''}
       <div class="amd-row"><div class="amd-k">Members</div><div class="amd-v"><span>0</span></div></div>
     </div></div>`,
     fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="atDone">Done</button><button class="btn pri" data-act="atAddMembers">Add members</button></div>` };
@@ -4034,11 +4422,28 @@ T.trainer = (s) => {
       <div class="h2" style="margin-top:10px">${t.n}</div><div class="t13 muted" style="margin-top:2px">${t.role} · ${t.shift}</div></div>
     <div class="grid3 px mt16"><div class="stat sm"><span>Members</span><b>${mine.length}</b></div><div class="stat sm"><span>In the gym</span><b>${mine.filter(m => m.gym).length}</b></div><div class="stat sm"><span>To review</span><b>${mine.filter(m => m.flag === 'review').length}</b></div></div>
     <div class="px mt12 tr-move tr-acts"><button class="btn sec" data-act="addStart">${icon('user-plus',18)}Add members</button>${mine.length ? `<button class="btn sec" data-act="moveStart">${icon('swap',18)}Move members</button>` : ''}</div>
+    <div class="sec-title"><h3>Profile</h3><button class="ms-all" data-act="trEdOpen" data-arg="${t.k}">Edit</button></div>
+    <div class="card tr-info" style="margin:0 16px;padding:4px 20px">${trInfoRows(trI(s, t.k), t.k)}</div>
     <div class="sec-title"><h3>Members</h3><a>Last visit</a></div>
     <div class="card tr-list">${mine.length ? mine.map(m => memRow(s, m, t.k)).join('') : '<div class="tr-empty">No members yet</div>'}</div>
     <div class="card" style="margin:16px 16px 0;padding:2px 20px"><button class="setrow2" style="width:100%;text-align:left;border-top:0" data-act="rmTrainerAsk"><span class="si" style="color:var(--red)">${icon('trash',18)}</span><span class="st" style="color:var(--red)">Remove trainer</span></button></div>`,
     fixed:'' };
 };
+// Owner: a trainer's profile details (what members see): degree, years as a trainer, at the gym since; all optional
+T.trEdit = (s) => { const d = s.trEd || { k:'Ravi', degree:'', exp:'', since:'' }, t = trainerOf(d.k, s);
+  const row = (k, val, ic) => `<button class="field am-f am-date-f" data-act="trPick" data-arg="${k}">${icon(ic, 18)}<span class="${val ? 'v' : 'am-ph'}">${val || 'Choose'}</span></button>`;
+  return { pb:130, body:`${C.nav({ leftAct:'trEdCancel', title:'Edit profile', sub:t.n, right:null })}
+    <div class="px" style="margin-top:12px">
+      <div class="am-l">Degree</div><label class="field am-f"><input data-tred="degree" value="${esc(d.degree || '')}" placeholder="e.g. B.P.Ed." autocomplete="off"></label>
+      <div class="am-l" style="margin-top:18px">Certificates</div>${certEditor(d.certs || [], 'data-tred="certIn"', d.certIn, 'trEdCertAdd', 'trEdCertRm', false)}
+      <div class="am-l" style="margin-top:18px">Years as a trainer</div>${row('trExp', expTxt(d.exp), 'clock')}
+      <div class="am-l" style="margin-top:18px">At ${BRAND.short} since</div>${row('trSince', sinceTxt(d.since), 'cal')}</div>`,
+    fixed:`<div class="am-foot btnrow"><button class="btn sec" data-act="trEdCancel">Cancel</button><button class="btn pri" data-act="trEdSave">Save</button></div>` };
+};
+// the wheel for those two, in the trainer app; Clear empties an optional value
+function trnPickSheet(s){ if (!s.pick) return ''; const k = s.pick.k, spec = pickSpec(s), idx = pickIdx(s), src = s.pick.into === 'newTr' ? s.newTr : s.trEd, has = src && src[k === 'trExp' ? 'exp' : 'since'];
+  return trSheet(`<div class="sheet-head" style="align-items:center;min-height:56px"><div class="h2">${PICK_T[k]}</div></div>${wheelHTML(spec, idx)}
+    ${has ? `<div class="row gap8 mt24"><button class="btn sec" style="flex:1" data-act="trPickClear">Clear</button><button class="btn pri" style="flex:1" data-act="trPickSave">Save</button></div>` : '<button class="btn pri block mt24" data-act="trPickSave">Save</button>'}`); }
 // Help history: every resolved request, grouped by day, with who resolved it and how long it took
 T.history = (s) => {
   const f = s.histFilter || 'all', today = resolvedToday(s).map(([n, c, st, tm, who]) => [n, c, st, tm, who]);
@@ -4136,7 +4541,7 @@ T.profile = (s) => { const mgr = isMgr(s), t = trainerOf(COACH.first), mine = ro
       <div class="row gap12">${mgr ? C.ini(MGR.n, MGR.c, 56) : C.avatar('coach', 56)}<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:17px">${mgr ? MGR.n : COACH.name}</div><div class="t13 muted" style="margin-top:2px">${mgr ? 'Owner' : 'Trainer'} · ${BRAND.name} · Banjara Hills</div></div></div>
       <div class="divider mt16"></div>
       <div class="kv"><span>Sign-in number</span><b>+91 ${STAFF_PHONE[mgr ? 'owner' : 'trainer']}</b></div>
-      ${mgr ? '' : `<div class="kv"><span>Today</span><b>${t.shift}</b></div><div class="kv"><span>My members</span><b>${mine}</b></div>`}</div>
+      ${mgr ? '' : `<div class="kv"><span>Today</span><b>${t.shift}</b></div><div class="kv"><span>My members</span><b>${mine}</b></div>${trInfoRows(trI(s, COACH.first), COACH.first)}`}</div>
     ${mgr ? '' : trWeek(s)}` }; };
 function trnNotifSheet(s){ const n = s.trNotif;
   return trSheet(`<div class="sheet-head"><div class="h2">Notifications</div>${C.closeBtn('trnCloseSheet')}</div>
@@ -4166,7 +4571,7 @@ const trWeek = (s) => { const mine = roster(s).filter(m => m.coach === COACH.fir
 
 function buildTrainer(s){
   const scr = { plans:T.plans, review:T.review, help:T.help, request:T.request, members:T.members, member:T.member, add:T.addMember, added:T.added, trainers:T.trainers, trainer:T.trainer, history:T.history, addTr:T.addTrainer, trAdded:T.trAdded,
-    msgs:T.msgs, thread:T.thread, more:T.more, profile:T.profile, equip:T.equip }[s.trn] || (isMgr(s) ? T.members : T.plans);
+    msgs:T.msgs, thread:T.thread, more:T.more, profile:T.profile, equip:T.equip, trEdit:T.trEdit }[s.trn] || (isMgr(s) ? T.members : T.plans);
   const base = scr(s);
   if (s.trnSheet === 'changes') base.fixed += trnChangesSheet(s);
   if (s.trnSheet === 'resolve' && s.req) base.fixed += trnResolveSheet(s);
@@ -4178,6 +4583,8 @@ function buildTrainer(s){
   if (s.trnSheet === 'theme') base.fixed += themeSheet(s);
   if (s.trnSheet === 'report') base.fixed += reportSheet(s);
   if (s.trnSheet === 'eq') base.fixed += trnEqSheet(s);
+  if (s.trnSheet === 'trPick') base.fixed += trnPickSheet(s);
+  if (s.trnSheet === 'certs') base.fixed += trnCertsSheet(s);
   if (s.trnSheet === 'logout') base.fixed += trnLogoutSheet(s);
   if (s.trnSheet === 'move') base.fixed += trnMoveSheet(s);
   if (s.trnSheet === 'rmFirst') base.fixed += trnRmFirstSheet(s);
@@ -4227,27 +4634,47 @@ const TRN_ACTIONS = {
       if (left.length){ Object.assign(P, { moveSel:left, moveTo:null, trnSheet:null }); return; } // split across trainers: the rest stay selected
       Object.assign(P, { moveSel:null, moveTo:null, trnSheet:'rmTrainer', removing:false }); return; }
     Object.assign(P, { moveSel:null, moveTo:null, trnSheet:null }); },
-  atOpen(){ Object.assign(P, { trn:'addTr', atStep:0, kbShift:false, newTr:{ name:'', phone:'' }, trErr:null, trnSheet:null }); },
-  atBack(){ if ((P.atStep || 0) > 0){ P.atStep = 0; P.trErr = null; return; } Object.assign(P, { trn:'trainers', trErr:null }); },
+  atOpen(){ Object.assign(P, { trn:'addTr', atStep:0, kbShift:false, newTr:{ name:'', phone:'', degree:'', certs:[], certIn:'', exp:'', since:'' }, trErr:null, trnSheet:null }); },
+  // certificates: Add (or the keyboard's next with text in the field) puts it on the list; × takes it off
+  atCertAdd(){ const m = { ...(P.newTr || {}) }, c = (m.certIn || '').trim().replace(/\s+/g, ' '); if (!c) return; m.certs = [...(m.certs || []).filter(x => x.toLowerCase() !== c.toLowerCase()), c]; m.certIn = ''; P.newTr = m; P.kbShift = false; },
+  atCertNext(){ if (((P.newTr || {}).certIn || '').trim()) A.atCertAdd(); else A.atNext(); },
+  atCertRm(i){ const m = { ...(P.newTr || {}) }; m.certs = (m.certs || []).filter((_, j) => j !== +i); P.newTr = m; },
+  trCerts(k){ P.certFor = k; P.trnSheet = 'certs'; },
+  trCertsM(k){ P.trView = k; P.sheet = 'trCerts'; },
+  trEdCertAdd(){ const d = P.trEd; if (!d) return; const c = (d.certIn || '').trim().replace(/\s+/g, ' '); if (!c) return; d.certs = [...(d.certs || []).filter(x => x.toLowerCase() !== c.toLowerCase()), c]; d.certIn = ''; },
+  trEdCertRm(i){ const d = P.trEd; if (d) d.certs = (d.certs || []).filter((_, j) => j !== +i); },
+  // years / joining month: the wheel starts at the value, or 3 years / this month
+  trPick(k){ const into = P.trn === 'addTr' ? 'newTr' : 'trEd', f = k === 'trExp' ? 'exp' : 'since', cur = (P[into] || {})[f];
+    P.pick = { k, into, v:cur || (k === 'trExp' ? 3 : SINCE_MAX) }; P.trnSheet = 'trPick'; },
+  trPickSave(){ if (!P.pick) return; const { k, into } = P.pick, sp = pickSpec(P), v = sp.to(...sp.from(P.pick.v));
+    P[into] = { ...(P[into] || {}), [k === 'trExp' ? 'exp' : 'since']:Math.round(v) }; P.pick = null; P.trnSheet = null; },
+  trPickClear(){ if (!P.pick) return; const { k, into } = P.pick; P[into] = { ...(P[into] || {}), [k === 'trExp' ? 'exp' : 'since']:'' }; P.pick = null; P.trnSheet = null; },
+  trEdOpen(k){ const i = trI(P, k); Object.assign(P, { trEd:{ k, ...i, certs:[...i.certs], certIn:'' }, trn:'trEdit', trnSheet:null }); },
+  trEdCancel(){ Object.assign(P, { trn:'trainer', trEd:null, trnSheet:null }); },
+  trEdSave(){ const d = P.trEd; if (!d) return; const left = (d.certIn || '').trim(); const certs = left && !d.certs.some(x => x.toLowerCase() === left.toLowerCase()) ? [...d.certs, left] : d.certs;
+    P.trInfo = { ...(P.trInfo || {}), [d.k]:{ degree:(d.degree || '').trim().replace(/\s+/g, ' '), certs, exp:d.exp, since:d.since } };
+    Object.assign(P, { trn:'trainer', coachView:d.k, trEd:null, trnSheet:null }); toast(`${trainerOf(d.k).k}’s profile saved`); },
+  atBack(){ const st = P.atStep || 0; if (st > 0){ P.atStep = st - 1; P.trErr = null; P.kbShift = false; return; } Object.assign(P, { trn:'trainers', trErr:null }); },
   atGo(i){ P.atStep = +i; P.trErr = null; },
-  atNext(){ const m = P.newTr || {}; if ((P.atStep || 0) === 0){ if (!(m.name || '').trim()){ P.trErr = { k:'name' }; return; } P.trErr = null; P.atStep = 1; P.kbShift = false; return; } A.atSave(); },
-  atKb(k){ const st = P.atStep || 0, m = { ...(P.newTr || { name:'', phone:'' }) };
+  // the phone is checked on Next (step 2), so a number in use is caught before the degree; Add trainer on step 3 saves
+  atNext(){ const m = P.newTr || {}, st = P.atStep || 0;
+    if (st === 0){ if (!(m.name || '').trim()){ P.trErr = { k:'name' }; return; } P.trErr = null; P.atStep = 1; P.kbShift = false; return; }
+    if (st === 1){ const err = atPhoneErr(P, m.phone); if (err){ P.trErr = err; return; } P.trErr = null; P.atStep = 2; P.kbShift = false; return; }
+    if (st === 2){ P.atStep = 3; P.kbShift = false; return; }
+    if (st === 3){ if ((m.certIn || '').trim()) A.atCertAdd(); P.atStep = 4; return; }   // a certificate left in the field isn't lost
+    A.atSave(); },
+  atKb(k){ const st = P.atStep || 0, m = { ...(P.newTr || { name:'', phone:'', degree:'' }) };
     if (k === 'shift'){ P.kbShift = !P.kbShift; return; }
     if (st === 0){ let v = m.name || ''; if (k === 'del') v = v.slice(0, -1); else if (k === 'space'){ if (v && !/\s$/.test(v)) v += ' '; } else { v += (P.kbShift || !v || /\s$/.test(v)) ? k.toUpperCase() : k; P.kbShift = false; } m.name = v; }
+    else if (st === 2 || st === 3){ const f = st === 2 ? 'degree' : 'certIn'; let v = m[f] || ''; if (k === 'del') v = v.slice(0, -1); else if (k === 'space'){ if (v && !/\s$/.test(v)) v += ' '; } else { v += (k !== '.' && (P.kbShift || !v || /[\s.]$/.test(v))) ? k.toUpperCase() : k; P.kbShift = false; } m[f] = v; }
     else { let d = phoneDigits(m.phone); if (k === 'del') d = d.slice(0, -1); else if (/^\d$/.test(k) && d.length < 10) d += k; m.phone = fmtPhone(d); }
     P.newTr = m; P.trErr = null; },
   atSave(){
-    const m = P.newTr || {}, name = (m.name || '').trim().replace(/\s+/g, ' '), d = phoneDigits(m.phone);
+    const m = P.newTr || {}, name = (m.name || '').trim().replace(/\s+/g, ' '), d = phoneDigits(m.phone), degree = (m.degree || '').trim().replace(/\s+/g, ' ');
     if (!name){ P.trErr = { k:'name' }; P.atStep = 0; return; }
-    P.atStep = 1;
-    if (d.length !== 10){ P.trErr = { k:'phone' }; return; }
-    if (!/^[6-9]/.test(d)){ P.trErr = { k:'phoneStart' }; return; }
-    const tr = activeTr(P).find(t => phoneDigits(t.phone) === d); if (tr){ P.trErr = { k:'trainer', who:tr.n }; return; }
-    if (d === phoneDigits(STAFF_PHONE.owner)){ P.trErr = { k:'owner' }; return; }
-    if (d === ARJUN_PHONE){ P.trErr = { k:'member', who:ME.name }; return; }
-    const inv = P.invited.find(x => phoneDigits(x.phone) === d); if (inv){ P.trErr = { k:'invited', who:inv.n }; return; }
+    const err = atPhoneErr(P, m.phone); if (err){ P.trErr = err; P.atStep = 1; return; }
     const first = name.split(' ')[0], k = allTr(P).some(t => t.k === first) ? name : first, c = INV_COLORS[(P.addedTr || []).length % INV_COLORS.length];
-    P.addedTr = [...(P.addedTr || []), { k, n:name, c, role:'Trainer', shift:'Added today', on:false, fresh:true, phone:fmtPhone(d) }];
+    P.addedTr = [...(P.addedTr || []), { k, n:name, c, role:'Trainer', shift:'Added today', on:false, fresh:true, phone:fmtPhone(d), degree, certs:[...(m.certs || []), ...((m.certIn || '').trim() ? [(m.certIn || '').trim()] : [])], exp:m.exp || '', since:m.since || '' }];
     Object.assign(P, { trn:'trAdded', trErr:null, newTr:null }); },
   atDone(){ P.trn = 'trainers'; },
   atAddMembers(){ const t = (P.addedTr || []).slice(-1)[0]; if (!t) return; Object.assign(P, { coachView:t.k, trn:'trainer', addSel:[], addQ:'', moveSel:null, removing:false, trnSheet:null }); },
@@ -4344,15 +4771,17 @@ document.addEventListener('input', e => { const t = e.target; if (!t.closest || 
     if (b) b.disabled = !t.value.trim(); }
   if (t.hasAttribute('data-am')){ if (t.dataset.am === 'phone'){ const f = fmtPhone(phoneDigits(t.value).slice(0, 10)); if (t.value !== f) t.value = f; }
     P.newMem = { ...(P.newMem || { name:'', phone:'' }), [t.dataset.am]:t.value }; P.memErr = null; renderProto(); return; }
+  if (t.hasAttribute('data-tred')){ if (P.trEd) P.trEd[t.dataset.tred] = t.value; return; }
   if (t.hasAttribute('data-at')){ if (t.dataset.at === 'phone'){ const f = fmtPhone(phoneDigits(t.value).slice(0, 10)); if (t.value !== f) t.value = f; } P.newTr = { ...(P.newTr || { name:'', phone:'' }), [t.dataset.at]:t.value }; P.trErr = null; renderProto(); return; }
   if (t.hasAttribute('data-asearch')){ P.addQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let any = false;
     sc.querySelectorAll('[data-grp]').forEach(g => { let n = 0; g.querySelectorAll('.ms-row[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; }); g.style.display = n ? '' : 'none'; any = any || n > 0; });
     const e = sc.querySelector('[data-aempty]'); if (e){ e.style.display = any ? 'none' : ''; e.querySelector('.tr-empty').textContent = q ? `No members match “${t.value.trim()}”` : 'No members with other trainers'; } }
   if (t.hasAttribute('data-filter')){ const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let n = 0;
     sc.querySelectorAll('[data-fname]').forEach(r => { const on = !q || r.dataset.fname.includes(q); r.style.display = on ? '' : 'none'; n += on; });
+    sc.querySelectorAll('.tr-list').forEach(l => { let first = true; l.querySelectorAll('[data-fname]').forEach(r => { if (r.style.display === 'none') return; r.style.borderTopColor = first ? 'transparent' : ''; first = false; }); });
     sc.querySelectorAll('.tr-list').forEach(l => { const any = [...l.querySelectorAll('[data-fname]')].some(r => r.style.display !== 'none'); const h = l.previousElementSibling;
       if (h && h.hasAttribute('data-fsec')){ l.style.display = any ? '' : 'none'; h.style.display = any ? '' : 'none'; } });
-    const e = sc.querySelector('[data-fempty]'); if (e && q){ e.hidden = n > 0; e.textContent = `No matches for “${t.value.trim()}”`; } }
+    const e = sc.querySelector('[data-fempty]'); if (e){ if (q){ e.hidden = n > 0; e.textContent = `No matches for “${t.value.trim()}”`; } else if (e.hasAttribute('data-fempty')) e.hidden = !!sc.querySelector('[data-fname]'); } }
   if (t.hasAttribute('data-msearch')){ P.memQ = t.value; const q = t.value.trim().toLowerCase(), sc = t.closest('.scroll'); let n = 0;
     sc.querySelectorAll('.tr-list .mrow2[data-name]').forEach(r => { const on = !q || r.dataset.name.includes(q); r.style.display = on ? '' : 'none'; n += on; });
     const o = sc.querySelector('[data-msort]'); if (o) o.style.visibility = n ? '' : 'hidden';
@@ -4370,7 +4799,7 @@ const IDX_FEAT = {
   '05':'Terms (required) and Location (optional, changeable later). The health answers are agreed on Before you start, where they are sent (4 Dec; the Fitness assessment line here was removed)',
   '02a':'A wrong code: boxes and message in orange, tries left, Resend code',
   '02b':'Three wrong codes lock the code step for 15 min; Change number still works',
-  '07':'One screen: Upload body scan (DEXA or InBody, PDF or photo); Gender (Male / Female, required), Height and Weight, then body composition (optional); every value opens a picker sheet',
+  '07':'One screen: Upload body scan (an InBody report, PDF or photo); Gender (Male / Female, required), Date of birth (required, 7 Dec), Height and Weight, then body composition (optional); every value opens a picker sheet',
   '07b':'A report that can’t be read: Try another; height and weight can still be typed; the file isn’t kept',
   '08':'The report fills height, weight, body fat, lean mass, fat mass and visceral fat; every value editable in the picker; file kept encrypted, visible to the member and their trainer',
   '09':'One screen, one answer style (4 Dec): Main goal, Gym experience and Diet as 2-column tiles with a check ring; Schedule as two stacked rows (Days per week, Time per session) that open the scroll wheel',
@@ -4379,6 +4808,7 @@ const IDX_FEAT = {
   '08a':'Height: a sheet with a vertical scroll wheel; cm / ft at the top right (the same setting as Settings → Units); ft shows feet and inches wheels; kept in cm',
   '08b':'Weight: the same sheet; kg / lb at the top right; whole number and decimal wheels; kept in kg',
   '08c':'Body fat: the same sheet in %, with no unit switch (3–60)',
+  '08e':'Date of birth (7 Dec, required): a day · month · year wheel (1940–2012) in the same sheet; the tile then shows the date and the age; the trainer sees the age on plan review and the member record, and Profile shows it',
   '08d':'Visceral fat: two decimal places; lean, fat and visceral fat follow kg / lb; a value already set gets Clear beside Save, since composition is optional',
   '09a':'Days per week: the scroll wheel, 1 to 7 (was 2 / 3 / 4 / 5 tiles, then a dropdown, both 4 Dec)',
   '09b':'Time per session: the scroll wheel, 15 to 180 min in 5-min steps (the 20 / 30 / 45 / 60 / Custom tiles are gone, 4 Dec)',
@@ -4449,9 +4879,11 @@ const IDX_FEAT = {
   '34b':'Finished early: Workout saved; a part-done exercise shows sets done, untouched ones Skipped',
   '35':'Gym-specific answers with source labels, quick questions, hand-off to trainer',
   '36':'Daily-limit banner; quick answers and trainer help still work',
-  '37':'Messages, voice notes, weekly summary from feedback, call to station',
+  '37':'Messages, voice notes, weekly summary from feedback. Opens over the tabs (8 Dec): no tab bar; a frosted top bar that stays put with back (to where the member came from), Ravi’s photo (green dot on shift) and name, and ⓘ (or the photo and name), which opens Ravi’s profile; back returns to the chat',
+  '38n':'Settings → Trainers (7 Dec, above My gym): search, then every trainer at the gym with photo, name and today’s shift (green dot when on shift); your trainer first, tagged',
+  '38o':'A trainer’s profile: photo, name, role, Your trainer and today’s shift (green dot when on shift); Experience, Degree, Certificates, At Iron Temple since. Opens from Settings → Trainers, and from the chat’s ⓘ (back returns to the chat)',
   '38m':'Profile scrolled: the title and the Settings gear stay at the top, frosted with a hairline once content scrolls under them (4 Dec)',
-  '38':'Visit calendar, stats, weights over time, body weight with Log weight, latest body scan with change since the first scan of the same type',
+  '38':'Visit calendar, stats, body weight with Log weight, Height and Age (7 Dec), latest body scan as a list with the change since the first scan of the same type (7 Dec; it was a 2×2 grid; the sample scans are InBody) (Your weights and Chest / Waist / Arms removed 7 Dec; Feature Bank H)',
   '39':'Log weight: prefilled with the last weigh-in; −/+ 0.1 kg or type; one a day (logging again replaces today’s); chart and change since Aug update',
   '40':'Every scan with date, type and key values; each opens its encrypted report; Upload new scan',
   '38a':'Log out (red, in Settings) asks first: Log out / Cancel; signing in again uses the phone number and a code',
@@ -4467,7 +4899,18 @@ const IDX_FEAT = {
   '40a':'The new report is being read; Save waits until it’s done',
   '40b':'A report that can’t be read: Try another file',
   '41':'After the system file picker: report read, values editable, Save adds it to Profile',
-  '42':`4-week facts and how it’s going; ${AI_NAME} restructures the plan, the trainer approves; optional body scan upload`,
+  '42':'A pop-up every 2 weeks (7 Dec; replaces the 4-week check-in): it comes up when the two weeks end (after the last workout, or the next app open); the prototype’s 2-week check-in button opens it as on Sun 22, with Thu 19 and Sat 21 done (8 Dec); ✕ puts it off to the Profile card. Step 1, the streak: workouts done in a row, the best streak, the six workouts in one row. Arjun missed Thu 12 and came back Sat 14, so the save kept it: “Streak saved!”, 8 (the streak since Mon 2 Nov carries in), an ice badge on the flame and on Thu 12',
+  '42a':'Every workout done: the flame flickers with sparks and slow light rays, “Unstoppable, Arjun!”',
+  '42e':'Misses too close together: Thu 12 was saved, but Mon 16 came only one workout later (a save needs 3 in a row first), so the streak restarted Thu 19: “Back on fire!”',
+  '42f':'The last workout missed: the save waits on the next one, so the flame is ice and the 8 is kept: “Your streak is frozen”, “Make it to Mon 23 and it’s back.”',
+  '42c':'Two missed in a row: the streak is lost (grey flame, smoke) but most were done: “So close, Arjun”',
+  '42d':'Under half done: “Let’s get you going again”, “One workout lights the fire.”',
+  '42h':'Workout streak, from the card on Profile: the same streak (Arjun on Thu 19: 6 in a row since Mon 2 Nov, Thu 12 saved, today and Sat 21 to come) with “workouts in a row” under the number and the headline and its line as one short paragraph above the six workouts (8 Dec), on its own page with a back button; no check-in steps. The check-in itself is the pop-up. The calendar and the longest streaks follow below (8 Dec)',
+  '42i':'Below the streak (8 Dec): the month on a glass card, on the page’s own background. Workouts done are orange, saved ice blue, missed grey, today ringed, to come dashed; a band joins the workouts of each streak, rest days included. ‹ › or a sideways swipe step a month. Then Longest streaks: the five longest, the one running tagged Current',
+  '42j':'The month button opens every month since the first plan (Aug 2026), grouped by year; picking one jumps there',
+  '42k':'September: the 15-workout streak (17 Aug – 21 Sep, Fri 28 Aug saved) ends when Wed 23 and Fri 25 are missed; the next one starts Mon 28',
+  '42g':'Step 2, what Jod.ai needs to rebuild the plan (8 Dec, the product designer: “ask current weight … no need for that InBody scan portion, the 3 questions are enough, did the trainer respond not required”): What’s your current weight? (empty until set; the wheel starts at the last weight, shown on the tile as “Last 85.0 kg · 16 Nov”), then The last two weeks: how the workouts felt, progress noticed, how the body felt (Pain or injury: Coach Ravi checks in first). Send stays off until all four are answered. The scan, body composition and the trainer question are Feature Bank #47',
+  '42b':'Sent: what went to Coach Ravi, and the next check-in (Sun 6 Dec), where Jod.ai rebuilds the 4-week plan from both',
   '43':`Plans to review, rebuilding and approved, with counts; oldest first; every row opens that member's plan`,
   '43a':'No plans to review',
   '69':'Messages (4 Dec): the trainer’s own members, unread first, with search and an Unread filter; Arjun’s row is the live chat from the member app (other rows are samples)',
@@ -4516,10 +4959,17 @@ const IDX_FEAT = {
   '63':`Add member for the owner: name, phone and the trainer to assign`,
   '64':`Trainer picker with members per trainer and who's on shift`,
   '65':`Every trainer with their member count and plans waiting for their review; green dot = in the gym (on shift)`,
-  '66':`One trainer: members, in the gym now, plans to review, and the list of their members`,
-  '65a':'Add trainer from the Trainers header: name and phone only (no shift yet); the trainer signs in to the trainer app with that number',
-  '65b':'A number that’s already a trainer, the owner, a member or invited is caught on save',
-  '65c':'Trainer added: their sign-in number and 0 members; Add members opens the Add members flow for them',
+  '66':`One trainer: members, in the gym now, plans to review; Profile (degree, experience, at the gym since) with Edit; the list of their members`,
+  '65a':'Add trainer from the Trainers header: name, phone, then degree and experience (both optional; no shift yet); the trainer signs in to the trainer app with that number',
+  '65d':'Degree (8 Dec): optional, so Add trainer works without it; the letter keyboard gains a . key; members see it on the trainer’s profile (Settings → Trainers)',
+  '65g':'Certificates (8 Dec): optional; type one and Add (or the keyboard’s next) puts it on the list, × takes it off; Next keeps what’s still in the field; members tap the count on the trainer’s profile to see the list',
+  '66i':'Certificates: the count on the Profile card opens this sheet; the same list members see on the trainer’s profile and the trainer sees on their own Profile',
+  '38p':'A trainer’s certificates (8 Dec): tap the count on their profile',
+  '65e':'Experience (8 Dec): years as a trainer and the month they joined the gym, as big rows like Add member’s dates; both optional; each opens a wheel',
+  '65f':'At Iron Temple since: month and year on the wheel (1995 to this month); Clear empties a value that was set',
+  '66h':'Edit profile (8 Dec, the owner from the trainer page): degree, years as a trainer, at the gym since; what members see on the trainer’s profile, and what the trainer sees on their own Profile',
+  '65b':'A number that’s already a trainer, the owner, a member or invited is caught on Next, before the degree',
+  '65c':'Trainer added: their sign-in number, the degree and experience when entered, and 0 members; Add members opens the Add members flow for them',
   '66a':'A trainer who is off today: their members and stats',
   '66b':'Move members turns the list into a selection: tap members or Select all; the bar shows how many',
   '66c':'Pick the trainer, then Move to Imran; only the selected members move',
@@ -4532,7 +4982,7 @@ const IDX_FEAT = {
 };
 const MODULES = [
   ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','02a','02b','03','04','05','12','38a','38b','38c','38d']],
-  ['M03','Fitness assessment','Body on one screen (a DEXA or InBody report fills it, or pick height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries; then Before you start: a note for the coach and the consent to share',['07','07a','07b','08','08a','08b','08c','08d','09','09a','09b','10','10a','10b','10c','10d','10e','10f']],
+  ['M03','Fitness assessment','Body on one screen (an InBody report fills it, or pick date of birth, height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries; then Before you start: a note for the coach and the consent to share',['07','07a','07b','08','08a','08b','08c','08d','08e','09','09a','09b','10','10a','10b','10c','10d','10e','10f']],
   ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or writes what should change and ${AI_NAME} regenerates it`,['11','12','12a','19','42','43','43a','44','44a','44b','44c','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
   ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14m','14n','14i','14j','14k','14l','17','18','20','20a','20b','22a','34a','13a']],
@@ -4541,7 +4991,7 @@ const MODULES = [
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
   ['M08','Trainer help requests','Waiting → resolved (the trainer or the member resolves it; no Accept or On my way since 4 Dec), pain holds and their outcomes',['28','28a','29','29b','30a','31','32','32a','32b','50','50a','50b','51','52','53','54b']],
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name, phone and membership dates; ending soon and ended memberships, Renew',['54','54a','54c','55','55a','55b','55c','55d','56','57','57b','57c','57a','57d','57e','58','59','60','61']],
-  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, 4-week check-in',['38','38m','38j','38e','38f','38i','38g','38h','38k','38l','39','40','40a','40b','41','42']],
+  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, the 2-week check-in',['38','38m','38j','38n','38o','38e','38f','38i','38g','38h','38k','38l','39','40','40a','40b','41','42','42a','42e','42f','42c','42d','42g','42b','42i','42j','42k','42h']],
   ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','65a','65b','65c','66','66a','66b','66c','66d','66e','66f','66g','67','68','71b']],
   ['M14','Trainer messages & profile','Messages with the trainer’s own members (live with the member app); More: a compact card to Profile (with this week), Equipment, Notifications, Theme, Report a problem, Log out',['69','69a','70','71','71a','72','72a','73']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
@@ -4576,7 +5026,7 @@ function openFrame(n){
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
 const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbSigns, S.onbBuild];
-const SHEETS = { bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
+const SHEETS = { trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
   // a frame posed after today counts today's workout as missed unless it was completed
@@ -4589,6 +5039,9 @@ function build(s){
   else if (s.route === 'onb') base = ONB[s.onb](s);
   else if (s.route === 'privacy') base = S.privacy(s);
   else if (s.route === 'settings') base = S.settings(s);
+  else if (s.route === 'gymTrainers') base = S.gymTrainers(s);
+  else if (s.route === 'trProfile') base = S.trProfile(s);
+  else if (s.route === 'streak') base = S.streak(s);
   else if (s.tab === 'ai') base = S.ai(s);
   else if (s.tab === 'coach') base = S.coach(s);
   else if (s.tab === 'profile') base = S.profile(s);
@@ -4632,6 +5085,7 @@ const FRAMES = [
     ['08','Your body · from a scan','MEM-02', ph({ route:'onb', onb:2, gender:'male', onbScan:{ ...SCANS[0] }, scanStage:'done', body:{ h:178, w:88, bf:28.9, lean:59.6, fat:25.4, vat:1.31 } }), 'after the file picker · editable'],
     ['08a','Your body · height','MEM-02', ph({ route:'onb', onb:2, gender:'male', units:{ w:'kg', h:'ft' }, body:{ h:178, w:'', bf:'', lean:'', fat:'', vat:'' }, sheet:'bodyPick', pick:{ k:'h', v:177.8 } }), 'cm / ft top right · vertical scroll'],
     ['08c','Your body · body fat','MEM-02', ph({ route:'onb', onb:2, gender:'male', body:{ h:178, w:74.5, bf:'', lean:'', fat:'', vat:'' }, sheet:'bodyPick', pick:{ k:'bf', v:20 } }), '% · no unit switch'],
+    ['08e','Your body · date of birth','MEM-02', ph({ route:'onb', onb:2, gender:'male', sheet:'pick', pick:{ k:'dob', v:19980314 } }), 'day · month · year · required'],
     ['08d','Your body · visceral fat','MEM-02', ph({ route:'onb', onb:2, gender:'male', onbScan:{ ...SCANS[0] }, scanStage:'done', body:{ h:178, w:88, bf:28.9, lean:59.6, fat:25.4, vat:1.31 }, sheet:'bodyPick', pick:{ k:'vat', v:1.31 } }), 'two decimals · Clear on an optional value'],
     ['08b','Your body · weight','MEM-02', ph({ route:'onb', onb:2, gender:'male', body:{ h:178, w:'', bf:'', lean:'', fat:'', vat:'' }, sheet:'bodyPick', pick:{ k:'w', v:74.5 } }), 'kg / lb top right · same logic'],
     ['09','Goal & schedule','MEM-02', ph({ route:'onb', onb:3 }), 'nothing picked yet · scroll ↓'],
@@ -4708,10 +5162,13 @@ const FRAMES = [
   { section:`${AI_NAME}, trainer & progress`, items:[
     ['35',AI_NAME,'MEM-15', ph({ tab:'ai' })],
     ['36',`${AI_NAME} · daily limit`,'MEM-15', ph({ tab:'ai', aiCapped:true, ai:AI_CAPPED.slice() }), 'fallback'],
-    ['37','Trainer chat','MEM-16', () => Object.assign(activeState(), { tab:'coach' }), 'live workout'],
+    ['37','Trainer chat','MEM-16', () => Object.assign(activeState(), { tab:'coach' }), 'live workout · back button, no tab bar'],
     ['38','Profile','MEM-17', ph({ tab:'profile' }), 'scroll ↓ · gear opens Settings · was Progress'],
     ['38m','Profile · scrolled','MEM-17', ph({ tab:'profile' }), 'title and gear stay at the top', 560],
     ['38j','Settings','MEM-17', ph({ tab:'profile', route:'settings' }), 'the gear on Profile · every row opens'],
+    ['38n','Trainers','MEM-17', ph({ tab:'profile', route:'gymTrainers' }), 'Settings → Trainers · yours first'],
+    ['38o','Trainer profile','MEM-17', ph({ tab:'profile', route:'trProfile', trView:'Ravi' }), 'experience, degree, certificates, since, today'],
+    ['38p','Trainer · certificates','MEM-17', ph({ tab:'profile', route:'trProfile', trView:'Ravi', sheet:'trCerts' }), 'tap the count'],
     ['38a','Log out','MEM-17', ph({ tab:'profile', route:'settings', sheet:'logout' }), 'Settings'],
     ['38b','Log out · mid-workout','MEM-17', () => Object.assign(activeState(), { route:'settings', tab:'profile', sheet:'logout' }), 'workout running'],
     ['38c','Privacy & consent','MEM-17', ph({ tab:'profile', route:'privacy' }), 'Settings'],
@@ -4728,7 +5185,18 @@ const FRAMES = [
     ['40a','New body scan · reading','MEM-17', ph({ tab:'profile', sheet:'scanUp', scanStage:'reading', scanDraft:{ ...SCAN_TODAY } }), 'file picked'],
     ['40b','New body scan · unreadable','MEM-17', ph({ tab:'profile', sheet:'scanUp', scanStage:'fail', scanDraft:{ ...SCAN_BAD } }), 'try another'],
     ['41','New body scan','MEM-17', ph({ tab:'profile', sheet:'scanUp', scanStage:'done', scanDraft:{ ...SCAN_TODAY } }), 'after the file picker · editable'],
-    ['42','4-week check-in','MEM-18', ph({ route:'evaluation', ev:{ weight:85, progress:'yes', support:'some', sore:'none', saved:false } }), `${AI_NAME} restructures the plan`],
+    ['42','Check-in · streak saved','MEM-18', ph({ route:'evaluation', ciCase:'saved' }), 'pops up after Sat 21 · Thu 12 saved'],
+    ['42a','Check-in · every workout','MEM-18', ph({ route:'evaluation', ciCase:'fire' }), 'unstoppable'],
+    ['42e','Check-in · not saved','MEM-18', ph({ route:'evaluation', ciCase:'lit' }), 'Mon 16 not saved · back on fire'],
+    ['42f','Check-in · frozen','MEM-18', ph({ route:'evaluation', ciCase:'frozen' }), 'Sat 21 missed · waits on Mon 23'],
+    ['42c','Check-in · streak lost','MEM-18', ph({ route:'evaluation', ciCase:'close' }), 'so close'],
+    ['42d','Check-in · under half','MEM-18', ph({ route:'evaluation', ciCase:'out' }), 'get going again'],
+    ['42h','Workout streak','MEM-18', ph({ tab:'profile', route:'streak' }), 'Profile → the streak only'],
+    ['42i','Workout streak · calendar ↓','MEM-18', ph({ tab:'profile', route:'streak' }), 'the month on glass · longest streaks', 700],
+    ['42j','Streak calendar · month','MEM-18', ph({ tab:'profile', route:'streak', scOpen:true }), 'every month since the first plan', 700],
+    ['42k','Streak calendar · September','MEM-18', ph({ tab:'profile', route:'streak', scMon:1 }), 'the best streak ends · two missed', 700],
+    ['42g','Check-in · step 2','MEM-18', ph({ route:'evaluation', ciCase:'saved', ciStep:2 }), 'weight today, three questions · Send off until all four'],
+    ['42b','Check-in · sent','MEM-18', ph({ route:'evaluation', ciCase:'saved', ev:{ w:84.6, bf:'', lean:'', fat:'', vat:'', feel:'right', progress:'yes', support:'good', sore:'none', saved:true } }), 'next one Sun 6 Dec'],
   ]},
   { section:'Trainer app', items:[
     ['43','Plans','TRN-03', tr({ planStatus:'pending', planVer:1 }), 'oldest first · every row opens'],
@@ -4773,11 +5241,17 @@ const FRAMES = [
     ['63','Add member · owner','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:'Imran' } }), 'the owner picks the trainer'],
     ['64','Choose a trainer','OWN-05', mg({ trn:'add', newMem:{ name:NEW_MEM.n, phone:NEW_MEM.phone, coach:null }, trnSheet:'coach', coachFor:'new' }), 'members per trainer'],
     ['65','Trainers','OWN-02', mg({ trn:'trainers' }), 'green dot · in the gym'],
-    ['65a','Add trainer','OWN-02', mg({ trn:'addTr', atStep:0, newTr:{ name:'Rakesh Nair', phone:'' } }), 'name, then phone · same big type as Add member'],
+    ['65a','Add trainer','OWN-02', mg({ trn:'addTr', atStep:0, newTr:{ name:'Rakesh Nair', phone:'' } }), 'name, phone, degree, experience · same big type as Add member'],
     ['65b','Add trainer · in use','OWN-02', mg({ trn:'addTr', atStep:1, newTr:{ name:'Rakesh Nair', phone:'98490 11734' }, trErr:{ k:'trainer', who:'Imran Khan' } }), 'already a trainer'],
-    ['65c','Trainer added','OWN-02', mg({ trn:'trAdded', addedTr:[{ k:'Rakesh', n:'Rakesh Nair', c:'#3E8C8C', role:'Trainer', shift:'Added today', on:false, fresh:true, phone:'98853 20761' }] }), 'Add members next'],
+    ['65d','Add trainer · degree','OWN-02', mg({ trn:'addTr', atStep:2, newTr:{ name:'Rakesh Nair', phone:'98853 20761', degree:'B.P.Ed.', exp:'', since:'' } }), 'optional · shown on the trainer’s profile'],
+    ['65g','Add trainer · certificates','OWN-02', mg({ trn:'addTr', atStep:3, newTr:{ name:'Rakesh Nair', phone:'98853 20761', degree:'B.P.Ed.', certs:['K11 Certified Fitness Trainer', 'First Aid & CPR'], certIn:'ACE Pers', exp:'', since:'' } }), 'a list · optional'],
+    ['65e','Add trainer · experience','OWN-02', mg({ trn:'addTr', atStep:4, newTr:{ name:'Rakesh Nair', phone:'98853 20761', degree:'B.P.Ed.', exp:5, since:'' } }), 'years and joining month · optional'],
+    ['65f','Add trainer · joining month','OWN-02', mg({ trn:'addTr', atStep:4, newTr:{ name:'Rakesh Nair', phone:'98853 20761', degree:'B.P.Ed.', exp:5, since:'' }, trnSheet:'trPick', pick:{ k:'trSince', into:'newTr', v:202407 } }), 'month · year wheel'],
+    ['65c','Trainer added','OWN-02', mg({ trn:'trAdded', addedTr:[{ k:'Rakesh', n:'Rakesh Nair', c:'#3E8C8C', role:'Trainer', shift:'Added today', on:false, fresh:true, phone:'98853 20761', degree:'B.P.Ed.', certs:['K11 Certified Fitness Trainer', 'First Aid & CPR'], exp:5, since:202407 }] }), 'Add members next'],
     ['66','Trainer','OWN-02', mg({ trn:'trainer', coachView:'Ravi' }), 'their members'],
     ['66a','Trainer · off today','OWN-02', mg({ trn:'trainer', coachView:'Sana' }), 'Sana'],
+    ['66h','Trainer · Edit profile','OWN-02', mg({ trn:'trEdit', coachView:'Ravi', trEd:{ k:'Ravi', degree:'B.Sc. Physical Education', certs:['ACE Certified Personal Trainer', 'K11 Sports Nutrition', 'First Aid & CPR'], certIn:'', exp:6, since:202203 } }), 'degree, certificates, years, at the gym since'],
+    ['66i','Trainer · certificates','OWN-02', mg({ trn:'trainer', coachView:'Ravi', trnSheet:'certs', certFor:'Ravi' }), 'the count opens the list'],
     ['66b','Select members','OWN-02', mg({ trn:'trainer', coachView:'Sana', moveSel:['Rohan Mehta','Pooja Patel'] }), 'pick some or all'],
     ['66c','Move members','OWN-02', mg({ trn:'trainer', coachView:'Sana', moveSel:['Rohan Mehta','Pooja Patel'], trnSheet:'move', moveTo:'Imran' }), 'to another trainer'],
     ['66d','Add members','OWN-02', mg({ trn:'trainer', coachView:'Sana', addSel:['me','Sneha Iyer','Rahul Verma'] }), 'grouped by current trainer'],
@@ -4811,7 +5285,7 @@ function renderCanvas(){
       <div class="panel left">
         <div class="panel-card"><h3>Jump to</h3><p class="sub">State carries over between screens.</p>
           <div class="jump-h">Member</div>
-          <div class="jump"><button data-jump="signin">Sign in</button><button data-jump="onb">Join</button><button data-jump="pending">Plan in review</button><button data-jump="home">Home</button><button data-jump="atgym">Open app at gym</button><button data-jump="active">Active workout</button><button data-jump="complete">Complete</button><button data-jump="ai">${AI_NAME}</button><button data-jump="coach">Trainer chat</button><button data-jump="profile">Profile</button><button data-jump="evaluation">4-week check-in</button></div>
+          <div class="jump"><button data-jump="signin">Sign in</button><button data-jump="onb">Join</button><button data-jump="pending">Plan in review</button><button data-jump="home">Home</button><button data-jump="atgym">Open app at gym</button><button data-jump="active">Active workout</button><button data-jump="complete">Complete</button><button data-jump="ai">${AI_NAME}</button><button data-jump="coach">Trainer chat</button><button data-jump="profile">Profile</button><button data-jump="checkin">2-week check-in</button></div>
           <div class="jump-h">Trainer</div>
           <div class="jump"><button data-jump="trn-plans">Plans</button><button data-jump="trn-help">Help</button><button data-jump="trn-members">Members</button></div>
           <div class="jump-h">Owner</div>
@@ -4872,7 +5346,7 @@ function renderSwatches(){
    ========================================================= */
 let P = freshState();
 let lastKey = '', lastSheet = null, toastTimer = null, lastCal = null, lastStep = null;
-const protoKey = () => `${P.role}|${P.staff}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}`;
+const protoKey = () => `${P.role}|${P.staff}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}|${P.route === 'evaluation' ? P.ciStep : ''}`;
 function renderProto(){
   const host = document.getElementById('protoDevice');
   if (!host.firstChild) host.innerHTML = C.device('', { proto:true });
@@ -4891,7 +5365,7 @@ function renderProto(){
   if (stp && sk === lastStep) stp.classList.add('still');   // typing or a toggle re-renders the step: no replay
   lastKey = key; lastSheet = sheetKey; lastStep = sk;
   P.log.forEach(l => l.forEach(x => delete x.pop));
-  bindRepRuler(screen); bindWheels(screen);
+  bindRepRuler(screen); bindWheels(screen); bindScSwipe(screen);
   bindCalSwipe(screen);
   if (same && P.calDate !== lastCal){ const c = screen.querySelector('.today-card'); if (c && c.animate) c.animate([{ opacity:.3, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:240, easing:'cubic-bezier(.2,.8,.2,1)' }); }
   if (same && P.calDate !== lastCal && keepW != null) screen.querySelectorAll('.wsum > .card, .wsum > .grid2').forEach(c => c.animate && c.animate([{ opacity:.35, transform:'translateY(6px)' }, { opacity:1, transform:'none' }], { duration:220, easing:'cubic-bezier(.2,.8,.2,1)' }));
@@ -4911,7 +5385,7 @@ const scanTimer = () => { clearTimeout(scanT); scanT = setTimeout(() => { A._sca
 const A = {
   noop(){},
   /* navigation */
-  tab(t){ P.tab = t; P.sheet = null; if (t === 'workout' && ['active','evaluation'].includes(P.route)) P.route = 'home'; },
+  tab(t){ if (t === 'coach' && P.tab !== 'coach') P.backTab = P.tab; P.tab = t; P.sheet = null; if (t === 'workout' && ['active','evaluation'].includes(P.route)) P.route = 'home'; },
   go(r){ P.tab = 'workout'; P.route = r; P.sheet = null; },
   /* Home week strip: pick a day; swipe for the previous or next week of the program */
   calDay(i){ P.calDate = +i === CAL.today ? null : +i; },
@@ -4923,6 +5397,7 @@ const A = {
   onbNext(){
     if (P.onb === 2){ if (P.scanStage === 'reading') return;
       if (!P.gender){ toast('Pick male or female'); return; }
+      if (!P.dob){ toast('Add your date of birth'); return; }
       if (!(+P.body.h >= 100 && +P.body.w >= 30)){ toast('Add your height and weight'); return; } }
     if (P.onb === 3){ if (!P.goal){ toast('Pick your main goal'); return; } if (!P.exp){ toast('Pick your gym experience'); return; } }
     if (P.onb === 5){ if (!P.shareOk){ toast('Tick to share your health answers'); return; } P.coachNote = (P.coachNote || '').trim(); }
@@ -4946,6 +5421,7 @@ const A = {
     if (['w','bf','lean','fat'].some(k => !(num(k) > 0))){ toast('Fill in weight, body fat, lean and fat mass'); return; }
     P.scans = P.scans.filter(x => !x.today).concat({ ...d, w:num('w'), bf:num('bf'), lean:num('lean'), fat:num('fat'), vat:num('vat'), today:true });
     P.weighToday = num('w'); // the scan's weight is today's weigh-in
+    if (P.route === 'evaluation') P.ev = { ...P.ev, w:num('w'), bf:num('bf') ?? '', lean:num('lean') ?? '', fat:num('fat') ?? '', vat:num('vat') ?? '' }; // a scan in the check-in fills it
     P.sheet = null; P.scanDraft = null; P.scanStage = null; toast('Scan saved'); },
   scanView(){ P.sheet = 'scan'; }, scanOpen(f){ toast(`Opening ${f}`); },
   diet(k){ P.diet = k; },
@@ -4957,11 +5433,14 @@ const A = {
   pickUnit(u){ if (!P.pick) return; P.units = { ...P.units, [P.pick.k === 'h' ? 'h' : 'w']:u }; },
   pickSave(){ if (!P.pick) return; const { k } = P.pick, sp = pickSpec(P), v = sp.to(...sp.from(P.pick.v));
     if (SCHED.includes(k)){ P[k] = Math.round(v); P.pick = null; P.sheet = null; return; }
+    if (P.pick.into === 'ev'){ P.ev = { ...P.ev, [k]:Math.round(v * 1000) / 1000 }; P.pick = null; P.sheet = null; return; }
     P.body = { ...P.body, [k]:k === 'h' ? Math.round(v) : Math.round(v * 1000) / 1000 }; P.pick = null; P.sheet = null; },
   // an optional value (composition) can be emptied again
-  pickClear(){ if (!P.pick) return; P.body = { ...P.body, [P.pick.k]:'' }; P.pick = null; P.sheet = null; },
+  pickClear(){ if (!P.pick) return; if (P.pick.into === 'ev') P.ev = { ...P.ev, [P.pick.k]:'' }; else P.body = { ...P.body, [P.pick.k]:'' }; P.pick = null; P.sheet = null; },
+  // check-in values: the weight starts at the last weigh-in; composition at the usual starting point
+  ciPick(k){ const v = P.ev[k]; P.pick = { k, into:'ev', v:bmSet(v) ? +v : k === 'w' ? lastWeigh(P) : PICK_DEF[k][P.gender || ME.gender || 'x'] }; P.sheet = 'bodyPick'; },
   // days per week (1–7) and time per session (15–180 min, 5-min steps): the same vertical wheel sheet as the Body values
-  pickOpen(k){ P.pick = { k, v:P[k] || ME[k] }; P.sheet = 'pick'; }, // the wheel starts at 3 days / 45 min until one is picked
+  pickOpen(k){ P.pick = { k, v:P[k] || (k === 'dob' ? 20000101 : ME[k]) }; P.sheet = 'pick'; }, // date of birth starts at 1 Jan 2000; // the wheel starts at 3 days / 45 min until one is picked
   // Do later (4 Dec): the exercise in progress goes to the end of today's list; the next one opens; Undo for 5 seconds
   doLater(){ const k = P.ex, nk = nextOf(P); if (nk == null || laterLock(P) || EX[k].tags === 'Warm-up') return;
     P.undoLater = { order:ordOf(P).slice(), ex:k }; P.order = [...ordOf(P).filter(i => i !== k), k]; P.ex = nk; P.sheet = null; P.cardio = { left:null, total:0, paused:false };
@@ -5005,6 +5484,12 @@ const A = {
   privBack(){ P.route = 'settings'; P.sheet = null; },
   settingsOpen(){ P.tab = 'profile'; P.route = 'settings'; P.sheet = null; },
   settingsBack(){ P.route = 'home'; P.sheet = null; },
+  gymTrOpen(){ P.route = 'gymTrainers'; P.sheet = null; },
+  gymTrBack(){ P.route = 'settings'; },
+  trProfOpen(k){ P.trView = k; P.route = 'trProfile'; },
+  trProfBack(){ if (P.trProfFrom){ P.route = P.trProfFrom.route; P.trProfFrom = null; return; } P.route = 'gymTrainers'; },
+  // from the chat: Ravi's profile (photo, role, shift, experience, degree, certificates, since); back returns to the chat
+  coachInfo(){ P.trProfFrom = { route:P.route }; P.trView = COACH.first; P.route = 'trProfile'; P.sheet = null; },
   delAcctAsk(){ P.sheet = 'delAcct'; },
   delAcctGo(){ Object.assign(P, { route:'signin', signinStep:'phone', signinCase:'new', tab:'workout', sheet:null });
     document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === 'num-new')); toast('Account deleted'); },
@@ -5064,7 +5549,9 @@ const A = {
   reqFeedback(v){ P.sheet = null; P.req = null; toast(v === 'yes' ? 'Thanks · shared with the gym' : 'Thanks · the gym will follow up'); },
   pain(){ P.holds[P.ex] = true; P.cardio.paused = true; P.fbFor = null; P.req = P.where === 'outside' || P.noShift ? null : req('discomfort', liveEx(P).station); P.sheet = 'pain'; },
   closeSheet(){ P.sheet = null; if (P.role === 'trainer') P.trnSheet = null; if (P.route === 'complete') P.fbFor = null; },
-  msgCoach(){ P.sheet = null; P.tab = 'coach'; },
+  msgCoach(){ P.sheet = null; if (P.tab !== 'coach') P.backTab = P.tab; P.tab = 'coach'; },
+  // back from the chat: to the tab (and screen) the member came from; Workout by default
+  coachBack(){ P.tab = P.backTab && P.backTab !== 'coach' ? P.backTab : 'workout'; P.backTab = null; P.sheet = null; },
   /* AI coach — deterministic answers first; free text is the only "model" path */
   aiQuick(k){
     const ex = liveEx(P), run = P.running && !P.completed, n = Math.min(curSet(P) + 1, P.log[P.ex].length), set = P.log[P.ex][n - 1];
@@ -5083,7 +5570,7 @@ const A = {
   aiCallPain(){ P.req = req('discomfort', P.running ? liveEx(P).station : 'Gym floor'); P.sheet = 'called'; },
   aiSend(){ const inp = document.querySelector('#protoDevice [data-input]'), v = inp?.value.trim(); if (!v || P.aiCapped) return 'noRender'; inp.value = '';
     P.ai.push({ who:'me', t:esc(v) }, { who:'ai', src:'ai', t:`Today is ${TODAY.title}: ${EX.length} exercises on ${BRAND.short} equipment. For weight changes or anything that hurts, Coach ${COACH.first} decides.` }); setTimeout(scrollChat, 0); },
-  askRavi(){ P.tab = 'coach'; P.chat.push({ who:'me', t:'Can I go heavier on leg press today?', tm:'Now' }); },
+  askRavi(){ if (P.tab !== 'coach') P.backTab = P.tab; P.tab = 'coach'; P.chat.push({ who:'me', t:'Can I go heavier on leg press today?', tm:'Now' }); },
   /* trainer chat */
   callFromCoach(){ if (P.running){ P.tab = 'workout'; P.route = 'active'; P.sheet = 'help'; } else toast(`Calling ${COACH.first}…`); },
   focusInput(){ document.querySelector('#protoDevice [data-input]')?.focus(); return 'noRender'; },
@@ -5094,9 +5581,17 @@ const A = {
   weigh(){ P.weighVal = lastWeigh(P).toFixed(1); P.sheet = 'weigh'; },
   weighStep(d){ const v = parseFloat(String(P.weighVal).replace(',', '.')); P.weighVal = Math.max(30, (isNaN(v) ? lastWeigh(P) : v) + +d).toFixed(1); },
   weighSave(){ const v = parseFloat(String(P.weighVal).replace(',', '.')); if (!(v >= 30 && v <= 300)){ toast('Enter a weight between 30 and 300 kg'); return; } P.weighToday = Math.round(v * 10) / 10; P.sheet = null; toast('Weight saved'); },
-  evAddW(){ P.ev.weight = 85; }, evW(d){ P.ev.weight = Math.round((P.ev.weight + +d) * 10) / 10; },
   ev(k){ const [f, v] = k.split(':'); P.ev[f] = v; },
-  evSubmit(){ P.ev.saved = true; toast(`Sent to Coach ${COACH.first}`); }, evEdit(){ P.ev.saved = false; },
+  // the check-in needs today's weight; it becomes today's weigh-in on the Profile chart
+  evSubmit(){ if (!ciReady(P.ev)) return; P.ev.saved = true; P.weighToday = +P.ev.w; toast(`Sent to Coach ${COACH.first}`); }, evEdit(){ P.ev.saved = false; P.ciStep = 2; },
+  // the check-in pop-up: opens from where the member is, ✕ goes back there; Continue → step 2, back → step 1
+  ciOpen(){ P.ciFrom = P.tab; P.tab = 'workout'; P.route = 'evaluation'; P.ciStep = 1; P.ciEnd = true; P.sheet = null; },
+  ciClose(){ P.route = 'home'; P.tab = P.ciFrom || 'workout'; P.ciFrom = null; P.ciStep = 1; P.ciEnd = false; P.sheet = null; },
+  ciNext(){ P.ciStep = 2; }, ciBack(){ P.ciStep = 1; P.sheet = null; },
+  streakOpen(){ P.tab = 'profile'; P.route = 'streak'; P.sheet = null; P.scMon = null; P.scOpen = false; },
+  scDD(){ P.scOpen = !P.scOpen; },
+  scPick(i){ const was = stMonIdx(P); P.scMon = +i; P.scOpen = false; if (+i !== was) P.scAnim = { t:Date.now(), dir:+i > was ? 1 : -1 }; },
+  scStep(d){ const L = stMonths(P), was = stMonIdx(P), i = Math.max(0, Math.min(L.length - 1, was + +d)); P.scOpen = false; if (i === was) return; P.scMon = i; P.scAnim = { t:Date.now(), dir:+d }; }, streakBack(){ P.route = 'home'; P.sheet = null; },
 };
 Object.assign(A, TRN_ACTIONS);
 function scrollChat(){ const sc = document.querySelector('#protoDevice .scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }
@@ -5117,6 +5612,7 @@ function jump(r){
     case 'pending': Object.assign(P, { tab:'workout', route:'home', planStatus:'pending', planVer:1, running:false, where:null, readiness:null, drafts:null, draftsB:null, sent:null, verNotes:null, planEx:null, planExB:null, approvedAt:null }); break;
     case 'active': if (P.running) A.resume(); else { Object.assign(P, { planStatus:'approved', where:P.where || (P.loc === 'in' ? 'gym' : 'outside'), readiness:P.readiness && P.readiness !== 'pain' ? P.readiness : 'ready' }); A.begin(); } break;
     case 'complete': if (!Object.keys(P.exDone).length) P = completedState(); else A.finish(); break;
+    case 'checkin': Object.assign(P, { tab:'workout', route:'home' }); A.ciOpen(); break; // the pop-up, as it comes up over Home on Sun 22
     case 'ai': case 'coach': case 'profile': P.tab = r; if (['onb', 'signin', 'privacy'].includes(P.route)) P.route = 'home'; break;
     default: P.tab = 'workout'; P.route = r;
   }
@@ -5136,6 +5632,18 @@ function bindWheels(screen){
     col.addEventListener('pointerup', e => { drag = false; if (!moved){ const n = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.wh-n') || e.target.closest?.('.wh-n'); if (n) show(+n.dataset.n); } });
     col.addEventListener('wheel', e => { e.preventDefault(); acc += e.deltaY; if (Math.abs(acc) >= 24){ show(pickIdx(P)[ci] + Math.sign(acc)); acc = 0; } }, { passive:false });
   });
+}
+
+/* streak calendar: a sideways swipe (or a trackpad swipe) steps a month */
+function bindScSwipe(screen){
+  const g = screen.querySelector('[data-scswipe]'); if (!g) return;
+  let sx = 0, drag = false, acc = 0, lock = 0;
+  const step = d => { if (Date.now() < lock) return; lock = Date.now() + 450; const was = stMonIdx(P); A.scStep(d); if (stMonIdx(P) !== was) renderProto(); };
+  g.addEventListener('pointerdown', e => { drag = true; sx = e.clientX; try { g.setPointerCapture(e.pointerId); } catch(_){} });
+  g.addEventListener('pointermove', e => { if (!drag) return; const dx = (e.clientX - sx) / DZ; g.style.transform = `translateX(${Math.max(-60, Math.min(60, dx * .5))}px)`; });
+  const end = e => { if (!drag) return; drag = false; const dx = (e.clientX - sx) / DZ; g.style.transform = ''; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  g.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); acc += e.deltaX; if (Math.abs(acc) >= 60){ step(Math.sign(acc)); acc = 0; } }, { passive:false });
 }
 
 /* rep scroller ("Couldn't complete"): drag, wheel or tap a number; snaps to whole reps; restyles in place */
@@ -5169,7 +5677,7 @@ document.addEventListener('pointerup', ordDrop); document.addEventListener('poin
 /* collapsing sticky header: hysteresis avoids flicker when the header height changes */
 const headRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const sc = e.target.closest('.scroll'); if (sc) syncPanel(sc); })) : null;
 function syncSticky(sc){
-  const ah = sc.querySelector('.amx-head, .pf-head'); if (ah) ah.classList.toggle('scrolled', sc.scrollTop > 4);
+  const ah = sc.querySelector('.amx-head, .pf-head, .act-head'); if (ah) ah.classList.toggle('scrolled', sc.scrollTop > 4);
   const h = sc.querySelector('.home-top'); if (!h) return;
   const on = h.classList.contains('compact'), t = sc.scrollTop;
   if (!on && t > 24) h.classList.add('compact');
@@ -5208,7 +5716,7 @@ document.addEventListener('input', e => { if (e.target.matches('#protoDevice [da
 document.addEventListener('input', e => { const t = e.target; if (!t.closest || !t.closest('#protoDevice')) return; if (t.dataset.scanv && P.scanDraft) P.scanDraft[t.dataset.scanv] = t.value; if (t.dataset.bind) P.body[t.dataset.bind] = t.value;
   if (t.hasAttribute('data-report')){ P.reportTxt = t.value; const b = t.closest('.sheet') && t.closest('.sheet').querySelector('[data-act="reportSend"]'); if (b) b.disabled = !(t.value.trim() && P.reportKind); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-wlog]')){ A.weighSave(); renderProto(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amNext(); renderProto(); } if (e.key === 'Enter' && e.target.matches('#protoDevice [data-at]')){ A.atNext(); renderProto(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-am]')){ A.amNext(); renderProto(); } if (e.key === 'Enter' && e.target.matches('#protoDevice [data-at]')){ e.target.dataset.at === 'certIn' ? A.atCertNext() : A.atNext(); renderProto(); } if (e.key === 'Enter' && e.target.matches('#protoDevice [data-tred="certIn"]')){ A.trEdCertAdd(); renderProto(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-tinput]')){ A.trMsgSend(); renderProto(); scrollChat(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#protoDevice [data-input]')){ if (P.tab === 'ai' && P.role === 'member') A.aiSend(); else A.send(); renderProto(); scrollChat(); } });
 

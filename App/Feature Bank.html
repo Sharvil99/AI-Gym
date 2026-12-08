@@ -3079,6 +3079,47 @@ function renderCanvas(){
     </div>
   </section>
 
+  <section class="cv-section" id="bank-h"><h2>H · Exercise progress and body measurements · Gym Jodi Profile</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Removed</span>7 Dec 2026</div>
+        <h4>Your weights, and Chest / Waist / Arms</h4>
+        <p>On the member’s Profile (it was called Progress): <b>Your weights</b> listed each main exercise (Leg Press, Chest Press, Lat Pulldown) with its weight from the approved plan, a sparkline week by week and “Up from 30 kg”; under the body scan, a table of <b>Chest, Waist and Arms</b> in cm with the change. The product designer removed both from the app on 7 Dec and asked to keep them here. The frames below run on this file’s copy of the app (26 Nov), where both are still on the page.</p>
+      </div>
+    </div>
+    <div class="cv-row bk-frames">${[['H1', 'Profile · Your weights', 'weights from the plan, week by week', 'weights'], ['H2', 'Profile · body measurements', 'Chest, Waist, Arms in cm', 'measure']].map(([n, label, hint, k]) =>
+      `<div class="frame" id="f${n}" data-scrollk="${k}"><div class="frame-label"><span class="n">${n}</span>· ${label}<span class="hint">${hint}</span></div>${C.device(C.phone(build(ph({ tab:'profile' })())))}</div>`).join('')}</div>
+  </section>
+
+  <section class="cv-section" id="bank-i"><h2>I · Exercise video by YouTube / Vimeo link or upload · Admin pilot</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>7 Dec 2026</div>
+        <h4>Link or Upload in Add / Edit exercise</h4>
+        <p>The admin’s exercise library (built 7 Dec) took each exercise’s video two ways, on a <b>Link / Upload</b> switch: a <b>YouTube or Vimeo link</b>, checked and previewed in a 16:9 player with Open, or an <b>uploaded MP4 or MOV</b> up to 100 MB, played in the pop-up with Replace. × removed the video, and switching Link / Upload never dropped one. In the table, each row showed the video’s length on its thumb and its source under the name (YouTube, Vimeo or the file name); the pop-up had two columns, fields on the left and the video on the right. The product designer replaced it the same day: <i>“remove the option for YouTube and to upload video, we will buy an API or a library, only a link field is required, not upload.”</i> The live admin now has one Video link field.</p>
+        <h4>To bring it back</h4>
+        <p>Decide whether gyms or our team will film their own videos (Jodi’s How to says “Filmed at Iron Temple”), where uploads are stored and transcoded, and whether YouTube or Vimeo links are allowed in a paid app. The working prototype below is a copy of the admin from 7 Dec: open it and pick <b>Exercises</b> in the sidebar.</p>
+        <p style="margin-top:12px"><a class="ix-link" href="feature-bank/exercise-library-link-upload.html#prototype">Open the prototype (admin, 7 Dec)</a></p>
+        <img class="bk-shot" src="feature-bank/exercise-video-link-upload.jpg" alt="Four admin frames: the Exercises table with video lengths and sources under each name, Add exercise with the Link / Upload switch and an empty video box, Add exercise with a YouTube link previewed, and Edit exercise for Leg Press with an uploaded leg-press.mp4 and Replace">
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="bank-j"><h2>J · Body scan, body composition and the trainer question in the 2-week check-in · Gym Jodi</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Removed</span>8 Dec 2026</div>
+        <h4>Body measurements and four questions</h4>
+        <p>The check-in’s second step (built 7 Dec) opened with <b>Body measurements</b>, all optional: the weight, starting at the last one logged (“Logged 16 Nov”, “Today” once changed), <b>Upload InBody report</b> (PDF or photo) and four composition tiles (Body fat, Lean mass, Fat mass, Visceral fat) on the same picker as onboarding. Then <b>The last two weeks</b>: how the workouts felt, progress noticed, <b>Was Coach Ravi available when you needed help?</b> (Always · Sometimes · Rarely; Rarely said “Iron Temple will follow up with you”, and the sent screen repeated it) and how the body felt. Send was always on.</p>
+        <h4>Why it changed</h4>
+        <p>The product designer (8 Dec): “ask current weight and then no need for that InBody scan portion, the 3 questions are enough, did the trainer respond not required. Here we are only taking info that the AI model requires to update the plan.” Now: <b>What’s your current weight?</b> (empty until set) and three questions; Send stays off until all four are answered. A scan can still be uploaded on Profile.</p>
+        <h4>To bring it back</h4>
+        <p>Decide what Jod.ai uses from a scan before asking for one every two weeks (few members get an InBody report that often). The trainer question is a gym-quality signal, not plan input: if owners want it, ask it where it reaches them.</p>
+        <img class="bk-shot" src="feature-bank/checkin-scan-and-support.jpg" alt="Three phone frames, dark: step 2 of the 2-week check-in with Body measurements (Weight 85.0 kg logged 16 Nov, Upload InBody report, four empty composition tiles) and the first question; the same step scrolled to Was Coach Ravi available when you needed help? with Rarely picked and Iron Temple will follow up with you; and the Sent screen">
+      </div>
+    </div>
+  </section>
+
   <section class="cv-section" id="elsewhere"><h2>Parked in other files</h2>
     <div class="idx"><div class="idx-h"><h3>Screens kept elsewhere</h3><span>${ELSEWHERE.length} features · links open the file at the frame</span></div>
       <table><tr><th style="width:250px">Feature</th><th style="width:180px">Where</th><th>Replaced by</th><th>Why</th><th style="width:110px"></th></tr>${rows}</table></div>
@@ -3086,6 +3127,9 @@ function renderCanvas(){
   requestAnimationFrame(() => {
     document.querySelectorAll('#canvas .frame:not(.is-proto) .scroll[data-end]').forEach(el => el.scrollTop = el.scrollHeight);
     document.querySelectorAll('#canvas .frame[data-scrollto]').forEach(f => { const sc = f.querySelector('.scroll'); sc.scrollTop = +f.dataset.scrollto; syncSticky(sc); });
+    document.querySelectorAll('#canvas .frame[data-scrollk]').forEach(f => { const sc = f.querySelector('.scroll'), k = f.dataset.scrollk;
+      const el = k === 'weights' ? [...sc.querySelectorAll('.sec-title h3')].find(h => h.textContent === 'Your weights') : sc.querySelector('.mtable');
+      if (el) sc.scrollTop = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - (k === 'weights' ? 120 : 360); });
   });
 }
 
