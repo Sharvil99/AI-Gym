@@ -35,7 +35,7 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
 | Dates | 19 Nov – 8 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | Gym Jodi: 187 frames (119 member, 44 trainer, 24 owner and manager) plus a working prototype phone and 165 automated checks. Feature Bank: 47 cut or changed features recorded, 10 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | Gym Jodi: 187 frames (119 member, 44 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 166 automated checks. Feature Bank: 47 cut or changed features recorded, 10 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -638,6 +638,13 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - My call, flagged: "ask" read as a real question, so the weight is no longer pre-filled (the 7 Dec version was pre-filled and optional at the product designer's pick), and Send stays off until all four are answered, like every other step since 4 Dec ("why do we even have the continue button active when the info is not filled"). Checked that a scan can still be uploaded: Profile's Upload new scan stays.
   - Checks: 165 app checks (step 2: four questions, no scan or composition, no trainer question, Send off until the weight and the three answers; the scan test now checks the check-in has none and Profile does).
   - Confirmed: "Yes great": the weight starts empty and Send waits for all four answers.
+- **Committed and pushed** (asked: "push to github with commit"): c16a9f8.
+- **Prototype navigation for the CEO:** "this whole mockup is difficult to follow because all the steps are not easily selectable, I am referring to the left side buttons, can we improve that whole navigation. I want to share this with my CEO, want to make the features obvious and easy to navigate, and whenever a feature is selected we need a separate toggle / tabs near the prototype to view different states of that page or feature." Built without questions:
+  - **Features (left):** the Jump to buttons (16 destinations plus phone-number and location chips) became 29 named features in three groups, Member app, Trainer app and Owner, each with its state count, a search and Reset prototype. A Member · Trainer · Owner switch on top keeps the old Jump to behaviour (switch app, keep progress), because the new states load fresh snapshots and would otherwise break cross-app flows like call a trainer → resolve it.
+  - **States (beside the phone):** the feature's one-line purpose, its states as a vertical tab list with frame numbers, ‹ n of N › for presenting, and What you're seeing (the index text). A state loads its frame's saved state into the working phone, scrolled like the frame.
+  - **Coverage:** the existing feature index (MODULES) was out of date (it listed removed frames 45 and 46 and missed 38p, 65d–65g, 66h, 66i, 42i–42k…), so the map is new: all 187 frames sit in exactly one feature, enforced by a check. The first pass missed 35, 36 (Jod.ai) and 47 (Jod.ai rebuilding); the check caught them. A link keeps the state (#p=feature/frame), so a specific screen can be sent to someone.
+  - **Below:** Things to try and Design tokens, side by side; the tips now point at the new navigation, and the help tip no longer says "accept" (gone since the 4 Dec help change).
+  - Checks: 166 app checks (a new one: coverage, picking a feature and a state, stepping, a scrolled state, a live state, search, the app switch keeping a help request, a link, reset).
 
 ## Redesign histories
 

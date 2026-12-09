@@ -85,6 +85,49 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .frame-label .n{color:#9CA3AF;font-variant-numeric:tabular-nums}
 .frame-label .hint{font-weight:500;color:#9CA3AF;font-size:12px;margin-left:auto;padding-right:8px}
 
+/* feature navigator (8 Dec): features by app | the phone | the picked feature's states */
+.proto-wrap.fx{grid-template-columns:300px auto 340px;gap:40px;justify-content:center}
+.fx-nav{grid-column:1;grid-row:1;margin-top:36px;padding:16px;height:calc(868px * var(--dz,1));display:flex;flex-direction:column}
+.fx-apps{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:12px;background:#F3F4F6;gap:2px}
+.fx-apps button{height:32px;border-radius:9px;font-size:13px;font-weight:600;color:#374151;cursor:pointer}
+.fx-apps button:hover{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.fx-tip{font-size:12px;color:#6B7280;margin:6px 2px 0}
+.fx-h{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 0}
+.fx-h h3{margin:0}
+.fx-h span{font-size:12px;font-weight:600;color:#9CA3AF}
+.fx-q{display:flex;align-items:center;gap:8px;height:40px;margin-top:10px;padding:0 12px;border-radius:12px;border:1px solid #E5E7EB;color:#9CA3AF}
+.fx-q:focus-within{border-color:#111}
+.fx-q input{all:unset;flex:1;min-width:0;font-size:14px;color:#111}
+.fx-q input::placeholder{color:#9CA3AF}
+.fx-list{position:relative;flex:1;min-height:0;overflow:auto;margin:6px -8px 0;padding:0 8px 8px;scrollbar-width:thin}
+.fx-gh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;padding:14px 10px 6px}
+.fx-f{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:600;color:#111;text-align:left;cursor:pointer}
+.fx-f:hover{background:#F3F4F6}
+.fx-f.on{background:#121212;color:#fff}
+.fx-f .c{margin-left:auto;font-size:12px;font-weight:600;color:#9CA3AF;font-variant-numeric:tabular-nums}
+.fx-f.on .c{color:rgba(255,255,255,.6)}
+.fx-none{padding:20px 10px;font-size:13px;color:#6B7280}
+.fx-reset{height:40px;margin-top:10px;border-radius:12px;background:#F3F4F6;font-size:13px;font-weight:600;cursor:pointer}
+.fx-reset:hover{background:#E5E7EB}
+.fx-states{grid-column:3;grid-row:1;margin-top:36px;max-height:calc(868px * var(--dz,1));overflow:auto;scrollbar-width:thin}
+.fx-states .fx-app{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;margin-bottom:6px}
+.fx-states h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.fx-sh{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF}
+.fx-pg{display:flex;align-items:center;gap:6px;letter-spacing:0;text-transform:none;font-size:12px;color:#6B7280}
+.fx-pg button{width:28px;height:28px;border-radius:50%;background:#F3F4F6;font-size:16px;line-height:1;color:#111;cursor:pointer}
+.fx-pg button:hover:not(:disabled){background:#E5E7EB}
+.fx-pg button:disabled{opacity:.35;cursor:default}
+.fx-sts{display:flex;flex-direction:column;gap:2px}
+.fx-st{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;color:#111;text-align:left;cursor:pointer}
+.fx-st:hover{background:#F3F4F6}
+.fx-st.on{background:#121212;color:#fff}
+.fx-st .n{margin-left:auto;font-size:12px;font-weight:600;color:#9CA3AF;font-variant-numeric:tabular-nums}
+.fx-st.on .n{color:rgba(255,255,255,.6)}
+.fx-note{margin-top:14px;padding:14px;border-radius:14px;background:#F7F7F9}
+.fx-nh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF;margin-bottom:6px}
+.fx-note p{font-size:13px;line-height:1.5;color:#374151}
+.fx-more{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;max-width:1120px;margin:40px auto 0;align-items:start}
+@media (max-width:1180px){.proto-wrap.fx{grid-template-columns:280px auto}.fx-states{grid-column:1 / -1;grid-row:2;margin-top:0;max-height:none}.fx-more{grid-template-columns:1fr}}
 /* prototype side panel */
 .proto-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:56px;align-items:start}
 .proto-wrap .is-proto{grid-column:2;grid-row:1}
@@ -4996,6 +5039,104 @@ const MODULES = [
   ['M14','Trainer messages & profile','Messages with the trainer’s own members (live with the member app); More: a compact card to Profile (with this week), Equipment, Notifications, Theme, Report a problem, Log out',['69','69a','70','71','71a','72','72a','73']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
 ];
+/* Feature navigator (8 Dec, the product designer: "this whole mockup is difficult to follow because all the steps are not easily selectable … I want
+   to share this with my CEO, want to make the features obvious and easy to navigate, and whenever a feature is selected we need a separate toggle / tabs
+   near the prototype to view different states of that page or feature"). Left: the features by app. Right of the phone: the picked feature's states;
+   a state loads that frame's state into the working phone. The app switch on top changes app without resetting what was done (the old Jump to). */
+const FX = [
+  { app:'Member app', items:[
+    { k:'signin', t:'Sign in', d:'Phone number and a one-time code. Only numbers the gym has added get in; invites don’t expire.',
+      s:[['01','Phone number'],['02','Code'],['02a','Wrong code'],['02b','Too many tries'],['03','Number not linked'],['04','Invite'],['05','Consent'],['@num-trainer','A trainer’s number'],['@num-owner','The owner’s number']] },
+    { k:'body', t:'Onboarding · body', d:'Step 1 of 4: an InBody report fills it, or the member picks gender, date of birth, height and weight on wheels.',
+      s:[['07','Your body'],['07a','Reading the scan'],['07b','Unreadable scan'],['08','Filled from a scan'],['08e','Date of birth'],['08a','Height'],['08b','Weight'],['08c','Body fat'],['08d','Visceral fat']] },
+    { k:'goals', t:'Onboarding · goal & health', d:'Steps 2–4: goal, experience, schedule and diet; medical conditions and injuries; a note for the coach and consent.',
+      s:[['09','Goal & schedule'],['09a','Days per week'],['09b','Time per session'],['10','Your health'],['10a','Conditions'],['10b','Injuries'],['10e','Other, typed'],['10f','Other, scrolled'],['10c','Before you start'],['10d','Note for the coach']] },
+    { k:'plan', t:'AI plan', d:'Jod.ai builds the plan from the gym’s own equipment, weights included; a trainer approves it before the first workout.',
+      s:[['11','Being built'],['12','In review'],['12a','Held for a trainer'],['13a','Plan ready'],['19','Weekly plan']] },
+    { k:'home', t:'Home & calendar', d:'Today’s workout, the week strip (tap a day, or swipe for other weeks) and the week’s summary.',
+      s:[['13','Today'],['14','Scrolled'],['14k','Week summary'],['14l','Summary title pinned'],['14a','Past day'],['14f','Past workout'],['14b','Rest day'],['14h','Rest day today'],['14c','Next workout'],['14g','Another day’s workout'],['14d','Swiping back']] },
+    { k:'missed', t:'Missed days & membership', d:'A missed workout is done at the next visit and the rest move back one. Membership ending soon, or ended.',
+      s:[['14e','Missed workout'],['14m','Missed · next visit'],['14n','Missed · next workout day'],['14i','Membership ending'],['14j','Membership ended']] },
+    { k:'start', t:'Start workout', d:'Start checks the phone is at the gym (no QR codes), asks how the body feels today, then shows the workout.',
+      s:[['15','At the gym'],['16','Are you at the gym?'],['16a','Location off'],['33a','Not at the gym'],['17','Body check'],['18','Body check · on hold'],['20','Workout preview'],['20a','In progress'],['20b','Edit order']] },
+    { k:'workout', t:'Guided workout', d:'One exercise at a time with the plan’s sets and weights. A timer only on cardio; How to and an instant Swap.',
+      s:[['21','Cardio timer'],['22','Strength sets'],['22b','Supervised'],['26','How to'],['27','Swap'],['30b','Exercise menu'],['30d','After Do later'],['30e','Mark all done'],['30c','Finish early'],['22a','Running in the background'],['33','No signal']] },
+    { k:'sets', t:'Sets & feedback', d:'Couldn’t complete lowers the next sets; how it felt is asked after a full exercise. Parked for the next phase.',
+      s:[['24','Couldn’t complete'],['25','Next set lighter'],['23','How did it feel?']] },
+    { k:'help', t:'Trainer help', d:'One tap reaches the trainers on shift; the member sees honest status until someone resolves it.',
+      s:[['28','Get help'],['28a','No trainer on shift'],['29','Waiting'],['29b','Still waiting'],['30a','Resolved']] },
+    { k:'pain', t:'Pain', d:'Reporting pain stops that exercise, not the workout, until a trainer checks in person.',
+      s:[['31','Pain reported'],['32','On hold'],['32a','Cleared'],['32b','On hold today']] },
+    { k:'done', t:'Workout done', d:'A summary of the workout, then Home shows the day as done.',
+      s:[['34','Summary'],['34b','Finished early'],['34a','Home after']] },
+    { k:'chat', t:'Trainer chat & Jod.ai', d:'Chat with Coach Ravi, whose profile is one tap away; Jod.ai answers questions in its own tab.',
+      s:[['37','Trainer chat'],['35','Jod.ai'],['36','Jod.ai · daily limit']] },
+    { k:'checkin', t:'2-week check-in', d:'A pop-up every two weeks: the streak, then the weight and three questions Jod.ai uses to rebuild the plan.',
+      s:[['42','Streak saved'],['42a','Every workout'],['42e','Not saved'],['42f','Frozen'],['42c','Lost'],['42d','Under half'],['42g','Weight & questions'],['42b','Sent']] },
+    { k:'streak', t:'Workout streak', d:'Workouts done in a row, a month calendar of them and the longest streaks.',
+      s:[['42h','Streak'],['42i','Calendar'],['42j','Pick a month'],['42k','September']] },
+    { k:'profile', t:'Profile & body', d:'Visits, stats, body weight, height and age, and InBody scans.',
+      s:[['38','Profile'],['38m','Scrolled'],['39','Log weight'],['40','Body scans'],['41','New scan'],['40a','Reading a scan'],['40b','Unreadable scan']] },
+    { k:'settings', t:'Settings', d:'Units, theme, diet, notifications, privacy, report a problem and log out.',
+      s:[['38j','Settings'],['38f','Units'],['38i','Theme'],['38g','Diet'],['38e','Notifications'],['38h','My gym'],['38c','Privacy & consent'],['38d','Delete account'],['38k','Report a problem'],['38l','Issue type'],['38a','Log out'],['38b','Log out mid-workout']] },
+    { k:'trainers', t:'Gym trainers', d:'Every trainer at the gym, who’s on shift today, and their profile.',
+      s:[['38n','Trainers'],['38o','Trainer profile'],['38p','Certificates']] },
+  ] },
+  { app:'Trainer app', items:[
+    { k:'tplans', t:'Approve plans', d:'The trainer approves Jod.ai’s plan, or writes what should change and Jod.ai regenerates it. Trainers never type weights.',
+      s:[['43','Plans'],['43a','Nothing to review'],['44','Review plan'],['44c','Health answers'],['44a','4-week update'],['44b','Held: health check'],['46','Regenerate'],['47','Jod.ai rebuilding'],['48','Being updated'],['49','Version 2']] },
+    { k:'thelp', t:'Help requests', d:'Requests from the gym floor; any trainer on shift resolves them.',
+      s:[['50','Help'],['50a','Nothing open'],['54b','New request banner'],['51','Request'],['52','Pain request'],['53','Resolve pain'],['50b','History']] },
+    { k:'tmembers', t:'Members', d:'Every member at the gym with their plan, attendance, scans and membership.',
+      s:[['54','Members'],['54a','No matches'],['54c','Ending soon'],['60','Invited'],['61','Invited member'],['55','Member'],['56','Member, scrolled'],['55a','Plan to review'],['55b','Exercise on hold'],['55c','Membership ended'],['55d','Renew']] },
+    { k:'taddm', t:'Add member', d:'Name, phone and membership dates; the member then signs in with that number.',
+      s:[['57','Name'],['57b','Phone'],['57c','Membership'],['57a','No end date yet'],['57d','Calendar'],['58','Number in use'],['59','Member added']] },
+    { k:'tmsg', t:'Messages', d:'Chats with the trainer’s own members.',
+      s:[['69','Messages'],['69a','Unread'],['70','Chat with Arjun']] },
+    { k:'tmore', t:'More & profile', d:'The trainer’s profile and week, equipment status and notifications.',
+      s:[['71','More'],['73','Profile & this week'],['71a','Notifications'],['72','Equipment'],['72a','Mark a station']] },
+  ] },
+  { app:'Owner', items:[
+    { k:'omembers', t:'Members', d:'Every member with their trainer; the owner adds members and changes trainers.',
+      s:[['62','Members'],['67','Member'],['68','Change trainer'],['63','Add member'],['57e','Trainer step'],['64','Choose a trainer']] },
+    { k:'otrainers', t:'Trainers', d:'Each trainer with their members and profile; the owner edits the profile.',
+      s:[['65','Trainers'],['66','Trainer'],['66a','Off today'],['66h','Edit profile'],['66i','Certificates']] },
+    { k:'oaddt', t:'Add trainer', d:'Name and phone, then degree, certificates and experience (optional).',
+      s:[['65a','Name'],['65b','Number in use'],['65d','Degree'],['65g','Certificates'],['65e','Experience'],['65f','Joining month'],['65c','Trainer added']] },
+    { k:'omove', t:'Move & remove trainers', d:'Move members between trainers. Every member always has a trainer, so a trainer with members is removed only after they move.',
+      s:[['66b','Select members'],['66c','Move members'],['66d','Add members'],['66e','Move members first'],['66f','Moving to remove'],['66g','Remove trainer']] },
+    { k:'omore', t:'More', d:'The owner’s profile, equipment, theme and report a problem.',
+      s:[['71b','More']] },
+  ] },
+];
+const FX_NOTE = { '@num-trainer':'Sign in with a trainer’s number: tap Get code, then Verify, and the phone becomes the trainer app.',
+  '@num-owner':'Sign in with the owner’s number: tap Get code, then Verify, and the owner’s view opens (Members, Trainers, More).' };
+const FX_APPS = [['home', 'Member'], ['trn-plans', 'Trainer'], ['mgr-members', 'Owner']];
+let FXSEL = { f:'start', s:'15' }, FXQ = '';
+const fxAll = () => FX.flatMap(g => g.items.map(it => Object.assign({ app:g.app }, it)));
+const fxFind = k => fxAll().find(x => x.k === k);
+const frameOf = n => { for (const sec of FRAMES) for (const it of sec.items) if (it[0] === n) return it; return null; };
+const fxNavHTML = () => { const q = FXQ.trim().toLowerCase(), hit = f => !q || [f.t, f.d, ...f.s.map(x => x[1])].join(' ').toLowerCase().includes(q);
+  const groups = FX.map(g => { const L = g.items.filter(hit); return L.length ? `<div class="fx-gh">${g.app}</div>${L.map(f => `<button class="fx-f${FXSEL.f === f.k ? ' on' : ''}" data-fx="${f.k}"><span>${f.t}</span><span class="c">${f.s.length}</span></button>`).join('')}` : ''; }).join('');
+  return groups || `<div class="fx-none">No features match “${esc(FXQ.trim())}”</div>`; };
+const fxStatesHTML = () => { const f = FXSEL.f && fxFind(FXSEL.f);
+  if (!f) return `<div class="fx-app">Prototype</div><h3>Pick a feature</h3><p class="sub">The list on the left has every feature, by app. Its states show up here; each one opens that exact screen in the phone, and everything in the phone works from there.</p>`;
+  const i = Math.max(0, f.s.findIndex(x => x[0] === FXSEL.s)), cur = f.s[i], fr = cur && cur[0][0] !== '@' ? frameOf(cur[0]) : null;
+  const note = cur ? (cur[0][0] === '@' ? FX_NOTE[cur[0]] : IDX_FEAT[cur[0]] || (fr && fr[4]) || '') : '';
+  return `<div class="fx-app">${f.app}</div><h3>${f.t}</h3><p class="sub">${f.d}</p>
+    <div class="fx-sh"><span>States</span>${f.s.length > 1 ? `<span class="fx-pg"><button data-fxstep="-1" aria-label="Previous state" ${i > 0 ? '' : 'disabled'}>‹</button><span>${i + 1} of ${f.s.length}</span><button data-fxstep="1" aria-label="Next state" ${i < f.s.length - 1 ? '' : 'disabled'}>›</button></span>` : ''}</div>
+    <div class="fx-sts" role="tablist">${f.s.map(([id, l]) => `<button class="fx-st${id === FXSEL.s ? ' on' : ''}" role="tab" aria-selected="${id === FXSEL.s}" data-fxs="${id}"><span>${l}</span><span class="n">${id[0] === '@' ? 'live' : id}</span></button>`).join('')}</div>
+    ${note ? `<div class="fx-note"><div class="fx-nh">What you’re seeing</div><p>${note}</p></div>` : ''}`; };
+function fxPaint(){ const n = document.getElementById('fxList'), st = document.getElementById('fxStates'); if (n) n.innerHTML = fxNavHTML(); if (st) st.innerHTML = fxStatesHTML();
+  const on = n && n.querySelector('.fx-f.on'); if (on && (on.offsetTop < n.scrollTop + 8 || on.offsetTop + on.offsetHeight > n.scrollTop + n.clientHeight - 8)) n.scrollTop = Math.max(0, on.offsetTop - 80); }
+// load a state: a frame's saved state (scrolled like its frame), or a live jump
+function fxLoad(fk, sid){ const f = fxFind(fk); if (!f) return; const st = f.s.find(x => x[0] === sid) || f.s[0]; FXSEL = { f:fk, s:st[0] };
+  if (st[0][0] === '@') jump(st[0].slice(1));
+  else { const it = frameOf(st[0]); if (!it) return; P = it[3](); lastKey = ''; renderProto();
+    const sc = document.querySelector('#protoDevice .scroll'); if (sc && it[5]){ sc.scrollTop = +it[5]; syncNow(sc); } }
+  fxPaint(); try { history.replaceState(null, '', `#p=${fk}/${st[0].replace('@', '')}`); } catch(_){} }
+function fxFromHash(){ const m = /^#p=([a-z]+)\/([@\w-]+)$/.exec(location.hash || ''); if (!m) return false; const f = fxFind(m[1]); if (!f) return false;
+  const sid = f.s.some(x => x[0] === m[2]) ? m[2] : f.s.some(x => x[0] === '@' + m[2]) ? '@' + m[2] : null; fxLoad(m[1], sid); return true; }
 function renderIndex(){
   const link = (n) => `<a class="ix-link" href="#f${n}">${n}</a>`;
   const feat = MODULES.map(([m, t, d, scr]) => `<tr><td><span class="prd">${m}</span></td><td class="sc">${t}</td><td class="feat">${d}</td><td>${scr.map(link).join('')}</td></tr>`).join('');
@@ -5017,6 +5158,7 @@ function renderIndex(){
     </div><a class="ix-top" href="#canvas">↑ Back to top</a></section>`;
 }
 function openFrame(n){
+  const fx = fxAll().find(f => f.s.some(x => x[0] === n)); if (fx){ fxLoad(fx.k, n); document.getElementById('protoDevice').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
   for (const sec of FRAMES) for (const it of sec.items) if (it[0] === n){
     P = it[3](); lastKey = ''; renderProto();
     document.getElementById('protoDevice').scrollIntoView({ behavior:'smooth', block:'center' });
@@ -5280,40 +5422,35 @@ function renderCanvas(){
   <header class="cv-head"><div class="cv-title"><div class="lg">${BRAND.logo(24)}</div><div><h1>${BRAND.name} · ${APP}</h1><p>Beginner member app + trainer app · ${n} screens + interactive prototype</p></div></div></header>
   <p class="cv-sub">Beginner version of the member app. ${AI_NAME}, the AI coach, builds the plan (sets, reps and weights) on day one and restructures it every 4 weeks; the trainer approves each version. Members don’t log weights or reps. Timer only on cardio. The trainer app approves plans (or sends notes so ${AI_NAME} rebuilds them), answers help requests, looks up members and adds new ones (name and phone; the member signs in with that number). Optional feedback after each exercise. Sample data. <a href="#index" class="ix-jump">See all screens and features ↓</a></p>
   <section class="cv-section"><h2>00 · Prototype</h2>
-    <div class="proto-wrap">
+    <div class="proto-wrap fx">
+      <div class="fx-nav panel-card">
+        <div class="fx-apps" role="group" aria-label="Switch app">${FX_APPS.map(([j, l]) => `<button data-fxapp="${j}">${l}</button>`).join('')}</div>
+        <div class="fx-tip">Switches app, keeps your progress</div>
+        <div class="fx-h"><h3>Features</h3><span>${FX.reduce((a, g) => a + g.items.length, 0)}</span></div>
+        <div class="fx-q">${icon('search', 15)}<input data-fxq placeholder="Search features" value="${esc(FXQ)}" autocomplete="off"></div>
+        <div class="fx-list" id="fxList">${fxNavHTML()}</div>
+        <button class="fx-reset" data-fxreset>Reset prototype</button>
+      </div>
       <div class="frame is-proto"><div class="frame-label" style="justify-content:center;padding:0"><span class="n">00</span>Interactive prototype</div><div id="protoDevice"></div></div>
-      <div class="panel left">
-        <div class="panel-card"><h3>Jump to</h3><p class="sub">State carries over between screens.</p>
-          <div class="jump-h">Member</div>
-          <div class="jump"><button data-jump="signin">Sign in</button><button data-jump="onb">Join</button><button data-jump="pending">Plan in review</button><button data-jump="home">Home</button><button data-jump="atgym">Open app at gym</button><button data-jump="active">Active workout</button><button data-jump="complete">Complete</button><button data-jump="ai">${AI_NAME}</button><button data-jump="coach">Trainer chat</button><button data-jump="profile">Profile</button><button data-jump="checkin">2-week check-in</button></div>
-          <div class="jump-h">Trainer</div>
-          <div class="jump"><button data-jump="trn-plans">Plans</button><button data-jump="trn-help">Help</button><button data-jump="trn-members">Members</button></div>
-          <div class="jump-h">Owner</div>
-          <div class="jump"><button data-jump="mgr-members">Members</button><button data-jump="mgr-trainers">Trainers</button></div>
-          <div class="jump-h">Phone number</div>
-          <div class="jump" id="numJump"><button data-jump="num-new" class="on">New, invited</button><button data-jump="num-member">Member</button><button data-jump="num-none">Not linked</button><button data-jump="num-wrong">Wrong code</button><button data-jump="num-trainer">Trainer</button><button data-jump="num-owner">Owner</button></div>
-          <div class="jump-h">Phone location</div>
-          <div class="jump" id="locJump"><button data-jump="loc-in" class="on">At the gym</button><button data-jump="loc-out">Elsewhere</button><button data-jump="loc-off">Location off</button></div>
-          <div class="jump" style="margin-top:14px"><button data-jump="reset" class="dark">Reset</button></div></div>
-        <div class="panel-card"><h3>Things to try</h3><p class="sub">Every tap below works in the prototype phone.</p>
+      <div class="fx-states panel-card" id="fxStates">${fxStatesHTML()}</div>
+    </div>
+    <div class="fx-more">
+      <div class="panel-card"><h3>Things to try</h3><p class="sub">Every tap below works in the prototype phone.</p>
           <ul class="tips">
-            <li><span>Pick a <b>Phone number</b> above: the phone opens Sign in for a new member, a returning member, an unknown number, a wrong code (3 tries), or a trainer or owner. Then tap <b>Get code</b>.</span></li>
-            <li><span>Pick a <b>Phone location</b> above: Home shows what Start workout does at the gym, elsewhere, or with location off.</span></li>
+            <li><span>Open <b>Sign in</b> on the left: its states cover a new member, a wrong code (3 tries), an unknown number, and a trainer’s or the owner’s number. Then tap <b>Get code</b>.</span></li>
+            <li><span>Open <b>Start workout</b>: it shows what Start does at the gym, elsewhere, or with location off.</span></li>
             <li><span>Tap a day on the Home <b>week strip</b>: a done day, a rest day or the next workout. <b>Drag the strip</b> right (or swipe on a trackpad, or use the arrows) for the previous 7 days: Thu 12 was missed.</span></li>
             <li><span>The warm-up walk has a <b>timer</b>. Pause it, or tap Done to finish early.</span></li>
             <li><span>On strength exercises, tap each <b>set</b> when it’s done. Try <b>Couldn’t complete</b> on set 2 with 8 reps: set 3 gets lighter.</span></li>
             <li><span>After a fully completed exercise, say <b>how it felt</b>, or skip.</span></li>
             <li><span><b>Swap</b> before starting an exercise: it switches instantly. Tap <b>Trainer</b> to call a trainer.</span></li>
-            <li><span>Call a trainer, then jump to <b>Trainer · Members</b>: a banner shows the request. Open it and accept. Jump back to the member: the request shows Accepted.</span></li>
+            <li><span>Call a trainer from an exercise, then switch the phone to <b>Trainer</b> (the switch above the feature list keeps what you did): the request is waiting under Help. Resolve it and switch back to <b>Member</b>: it shows Resolved.</span></li>
             <li><span>In Profile, the <b>gear</b> opens Settings; every row opens. <b>Log out</b> asks first; during a workout it says you’re in the middle of one.</span></li>
-            <li><span>Jump to <b>Plan in review</b>, then <b>Trainer · Plans</b>. Tap Regenerate and write what should change (“Leg press heavier but fewer reps”), then approve v2. The member’s workout uses the new weights. Vivek’s row shows a plan ${AI_NAME} held back for a heart condition.</span></li>
+            <li><span>Open <b>AI plan → In review</b>, then switch to <b>Trainer</b> and open Plans. Tap Regenerate and write what should change (“Leg press heavier but fewer reps”), then approve v2. The member’s workout uses the new weights. Vivek’s row shows a plan ${AI_NAME} held back for a heart condition.</span></li>
           </ul></div>
-      </div>
-      <div class="panel right">
-        <div class="panel-card"><h3>Design tokens</h3><p class="sub">CSS custom properties. Theme and gym branding each come down to one swap.</p>
+      <div class="panel-card"><h3>Design tokens</h3><p class="sub">CSS custom properties. Theme and gym branding each come down to one swap.</p>
           <div class="swatches" id="swatches"></div>
           <div class="typespec"><div class="big">17<span>/100</span></div><div class="t13" style="color:#6B7280;line-height:1.5">Inter · 800 titles, 700 stats<br>Radius 24 cards · 44 icon buttons · 8pt grid</div></div></div>
-      </div>
     </div></section>`;
   FRAMES.forEach(sec => {
     html += `<section class="cv-section"><h2>${sec.section}</h2><div class="cv-row">`;
@@ -5699,9 +5836,15 @@ function syncPanel(sc){
 /* set the header and panel state at once (after a re-render, or a frame opening scrolled) */
 function syncNow(sc){ const r = sc.parentNode; r.classList.add('no-tr'); syncSticky(sc); syncPanel(sc); void sc.offsetHeight; r.classList.remove('no-tr'); }
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('scroll')) syncSticky(e.target); }, true);
+document.addEventListener('input', e => { if (!e.target.hasAttribute || !e.target.hasAttribute('data-fxq')) return; FXQ = e.target.value; const n = document.getElementById('fxList'); if (n) n.innerHTML = fxNavHTML(); });
 
 /* event delegation for the prototype */
 document.addEventListener('click', e => {
+  const fxf = e.target.closest('[data-fx]'); if (fxf){ const f = fxFind(fxf.dataset.fx); fxLoad(f.k, f.s[0][0]); return; }
+  const fxs = e.target.closest('[data-fxs]'); if (fxs){ fxLoad(FXSEL.f, fxs.dataset.fxs); return; }
+  const fxp = e.target.closest('[data-fxstep]'); if (fxp){ const f = fxFind(FXSEL.f), i = f.s.findIndex(x => x[0] === FXSEL.s) + +fxp.dataset.fxstep; if (f.s[i]) fxLoad(f.k, f.s[i][0]); return; }
+  const fxa = e.target.closest('[data-fxapp]'); if (fxa){ FXSEL = { f:null, s:null }; jump(fxa.dataset.fxapp); fxPaint(); try { history.replaceState(null, '', location.pathname + location.search); } catch(_){} return; }
+  if (e.target.closest('[data-fxreset]')){ FXSEL = { f:null, s:null }; jump('reset'); fxPaint(); try { history.replaceState(null, '', location.pathname + location.search); } catch(_){} return; }
   const jt = e.target.closest('[data-jump]'); if (jt){ jump(jt.dataset.jump); return; }
   const op = e.target.closest('[data-open]'); if (op){ openFrame(op.dataset.open); return; }
   const tg = e.target.closest('[data-theme]'); if (tg){ setTheme(tg.dataset.theme); return; }
@@ -5785,6 +5928,7 @@ document.querySelector('[data-theme="light"]').innerHTML = icon('sun', 16) + 'Li
 renderCanvas();
 P.sheet = 'atgym';
 renderProto();
+fxFromHash(); // a shared link (#p=feature/state) opens that state
 try { const t = localStorage.getItem('jodi-theme'); if (t) setTheme(t); } catch(e){}
 </script>
 </body>

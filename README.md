@@ -20,7 +20,7 @@ App/Gym Companion.html
 
 The page is a design canvas:
 
-- **00 · Prototype**: a working phone in the centre. Use **Jump to** on the left to open any member or trainer screen. State carries over, so you can call a trainer as the member, switch to the trainer and accept it, then switch back and see the status change.
+- **00 · Prototype**: a working phone in the centre. **Features** on the left lists every feature by app (Member app, Trainer app, Owner), with a search. Pick one and its **states** appear to the right of the phone; each state opens that exact screen in the phone, with a note on what you're seeing, and ‹ › steps through them. The **Member · Trainer · Owner** switch changes app without resetting, so you can call a trainer as the member, switch to the trainer and resolve it, then switch back and see the status change. The address keeps the state (`#p=checkin/42f`), so a link opens it.
 - **01–43**: static frames of every screen, grouped by surface. Long screens scroll inside the phone.
 - **Dark / Light** toggle in the top-right switches every screen.
 
