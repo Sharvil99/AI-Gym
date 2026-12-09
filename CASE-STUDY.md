@@ -138,6 +138,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 | Fri 4 Dec | The client list (supervised tag, safety tips, health answers to the AI, no silent skip, Mark all done, Do later and Edit order in the app, missed workouts, Report a problem); every body value on a scroll picker; Goal & schedule in one answer style; warning signs replaced by a share consent; nothing pre-selected, visible empty and disabled states; faster help (Waiting → Resolve); Settings sheets with big tiles; trainer Messages and a More tab |
 | Mon 7 Dec | Health answers by category with "Other" quoted for the trainer; Profile without per-exercise weights and measurements; sticky workout header; Trainers in Settings; the 2-week check-in, rebuilt three times the same day into a streak pop-up with a streak save, plus a Workout streak page on Profile; this file expanded into a full iteration log; admin gym page in tabs, an Issues & feedback page and an exercise library; date of birth in onboarding and InBody only; check-in questions reworded; Add photo in Report a problem |
 | Tue 8 Dec | A trainer's profile details (degree, certificates, experience, joining month) entered in Add trainer and the admin, edited by the owner, shown to the trainer; the trainer app's More tab icon became a hamburger; the member's trainer chat opens over the tabs with a back button and a frosted top bar; the admin's gym page gained an Exercises tab that fills itself from the gym's equipment and the exercise library; Report a problem's photo button moved into the text box; the streak page gained a month calendar on glass and the longest streaks, and the streak now carries across plans |
+| Wed 9 Dec | The prototype's feature navigator pushed; the Figma file synced with the HTML: every current app frame in dark and light and every admin frame, grouped by feature, with the out-of-date screens moved to Exploration |
 
 ---
 
@@ -646,6 +647,15 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - **Below:** Things to try and Design tokens, side by side; the tips now point at the new navigation, and the help tip no longer says "accept" (gone since the 4 Dec help change).
   - Checks: 166 app checks (a new one: coverage, picking a feature and a state, stepping, a scrolled state, a live state, search, the app switch keeping a help request, a link, reset).
 
+### Wed 9 Dec · The Figma file catches up
+- **Pushed** (asked: "push to github with commit"): the feature navigator, 7af3515.
+- **"And also push everything to Figma."** The file still held the 26 Nov build: about 53 component-built app screens (39 member, 14 trainer) and 19 admin screens, while the HTML had 187 app frames and 42 admin frames. Asked two things: how to build them (capture from the HTML, rebuild from components, or a mix) and what to do with the out-of-date screens. Answers: **"Mix of both"** and **"Move to Exploration"**.
+  - **Kept and updated (the mix):** compared the likeliest Figma screens with the HTML one by one. 8 still matched: Before you start and its hold, Weekly plan, How did it feel?, Couldn't complete, Swap, and the two Jod.ai screens (17, 18, 19, 23, 24, 27, 35, 36), renamed to the HTML numbers. Their tab bar said Progress, so the Tab bar component's label became Profile (one change, every instance). Others looked close but weren't: the invite still said "Expires in 47 h" (invites don't expire since 27 Nov), the cardio, next-set and no-signal screens lack the 4 Dec safety line, Pain reported has older wording, Workout complete lacks ✕.
+  - **Captured:** the other 179 app frames in dark and light (358) and all 42 admin frames (the old admin screens all had the sidebar from before Exercises and Issues). Each as editable layers (text, shapes, icons), not linked to the components.
+  - **Organised like the navigator:** "Gym Jodi · Member app" (18 feature sections) and a new "Gym Jodi · Trainer & owner app" (11 sections), each section a Dark row and a Light row with frames named by HTML number; the admin page in 8 area sections. The 26 Nov screens moved to "Exploration · Gym Jodi until 8 Dec" and "Exploration · Admin pilot until 8 Dec". The Read me's page table describes all of it.
+  - **What went wrong and was fixed on the way:** the streak flame and its big number didn't come through (the flame's colours live in a shared SVG and the number is drawn by CSS), so the capture page writes both in first; four captures run in parallel sat in "processing" for 12 minutes and never landed, so the rest ran one at a time (about 40 s each); the light captures came out half dark because their colours bound to the file's Color variables in Dark mode, so every light frame now sets the collection to Light.
+  - **Trade-off to know:** captured screens look right but aren't built from the design system, so a token or component change won't update them; re-syncing changed screens is a capture again (CLAUDE.md §8 has the steps).
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -974,7 +984,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
   - 153 variables: primitives, colour (dark and light modes), spacing, radius, size
   - 25 text styles, 6 effect styles, 71 icons
   - 55 mobile, 7 trainer and 20 desktop components
-  - the Gym Jodi screens in dark and light, and the admin pilot
+  - the Gym Jodi screens in dark and light, and the admin pilot; since 9 Dec every current frame (187 app frames in both themes, 42 admin), 8 of them component-built and the rest captured from the HTML, grouped by feature like the prototype's navigator
 - **States as a system (4 Dec):** empty fields have a dashed outline and no fill; filled ones are solid cards; disabled buttons are a solid grey pill, never faded.
 - **Motion:** step segments sweep in; the streak pops, counts up and flickers; all of it is off with reduced motion.
 - **Accessibility details:** icon-only buttons have labels (for example "Add member"). Text inside graphics avoids contrast-poor colours: the check on amber is dark, and warnings in light mode use a darker orange.
