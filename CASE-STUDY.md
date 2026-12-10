@@ -867,6 +867,17 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Found while checking:** the Messages card showed an empty stretch of the chat (cropped lower), the Injuries callout cut its heading, and two columns of cards were cramped on phones (one column there now).
 - **Checked:** every page in night and day at 1366 and 390; the share file opens a deep link (`#/for-gyms/faq`).
 
+### Thu 10 Dec · Pushed to GitHub, copied to Figma (done)
+- **GitHub:** two commits on main, pushed. The first is the website; the second is the app, docs and Feature Bank (the Jody rename, Plans in groups, preferred days, Schedule in Settings, streak samples). Left out on purpose: `Website.zip` (an old copy of the site) and a new root `assets/` folder of Gym Jody logo SVGs that someone added at 15:35. They aren't mine, so the user decides whether they belong in the repo.
+- **Figma:**
+  - **Website:** a new page, **Website · Gym Jody**, with the four website pages in night and day (eight captures).
+  - **App:** every app frame new or changed since 9 Dec, dark and light, went into its feature section:
+    - new: 09c, 09d, 38q–38s, 42l–42p, 43c, 44d, 44e
+    - changed: 09, 38j, 42g and the plan review frames 43–49
+  - **Old versions:** the 24 replaced 9 Dec frames moved to Exploration ("Replaced on 10 Dec").
+  - **Counts:** the member page now has 129 screens and the trainer page 71.
+- **Found:** the capture's own address code clashes with the site's page addresses, so the website was captured from copies with the page fixed in the file. A first placement put three light frames in the wrong slots (fixed).
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.

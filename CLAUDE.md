@@ -655,7 +655,7 @@ The HTML files are design references, not production code; developers choose the
 
 ## 8. Figma
 
-Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026 and synced with the HTML on 9 Dec 2026.
+Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026, synced with the HTML on 9 Dec 2026 and again on 10 Dec (the website, plus every app frame new or changed since 9 Dec).
 
 | Page | Contents |
 |---|---|
@@ -665,10 +665,11 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026 and synced with the
 | Icons | 71 icon components |
 | Components · Mobile | 55 components; the 7 trainer ones are in Docs · Trainer (Tab bar · Trainer, Filter chip, Member row, Plan exercise row, Check row, Detail row, Text area) |
 | Components · Desktop | 21 components, including Tab, Brand row and Table header · Brands. Gym row has a Setup variant (Done / 2 of 3 / 1 of 3). Equipment row has Photos = 0 / 1 / 2 / 3 (+N badge); Catalog row (Default / Ticked, Name and Meta text properties) is for the catalog list (1 Dec) |
-| Gym Jody · Member app | 119 screens in 18 feature sections (the prototype's feature list: Sign in … Gym trainers), Dark row then Light row, named `<HTML id> · <label>` (light ones end in ` · Light`). 8 are the 26 Nov component-built screens that still matched (17, 18, 19, 23, 24, 27, 35, 36; the Tab bar's Progress tab is now Profile); the rest are captured from the HTML (9 Dec) as editable layers, not linked to components. Every frame sets the Color collection's mode explicitly (Dark or Light) |
-| Gym Jody · Trainer & owner app | 68 screens: 6 trainer sections (Approve plans, Help requests, Members, Add member, Messages, More & profile) and 5 owner sections (Members, Trainers, Add trainer, Move & remove trainers, More), Dark and Light, captured 9 Dec |
+| Gym Jody · Member app | 129 screens (10 Dec) in 18 feature sections (the prototype's feature list: Sign in … Gym trainers), Dark row then Light row, named `<HTML id> · <label>` (light ones end in ` · Light`). 8 are the 26 Nov component-built screens that still matched (17, 18, 19, 23, 24, 27, 35, 36; the Tab bar's Progress tab is now Profile); the rest are captured from the HTML (9 Dec) as editable layers, not linked to components. Every frame sets the Color collection's mode explicitly (Dark or Light) |
+| Gym Jody · Trainer & owner app | 71 screens (10 Dec): 6 trainer sections (Approve plans, Help requests, Members, Add member, Messages, More & profile) and 5 owner sections (Members, Trainers, Add trainer, Move & remove trainers, More), Dark and Light, captured 9 Dec |
 | Platform Admin · Pilot | 42 screens at 1280 × 800 (the app area, no browser bar), Light, in 8 sections: Sign in, Gyms & brands, Add a gym, Gym page, Equipment, Issues & feedback, Exercises, After the pilot. Captured 9 Dec; numbers match the HTML |
-| Exploration · Gym Jody until 8 Dec | The 26 Nov component-built app screens that no longer matched (moved 9 Dec, as they were: sections 1–5) |
+| Website · Gym Jody | The website's four pages (Home, How it works, For gyms, Privacy & safety), each a section with Night and Day at 1440 wide, captured 10 Dec |
+| Exploration · Gym Jody until 8 Dec | The 26 Nov component-built app screens that no longer matched (moved 9 Dec, as they were: sections 1–5), and a section "Replaced on 10 Dec" with the 9 Dec captures of 09, 38j, 42g and the plan review frames (43–49), dark and light |
 | Exploration · Admin pilot until 8 Dec | The 19 admin screens from 26 Nov – 1 Dec (moved 9 Dec) |
 | Exploration · Gym Companion | Locked capture |
 | Exploration · Admin after pilot | Locked capture, plus a section with the admin pilot's replaced equipment screens (dropdown search, Bars & plates; before 30 Nov) |
@@ -679,6 +680,9 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026 and synced with the
 - After a capture lands, a script finds the grid (the frame with the most direct 390 × 844 children, or 1280 × 800 for the admin), names each screen by order, moves it into its feature section (x = 80 + slot × 470, Dark y = 140, Light y = 1184) and deletes the capture.
 - The capture binds colours to the file's Color variables, which default to Dark, so **light frames must set the Color collection to Light** (`setExplicitVariableModeForCollection`); otherwise they render half dark.
 - Keep the Tab bar component's labels in sync with the HTML (Profile, not Progress).
+- **10 Dec sync, two kinds of capture:**
+  - **App frames:** a grid page (`appgrid.html?f=<ids>&t=<theme>`: the app plus a tail that renders bare screens seven to a row, writes in the streak number and copies the flame gradients) captured straight into the member or trainer page (`nodeId` = the page). A script names each screen in order, puts a changed one where the old one was (the old one goes to Exploration) and a new one at the end of its section, then sets Light mode on the light ones.
+  - **Website pages:** copies with the page and theme fixed in the file (`window.FORCE_PAGE`, no motion), because the capture's own `#figmacapture` hash would clash with the site's page addresses.
 
 **Tokens and styles**
 - Variable collections: Primitives, Color (Dark and Light modes), Spacing, Radius, Size. 155 variables, each with its CSS name as web code syntax.
