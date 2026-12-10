@@ -878,6 +878,13 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - **Counts:** the member page now has 129 screens and the trainer page 71.
 - **Found:** the capture's own address code clashes with the site's page addresses, so the website was captured from copies with the page fixed in the file. A first placement put three light frames in the wrong slots (fixed).
 
+### Thu 10 Dec · Logo on the site, brand files in the repo, and the case study story (built and discussed)
+- **The ask:** "use the logo SVGs on the website and push them too. The logo isn't final, I will make one more iteration, however I am saving the files here so that we can include these things like the visual identity files I shared and the brand positioning marketing material … We need to start building a story, it can be a bit faked; we are reverse engineering the UX portfolio case study, making the app first and creating the story and discussion afterwards so it feels impactful."
+- **Built:**
+  - **The mark on the site:** a slanted G with a lime J, beside the wordmark in the nav, the co-brand lockup and the footer. It follows day and night mode, and the app icon is the browser tab icon.
+  - **Brand files in the repo:** the brand & website brief and the visual brand guide now sit in `assets/` with the logo files and a README. They're inputs from 9 Dec, so they still say Jodi.
+- **Discussed, the story:** I proposed building the narrative from what really happened. The design log, the pivots, the 49 cut features and the brand work give plenty of real tension. Where research is missing, either run it quickly now or present it as hypotheses. Invented interviews, quotes or metrics presented as real would be the line not to cross. Waiting on the user (see the reply).
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.

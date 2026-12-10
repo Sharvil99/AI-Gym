@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gym Jody · Give every new member a partner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-317.26 -266.82 940.64 940.64"%3E%3Crect x="-317.26" y="-266.82" width="940.64" height="940.64" rx="200" fill="%23000"/%3E%3Cg transform="skewX%28-26.57%29"%3E%3Cpath fill="%23fff" fill-rule="evenodd" d="M365 0 L88 0 A88 88 0 0 0 0 88 L0 213 A88 88 0 0 0 88 301 L347 301 A18 18 0 0 0 365 283 L365 127 L167 127 L167 189 L275 189 L275 229 L90 229 L90 124 A52 52 0 0 1 142 72 L365 72 Z"/%3E%3Cpath fill="%23D4FF3A" d="M399 127 L489 127 L489 319 A88 88 0 0 1 401 407 L20.61 407 L50.61 335 L347 335 A52 52 0 0 0 399 283 Z"/%3E%3Cpath fill="%23D4FF3A" d="M399 0 L489 0 L489 72 L399 72 Z"/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Your gym partner. A personalised workout plan, approved by your trainer, and guidance on the gym floor, so you can walk in knowing what to do.">
 <meta property="og:title" content="Gym Jody · Give every new member a partner">
 <meta property="og:description" content="A personalised workout plan, approved by your trainer. Guidance on the gym floor, so you can walk in knowing what to do.">
@@ -89,7 +90,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* nav */
 nav.top{position:sticky;top:0;z-index:30;height:56px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--nav-line)}
 nav.top .wrap{display:flex;align-items:center;height:100%;gap:40px}
-.wm{font-size:24px;font-weight:700;letter-spacing:-.07em;line-height:1}
+.wm{font-size:24px;font-weight:700;letter-spacing:-.07em;line-height:1;display:inline-flex;align-items:center;gap:.36em;--logo-g:var(--fg-d);--logo-j:var(--acc-d)}
+.wm .mk{flex:none;width:1.5em;height:.96em;overflow:visible}
+.light .wm,.gray .wm{--logo-g:var(--ink);--logo-j:var(--acc-p)}
 .wm.small{font-size:20px}
 .nav-links{display:flex;gap:30px;margin-left:auto;font-family:Jost,Inter,sans-serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--soft-d)}
 .nav-links a{white-space:nowrap}
@@ -397,11 +400,12 @@ footer .fine p{max-width:720px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gjMark" viewBox="-216.48 -33.59 739.08 474.19"><g transform="skewX(-26.57)"><path style="fill:var(--logo-g)" fill-rule="evenodd" d="M365 0 L88 0 A88 88 0 0 0 0 88 L0 213 A88 88 0 0 0 88 301 L347 301 A18 18 0 0 0 365 283 L365 127 L167 127 L167 189 L275 189 L275 229 L90 229 L90 124 A52 52 0 0 1 142 72 L365 72 Z"/><path style="fill:var(--logo-j)" d="M399 127 L489 127 L489 319 A88 88 0 0 1 401 407 L20.61 407 L50.61 335 L347 335 A52 52 0 0 0 399 283 Z"/><path style="fill:var(--logo-j)" d="M399 0 L489 0 L489 72 L399 72 Z"/></g></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <a href="#/" class="wm" aria-label="Gym Jody, home">gymjody</a>
+    <a href="#/" class="wm" aria-label="Gym Jody, home"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span></a>
     <div class="nav-links">
       <a href="#/how-it-works" data-nav="how">How it works</a><a href="#/for-gyms" data-nav="gyms">For gyms</a><a href="#/privacy" data-nav="privacy">Privacy</a>
     </div>
@@ -631,7 +635,7 @@ footer .fine p{max-width:720px}
       <li class="reveal"><span class="n">3</span><h3>Members train, trainers approve</h3><p>Each member gets a plan built for your equipment. A trainer approves it before their first workout.</p></li>
     </ol>
     <div class="cobrand reveal">
-      <div class="lockup"><span class="gym">Your gym</span><i aria-hidden="true"></i><span class="wm small">gymjody</span></div>
+      <div class="lockup"><span class="gym">Your gym</span><i aria-hidden="true"></i><span class="wm small"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span></span></div>
       <p>Your gym stays front and centre. Members see your gym's name in the app, and your own trainers behind every plan.</p>
     </div>
     <!-- Proof goes here once it's real (10 Dec): pilot gym logos and quotes from owners and trainers, used with permission. Nothing invented. -->
@@ -705,7 +709,7 @@ footer .fine p{max-width:720px}
 <footer>
   <div class="wrap">
     <div class="row">
-      <div class="brand"><span class="wm small">gymjody</span><span class="tagline">Your gym partner</span></div>
+      <div class="brand"><span class="wm small"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span></span><span class="tagline">Your gym partner</span></div>
       <div class="fl"><a href="#/how-it-works">How it works</a><a href="#/how-it-works/walkthroughs">Walkthroughs</a><a href="#/for-gyms">For gyms</a><a href="#/for-gyms/faq">FAQ</a><a href="#/privacy">Privacy</a></div>
     </div>
     <div class="fine">
