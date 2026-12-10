@@ -1,6 +1,6 @@
 # Research log
 
-Every study the team runs (desk research on the market, or research with real members, trainers and owners) gets its own dated file in this folder and one line here. The `ux-research` skill (`.claude/skills/ux-research/`) writes them in the same format each time: findings with sources and evidence strength, what each means for Gym Jodi, and material for `CASE-STUDY.md`.
+Every study the team runs (desk research on the market, or research with real members, trainers and owners) gets its own dated file in this folder and one line here. The `ux-research` skill (`.claude/skills/ux-research/`) writes them in the same format each time: findings with sources and evidence strength, what each means for Gym Jody, and material for `CASE-STUDY.md`.
 
 Findings recommend; the product designer decides. Accepted decisions go to `CLAUDE.md`, and evidence goes to `CASE-STUDY.md` → Research and evidence.
 

@@ -19,7 +19,7 @@
 | Why do people do X; how do they decide | 1:1 interviews, 30–45 min | 5–8 per persona, until themes repeat |
 | What actually happens on the floor | Observation at peak and off-peak hours, with permission | 2–3 sessions of 1–2 hours per gym |
 | How many / how common | Survey | 100+ responses before quoting percentages; below that, report counts |
-| Does this design work | Moderated usability test on `App/Gym Jodi.html` | 5 per round, then fix and repeat |
+| Does this design work | Moderated usability test on `App/Gym Jody.html` | 5 per round, then fix and repeat |
 | What happens over weeks | Diary study (WhatsApp check-ins work well in India) | 6–10 people, 1–2 weeks |
 
 Ask about **past behaviour, not hypotheticals.** "Tell me about the last time you couldn't find a free machine" beats "Would you use a crowd meter?". People overpredict what they'll use, so never ask "would you use…".
@@ -118,7 +118,7 @@ Afterwards, write field notes the same day: what you saw, separate from what you
 ## 6. Usability tests on the prototype
 
 **Setup:**
-- Run `App/Gym Jodi.html` in Chrome, using the prototype phone and its Jump to panel.
+- Run `App/Gym Jody.html` in Chrome, using the prototype phone and its Jump to panel.
 - Give tasks as goals, not instructions. Ask participants to think aloud.
 - Record whether each task succeeded, the time it took, where they hesitated, and what they said.
 

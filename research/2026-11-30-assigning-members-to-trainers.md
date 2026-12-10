@@ -2,11 +2,11 @@
 
 - **Date:** 2026-11-30
 - **Type:** Secondary (desk). No primary research yet.
-- **Feeds:** the owner's trainer page in `App/Gym Jodi.html`: Add members (66d), next to Move members (66b, 66c) and Change trainer in the member record (68). `CLAUDE.md` → Owner & manager.
+- **Feeds:** the owner's trainer page in `App/Gym Jody.html`: Add members (66d), next to Move members (66b, 66c) and Change trainer in the member record (68). `CLAUDE.md` → Owner & manager.
 - **Who it's about:** owner or manager
 
 ## Headline
-The common pattern starts from one member: open a client's row or profile, pick the new trainer, and save (TrueCoach, PushPress, Everfit). Bulk assignment exists in some products (Exercise.com, HubFit) as a checkbox selection on the client list, though we couldn't read those pages in full. None of the pages we read start from a trainer's page or show each member's current trainer in the selection list. So Gym Jodi's "Add members" from the trainer's page, with the list grouped by current trainer, is a less common pattern. It fits the owner's context (they're looking at a trainer), but it should be tested with owners before it's treated as settled.
+The common pattern starts from one member: open a client's row or profile, pick the new trainer, and save (TrueCoach, PushPress, Everfit). Bulk assignment exists in some products (Exercise.com, HubFit) as a checkbox selection on the client list, though we couldn't read those pages in full. None of the pages we read start from a trainer's page or show each member's current trainer in the selection list. So Gym Jody's "Add members" from the trainer's page, with the list grouped by current trainer, is a less common pattern. It fits the owner's context (they're looking at a trainer), but it should be tested with owners before it's treated as settled.
 
 ## Findings
 
@@ -19,7 +19,7 @@ The common pattern starts from one member: open a client's row or profile, pick 
   None of the three mentions bulk.
   — [TrueCoach](https://help.truecoach.co/en/articles/2393611-transferring-client-accounts), [PushPress](https://help.pushpress.com/en/articles/508470-assigning-members-and-leads-to-staff), [Everfit](https://help.everfit.io/en/articles/3753878-transfer-a-client-within-a-workspace), all read 30 Nov 2026
 - **Strength:** observed (three products, vendor documentation)
-- **What it means for Gym Jodi:** keep **Change** in the member record (68) as the per-member path, because owners will expect it there. Add members and Move members are extra paths, not replacements.
+- **What it means for Gym Jody:** keep **Change** in the member record (68) as the per-member path, because owners will expect it there. Add members and Move members are extra paths, not replacements.
 
 ### 2. Bulk assignment exists in some products, as a checkbox selection on the client list
 - **Evidence:**
@@ -27,17 +27,17 @@ The common pattern starts from one member: open a client's row or profile, pick 
   - **HubFit:** described in search results as having a bulk action to assign a coach. Not read in full.
   — [Exercise.com](https://www.exercise.com/support/assign-multiple-clients-to-staff-member-at-once), [HubFit](https://hubfit.com/help/academy/client-management/add-and-manage-clients), 30 Nov 2026
 - **Strength:** claimed (vendor docs, seen only through search summaries)
-- **What it means for Gym Jodi:** multi-select is an established idea, which supports both Move members (select, then pick a trainer) and Add members (select, into this trainer).
+- **What it means for Gym Jody:** multi-select is an established idea, which supports both Move members (select, then pick a trainer) and Add members (select, into this trainer).
 
 ### 3. None of the pages read start from the trainer's page; the trainer side is usually a read-only roster
 - **Evidence:** PushPress shows the people assigned to a coach under People → Staff → View Metrics ("Roster will have people assigned to coach listed"), but assignment happens on each member's record. None of TrueCoach, Everfit, PushPress or the Trainerize release note describe adding members from a trainer's page.
 - **Strength:** inferred (an absence across the pages read; other products may do it)
-- **What it means for Gym Jodi:** **adapt.** Starting from the destination ("give Sana members") is less common, but it matches what the owner is looking at, and it pairs with Move members (starting from the source) on the same page. **Test it** with owners (see the questions below).
+- **What it means for Gym Jody:** **adapt.** Starting from the destination ("give Sana members") is less common, but it matches what the owner is looking at, and it pairs with Move members (starting from the source) on the same page. **Test it** with owners (see the questions below).
 
 ### 4. No evidence either way on showing a member's current trainer in the selection list
 - **Evidence:** none of the pages read describe a trainer column, a label, grouping or a filter by trainer in the client list. We couldn't verify how Exercise.com's list shows it.
 - **Strength:** couldn't verify
-- **What it means for Gym Jodi:** grouping by current trainer (with the member count in each header and Select all for each group) is our own design choice. Its reasoning:
+- **What it means for Gym Jody:** grouping by current trainer (with the member count in each header and Select all for each group) is our own design choice. Its reasoning:
   - the current trainer shows once per group, not on every row
   - the owner sees each trainer's load while rebalancing
   - "take 3 of Ravi's" is one group
@@ -48,17 +48,17 @@ The common pattern starts from one member: open a client's row or profile, pick 
 - **Evidence:** an ABC Trainerize ideas-board request (16 May 2022, 2 votes, no status): "Easier way to swap clients with other trainers in my company… I need to ask the trainer to go and delete them from their trainerize first before I can add them." A 2014 Trainerize release note says clients can be "easily" reassigned between trainers. That's old, so current behaviour couldn't be verified.
   — [ABC Fitness ideas](https://ideas.abcfitness.com/forums/938694-staff-trainer-abc-ignite-engagement/suggestions/45180094-easier-way-to-swap-clients-between-trainers), [Trainerize blog](https://www.trainerize.com/blog/upgrade-to-streamline-experiences-for-multiple-trainer-businesses/), read 30 Nov 2026
 - **Strength:** claimed (one request with 2 votes; weak on its own)
-- **What it means for Gym Jodi:** owner-controlled moves that don't need the old trainer's action are worth having. Gym Jodi already works this way.
+- **What it means for Gym Jody:** owner-controlled moves that don't need the old trainer's action are worth having. Gym Jody already works this way.
 
 ### 6. Confirmation styles vary; transfers can be one-way
 - **Evidence:** TrueCoach confirms with a press-and-hold, says transfers out of an organisation "can't be undone", and fails a transfer if the new coach is at their client limit. Everfit confirms after Update. PushPress simply saves.
 - **Strength:** observed (vendor docs)
-- **What it means for Gym Jodi:** in Gym Jodi a move is reversible (move back) and stays inside one gym, so a light confirmation is enough. The Add bar names where members come from ("From Ravi 2 · Imran 1") instead of adding a dialog. Showing each trainer's member count while choosing (already in the move sheet) covers the load-limit concern without a hard limit.
+- **What it means for Gym Jody:** in Gym Jody a move is reversible (move back) and stays inside one gym, so a light confirmation is enough. The Add bar names where members come from ("From Ravi 2 · Imran 1") instead of adding a dialog. Showing each trainer's member count while choosing (already in the move sheet) covers the load-limit concern without a hard limit.
 
 ### 7. When a trainer leaves
 - **Evidence:** TrueCoach's team accounts move a departing coach's clients to the organisation owner automatically, and the owner then reassigns them. This comes from a search summary of the TrueCoach team-accounts article; the transfer page we read sends you to support when the old coach no longer uses TrueCoach.
 - **Strength:** claimed
-- **What it means for Gym Jodi:** this ties to the open question about removing a trainer account. A safe default when a trainer is removed: their members go to the owner's attention (or stay with no trainer) until moved, rather than disappearing. To decide.
+- **What it means for Gym Jody:** this ties to the open question about removing a trainer account. A safe default when a trainer is removed: their members go to the owner's attention (or stay with no trainer) until moved, rather than disappearing. To decide.
 
 ## Feature matrix
 | Product | Market | Start point | Bulk | Current trainer shown in list | Confirmation |
@@ -69,10 +69,10 @@ The common pattern starts from one member: open a client's row or profile, pick 
 | Exercise.com | Global | Clients list, checkboxes | Yes (from search summary) | ? | Update |
 | HubFit | Global | Client list bulk action | Yes (from search summary) | ? | ? |
 | Indian gym software (MDM GymManager, others) | India | ? | ? | ? | ? |
-| Gym Jodi | — | Member record (Change), trainer page (Add members, Move members) | Yes (Add and Move) | Grouped by current trainer, with counts (Add) | Bar names the sources (Add); trainer picker then confirm (Move) |
+| Gym Jody | — | Member record (Change), trainer page (Add members, Move members) | Yes (Add and Move) | Grouped by current trainer, with counts (Add) | Bar names the sources (Add); trainer picker then confirm (Move) |
 
 ## Gaps and opportunities
-- **Nobody documents starting from the trainer:** we found no product that adds members from a trainer's page. Gym Jodi offers all three entry points: member, source trainer and destination trainer.
+- **Nobody documents starting from the trainer:** we found no product that adds members from a trainer's page. Gym Jody offers all three entry points: member, source trainer and destination trainer.
 - **Indian gym software is barely documented publicly:** MDM GymManager lists "assign personal trainers to members" as a feature (vendor claim) with no flow shown. How Indian owners reassign today is unknown. It may be a register or WhatsApp, which is a primary research question.
 
 ## Recommendations for the product designer

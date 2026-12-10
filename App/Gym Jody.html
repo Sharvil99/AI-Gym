@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Gym Jodi</title>
+<title>Gym Jody</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -828,6 +828,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .choice.pick{margin-top:8px}
 /* Time per session (4 Dec): four lengths plus Custom (15–180 min on a scroller) */
 .choice.five{grid-template-columns:repeat(5,1fr)}
+/* Preferred days (9 Dec): seven day tiles in one row, multi-select by the accent border and tint */
+.choice.seven{grid-template-columns:repeat(7,1fr);gap:6px}
+.choice.seven>button{height:48px;border-radius:14px;border-width:1px;border-color:var(--line-2)}
+.theme-light .choice.seven>button{border-color:transparent}
+.choice.seven b{font-size:13px;font-weight:500;letter-spacing:0}
+.choice.seven>button.on{border-color:var(--accent)}
+.choice.seven>button.on b{font-weight:600}
+.onb-q span.warn,.qlabel span.warn{color:var(--orange)}
+/* Settings → Schedule (10 Dec): Days per week as a locked settings row; a tap shows where it changes */
+.sch-card{padding:2px 18px}
+.sch-lock .sv .ic{color:var(--text-3)}
+.sch-hint{display:flex;align-items:center;gap:6px;margin:10px 4px 0;font-size:13px;line-height:18px;color:var(--text-2);animation:fadeUp .25s ease}
+.sch-hint .ic{flex:none;color:var(--text-2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-4px)}}
+.qlabel span{font-weight:500}
 .choice.five .cust b{font-size:15px;letter-spacing:-.01em}
 /* Days per week (4 Dec): a dropdown, 1–7 */
 .dd-wrap{position:relative;z-index:6}
@@ -1205,7 +1220,7 @@ html{scroll-behavior:smooth}
 .ix-link:hover,.idx .acts a:hover{background:#E5E7EB}
 .ix-link.wide{padding:3px 8px}
 .ix-top{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:#6B7280;text-decoration:none}
-/* ---------- Gym Jodi: trainer-set prescription, set chips, cardio timer, feedback ---------- */
+/* ---------- Gym Jody: trainer-set prescription, set chips, cardio timer, feedback ---------- */
 .rx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .rx>div{background:var(--card-2);border-radius:16px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px}
 .theme-light .rx>div{background:var(--raised)}
@@ -1534,6 +1549,16 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .ci-day.missed i{background:var(--raised);color:var(--text-2)}
 .ci-day.today i{border:2px solid #FF8A1F}
 .ci-day.due i{border:1.5px dashed var(--text-3)}
+/* 4 to 7 workouts a week (9 Dec): up to 14 circles in the one row */
+.ci-dl em{display:block;font-style:normal}
+.ci-row.w5,.ci-row.w6,.ci-row.w7{padding:12px 4px 10px}
+.ci-row.w5 .ci-day,.ci-row.w6 .ci-day,.ci-row.w7 .ci-day{gap:5px}
+.ci-row.w5 .sep,.ci-row.w6 .sep,.ci-row.w7 .sep{margin-bottom:30px}
+.ci-row.w5 .ci-day i{width:28px;height:28px}
+.ci-row.w6 .ci-day i{width:25px;height:25px}
+.ci-row.w7 .ci-day i{width:22px;height:22px}
+.ci-row.w5 .ci-day i svg{width:14px;height:14px}
+.ci-row.w6 .ci-day i svg,.ci-row.w7 .ci-day i svg{width:12px;height:12px}
 .ci-head{margin-top:24px;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em}
 .ci-line{max-width:300px;margin:6px auto 0;text-wrap:balance;font-size:15px;line-height:21px;color:var(--text-2)}
 @keyframes ciPop{from{transform:scale(.3);opacity:0}}
@@ -1633,6 +1658,23 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .tr-x .s,.tr-dr .s,.tr-rt .s{font-size:13px;color:var(--text-2);margin-top:2px;line-height:17px}
 .tr-was{font-size:12px;color:var(--text-3);margin-top:2px;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--text-3) 70%,transparent)}
 .tr-mcard{margin:8px 16px 0;padding:16px 18px 6px}
+/* Plans in three groups (9 Dec): the next workout on the right of a row and of the review's member card */
+.pl-due{display:flex;flex-direction:column;align-items:flex-end;flex:none;text-align:right}
+.pl-due i{font-style:normal;font-size:11px;line-height:14px;font-weight:600;color:var(--text-2)}
+.pl-due b{font-size:15px;line-height:20px;font-weight:600;color:var(--text)}
+.mrow2 .s .tag{margin-right:2px;vertical-align:1px}
+.pl-ap{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:24px 16px 0;padding:16px 16px 16px 18px;text-align:left;font-size:16px;font-weight:600}
+.pl-ap .mn{flex:1}
+.pl-ap b{font-size:15px;font-weight:600;color:var(--text-2)}
+.pl-ap .ic{color:var(--text-2)}
+.tr-top{padding:16px 18px}
+.tr-box{margin:0 16px;padding:4px 18px}
+.tr-warns{padding:4px 0}
+.tr-warns+.kv{border-top:1px solid var(--line-2)}
+.tr-oks{padding:4px 0;border-top:1px solid var(--line-2)}
+.tr-box.oks-only .tr-oks{border-top:0}
+.theme-light .tr-warns+.kv,.theme-light .tr-oks{border-color:var(--line)}
+.tr-x .tag{flex:none}
 .tr-mcard .kv b .ic,.card .kv b .ic{vertical-align:-2px;color:var(--text-2)}
 .tr-diff{margin:0 16px;padding:2px 16px}
 .tr-diff>*+*{border-top:1px solid var(--line)}
@@ -2055,16 +2097,16 @@ const BRAND = {
   r.setProperty('--brand-accent-ink-light', BRAND.accent.lightInk);
 })();
 /* =========================================================
-   GYM JODI · SAMPLE DATA — beginner member app.
+   GYM JODY · SAMPLE DATA — beginner member app.
    Members don't log weights or reps: Jod.ai's plan sets them and the trainer approves the plan.
    Cardio exercises have a timer; strength exercises don't.
    ========================================================= */
-const APP = 'Gym Jodi';
+const APP = 'Gym Jody';
 const AI_NAME = 'Jod.ai'; // the AI coach: builds the plan on day one, restructures it every 4 weeks, answers questions
 // a fuller set of health answers for the example frames (10e, 44c): several areas and conditions, Other typed in both, and a note
 const HC_EX = { injury:'yes', areas:['shoulder', 'knee', 'other'], areaOther:'Had a hernia before', medical:'yes', conditions:['asthma', 'other'], condOther:'Kidney stone last year',
   coachNote:'Night shifts on weekdays, so I train after 11 AM.' };
-const ME = { name:'Arjun Reddy', first:'Arjun', age:28, dob:19980314, since:'Aug 2026', heightCm:178, phone:'+91 98480 ••214', diet:'veg', gender:'male', goal:'lose', exp:'new', days:3, mins:45,
+const ME = { name:'Arjun Reddy', first:'Arjun', age:28, dob:19980314, since:'Aug 2026', heightCm:178, phone:'+91 98480 ••214', diet:'veg', gender:'male', goal:'lose', exp:'new', days:3, mins:45, prefDays:[0, 1, 3, 5],
   note:'Desk job, I sit most of the day. My right shoulder clicks when I lift overhead.' }; // diet, gender, goal, experience, schedule, note: from his onboarding in Aug
 const GENDER_L = { male:'Male', female:'Female' };
 // what the member wrote for their coach in onboarding: this session's answer once onboarding has been through, else Arjun's from August
@@ -2649,7 +2691,12 @@ ICONS.order = '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 
 ICONS['check-check'] = '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>';
 ICONS.flag = '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>';
 ICONS.upload = '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/>';
-const onbReady = { 2:(s) => !!s.gender && !!s.dob && +s.body.h >= 100 && +s.body.w >= 30 && s.scanStage !== 'reading', 3:(s) => !!s.goal && !!s.exp };
+const onbReady = { 2:(s) => !!s.gender && !!s.dob && +s.body.h >= 100 && +s.body.w >= 30 && s.scanStage !== 'reading', 3:(s) => !!s.goal && !!s.exp && prefOk(s) };
+/* Preferred days (9 Dec, the product designer: "in the onboarding flow for user add preferred days. If the person has said workout days 5 then the
+   preferred days selected has to be 5 or more"). The days the member can come, Mon first; Jod.ai puts the workouts on them. Optional until Days per
+   week is set; then at least that many (more gives Jod.ai room). */
+const prefOk = (s) => !s.days || (s.prefDays || []).length >= s.days;
+const prefTxt = (list) => !list || !list.length ? 'Any day' : list.length === 7 ? 'Every day' : [...list].sort((a, b) => a - b).map(i => DOW[i]).join(', ');
 const fmtV = (v, dp) => v == null || v === '' || isNaN(+v) ? '' : (+v).toFixed(dp);
 // Value tiles: read-only (Profile) or inputs (scan check, manual entry). Inputs bind to scanDraft, or to state with data-bind.
 // Body values on a picker (4 Dec, the product designer: "a scroll selection pop up … top right corner have the toggle for the units, weight and
@@ -2748,6 +2795,8 @@ S.onbGoal = (s) => {
     <div class="px"><div class="onb-q">Main goal</div>${onbTiles('goal', s.goal, GOALS)}
       <div class="onb-q">Gym experience</div>${onbTiles('exp', s.exp, EXPS)}
       <div class="onb-q">Schedule <span>optional</span></div>${schedTiles(s)}
+      <div class="onb-q">Preferred days <span${s.days && !prefOk(s) ? ' class="warn"' : ''}>${s.days ? `${s.days === 7 ? 'all 7' : `${s.days} or more`}` : 'optional'}</span></div>
+      <div class="choice seven">${DOW.map((d, i) => `<button class="${(s.prefDays || []).includes(i) ? 'on' : ''}" data-act="prefDay" data-arg="${i}" aria-pressed="${(s.prefDays || []).includes(i)}"><b>${d}</b></button>`).join('')}</div>
       <div class="onb-q">Diet</div>${onbTiles('diet', s.diet, DIETS, 'even')}</div>`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="onbNext" ${onbReady[3](s) ? '' : 'disabled'}>Continue</button>` };
 };
@@ -2823,7 +2872,7 @@ S.pending = (s) => {
     <div class="divider mt16"></div>
     <div class="mt16">${C.vtl([
       ['ok','Assessment submitted','Today, 9:12 AM'],
-      ...(first ? [['ok','Trainer check',`Cleared by ${COACH.first} · 9:41 AM`],['now',`${AI_NAME} is building your plan`,`Draft v1 · ${BRAND.short} equipment only`]] : [['ok',`Draft built for ${BRAND.short}`,`Only equipment at your gym · ${s.days} days a week`],
+      ...(first ? [['ok','Trainer check',`Cleared by ${COACH.first} · 9:41 AM`],['now',`${AI_NAME} is building your plan`,`Draft v1 · ${BRAND.short} equipment only`]] : [['ok',`Draft built for ${BRAND.short}`,`Only equipment at your gym${s.days ? ` · ${s.days} ${s.days === 1 ? 'day' : 'days'} a week` : ''}`],
       ...(redo ? [['ok','Trainer review',`${COACH.first} asked for changes · 9:40 AM`],['now',`${AI_NAME} is updating your plan`,`Draft v${v}`]]
         : v > 1 ? [['ok',`Updated by ${AI_NAME}`,`Draft v${v} · from ${COACH.first}’s notes`], review] : [review])]),
       ['fut','Plan approved','You’ll get a notification, then you can start']])}</div>
@@ -3144,7 +3193,7 @@ S.detail = (s) => {
 };
 
 /* =========================================================
-   GYM JODI · ACTIVE WORKOUT (MEM-10)
+   GYM JODY · ACTIVE WORKOUT (MEM-10)
    Strength: the plan's sets × reps × weight, tap each set
    when done (no typing, no rest timer). Cardio: countdown timer.
    After each exercise: optional "How did it feel?" (MEM-11).
@@ -3465,6 +3514,7 @@ S.settings = (s) => ({ pb:60, body:`${C.nav({ leftAct:'settingsBack', title:'Set
       <button class="setrow2" style="width:100%;text-align:left" data-act="privOpen"><span class="si">${icon('lock',18)}</span><span class="st">Privacy &amp; consent</span><span class="sv">Location ${s.consent.location ? 'on' : 'off'}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="units"><span class="si">${icon('scale',18)}</span><span class="st">Units</span><span class="sv">${s.units.w} · ${s.units.h}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="theme"><span class="si">${icon('moon',18)}</span><span class="st">Theme</span><span class="sv"><span class="th-d">Dark</span><span class="th-l">Light</span>${icon('chev-r',16)}</span></button>
+      <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="sched"><span class="si">${icon('cal',18)}</span><span class="st">Schedule</span><span class="sv">${(d => `${d} ${d === 1 ? 'day' : 'days'}`)(s.days || ME.days)}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="diet"><span class="si">${icon('heart',18)}</span><span class="st">Diet</span><span class="sv">${dietTxt(s, s.diet || ME.diet)}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="sheetOpen" data-arg="notif"><span class="si">${icon('bell',18)}</span><span class="st">Notifications</span><span class="sv">${notifVal(s)}${icon('chev-r',16)}</span></button>
       <button class="setrow2" style="width:100%;text-align:left" data-act="gymTrOpen"><span class="si">${icon('users',18)}</span><span class="st">Trainers</span><span class="sv">${(l => `${l.length} · ${l.filter(t => t.on).length} on shift`)(activeTr(s))}${icon('chev-r',16)}</span></button>
@@ -3528,6 +3578,19 @@ const DIET_EM = { veg:'🥗', egg:'🥚', nonveg:'🍗', pesc:'🐟', vegan:'�
 const dietSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Diet</div>${C.closeBtn()}</div>
   <div class="opt-list">${DIETS.map(([k, l]) => `<button class="opt-row ${(s.diet || ME.diet) === k ? 'on' : ''}" data-act="diet" data-arg="${k}"><span class="em">${DIET_EM[k]}</span><span class="ol">${l}</span><span class="ck">${icon('check', 12, 'stroke-width="3"')}</span></button>`).join('')}</div>
   <button class="btn pri block mt24" data-act="closeSheet">Done</button>`);
+/* Schedule in Settings (9 Dec, the product designer: "yes and add preferred days too there for settings"). 10 Dec: "the modal should show the number
+   of days on top, horizontally like the normal settings options, and that number should be locked … it can be changed when your 2-week assessment
+   pop-up comes up … if this is too much text, just show text when the user tries to tap it." So Days per week is a settings row with a lock; a tap
+   says where it changes (the 2-week check-in); Preferred days stay editable here, with onboarding's rule. New days move the same workouts from next
+   week. The editable 1–7 tiles of 9 Dec are FEATURE-BANK #49. */
+const schDraft = (s) => s.schD || { days:s.days || ME.days, prefDays:[...(s.prefDays || ME.prefDays)] };
+const schedSheet = (s) => { const d = schDraft(s), ok = prefOk(d);
+  return C.sheet(`<div class="sheet-head"><div class="h2">Schedule</div>${C.closeBtn()}</div>
+  <div class="card sch-card"><button class="setrow2 sch-lock" style="width:100%;text-align:left" data-act="schLocked" aria-describedby="schHint"><span class="si">${icon('cal',18)}</span><span class="st">Days per week</span><span class="sv">${d.days} ${d.days === 1 ? 'day' : 'days'}${icon('lock',15)}</span></button></div>
+  ${s.schHint ? `<div class="sch-hint" id="schHint">${icon('info',14)}Change it at your 2-week check-in · ${CI.due}</div>` : ''}
+  <div class="qlabel">Preferred days<span class="${ok ? '' : 'warn'}">${d.days === 7 ? 'all 7' : `${d.days} or more`}</span></div>
+  <div class="choice seven">${DOW.map((w, i) => `<button class="${d.prefDays.includes(i) ? 'on' : ''}" data-act="schPref" data-arg="${i}" aria-pressed="${d.prefDays.includes(i)}"><b>${w}</b></button>`).join('')}</div>
+  <button class="btn pri block mt24" data-act="schSave" ${ok ? '' : 'disabled'}>Save</button>`); };
 const gymSheet = (s) => C.sheet(`<div class="sheet-head"><div class="row gap12"><div class="logo">${BRAND.logo(22)}</div><div><div class="h2">${BRAND.name}</div><div class="t13 muted" style="margin-top:2px">Banjara Hills · ${BRAND.city}</div></div></div>${C.closeBtn()}</div>
   <div class="card set-card"><div class="kv"><span>Trainer</span><b>Coach ${COACH.name}</b></div><div class="kv"><span>Member since</span><b>${ME.since}</b></div><div class="kv"><span>Sign-in number</span><b>+91 ${fmtPhone(ARJUN_PHONE)}</b></div></div>
   <button class="btn sec block mt16" data-act="directions">${icon('pin',18)}Directions</button>`);
@@ -3591,7 +3654,7 @@ S.profile = (s) => {
    didn't, and then ask for their body assessment again". Picked: every 2 weeks (week 2 and week 4; the week-4 one also feeds Jod.ai's rebuild, so it
    replaces the 4-week check-in), a streak counter, and weight (required) + optional body composition. */
 // the two weeks this check-in covers (prototype: weeks 1–2 of the plan; the sample history missed Thu 12). Workout days Mon, Thu, Sat
-const CI = { range:'9–22 Nov', next:'Sun 6 Dec', after:'Mon 23', lastLog:'16 Nov',
+const CI = { range:'9–22 Nov', due:'Sun 22', next:'Sun 6 Dec', after:'Mon 23', lastLog:'16 Nov',
   weeks:[[['Mon 9','done'],['Thu 12','missed'],['Sat 14','done']],[['Mon 16','done'],['Thu 19','today'],['Sat 21','due']]] };
 // how the two weeks can end, for the frames (seen when the pop-up comes, after Sat 21). saved is Arjun's own history once Thu 19 and Sat 21 are done
 const CI_CASES = { saved:[['done','missed','done'],['done','done','done']], fire:[['done','done','done'],['done','done','done']],
@@ -3599,7 +3662,7 @@ const CI_CASES = { saved:[['done','missed','done'],['done','done','done']], fire
   close:[['done','done','done'],['done','missed','missed']], out:[['done','missed','missed'],['done','missed','missed']] };
 // ciEnd (8 Dec, the product designer: "fix the check-in to open as Sun 22"): the pop-up only comes once the two weeks are over, so the prototype opens it
 // as on Sun 22, with Thu 19 and Sat 21 done; the Workout streak page stays on today (Thu 19, Sat 21 to come)
-const ciWeeks = (s) => CI.weeks.map((w, i) => w.map(([d, st], j) => [d, CI_CASES[s.ciCase] ? CI_CASES[s.ciCase][i][j] : (s.ciEnd && ['today', 'due'].includes(st)) || (st === 'today' && s.completed) ? 'done' : st]));
+const ciWeeks = (s) => ST_SAMPLES[s.stDays] ? stWeeks(s) : CI.weeks.map((w, i) => w.map(([d, st], j) => [d, CI_CASES[s.ciCase] ? CI_CASES[s.ciCase][i][j] : (s.ciEnd && ['today', 'due'].includes(st)) || (st === 'today' && s.completed) ? 'done' : st]));
 /* The streak = planned workouts done in a row. The save (7 Dec, the product designer: "unfreeze the streak if the user is back after only missing one
    workout, but if he is missing every alternate workout this shouldn't apply"): one missed workout doesn't break the streak if the next one is done.
    After a save, or any miss, it takes 3 workouts done in a row before a miss can be saved again, so every-other-workout breaks it. A miss whose next
@@ -3611,7 +3674,25 @@ const ciWeeks = (s) => CI.weeks.map((w, i) => w.map(([d, st], j) => [d, CI_CASES
 const ST_FIRST = [2026, 7, 17], ST_EARLY_MISSED = ['2026-08-28', '2026-09-23', '2026-09-25'];
 const stKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const calDate = i => new Date(CAL.start[0], CAL.start[1], CAL.start[2] + i);
-const stHist = (s) => { const out = [], c0 = calDate(CAL.min);
+/* Streak samples by workouts a week (9 Dec, the product designer: "for the streak page make scenarios for people who work 4, 5, 6 and 7 times a week").
+   A member who has trained on the same days since 17 Aug, each with a story of their own on Thu 19: 4 a week (Mon Tue Thu Fri) saved Tue 10; 5 a week
+   (Mon–Fri) on a new best; 6 a week (Mon–Sat) missed yesterday, so frozen; 7 a week missed Sat 14 and Sun 15, so it restarted Mon 16. Same rules as
+   Arjun's: one miss is saved when the next workout is done, then 3 in a row before another save. */
+const ST_SAMPLES = {
+  4:{ days:[1, 2, 4, 5], missed:['2026-09-04', '2026-09-24', '2026-09-25', '2026-10-22', '2026-10-23', '2026-11-10'] },
+  5:{ days:[1, 2, 3, 4, 5], missed:['2026-09-08', '2026-09-09', '2026-09-16', '2026-10-01', '2026-10-02', '2026-10-28'] },
+  6:{ days:[1, 2, 3, 4, 5, 6], missed:['2026-09-02', '2026-09-21', '2026-09-22', '2026-10-23', '2026-10-24', '2026-11-04', '2026-11-18'] },
+  7:{ days:[0, 1, 2, 3, 4, 5, 6], missed:['2026-08-30', '2026-09-13', '2026-09-21', '2026-09-22', '2026-10-04', '2026-10-17', '2026-10-18', '2026-10-31', '2026-11-14', '2026-11-15'] } };
+const stSample = (s, X) => { const out = [], t = stKey(calDate(CAL.today)), end = calDate(CAL.days);
+  for (let d = new Date(...ST_FIRST); d < end; d.setDate(d.getDate() + 1)){ if (!X.days.includes(d.getDay())) continue; const k = stKey(d);
+    out.push({ d:new Date(d), k, st:k < t ? (X.missed.includes(k) ? 'missed' : 'done') : k === t ? (s.completed ? 'done' : 'today') : 'due' }); }
+  return out; };
+// the check-in's two weeks (Mon 9 – Sun 22) for a sample, one list per week
+const stWeeks = (s) => { const H = stHist(s), a = calDate(0), m = calDate(7), b = calDate(14), lab = d => `${DOW[(d.getDay() + 6) % 7]} ${d.getDate()}`;
+  const st = x => s.ciEnd && ['today', 'due'].includes(x.st) ? 'done' : x.st;
+  return [H.filter(x => x.d >= a && x.d < m), H.filter(x => x.d >= m && x.d < b)].map(w => w.map(x => [lab(x.d), st(x)])); };
+const stHist = (s) => { if (ST_SAMPLES[s.stDays]) return stSample(s, ST_SAMPLES[s.stDays]);
+  const out = [], c0 = calDate(CAL.min);
   for (let d = new Date(...ST_FIRST); d < c0; d.setDate(d.getDate() + 1)){ if (![1, 3, 5].includes(d.getDay())) continue; out.push({ d:new Date(d), k:stKey(d), st:ST_EARLY_MISSED.includes(stKey(d)) ? 'missed' : 'done' }); }
   for (let i = CAL.min; i < CAL.days; i++){ const c = calDay(i); if (c.rest) continue; const d = calDate(i);
     out.push({ d, k:stKey(d), i, st:c.st === 'today' ? (s.completed ? 'done' : 'today') : c.st === 'next' ? 'due' : c.st }); }
@@ -3640,7 +3721,7 @@ const ciStreak = (s) => { const w = ciWeeks(s), all = w.flat(), h = stBefore(s),
 // a day stays with its date (“Thu 12” never breaks across lines)
 const ciCopy = (c0) => { const nb = x => x == null ? x : String(x).replace(/ /g, '\u00a0'), c = { ...c0, save:nb(c0.save), restart:nb(c0.restart) };
   const next = nb(c.up.length ? (c.up[0][1] === 'today' ? 'today’s workout' : c.up[0][0]) : CI.after);
-  return { fire:[`Unstoppable, ${ME.first}!`, 'Every workout, two weeks straight.'],
+  return { fire:[`Unstoppable, ${ME.first}!`, c.up.length ? 'Every workout so far. Keep it going.' : 'Every workout, two weeks straight.'],
     saved:['Streak saved!', `You missed ${c.save} and came straight back.`],
     lit:['Back on fire!', `Your streak restarted on ${c.restart}. Keep it rolling.`],
     frozen:['Your streak is frozen', `Make it to ${next} and it’s back.`],
@@ -3668,13 +3749,15 @@ ICONS.snow = '<path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/>
 // o.compact (the Workout streak page, 8 Dec, the product designer: "this line should be placed above or should be modified, taking too much vertical space"):
 // the headline and its line become one short paragraph under the best-streak tag, above the six workouts
 const ciHero = (s, unit = 'workout streak', o = {}) => { const c = ciStreak(s), [head, line] = ciCopy(c);
+  // 4 or more a week (9 Dec): smaller circles, the day over the date; 6 or 7 a week, the day's first letter
+  const per = c.w[0].length, lab = (d) => { const [w, n] = d.split(' '); return per <= 4 ? d : `<em>${per >= 6 ? w[0] : w}</em>${n}`; };
   const day = ([d], i) => { const st = c.marks[i];
-    return `<span class="ci-day ${st}" style="--k:${i}"><i>${st === 'done' ? icon('check', 16, 'stroke-width="3"') : st === 'missed' ? icon('x', 14, 'stroke-width="2.6"') : ['saved', 'frozen'].includes(st) ? icon('snow', 16, 'stroke-width="2.4"') : ''}</i>${d}</span>`; };
+    return `<span class="ci-day ${st}" style="--k:${i}"><i>${st === 'done' ? icon('check', 16, 'stroke-width="3"') : st === 'missed' ? icon('x', 14, 'stroke-width="2.6"') : ['saved', 'frozen'].includes(st) ? icon('snow', 16, 'stroke-width="2.4"') : ''}</i><span class="ci-dl">${lab(d)}</span></span>`; };
   const all = c.w.flat();
   return `<div class="ci-stage ${c.mood}${o.compact ? ' compact' : ''}">${ciFlame(c.mood)}
     <b class="ci-num" style="--ci-n:${c.run}" aria-label="${c.run}"></b><div class="ci-unit">${unit}</div>
     <span class="ci-tag">${icon('flame', 14)}${c.newBest ? 'New best!' : `Your best · ${c.best}`}</span>${o.compact ? `<div class="ci-msg ci-txt"><b>${head}</b> ${line}</div>` : ''}
-    <div class="ci-row">${all.slice(0, 3).map(day).join('')}<span class="sep"></span>${all.slice(3).map((x, k) => day(x, k + 3)).join('')}</div>
+    <div class="ci-row w${per}" style="grid-template-columns:repeat(${per},1fr) 1px repeat(${c.w[1].length},1fr)">${all.slice(0, per).map(day).join('')}<span class="sep"></span>${all.slice(per).map((x, k) => day(x, k + per)).join('')}</div>
     ${o.compact ? '' : `<div class="ci-txt"><div class="ci-head">${head}</div><div class="ci-line">${line}</div></div>`}</div>`; };
 /* Workout streak (7 Dec, the product designer: "if I go through the Profile page the page title shouldn't be 2-week check-in, it's just the workout
    streak page then; if it's a pop-up it should be the check-in"): Profile opens the streak on its own, with no steps */
@@ -3711,13 +3794,15 @@ S.streak = (s) => { const c = ciStreak(s);
    the two weeks end (after that last workout, or the next time the app opens); ✕ puts it off, and the Profile card still opens it. Step 1 is the
    streak, step 2 the new info ("taking the user's new info should be like a second step"): the weight today and three questions, what Jod.ai needs
    to rebuild the plan (8 Dec); the weight becomes today's weigh-in */
-const ciReady = (ev) => bmSet(ev.w) && ev.feel && ev.progress && ev.sore;
+// 10 Dec: the 2-week check-in is where Days per week changes (it's locked in Settings); Preferred days come along, since the rule ties them
+const ciSched = (s) => ({ days:s.ev.days || s.days || ME.days, prefDays:s.ev.prefDays || s.prefDays || ME.prefDays });
+const ciReady = (ev) => bmSet(ev.w) && ev.feel && ev.progress && ev.sore && (!ev.days || prefOk({ days:ev.days, prefDays:ev.prefDays || P.prefDays || ME.prefDays }));
 S.evaluation = (s) => {
   const ev = s.ev, sub = CI.range;
   if (ev.saved) return { pb:150, body:`${C.nav({ left:'x', leftAct:'ciClose', title:'2-week check-in', sub, right:null })}
     <div class="px mt8"><div class="okhero"><span class="ico">${icon('send',20)}</span><div><div style="font-weight:700;font-size:16px">Sent to Coach ${COACH.first}</div><div class="t13 muted" style="margin-top:2px">Today, 7:05 PM</div></div></div></div>
     <div class="card" style="margin:16px 16px 0">${C.vtl([
-      ['ok','Check-in sent', `Weight ${kg(ev.w)} kg · how the two weeks felt`],
+      ['ok','Check-in sent', `Weight ${kg(ev.w)} kg${ev.schedWas && ev.schedWas !== (s.days || ME.days) ? ` · ${s.days} days a week` : ''} · how the two weeks felt`],
       ['now',`${COACH.first} sees it with your workouts`,'Your streak, how each exercise felt and anything you flagged'],
       ['fut',`Next check-in · ${CI.next}`,`${AI_NAME} rebuilds your 4-week plan from both check-ins · ${COACH.first} approves it`]])}</div>
     `,
@@ -3734,6 +3819,10 @@ S.evaluation = (s) => {
     <div class="px">
       <div class="onb-q" style="margin-top:16px">What’s your current weight?</div>
       <div class="bm-grid one"><button class="bm-t${wset ? '' : ' empty'}" data-act="ciPick" data-arg="w"><span class="bm-l">Weight${icon('chev-d', 16)}</span><span class="bm-v">${wset ? bmVal(s, 'w', ev) : '<span class="bm-ph">Select</span>'}<i class="bm-cap">Last ${bmVal(s, 'w', { w:last }).replace(/<\/?[a-z]+>/g, ' ').replace(/\s+/g, ' ').trim()} · ${CI.lastLog}</i></span></button></div></div>
+    <div class="px">${(sc => `<div class="onb-q">Your schedule</div>
+      <button class="sched-row" data-act="ciPick" data-arg="days"><span>Days per week</span><span class="sv">${sc.days} ${sc.days === 1 ? 'day' : 'days'}${icon('chev-d', 16)}</span></button>
+      <div class="qlabel">Preferred days<span class="${prefOk(sc) ? '' : 'warn'}">${sc.days === 7 ? 'all 7' : `${sc.days} or more`}</span></div>
+      <div class="choice seven">${DOW.map((w, i) => `<button class="${sc.prefDays.includes(i) ? 'on' : ''}" data-act="ciPref" data-arg="${i}" aria-pressed="${sc.prefDays.includes(i)}"><b>${w}</b></button>`).join('')}</div>`)(ciSched(s))}</div>
     <div class="sec-title" style="margin-top:32px"><h3>The last two weeks</h3></div>
     <div class="px">
       <div class="onb-q" style="margin-top:0">How did your workouts feel overall?</div>${q('feel', [['easy','Too easy'],['right','About right'],['hard','Too hard']])}
@@ -3806,6 +3895,7 @@ const subj = (s) => (s.planFor && s.mplans[s.planFor]) || s;
 const loadTxt = (plan, unit) => { const w = plan.map(p => p[0]), lo = Math.min(...w), hi = Math.max(...w); return `${lo === hi ? kg(lo) : `${kg(lo)}–${kg(hi)}`} ${unit === 'kg each' ? 'kg each' : 'kg'}`; };
 function applyChange(e, i, k){
   if (!k) return { ...e };
+  if (k === 'hold') return { ...e, held:true }; // an injury (9 Dec): on hold until a trainer clears it
   if (k.startsWith('replace:')){ const o = SWAPS[i][+k.split(':')[1]];
     return { ...e, name:o.name, station:o.station, kind:o.kind || e.kind, mins:o.mins ?? e.mins, target:o.target ?? e.target, reps:o.reps ?? e.reps, load:o.load ?? e.load, unit:o.unit || e.unit, plan:o.plan || [], sets:o.plan ? o.plan.length : e.sets, note:undefined }; }
   if (e.kind === 'cardio') return { ...e, mins:k === 'shorter' ? Math.max(5, e.mins - 5) : e.mins + 5 };
@@ -3865,41 +3955,57 @@ function mplansFresh(){
   const rec = (o) => ({ planStatus:'pending', planVer:1, drafts:null, draftsB:null, trnNote:'', sent:null, verNotes:null, planEx:null, planExB:null, approvedAt:null, mins:45, health:[], warn:[], ...o });
   const s2 = scaleEx(EX, 1.1), s3 = s2.map((e, i) => i === 1 || i === 2 ? applyChange(e, i, 'heavier') : i === 4 ? applyChange(e, 4, 'replace:0') : { ...e });
   return {
-    karthik:rec({ n:'Karthik Rao', first:'Karthik', c:'#3E7CB1', since:'New member · yesterday 7:40 PM', note:'Night shifts on weekdays, so I train after 11 AM. Played cricket in college.',
-      facts:[['Goal', GOAL_L.muscle], ['Experience', EXP_L.some], ['Schedule', '4 days · 45 min'], ['Diet', 'Non-veg'], ['Gender', 'Male'], ['Body', '174 cm · 71 kg · 19.2% fat']],
+    karthik:rec({ n:'Karthik Rao', first:'Karthik', c:'#3E7CB1', since:'Joined yesterday', note:'Night shifts on weekdays, so I train after 11 AM. Played cricket in college.',
+      facts:[['Goal', GOAL_L.muscle], ['Experience', EXP_L.some], ['Schedule', '4 days · 45 min'], ['Preferred days', 'Mon, Tue, Thu, Fri, Sat'], ['Diet', 'Non-veg'], ['Gender', 'Male'], ['Body', '174 cm · 71 kg · 19.2% fat']],
       drafts:[scaleEx(EX, 1.3)], draftsB:[scaleEx(EX_B, 1.3)] }),
     // a 4-week update: Jod.ai restructured the plan from her workouts and feedback; each change says why
-    sneha:rec({ n:'Sneha Iyer', first:'Sneha', c:'#8E5BB5', since:'4-week update · today 6:40 AM', upd:true, planVer:3,
-      facts:[['Goal', GOAL_L.fit], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Diet', 'Veg'], ['Gender', 'Female'], ['Body', '161 cm · 57 kg · 29.4% fat']],
+    sneha:rec({ n:'Sneha Iyer', first:'Sneha', c:'#8E5BB5', since:'Check-in · today 6:40 AM', upd:true, planVer:3,
+      ci:[['Weight', '57.4 → 56.8 kg'], ['Workouts felt', 'Too easy'], ['Progress', 'Some progress'], ['Body during workouts', 'Mild discomfort'], ['Sent', 'Today 6:40 AM']],
+      facts:[['Goal', GOAL_L.fit], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Preferred days', 'Mon, Wed, Fri'], ['Diet', 'Veg'], ['Gender', 'Female'], ['Body', '161 cm · 57 kg · 29.4% fat']],
       health:['Lower back'], warn:[['Lower back injury or pain', 'Seated Row Machine · chest-supported']],
       drafts:[s2, s3], draftsB:[scaleEx(EX_B, 1.1), scaleEx(EX_B, 1.1)],
       verNotes:{ 3:{ ai:true, text:'', notes:{ 1:{ ks:['heavier'], why:'Too easy in 3 of 4 workouts' }, 2:{ ks:['heavier'], why:'Every set done · rated Just right' }, 4:{ ks:['replace:0'], why:'Lower back · a chest-supported row' } } } } }),
-    farah:rec({ n:'Farah Khan', first:'Farah', c:'#B5654A', since:'New member · today 8:52 AM', planStatus:'redo', sentAt:'9:20 AM',
-      facts:[['Goal', GOAL_L.lose], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Diet', 'Non-veg'], ['Gender', 'Female'], ['Body', '163 cm · 74 kg · 35.1% fat']],
+    farah:rec({ n:'Farah Khan', first:'Farah', c:'#B5654A', since:'Joined 8:52 AM', planStatus:'redo', sentAt:'9:20 AM',
+      facts:[['Goal', GOAL_L.lose], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Preferred days', 'Tue, Thu, Sat, Sun'], ['Diet', 'Non-veg'], ['Gender', 'Female'], ['Body', '163 cm · 74 kg · 35.1% fat']],
       health:['Knee'], warn:[['Knee injury or pain', 'Leg exercises · you watch the first set']], note:'Had knee surgery in March. Stairs still hurt on some days.',
       drafts:[scaleEx(EX, .85)], draftsB:[scaleEx(EX_B, .85)],
       sent:{ text:'Back after a knee injury. Swap the leg press, the angled one hurts her knee. Keep leg work light for two weeks.' } }),
     // a heart condition in the health check: Jod.ai held the plan back until the trainer has talked to him
-    vivek:rec({ n:'Vivek Menon', first:'Vivek', c:'#5B7A9C', since:'New member · today 7:05 AM', planStatus:'hold', planVer:0, holdFor:['Heart condition'],
-      facts:[['Goal', GOAL_L.lose], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Diet', 'Non-veg'], ['Gender', 'Male'], ['Body', '170 cm · 92 kg · 33.8% fat']],
+    vivek:rec({ n:'Vivek Menon', first:'Vivek', c:'#5B7A9C', since:'Joined 7:05 AM', planStatus:'hold', planVer:0, holdFor:['Heart condition'],
+      facts:[['Goal', GOAL_L.lose], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Preferred days', 'Any day'], ['Diet', 'Non-veg'], ['Gender', 'Male'], ['Body', '170 cm · 92 kg · 33.8% fat']],
       health:['Heart condition', 'High BP'], warn:[['Heart condition', 'Medical conditions from the health check']], note:'Felt dizzy on the stairs twice this month.',
       drafts:[scaleEx(EX, .9)], draftsB:[scaleEx(EX_B, .9)] }),
+    // an injury report (9 Dec): Jod.ai adjusted the plan around it; the trainer approves the change (sample data until the member's Report injury is built)
+    aditya:rec({ n:'Aditya Kulkarni', first:'Aditya', c:'#5E8C4A', since:'Updated yesterday 9:41 PM', planVer:3, mins:60, inj:{ area:'Shoulder', sev:'Moderate', at:'Wed 18 · 9:40 PM' },
+      facts:[['Goal', GOAL_L.muscle], ['Experience', EXP_L.some], ['Schedule', '3 days · 60 min'], ['Preferred days', 'Mon, Wed, Fri, Sat'], ['Diet', 'Non-veg'], ['Gender', 'Male'], ['Body', '181 cm · 78 kg · 17.5% fat']],
+      drafts:[scaleEx(EX, 1.3), scaleEx(EX, 1.3).map((e, i) => i === 2 || i === 3 ? applyChange(e, i, 'lighter') : i === 5 ? applyChange(e, i, 'hold') : { ...e })],
+      draftsB:[scaleEx(EX_B, 1.3), scaleEx(EX_B, 1.3).map((e, i) => i === 3 ? applyChange(e, i, 'lighter') : i === 5 ? applyChange(e, i, 'hold') : { ...e })],
+      verNotes:{ 3:{ ai:true, text:'', notes:{ 2:{ ks:['lighter'], why:'Shoulder · lighter while it heals' }, 3:{ ks:['lighter'], why:'Shoulder · overhead pull' }, 5:{ ks:['hold'], why:'Shoulder · moderate' },
+        b3:{ si:2, ks:['lighter'], why:'Shoulder · lighter while it heals' }, b5:{ si:5, ks:['hold'], why:'Shoulder · moderate' } } } } }),
+    lakshmi:rec({ n:'Lakshmi Iyer', first:'Lakshmi', c:'#6E4A8C', since:'Updated today 7:16 AM', planVer:2, inj:{ area:null, sev:'Mild', at:'Today · 7:15 AM' },
+      facts:[['Goal', GOAL_L.fit], ['Experience', EXP_L.new], ['Schedule', '3 days · 45 min'], ['Preferred days', 'Mon, Wed, Fri'], ['Diet', 'Veg'], ['Gender', 'Female'], ['Body', '155 cm · 61 kg · 32.0% fat']],
+      drafts:[scaleEx(EX, .9), scaleEx(EX, .9).map((e, i) => e.kind === 'cardio' ? { ...e } : applyChange(e, i, 'lighter'))],
+      draftsB:[scaleEx(EX_B, .9), scaleEx(EX_B, .9)],
+      verNotes:{ 2:{ ai:true, text:'', notes:Object.fromEntries(EX.map((e, i) => [i, e]).filter(([, e]) => e.kind !== 'cardio').map(([i]) => [i, { ks:['lighter'], why:'Mild · no area given · this week' }])) } } }),
     priya:rec({ n:'Priya Sharma', first:'Priya', c:'#7A5BB5', planStatus:'approved', planVer:2, approvedAt:'today', apOrd:2, week:1,
-      facts:[['Goal', GOAL_L.strong], ['Experience', EXP_L.some], ['Schedule', '3 days · 45 min'], ['Diet', 'Eggetarian'], ['Gender', 'Female'], ['Body', '158 cm · 52 kg · 24.8% fat']],
+      facts:[['Goal', GOAL_L.strong], ['Experience', EXP_L.some], ['Schedule', '3 days · 45 min'], ['Preferred days', 'Tue, Thu, Sat'], ['Diet', 'Eggetarian'], ['Gender', 'Female'], ['Body', '158 cm · 52 kg · 24.8% fat']],
       planEx:scaleEx(EX, 1.1), planExB:scaleEx(EX_B, 1.1) }),
     meera:rec({ n:'Meera Nair', first:'Meera', c:'#4F8A6B', planStatus:'approved', planVer:4, approvedAt:'yesterday', apOrd:1, week:1,
-      facts:[['Goal', GOAL_L.lose], ['Experience', EXP_L.exp], ['Schedule', '4 days · 45 min'], ['Diet', 'Veg'], ['Gender', 'Female'], ['Body', '166 cm · 68 kg · 31.0% fat']],
+      facts:[['Goal', GOAL_L.lose], ['Experience', EXP_L.exp], ['Schedule', '4 days · 45 min'], ['Preferred days', 'Every day'], ['Diet', 'Veg'], ['Gender', 'Female'], ['Body', '166 cm · 68 kg · 31.0% fat']],
       health:['Asthma'], warn:[['Asthma', 'Medical conditions from the health check']], note:'I carry an inhaler.',
       planEx:scaleEx(EX, 1.2), planExB:scaleEx(EX_B, 1.2) }),
   };
 }
 
 /* ---------- sample data: other members (Arjun comes from the prototype state) ---------- */
+// grp: Injuries, New members or Check-ins (9 Dec); due: the next workout, a Home calendar day (10 is today, Thu 19)
 const PLAN_Q = [ // the sample members' rows; status, text and order come from their plans (mplans)
-  { k:'karthik', n:'Karthik Rao', c:'#3E7CB1', t1:'New member · plan v1', w:'14 h', ord:840 },
-  { k:'sneha', n:'Sneha Iyer', c:'#8E5BB5', t1:'4-week update · plan v3', w:'3 h', ord:180 },
-  { k:'farah', n:'Farah Khan', c:'#B5654A' },
-  { k:'vivek', n:'Vivek Menon', c:'#5B7A9C', t1:'New member · plan v1', w:'2 h', ord:120 },
+  { k:'karthik', n:'Karthik Rao', c:'#3E7CB1', grp:'new', due:11, t1:'First plan' },
+  { k:'sneha', n:'Sneha Iyer', c:'#8E5BB5', grp:'checkin', due:11, t1:'Week 4 · 3 changes' },
+  { k:'farah', n:'Farah Khan', c:'#B5654A', grp:'new', due:14 },
+  { k:'vivek', n:'Vivek Menon', c:'#5B7A9C', grp:'new', due:12 },
+  { k:'aditya', n:'Aditya Kulkarni', c:'#5E8C4A', grp:'injury', due:12, t1:'Shoulder · moderate' },
+  { k:'lakshmi', n:'Lakshmi Iyer', c:'#6E4A8C', grp:'injury', due:10, t1:'No area given · mild' },
   { k:'priya', n:'Priya Sharma', c:'#7A5BB5' },
   { k:'meera', n:'Meera Nair', c:'#4F8A6B' },
 ];
@@ -4057,11 +4163,13 @@ const HELP_PAST = [['12 Nov','Spotting · Leg press','Resolved · 3 min'],['3 No
 const rebuiltNow = (sj) => { const m = (sj.verNotes || {})[sj.planVer]; return !!m && !m.ai; };
 // why Jod.ai held the plan back (No silent skip, 4 Dec): a sample member's reasons, or the conditions on the hold list
 const holdWhy = (sj) => sj.holdFor || (sj.medical === 'yes' ? sj.conditions || [] : []).filter(k => HOLD_CONDS.includes(k)).map(k => COND_L[k]);
-const planRowOf = (sj, x) => sj.planStatus === 'hold' ? { ...x, st:'review', hold:true, t:`No plan · ${sj.advised ? 'doctor’s check advised' : `${(holdWhy(sj)[0] || 'health check').toLowerCase()}${holdWhy(sj).length > 1 ? ` +${holdWhy(sj).length - 1}` : ''}`}`, ord:9999 }
-  : sj.planStatus === 'pending' ? { ...x, st:'review', t:rebuiltNow(sj) ? `Plan v${sj.planVer} · rebuilt from your notes` : x.t1, w:rebuiltNow(sj) ? 'now' : x.w, ord:rebuiltNow(sj) ? -1 : x.ord }
-  : sj.planStatus === 'redo' ? { ...x, st:'redo', t:sj.planVer === 0 ? `Plan v1 · cleared at ${sj.sentAt || '9:41 AM'}` : `Plan v${sj.planVer + 1} · your notes at ${sj.sentAt || '9:40 AM'}`, ord:0 }
-  : { ...x, st:'approved', t:`Plan v${sj.planVer} · approved ${sj.approvedAt || '9 Nov'}`, ord:sj.apOrd || 0 };
-const arjunPlan = (s) => planRowOf(s, { me:true, t1:'New member · plan v1', w:'25 min', ord:25 });
+const planRowOf = (sj, x) => sj.planStatus === 'hold' ? { ...x, st:'review', hold:true, t:sj.advised ? 'doctor’s check advised' : `${(holdWhy(sj)[0] || 'health check').toLowerCase()}${holdWhy(sj).length > 1 ? ` +${holdWhy(sj).length - 1}` : ''}`, ord:9999 }
+  : sj.planStatus === 'pending' ? { ...x, st:'review', t:rebuiltNow(sj) ? `Plan v${sj.planVer} · rebuilt from your notes` : x.t1, ord:rebuiltNow(sj) ? 99999 : 0 }
+  : sj.planStatus === 'redo' ? { ...x, st:'redo', t:'', ord:0 }
+  : { ...x, st:'approved', t:`v${sj.planVer} · approved ${sj.approvedAt || '9 Nov'}`, ord:sj.apOrd || 0 };
+const arjunPlan = (s) => planRowOf(s, { me:true, grp:'new', due:12, t1:'First plan' });
+// the next workout, the row's deadline: "Today", "Fri 20"
+const dueLbl = (i) => i === CAL.today ? 'Today' : (d => `${DOW[(d.getDay() + 6) % 7]} ${d.getDate()}`)(calDate(i));
 const planRows = (s) => { const G = { review:0, redo:1, approved:2 }, rows = [arjunPlan(s), ...PLAN_Q.map(x => planRowOf(s.mplans[x.k], x))];
   return (s.allClear ? rows.filter(x => x.me || x.st === 'approved') : rows).sort((a, b) => G[a.st] - G[b.st] || b.ord - a.ord); };
 const planCount = (s, st) => planRows(s).filter(x => x.st === st).length;
@@ -4098,14 +4206,22 @@ const fchips = (act, cur, list) => `<div class="tr-chips">${list.map(([k, lb, n]
 const flagTag = (f) => ({ review:'<span class="tag acc">Review</span>', redo:`<span class="tag">${icon('sparkles',11)}Rebuilding</span>`, help:`<span class="tag acc">${icon('headset',11)}Help</span>`, hold:'<span class="tag bad">On hold</span>', noplan:'<span class="tag bad">No plan</span>' }[f] || '');
 
 /* ---------- 1 · Plans ---------- */
+/* Plans in three groups (9 Dec, the product designer: "it should be onboarded new users separate, the check-in plan changes separate and one for
+   reporting I am injured"). One list, each group with its count: Injuries first (they change the next workout), New members (a held plan on top),
+   Check-ins. Each row shows its deadline, the next workout (was the time waiting, "14 h"). A plan Jod.ai is rebuilding stays in its group with a
+   Rebuilding tag (was its own tab); approved plans are one row at the bottom (was a tab). */
+const PLAN_GRP = [['injury', 'Injuries', 'No injuries reported'], ['new', 'New members', 'No new members'], ['checkin', 'Check-ins', 'No check-ins']];
 T.plans = (s) => {
-  const f = s.planFilter || 'review', rows = planRows(s).filter(x => x.st === f);
-  const right = (x) => x.hold ? '<span class="tag bad">No plan</span>' : x.st === 'review' ? `<span class="t12 muted" style="font-weight:600">${x.w}</span>` : x.st === 'redo' ? `<span class="tag">${icon('sparkles',11)}Rebuilding</span>` : `<span class="tag good">${icon('check',11,'stroke-width="2.6"')}Active</span>`;
-  const row = (x) => `<button class="mrow2" data-act="trnOpenPlan" data-arg="${x.k || ''}">${C.person(x, 44)}<div class="mn"><div class="t">${x.me ? ME.name : x.n}</div><div class="s">${x.t}</div></div>${right(x)}${icon('chev-r',18)}</button>`;
-  return { pb:128, body:`${trHead('Plans')}
-    ${fchips('planFilter', f, [['review','To review',planCount(s, 'review')],['redo','Rebuilding',planCount(s, 'redo')],['approved','Approved',planCount(s, 'approved')]])}
-    <div class="tr-sort" ${rows.length ? '' : 'style="visibility:hidden"'}>${f === 'review' ? 'Oldest first' : 'Latest first'}${icon('chev-d',14)}</div>
-    <div class="card tr-list">${rows.length ? rows.map(row).join('') : `<div class="tr-empty">${{ review:'No plans to review', redo:'No plans rebuilding', approved:'No approved plans' }[f]}</div>`}</div>`,
+  const rows = planRows(s), ap = rows.filter(x => x.st === 'approved');
+  const row = (x) => { const tag = x.hold ? '<span class="tag bad">No plan</span>' : x.st === 'redo' ? `<span class="tag">${icon('sparkles',11)}Rebuilding</span>` : '';
+    return `<button class="mrow2" data-act="trnOpenPlan" data-arg="${x.k || ''}">${C.person(x, 44)}<div class="mn"><div class="t">${x.me ? ME.name : x.n}</div><div class="s">${tag}${tag ? ' ' : ''}${x.t}</div></div>
+      ${x.st === 'approved' ? `<span class="tag good">${icon('check',11,'stroke-width="2.6"')}Active</span>` : `<span class="pl-due"><i>${x.grp === 'new' ? 'First workout' : 'Next workout'}</i><b>${dueLbl(x.due)}</b></span>`}${icon('chev-r',18)}</button>`; };
+  if (s.planFilter === 'approved') return { pb:128, body:`${C.nav({ leftAct:'planFilter', title:'Approved plans', sub:`${ap.length} ${ap.length === 1 ? 'plan' : 'plans'}`, right:null }).replace('data-act="planFilter"', 'data-act="planFilter" data-arg="review"')}
+    <div class="card tr-list" style="margin-top:8px">${ap.length ? ap.map(row).join('') : '<div class="tr-empty">No approved plans</div>'}</div>`, fixed:trTabs('plans', s) };
+  const sec = ([g, title, none]) => { const list = rows.filter(x => x.st !== 'approved' && x.grp === g).sort((a, b) => (b.hold ? 1 : 0) - (a.hold ? 1 : 0) || a.due - b.due);
+    return `<div class="sec-title"><h3>${title}</h3><a>${list.length}</a></div><div class="card tr-list">${list.length ? list.map(row).join('') : `<div class="tr-empty">${none}</div>`}</div>`; };
+  return { pb:128, body:`${trHead('Plans')}${PLAN_GRP.map(sec).join('')}
+    ${ap.length ? `<button class="card pl-ap" data-act="planFilter" data-arg="approved"><span class="mn">Approved plans</span><b>${ap.length}</b>${icon('chev-r',18)}</button>` : ''}`,
     fixed:trTabs('plans', s) };
 };
 
@@ -4122,13 +4238,13 @@ T.review = (s) => {
     if (sr(p) !== sr(e)) out.push(f(sr(p), sr(e), '')); return out; };
   const wasTxt = (k) => { const p = wasOf(k), e = exOf(k); return p.name !== e.name ? p.name : e.kind === 'cardio' ? `${p.mins} min` : parts(p, e, (a, b, u) => a + u).join(' · '); };
   // weights on one line, sets × reps on the next, when both changed
-  const diffTxt = (k) => { const p = wasOf(k), e = exOf(k); return p.name !== e.name ? `→ ${e.name}${e.kind === 'cardio' ? '' : ` · ${wsOf(e)} ${unitS(e)}`}` : e.kind === 'cardio' ? `${p.mins} → ${e.mins} min` : parts(p, e, (a, b, u) => `${a} → ${b}${u}`).join('<br>'); };
-  const row = (e, k) => `<div class="tr-x">${C.thumb(e.mus, e.view, 44)}<div class="mn"><div class="t">${e.name}</div><div class="s">${exMetaT(e)}</div>${changed(k) ? `<div class="tr-was">was ${wasTxt(k)}</div>` : ''}</div></div>`;
+  const diffTxt = (k) => { const p = wasOf(k), e = exOf(k); if (e.held && !p.held) return 'On hold · until you clear it'; return p.name !== e.name ? `→ ${e.name}${e.kind === 'cardio' ? '' : ` · ${wsOf(e)} ${unitS(e)}`}` : e.kind === 'cardio' ? `${p.mins} → ${e.mins} min` : parts(p, e, (a, b, u) => `${a} → ${b}${u}`).join('<br>'); };
+  const row = (e, k) => `<div class="tr-x">${C.thumb(e.mus, e.view, 44)}<div class="mn"><div class="t">${e.name}</div><div class="s">${exMetaT(e)}</div>${e.held ? '' : changed(k) ? `<div class="tr-was">was ${wasTxt(k)}</div>` : ''}</div>${e.held ? '<span class="tag bad">On hold</span>' : ''}</div>`;
   const diffs = made ? Object.keys(made.notes) : [];
   const who = me ? ME.name : sj.n;
-  const status = view ? `Approved ${sj.approvedAt || '9 Nov'} · week ${me ? PROGRAM.week : sj.week} of ${PROGRAM.weeks}` : made && !made.ai ? 'Rebuilt today 9:41 AM' : me ? 'New member · today 9:13 AM' : sj.since;
+  const status = view ? `Approved ${sj.approvedAt || '9 Nov'} · week ${me ? PROGRAM.week : sj.week} of ${PROGRAM.weeks}` : made && !made.ai ? 'Rebuilt 9:41 AM' : me ? 'Joined 9:13 AM' : sj.since;
   const b = s.body.h ? s.body : SCANS[0], sc = s.onbScan || SCANS[0], lim = (s.areas || []).map(a => AREA_L[a]);
-  const facts = me ? [['Goal', GOAL_L[s.goal || ME.goal]], ['Experience', EXP_L[s.exp || ME.exp]], ['Schedule', `${s.days || ME.days} days · ${s.mins || ME.mins} min`], ['Diet', dietTxt(s, s.diet || ME.diet)], ['Gender', GENDER_L[s.gender || ME.gender]], ['Age', `${ageOf(s.dob || ME.dob)} years`], ['Body', `${kg(b.h)} cm · ${kg(b.w)} kg · ${kg(sc.bf)}% fat`]] : sj.facts;
+  const facts = me ? [['Goal', GOAL_L[s.goal || ME.goal]], ['Experience', EXP_L[s.exp || ME.exp]], ['Schedule', `${s.days || ME.days} days · ${s.mins || ME.mins} min`], ['Preferred days', prefTxt(s.prefDays || ME.prefDays)], ['Diet', dietTxt(s, s.diet || ME.diet)], ['Gender', GENDER_L[s.gender || ME.gender]], ['Age', `${ageOf(s.dob || ME.dob)} years`], ['Body', `${kg(b.h)} cm · ${kg(b.w)} kg · ${kg(sc.bf)}% fat`]] : sj.facts;
   const note = me ? noteOf(s) : sj.note;
   const hc = me ? hcItems(s) : sj.health;
   const warns = me ? [...(s.injury !== 'no' && lim.includes('Shoulder') ? [['Shoulder injury or pain', `${plan[5].name} · you watch the first set`]] : []),
@@ -4137,31 +4253,39 @@ T.review = (s) => {
   const bar = view || redo || ro ? '' : hold ? `<div class="fade-b"></div><div class="actbar"><button class="btn sec" data-act="trnAdvise" ${sj.advised ? 'disabled' : ''}>${sj.advised ? 'Doctor advised' : 'Advise a doctor'}</button><button class="btn pri" data-act="trnClear">${icon('check',18,'stroke-width="2.6"')}Clear to train</button></div>`
     : `<div class="fade-b"></div><div class="actbar"><button class="btn sec" data-act="trnChanges">${icon('sparkles',18)}Regenerate</button><button class="btn pri" data-act="trnApprove">${icon('check',18,'stroke-width="2.6"')}Approve v${ver}</button></div>`;
   const why = holdWhy(me ? s : sj);
+  // 9 Dec: each group opens on what needs the trainer. Injury: what the member reported, then what Jod.ai changed for it. Check-in: the member's
+  // answers, then what changed and why. New member: What to check, then the plan. The profile facts moved to the end.
+  const q = me ? { grp:'new', due:12 } : PLAN_Q.find(x => x.k === s.planFor) || {}, ai = made && made.ai;
+  const lead = sj.inj ? `<div class="sec-title"><h3>Injury report</h3></div><div class="card tr-box">
+      <div class="kv"><span>Area</span><b${sj.inj.area ? '' : ' class="none"'}>${sj.inj.area || 'Not given'}</b></div><div class="kv"><span>How bad</span><b>${sj.inj.sev}</b></div><div class="kv"><span>Reported</span><b>${sj.inj.at}</b></div></div>`
+    : sj.ci ? `<div class="sec-title"><h3>Check-in answers</h3></div><div class="card tr-box">${sj.ci.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>` : '';
+  const hcHere = !sj.inj && !sj.ci, health = `${hcRows(me ? s : sj)}${note ? `<div class="kv-note"><span>Note from ${me ? ME.first : sj.first}</span><div class="tr-q">“${esc(note)}”</div></div>` : ''}`;
+  const checks = `<div class="sec-title"><h3>What to check</h3></div>
+    <div class="card tr-box${hcHere || warns.length ? '' : ' oks-only'}">
+      ${warns.length ? `<div class="tr-warns">${warns.map(([t, w]) => C.check('warn', t, w)).join('')}</div>` : ''}
+      ${hcHere ? health : ''}
+      ${hold || (redo && ver === 0) ? '' : `<div class="tr-oks">${hc.length || note ? C.check('ok', `Built with the health answers`, [...hcCount(me ? s : sj), ...(note ? [`note from ${me ? ME.first : sj.first}`] : [])].join(' · ')) : ''}
+      ${C.check('ok', `${BRAND.short} equipment · fits ${me ? s.mins || ME.mins : sj.mins} min`, `All ${nEx} exercises · each workout about ${TODAY.mins} min`)}</div>`}</div>`;
   return { pb:view || (redo && !hold) || (ro && !hold) ? 48 : 130, body:`${C.nav({ leftAct:ro ? 'trnMember' : 'trnBackPlans', title:hold ? 'No plan' : view || ro ? `Plan v${ver}` : 'Review plan', sub:hold ? `${who} · health check` : `${who} · v${redo ? ver + 1 : ver}`, right:null })}
     ${hold ? `<div class="card tr-nohold"><div class="row gap12" style="align-items:flex-start"><span class="nh-ic">${icon('alert',20)}</span><div style="min-width:0"><div style="font-weight:600;font-size:16px">${AI_NAME} didn’t build a plan</div><div class="nh-t">Talk to ${me ? ME.first : sj.first} before the first workout. A doctor should check first.</div></div></div>
       <div class="nh-list">${why.map(w => `<div>${w}<span>Health check</span></div>`).join('')}</div>
       ${sj.advised ? `<div class="nh-t" style="margin-top:8px">${icon('check',13,'stroke-width="2.6"')} Doctor’s check advised · ${sj.advisedAt || '9:41 AM'}</div>` : ''}</div>` : ''}
     ${redo ? `<div class="card tr-rebuild"><span class="tr-spin"></span><div style="min-width:0"><div style="font-weight:600">${AI_NAME} is ${ver === 0 ? 'building' : 'rebuilding'} the plan</div><div class="t13 muted" style="margin-top:2px">Plan v${ver + 1} · ${ver === 0 ? 'cleared by you' : 'from your notes'} at ${sj.sentAt || '9:40 AM'}</div>${sj.sent.text ? `<div class="tr-q">“${esc(sj.sent.text)}”</div>` : ''}</div></div>` : ''}
-    <div class="card tr-mcard">
-      <div class="row gap12">${me ? C.avatar('me', 48) : C.ini(sj.n, sj.c, 48)}<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:17px">${who}</div><div class="t13 muted" style="margin-top:2px">${status}</div></div>${me ? `<button class="btn-ic" data-act="trnMember" aria-label="Member record">${icon('user',18)}</button>` : ''}</div>
-      <div class="divider mt16"></div>
-      ${facts.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}
-      ${hcRows(me ? s : sj)}
-      ${note ? `<div class="kv-note"><span>Note from ${me ? ME.first : sj.first}</span><div class="tr-q">“${esc(note)}”</div></div>` : ''}</div>
-    ${diffs.length || (made && made.text) ? `<div class="sec-title"><h3>Changes from v${ver - 1}</h3><a>${diffs.length}</a></div>
+    <div class="card tr-mcard tr-top">
+      <div class="row gap12">${me ? C.avatar('me', 48) : C.ini(sj.n, sj.c, 48)}<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:17px">${who}</div><div class="t13 muted" style="margin-top:2px">${status}</div></div>
+        ${!view && q.due != null ? `<span class="pl-due"><i>${q.grp === 'new' ? 'First workout' : 'Next workout'}</i><b>${dueLbl(q.due)}</b></span>` : ''}${me ? `<button class="btn-ic" data-act="trnMember" aria-label="Member record">${icon('user',18)}</button>` : ''}</div></div>
+    ${lead}
+    ${diffs.length || (made && made.text) ? `<div class="sec-title"><h3>${ai ? `What ${AI_NAME} changed` : `Changes from v${ver - 1}`}</h3><a>${diffs.length}</a></div>
     <div class="card tr-diff">${made.text ? `<div class="tr-dr"><div class="mn"><div class="t">Your instructions</div><div class="tr-q">“${esc(made.text)}”</div></div></div>` : ''}
       ${diffs.map(k => { const n = made.notes[k]; return `<div class="tr-dr"><div class="mn"><div class="t">${wasOf(k).name}</div><div class="s">${inBTxt(k)}${diffTxt(k)}</div>${n.why ? `<div class="tr-why">${icon('sparkles', 12)}${n.why}</div>` : ''}</div></div>`; }).join('')}
       ${diffs.length ? '' : '<div class="tr-dr"><div class="mn"><div class="s">Exercises unchanged</div></div></div>'}</div>` : ''}
-    ${hold || (redo && ver === 0) ? '' : `<div class="sec-title"><h3>Checks</h3></div>
-    <div class="card" style="margin:0 16px;padding:4px 16px">
-      ${hc.length || note ? C.check('ok', `Built with the health answers`, [...hcCount(me ? s : sj), ...(note ? [`note from ${me ? ME.first : sj.first}`] : [])].join(' · ')) : ''}
-      ${C.check('ok', `All ${nEx} exercises use ${BRAND.short} equipment`, '')}
-      ${C.check('ok', `Fits ${me ? s.mins || ME.mins : sj.mins} min`, `Each workout about ${TODAY.mins} min`)}
-      ${warns.map(([t, w]) => C.check('warn', t, w)).join('')}</div>
-    <div class="sec-title"><h3>${WORKOUT.A.title}</h3><a>${plan.length} exercises</a></div>
+    ${checks}
+    ${hold || (redo && ver === 0) ? '' : `<div class="sec-title"><h3>${WORKOUT.A.title}</h3><a>${plan.length} exercises</a></div>
     <div class="card tr-list">${plan.map((e, i) => row(e, i)).join('')}</div>
     <div class="sec-title"><h3>${WORKOUT.B.title}</h3><a>${planB.length} exercises</a></div>
-    <div class="card tr-list">${planB.map((e, i) => row(e, 'b' + i)).join('')}</div>`}`,
+    <div class="card tr-list">${planB.map((e, i) => row(e, 'b' + i)).join('')}</div>`}
+    <div class="sec-title"><h3>Profile</h3></div>
+    <div class="card tr-box">${facts.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}${hcHere ? '' : health}</div>`,
     fixed:bar };
 };
 
@@ -4277,6 +4401,7 @@ T.member = (s) => {
       <div class="kv"><span>Goal</span><b>${GOAL_L[s.goal || ME.goal]}</b></div>
       <div class="kv"><span>Experience</span><b>${EXP_L[s.exp || ME.exp]}</b></div>
       <div class="kv"><span>Schedule</span><b>${s.days || ME.days} days · ${s.mins || ME.mins} min</b></div>
+      <div class="kv"><span>Preferred days</span><b>${prefTxt(s.prefDays || ME.prefDays)}</b></div>
       <div class="kv"><span>Diet</span><b>${dietTxt(s, s.diet || ME.diet)}</b></div>
       ${hcRows(s)}
       <div class="kv"><span>Gender</span><b>${GENDER_L[s.gender || ME.gender]}</b></div>
@@ -4616,6 +4741,7 @@ function buildTrainer(s){
   const scr = { plans:T.plans, review:T.review, help:T.help, request:T.request, members:T.members, member:T.member, add:T.addMember, added:T.added, trainers:T.trainers, trainer:T.trainer, history:T.history, addTr:T.addTrainer, trAdded:T.trAdded,
     msgs:T.msgs, thread:T.thread, more:T.more, profile:T.profile, equip:T.equip, trEdit:T.trEdit }[s.trn] || (isMgr(s) ? T.members : T.plans);
   const base = scr(s);
+  base.fixed = base.fixed || ''; // a sheet or toast is appended below
   if (s.trnSheet === 'changes') base.fixed += trnChangesSheet(s);
   if (s.trnSheet === 'resolve' && s.req) base.fixed += trnResolveSheet(s);
   if (s.trnSheet === 'invited') base.fixed += trnInvitedSheet(s);
@@ -4797,7 +4923,7 @@ const TRN_ACTIONS = {
     const d = drafts(sj), db = draftsB(sj); sj.planEx = d[d.length - 1].map(e => ({ ...e })); sj.planExB = db[db.length - 1].map(e => ({ ...e }));
     if (me){ P.log = P.planEx.map(e => (e.plan || []).map(([w, r]) => ({ w, r, pw:w, pr:r, done:false }))); P.planNew = true; }
     P.apSeq = (P.apSeq || 10) + 1; Object.assign(sj, { planStatus:'approved', approvedAt:'today', apOrd:P.apSeq });
-    Object.assign(P, { trn:'plans', planFilter:'approved', trnSheet:null, planFor:null }); toast(`Plan v${sj.planVer} approved${sj.upd ? '' : ` · ${me ? ME.first : sj.first} can start`}`); },
+    Object.assign(P, { trn:'plans', planFilter:null, trnSheet:null, planFor:null }); toast(`Plan v${sj.planVer} approved${sj.upd ? '' : ` · ${me ? ME.first : sj.first} can start`}`); },
   // Resolve: one tap for spotting; pain and equipment ask for the outcome, since it lifts or keeps the hold, or marks a machine out of order
   trnResolveOpen(){ if (!P.req) return; if (P.req.type === 'spotting'){ P.req.status = 'resolved'; P.trn = 'help'; toast('Resolved'); return; } P.trnSheet = 'resolve'; P.resolveOutcome = null; },
   trnResolveOther(){ P.otherDone = true; toast('Resolved'); },
@@ -4832,7 +4958,7 @@ document.addEventListener('input', e => { const t = e.target; if (!t.closest || 
 });
 
 /* =========================================================
-   GYM JODI · SCREEN & FEATURE INDEX
+   GYM JODY · SCREEN & FEATURE INDEX
    ========================================================= */
 const IDX_FEAT = {
   '01':'Signed out: +91 phone number (the one the gym has on file) and Get code',
@@ -4853,6 +4979,8 @@ const IDX_FEAT = {
   '08c':'Body fat: the same sheet in %, with no unit switch (3–60)',
   '08e':'Date of birth (7 Dec, required): a day · month · year wheel (1940–2012) in the same sheet; the tile then shows the date and the age; the trainer sees the age on plan review and the member record, and Profile shows it',
   '08d':'Visceral fat: two decimal places; lean, fat and visceral fat follow kg / lb; a value already set gets Clear beside Save, since composition is optional',
+  '09c':'Preferred days (9 Dec, the product designer: “if the person has said workout days 5 then the preferred days selected has to be 5 or more”): seven day tiles under Schedule, Mon first, multi-select. Optional until Days per week is set; then the note says “5 or more” (orange while short) and Continue stays off until at least 5 are picked. Jod.ai puts the workouts on these days',
+  '09d':'Six days picked for 5 a week: more than needed is fine and gives Jod.ai room; Continue is on. The trainer sees Preferred days on the plan review and the member record',
   '09a':'Days per week: the scroll wheel, 1 to 7 (was 2 / 3 / 4 / 5 tiles, then a dropdown, both 4 Dec)',
   '09b':'Time per session: the scroll wheel, 15 to 180 min in 5-min steps (the 20 / 30 / 45 / 60 / Custom tiles are gone, 4 Dec)',
   '12a':`A condition on the hold list (prototype: Heart condition): ${AI_NAME} doesn’t build a plan; the member waits for the trainer’s check (No silent skip, 4 Dec)`,
@@ -4937,6 +5065,9 @@ const IDX_FEAT = {
   '38j':'Settings, behind the gear at the top right of Profile: Privacy & consent, Units, Theme, Diet, Notifications, My gym, Log out',
   '38f':'Weight in kg or lb, height in cm or ft',
   '38i':'Theme: Dark or Light, each a small preview; it applies at once (the same switch as the prototype’s top-right toggle)',
+  '38q':'Schedule in Settings (9 Dec; changed 10 Dec, the product designer: “the number of days on top, horizontally like the normal settings options, and that number should be locked … it can be changed when your 2-week assessment pop-up comes up”): Days per week is a settings row with a lock; Preferred days stay editable, with onboarding’s rule; Save moves the same workouts from next week (“Saved · from Mon 23”)',
+  '38s':'Tapping the locked row says where it changes, rather than a sentence always on screen (“just show text when the user tries to tap it”): “Change it at your 2-week check-in · Sun 22”',
+  '38r':'Preferred days below the locked number: 3 days a week with 2 picked, so “3 or more” is orange and Save stays off',
   '38g':'Veg, Eggetarian, Non-veg, Vegan',
   '38h':'Gym, branch, trainer, member since, sign-in number, Directions',
   '40a':'The new report is being read; Save waits until it’s done',
@@ -4951,11 +5082,19 @@ const IDX_FEAT = {
   '42h':'Workout streak, from the card on Profile: the same streak (Arjun on Thu 19: 6 in a row since Mon 2 Nov, Thu 12 saved, today and Sat 21 to come) with “workouts in a row” under the number and the headline and its line as one short paragraph above the six workouts (8 Dec), on its own page with a back button; no check-in steps. The check-in itself is the pop-up. The calendar and the longest streaks follow below (8 Dec)',
   '42i':'Below the streak (8 Dec): the month on a glass card, on the page’s own background. Workouts done are orange, saved ice blue, missed grey, today ringed, to come dashed; a band joins the workouts of each streak, rest days included. ‹ › or a sideways swipe step a month. Then Longest streaks: the five longest, the one running tagged Current',
   '42j':'The month button opens every month since the first plan (Aug 2026), grouped by year; picking one jumps there',
+  '42l':'A member on 4 workouts a week (Mon, Tue, Thu, Fri; sample history since 17 Aug, 9 Dec). The row holds the plan’s two weeks, 8 workouts: Tue 10 missed and saved, today ringed, Fri 20 to come. 13 in a row, best 21 (17 Aug – 22 Sep)',
+  '42m':'5 a week (Mon–Fri): 10 workouts in the row, smaller circles with the day over the date. Nothing missed since Mon 5 Oct (Wed 28 Oct saved), so 32 in a row is a new best; the line says “so far” while workouts are still to come',
+  '42n':'6 a week (Mon–Sat): 12 in the row, the day as one letter over the date. Wed 18 (yesterday) was missed and today hasn’t been done yet, so the 19 is frozen: “Make it to today’s workout and it’s back.” Best 29',
+  '42o':'7 a week (every day): 14 in the row. Sat 14 and Sun 15 were both missed, so the 25 ended and a new streak started Mon 16 (3 so far). Best 33, with a save most weeks (see the open question on daily plans)',
   '42k':'September: the 15-workout streak (17 Aug – 21 Sep, Fri 28 Aug saved) ends when Wed 23 and Fri 25 are missed; the next one starts Mon 28',
+  '42p':'Your schedule in the check-in (10 Dec): the place where Days per week changes, since Settings locks it. Filled with the current schedule; Days per week opens the wheel, Preferred days follow the same rule. Here 5 a week with 4 days picked, so “5 or more” is orange and Send stays off although every question is answered. Sent, the line adds “5 days a week” and Jod.ai builds the next plan on it',
   '42g':'Step 2, what Jod.ai needs to rebuild the plan (8 Dec, the product designer: “ask current weight … no need for that InBody scan portion, the 3 questions are enough, did the trainer respond not required”): What’s your current weight? (empty until set; the wheel starts at the last weight, shown on the tile as “Last 85.0 kg · 16 Nov”), then The last two weeks: how the workouts felt, progress noticed, how the body felt (Pain or injury: Coach Ravi checks in first). Send stays off until all four are answered. The scan, body composition and the trainer question are Feature Bank #47',
   '42b':'Sent: what went to Coach Ravi, and the next check-in (Sun 6 Dec), where Jod.ai rebuilds the 4-week plan from both',
-  '43':`Plans to review, rebuilding and approved, with counts; oldest first; every row opens that member's plan`,
-  '43a':'No plans to review',
+  '43':`Plans in three groups (9 Dec, the product designer: “onboarded new users separate, the check-in plan changes separate and one for reporting I am injured”): Injuries first, since they change the next workout; New members, a held plan on top; Check-ins. Each group has its count; each row shows the deadline, the member’s next (or first) workout, instead of the time waiting. A plan ${AI_NAME} is rebuilding stays in its group with a Rebuilding tag; approved plans are one row at the bottom. Every row opens`,
+  '43a':'Nothing waiting: each group says so; approved plans stay one row away',
+  '43c':'Approved plans, from the row at the bottom of Plans (it was a tab); back returns to the groups',
+  '44d':`An injury (sample data until the member’s Report injury is built, 9 Dec): the review opens on what Aditya reported (area, how bad, when), then what ${AI_NAME} changed because of it, each with its reason: the shoulder exercises on hold until the trainer clears them, two pulls and presses lighter. Then What to check, the plan (held ones tagged) and the profile. Approve or Regenerate`,
+  '44e':`An injury with no area given (the area is optional): mild, so ${AI_NAME} made every strength exercise lighter for the week; the trainer approves or asks for something else`,
   '69':'Messages (4 Dec): the trainer’s own members, unread first, with search and an Unread filter; Arjun’s row is the live chat from the member app (other rows are samples)',
   '69a':'A new message from Arjun: the row is bold with a count, and the Messages tab shows it',
   '70':'The chat with Arjun, the other side of his Trainer tab: his messages on the left, the trainer’s on the right; Message on the member record opens it too',
@@ -4965,9 +5104,9 @@ const IDX_FEAT = {
   '72':'Equipment (from More): every station, out-of-order ones first, by type, with search',
   '72a':'A station: Mark out of order, or Back in order',
   '73':'Profile (the card on More): name, role, branch, sign-in number, today’s shift, my members; then This week in plain counts (plans approved, help resolved, time to resolve, members trained) and workouts by the trainer’s members per day',
-  '44':`Member facts from onboarding (goal, experience, schedule, diet, body, health check), automatic checks, every exercise of Full Body A and Full Body B with sets, reps and weights per set; Approve or Regenerate`,
+  '44':`A new member’s first plan (9 Dec): the member and the first workout, then What to check (anything flagged, tied to its exercise; the health answers; the note; the routine checks as two lines), then every exercise of Full Body A and B with sets, reps and weights per set, and the profile from onboarding at the end; Approve or Regenerate`,
   '44c':'Plan review for a member with several answers: Medical conditions and Injuries or pain each on their own line, typed answers as “Other: …”, then the note quoted',
-  '44a':`A 4-week update: ${AI_NAME} restructured the plan from the member's workouts and feedback; each change says why; Approve or Regenerate`,
+  '44a':`A check-in (9 Dec): the review opens on the member’s answers (weight, how the workouts felt, progress, the body), then what ${AI_NAME} changed and why; Approve or Regenerate`,
   '46':`Regenerate: one paragraph for ${AI_NAME}, about the whole plan or any exercise in it ("leg press heavier but fewer reps"); Regenerate stays off until something is written`,
   '47':`${AI_NAME} rebuilds the plan from the notes; nothing to approve until v2 arrives`,
   '48':`Member side while ${AI_NAME} rebuilds: "Being updated", workouts still locked`,
@@ -5025,8 +5164,8 @@ const IDX_FEAT = {
 };
 const MODULES = [
   ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','02a','02b','03','04','05','12','38a','38b','38c','38d']],
-  ['M03','Fitness assessment','Body on one screen (an InBody report fills it, or pick date of birth, height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries; then Before you start: a note for the coach and the consent to share',['07','07a','07b','08','08a','08b','08c','08d','08e','09','09a','09b','10','10a','10b','10c','10d','10e','10f']],
-  ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or writes what should change and ${AI_NAME} regenerates it`,['11','12','12a','19','42','43','43a','44','44a','44b','44c','46','47','48','49']],
+  ['M03','Fitness assessment','Body on one screen (an InBody report fills it, or pick date of birth, height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries; then Before you start: a note for the coach and the consent to share',['07','07a','07b','08','08a','08b','08c','08d','08e','09','09a','09b','09c','09d','10','10a','10b','10c','10d','10e','10f']],
+  ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or writes what should change and ${AI_NAME} regenerates it`,['11','12','12a','19','42','43','43a','43c','44','44a','44b','44c','44d','44e','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
   ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14m','14n','14i','14j','14k','14l','17','18','20','20a','20b','22a','34a','13a']],
   ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','22b','30b','30c','30d','30e','33','34','34b']],
@@ -5034,7 +5173,7 @@ const MODULES = [
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
   ['M08','Trainer help requests','Waiting → resolved (the trainer or the member resolves it; no Accept or On my way since 4 Dec), pain holds and their outcomes',['28','28a','29','29b','30a','31','32','32a','32b','50','50a','50b','51','52','53','54b']],
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name, phone and membership dates; ending soon and ended memberships, Renew',['54','54a','54c','55','55a','55b','55c','55d','56','57','57b','57c','57a','57d','57e','58','59','60','61']],
-  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, the 2-week check-in',['38','38m','38j','38n','38o','38e','38f','38i','38g','38h','38k','38l','39','40','40a','40b','41','42','42a','42e','42f','42c','42d','42g','42b','42i','42j','42k','42h']],
+  ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, the 2-week check-in',['38','38m','38j','38n','38o','38e','38f','38i','38q','38s','38r','38g','38h','38k','38l','39','40','40a','40b','41','42','42a','42e','42f','42c','42d','42g','42b','42i','42j','42k','42h','42l','42m','42n','42o','42p']],
   ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','65a','65b','65c','66','66a','66b','66c','66d','66e','66f','66g','67','68','71b']],
   ['M14','Trainer messages & profile','Messages with the trainer’s own members (live with the member app); More: a compact card to Profile (with this week), Equipment, Notifications, Theme, Report a problem, Log out',['69','69a','70','71','71a','72','72a','73']],
   ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
@@ -5050,7 +5189,7 @@ const FX = [
     { k:'body', t:'Onboarding · body', d:'Step 1 of 4: an InBody report fills it, or the member picks gender, date of birth, height and weight on wheels.',
       s:[['07','Your body'],['07a','Reading the scan'],['07b','Unreadable scan'],['08','Filled from a scan'],['08e','Date of birth'],['08a','Height'],['08b','Weight'],['08c','Body fat'],['08d','Visceral fat']] },
     { k:'goals', t:'Onboarding · goal & health', d:'Steps 2–4: goal, experience, schedule and diet; medical conditions and injuries; a note for the coach and consent.',
-      s:[['09','Goal & schedule'],['09a','Days per week'],['09b','Time per session'],['10','Your health'],['10a','Conditions'],['10b','Injuries'],['10e','Other, typed'],['10f','Other, scrolled'],['10c','Before you start'],['10d','Note for the coach']] },
+      s:[['09','Goal & schedule'],['09a','Days per week'],['09b','Time per session'],['09c','Preferred days · too few'],['09d','Preferred days · enough'],['10','Your health'],['10a','Conditions'],['10b','Injuries'],['10e','Other, typed'],['10f','Other, scrolled'],['10c','Before you start'],['10d','Note for the coach']] },
     { k:'plan', t:'AI plan', d:'Jod.ai builds the plan from the gym’s own equipment, weights included; a trainer approves it before the first workout.',
       s:[['11','Being built'],['12','In review'],['12a','Held for a trainer'],['13a','Plan ready'],['19','Weekly plan']] },
     { k:'home', t:'Home & calendar', d:'Today’s workout, the week strip (tap a day, or swipe for other weeks) and the week’s summary.',
@@ -5072,19 +5211,19 @@ const FX = [
     { k:'chat', t:'Trainer chat & Jod.ai', d:'Chat with Coach Ravi, whose profile is one tap away; Jod.ai answers questions in its own tab.',
       s:[['37','Trainer chat'],['35','Jod.ai'],['36','Jod.ai · daily limit']] },
     { k:'checkin', t:'2-week check-in', d:'A pop-up every two weeks: the streak, then the weight and three questions Jod.ai uses to rebuild the plan.',
-      s:[['42','Streak saved'],['42a','Every workout'],['42e','Not saved'],['42f','Frozen'],['42c','Lost'],['42d','Under half'],['42g','Weight & questions'],['42b','Sent']] },
+      s:[['42','Streak saved'],['42a','Every workout'],['42e','Not saved'],['42f','Frozen'],['42c','Lost'],['42d','Under half'],['42g','Weight & questions'],['42p','New schedule'],['42b','Sent']] },
     { k:'streak', t:'Workout streak', d:'Workouts done in a row, a month calendar of them and the longest streaks.',
-      s:[['42h','Streak'],['42i','Calendar'],['42j','Pick a month'],['42k','September']] },
+      s:[['42h','Streak'],['42i','Calendar'],['42j','Pick a month'],['42k','September'],['42l','4 a week'],['42m','5 a week'],['42n','6 a week'],['42o','7 a week']] },
     { k:'profile', t:'Profile & body', d:'Visits, stats, body weight, height and age, and InBody scans.',
       s:[['38','Profile'],['38m','Scrolled'],['39','Log weight'],['40','Body scans'],['41','New scan'],['40a','Reading a scan'],['40b','Unreadable scan']] },
-    { k:'settings', t:'Settings', d:'Units, theme, diet, notifications, privacy, report a problem and log out.',
-      s:[['38j','Settings'],['38f','Units'],['38i','Theme'],['38g','Diet'],['38e','Notifications'],['38h','My gym'],['38c','Privacy & consent'],['38d','Delete account'],['38k','Report a problem'],['38l','Issue type'],['38a','Log out'],['38b','Log out mid-workout']] },
+    { k:'settings', t:'Settings', d:'Units, theme, schedule, diet, notifications, privacy, report a problem and log out.',
+      s:[['38j','Settings'],['38f','Units'],['38i','Theme'],['38q','Schedule'],['38s','Days locked'],['38r','Schedule · too few'],['38g','Diet'],['38e','Notifications'],['38h','My gym'],['38c','Privacy & consent'],['38d','Delete account'],['38k','Report a problem'],['38l','Issue type'],['38a','Log out'],['38b','Log out mid-workout']] },
     { k:'trainers', t:'Gym trainers', d:'Every trainer at the gym, who’s on shift today, and their profile.',
       s:[['38n','Trainers'],['38o','Trainer profile'],['38p','Certificates']] },
   ] },
   { app:'Trainer app', items:[
     { k:'tplans', t:'Approve plans', d:'The trainer approves Jod.ai’s plan, or writes what should change and Jod.ai regenerates it. Trainers never type weights.',
-      s:[['43','Plans'],['43a','Nothing to review'],['44','Review plan'],['44c','Health answers'],['44a','4-week update'],['44b','Held: health check'],['46','Regenerate'],['47','Jod.ai rebuilding'],['48','Being updated'],['49','Version 2']] },
+      s:[['43','Plans'],['43a','Nothing to review'],['44','Review plan'],['44c','Health answers'],['44a','Check-in'],['44b','Held: health check'],['44d','Injury'],['44e','Injury · no area'],['43c','Approved plans'],['46','Regenerate'],['47','Jod.ai rebuilding'],['48','Being updated'],['49','Version 2']] },
     { k:'thelp', t:'Help requests', d:'Requests from the gym floor; any trainer on shift resolves them.',
       s:[['50','Help'],['50a','Nothing open'],['54b','New request banner'],['51','Request'],['52','Pain request'],['53','Resolve pain'],['50b','History']] },
     { k:'tmembers', t:'Members', d:'Every member at the gym with their plan, attendance, scans and membership.',
@@ -5168,7 +5307,7 @@ function openFrame(n){
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
 const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbSigns, S.onbBuild];
-const SHEETS = { trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
+const SHEETS = { trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, sched:schedSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
   // a frame posed after today counts today's workout as missed unless it was completed
@@ -5188,6 +5327,7 @@ function build(s){
   else if (s.tab === 'coach') base = S.coach(s);
   else if (s.tab === 'profile') base = S.profile(s);
   else base = (S[s.route] || S.home)(s);
+  base.fixed = base.fixed || ''; // a sheet or toast is appended below
   if (s.laterMsg && s.route === 'active') base.fixed += `<div class="ro-toast" role="status"><span>${s.laterMsg}</span><button data-act="undoLater">Undo</button></div>`;
   if (s.sheet && SHEETS[s.sheet]) base.fixed += SHEETS[s.sheet](s);
   if (s.toast) base.fixed += `<div class="toast">${icon('check',16,'stroke-width="2.4"')}${s.toast}</div>`;
@@ -5231,6 +5371,8 @@ const FRAMES = [
     ['08d','Your body · visceral fat','MEM-02', ph({ route:'onb', onb:2, gender:'male', onbScan:{ ...SCANS[0] }, scanStage:'done', body:{ h:178, w:88, bf:28.9, lean:59.6, fat:25.4, vat:1.31 }, sheet:'bodyPick', pick:{ k:'vat', v:1.31 } }), 'two decimals · Clear on an optional value'],
     ['08b','Your body · weight','MEM-02', ph({ route:'onb', onb:2, gender:'male', body:{ h:178, w:'', bf:'', lean:'', fat:'', vat:'' }, sheet:'bodyPick', pick:{ k:'w', v:74.5 } }), 'kg / lb top right · same logic'],
     ['09','Goal & schedule','MEM-02', ph({ route:'onb', onb:3 }), 'nothing picked yet · scroll ↓'],
+    ['09c','Preferred days · too few','MEM-02', ph({ route:'onb', onb:3, goal:'muscle', exp:'some', days:5, mins:60, prefDays:[0, 2, 4] }), 'Continue off', 300],
+    ['09d','Preferred days · enough','MEM-02', ph({ route:'onb', onb:3, goal:'muscle', exp:'some', days:5, mins:60, prefDays:[0, 1, 2, 3, 4, 5], diet:'nonveg' }), '6 for 5 a week', 300],
     ['09a','Goal & schedule · days','MEM-02', ph({ route:'onb', onb:3, goal:'lose', exp:'new', sheet:'pick', pick:{ k:'days', v:3 } }), 'scroll wheel · 1–7', 200],
     ['09b','Goal & schedule · custom time','MEM-02', ph({ route:'onb', onb:3, goal:'lose', exp:'new', days:3, sheet:'pick', pick:{ k:'mins', v:45 } }), 'scroll wheel · 15–180 min', 200],
     ['10','Health check','MEM-03', ph({ route:'onb', onb:4 }), 'conditions · injuries · step 3 of 4'],
@@ -5318,6 +5460,9 @@ const FRAMES = [
     ['38e','Notifications','MEM-17', ph({ tab:'profile', route:'settings', sheet:'notif' }), 'Settings'],
     ['38f','Units','MEM-17', ph({ tab:'profile', route:'settings', sheet:'units' }), 'Settings'],
     ['38i','Theme','MEM-17', ph({ tab:'profile', route:'settings', sheet:'theme' }), 'Settings · Dark or Light'],
+    ['38q','Schedule','MEM-17', ph({ tab:'profile', route:'settings', sheet:'sched' }), 'days per week · preferred days'],
+    ['38s','Schedule · days locked','MEM-17', ph({ tab:'profile', route:'settings', sheet:'sched', schHint:true }), 'tap the locked row'],
+    ['38r','Schedule · too few days','MEM-17', ph({ tab:'profile', route:'settings', sheet:'sched', schD:{ days:3, prefDays:[0, 3] } }), 'Save off'],
     ['38g','Diet','MEM-17', ph({ tab:'profile', route:'settings', sheet:'diet' }), 'Settings'],
     ['38h','My gym','MEM-17', ph({ tab:'profile', route:'settings', sheet:'gym' }), 'Settings'],
     ['38k','Report a problem','MEM-17', ph({ tab:'profile', route:'settings', sheet:'report', reportKind:'app', reportTxt:'The cardio timer stopped when my screen locked.', reportShot:true }), 'Settings · issue type, then what happened'],
@@ -5337,20 +5482,28 @@ const FRAMES = [
     ['42i','Workout streak · calendar ↓','MEM-18', ph({ tab:'profile', route:'streak' }), 'the month on glass · longest streaks', 700],
     ['42j','Streak calendar · month','MEM-18', ph({ tab:'profile', route:'streak', scOpen:true }), 'every month since the first plan', 700],
     ['42k','Streak calendar · September','MEM-18', ph({ tab:'profile', route:'streak', scMon:1 }), 'the best streak ends · two missed', 700],
-    ['42g','Check-in · step 2','MEM-18', ph({ route:'evaluation', ciCase:'saved', ciStep:2 }), 'weight today, three questions · Send off until all four'],
+    ['42l','Streak · 4 a week','MEM-18', ph({ tab:'profile', route:'streak', stDays:4 }), 'Tue 10 saved'],
+    ['42m','Streak · 5 a week','MEM-18', ph({ tab:'profile', route:'streak', stDays:5 }), 'a new best'],
+    ['42n','Streak · 6 a week','MEM-18', ph({ tab:'profile', route:'streak', stDays:6 }), 'missed yesterday · frozen'],
+    ['42o','Streak · 7 a week','MEM-18', ph({ tab:'profile', route:'streak', stDays:7 }), 'restarted Mon 16'],
+    ['42g','Check-in · step 2','MEM-18', ph({ route:'evaluation', ciCase:'saved', ciStep:2 }), 'weight, your schedule, three questions · Send off until all four'],
+    ['42p','Check-in · schedule','MEM-18', ph({ route:'evaluation', ciCase:'saved', ciStep:2, ev:{ w:84.6, feel:'right', progress:'some', sore:'none', days:5, prefDays:[0, 1, 3, 5] } }), '5 a week · 4 picked', 120],
     ['42b','Check-in · sent','MEM-18', ph({ route:'evaluation', ciCase:'saved', ev:{ w:84.6, bf:'', lean:'', fat:'', vat:'', feel:'right', progress:'yes', support:'good', sore:'none', saved:true } }), 'next one Sun 6 Dec'],
   ]},
   { section:'Trainer app', items:[
-    ['43','Plans','TRN-03', tr({ planStatus:'pending', planVer:1 }), 'oldest first · every row opens'],
+    ['43','Plans','TRN-03', tr({ planStatus:'pending', planVer:1 }), 'three groups · next workout on each row'],
     ['43a','Plans · nothing to review','TRN-03', tr({ allClear:true })],
+    ['43c','Approved plans','TRN-03', tr({ planStatus:'pending', planVer:1, planFilter:'approved' }), 'one row at the bottom of Plans'],
     ['44','Review plan','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1 }), 'scroll ↓ · Full Body A and B'],
-    ['44c','Review plan · health answers','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1, ...HC_EX }), 'the same answers by category', 330],
-    ['44a','4-week update','TRN-03', tr({ trn:'review', planFor:'sneha' }), `${AI_NAME}’s reasons`, 360],
+    ['44c','Review plan · health answers','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1, ...HC_EX }), 'the same answers by category', 220],
+    ['44a','Check-in','TRN-03', tr({ trn:'review', planFor:'sneha' }), 'answers, then what changed'],
     ['44b','No plan · health check','TRN-03', tr({ trn:'review', planFor:'vivek' }), `${AI_NAME} held it back`],
+    ['44d','Injury','TRN-03', tr({ trn:'review', planFor:'aditya' }), 'the report, then what changed'],
+    ['44e','Injury · no area','TRN-03', tr({ trn:'review', planFor:'lakshmi' }), 'mild · lighter this week'],
     ['46','Regenerate','TRN-03', tr({ trn:'review', planStatus:'pending', planVer:1, trnNote:SAMPLE_TEXT, trnSheet:'changes' }), 'whole plan or any exercise'],
     ['47',`${AI_NAME} rebuilding`,'TRN-03', () => sentState({ role:'trainer', trn:'review' }), 'v2 on its way'],
     ['48','Plan being updated','MEM-05', () => sentState(), 'the member’s side'],
-    ['49','Review plan · v2','TRN-03', v2State, 'changes from v1', 360],
+    ['49','Review plan · v2','TRN-03', v2State, 'changes from v1'],
     ['50','Help','TRN-04', trA({ trn:'help', req:{ ...SPOT } }), 'new request'],
     ['50a','Help · nothing open','TRN-04', tr({ trn:'help', allClear:true }), 'resolved today stays'],
     ['50b','Help history','TRN-04', tr({ trn:'history' }), 'by day · who resolved it'],
@@ -5536,7 +5689,8 @@ const A = {
       if (!P.gender){ toast('Pick male or female'); return; }
       if (!P.dob){ toast('Add your date of birth'); return; }
       if (!(+P.body.h >= 100 && +P.body.w >= 30)){ toast('Add your height and weight'); return; } }
-    if (P.onb === 3){ if (!P.goal){ toast('Pick your main goal'); return; } if (!P.exp){ toast('Pick your gym experience'); return; } }
+    if (P.onb === 3){ if (!P.goal){ toast('Pick your main goal'); return; } if (!P.exp){ toast('Pick your gym experience'); return; }
+      if (!prefOk(P)){ toast(`Pick at least ${P.days} days`); return; } }
     if (P.onb === 5){ if (!P.shareOk){ toast('Tick to share your health answers'); return; } P.coachNote = (P.coachNote || '').trim(); }
     P.onb = Math.min(ONB.length - 1, P.onb + 1); },
   onbGo(i){ if (+i >= 2 && +i < P.onb) P.onb = +i; },
@@ -5564,18 +5718,21 @@ const A = {
   diet(k){ P.diet = k; },
   consent(k){ P.consent[k] = !P.consent[k]; },
   theme(t){ setTheme(t === 'light' ? 'light' : 'dark'); },
-  unit(u){ P.unit = u; }, goal(g){ P.goal = g; }, exp(k){ P.exp = k; }, days(n){ P.days = +n; P.daysOpen = false; }, mins(n){ P.mins = +n; },
+  unit(u){ P.unit = u; }, goal(g){ P.goal = g; }, exp(k){ P.exp = k; }, prefDay(i){ const l = P.prefDays || [], n = +i; P.prefDays = l.includes(n) ? l.filter(x => x !== n) : [...l, n]; }, days(n){ P.days = +n; P.daysOpen = false; }, mins(n){ P.mins = +n; },
   // height / weight picker: opens on the value (or a starting point), the switch converts in place, Save keeps cm / kg
   bodyPick(k){ P.pick = { k, v:bmSet(P.body[k]) ? +P.body[k] : PICK_DEF[k][P.gender || 'x'] }; P.sheet = 'bodyPick'; },
   pickUnit(u){ if (!P.pick) return; P.units = { ...P.units, [P.pick.k === 'h' ? 'h' : 'w']:u }; },
   pickSave(){ if (!P.pick) return; const { k } = P.pick, sp = pickSpec(P), v = sp.to(...sp.from(P.pick.v));
+    if (P.pick.into === 'ev' && k === 'days'){ P.ev = { ...P.ev, days:Math.round(v) }; P.pick = null; P.sheet = null; return; }
     if (SCHED.includes(k)){ P[k] = Math.round(v); P.pick = null; P.sheet = null; return; }
     if (P.pick.into === 'ev'){ P.ev = { ...P.ev, [k]:Math.round(v * 1000) / 1000 }; P.pick = null; P.sheet = null; return; }
     P.body = { ...P.body, [k]:k === 'h' ? Math.round(v) : Math.round(v * 1000) / 1000 }; P.pick = null; P.sheet = null; },
   // an optional value (composition) can be emptied again
   pickClear(){ if (!P.pick) return; if (P.pick.into === 'ev') P.ev = { ...P.ev, [P.pick.k]:'' }; else P.body = { ...P.body, [P.pick.k]:'' }; P.pick = null; P.sheet = null; },
   // check-in values: the weight starts at the last weigh-in; composition at the usual starting point
-  ciPick(k){ const v = P.ev[k]; P.pick = { k, into:'ev', v:bmSet(v) ? +v : k === 'w' ? lastWeigh(P) : PICK_DEF[k][P.gender || ME.gender || 'x'] }; P.sheet = 'bodyPick'; },
+  ciPick(k){ if (k === 'days'){ P.pick = { k, into:'ev', v:ciSched(P).days }; P.sheet = 'pick'; return; }
+    const v = P.ev[k]; P.pick = { k, into:'ev', v:bmSet(v) ? +v : k === 'w' ? lastWeigh(P) : PICK_DEF[k][P.gender || ME.gender || 'x'] }; P.sheet = 'bodyPick'; },
+  ciPref(i){ const l = ciSched(P).prefDays, n = +i; P.ev = { ...P.ev, prefDays:l.includes(n) ? l.filter(x => x !== n) : [...l, n] }; },
   // days per week (1–7) and time per session (15–180 min, 5-min steps): the same vertical wheel sheet as the Body values
   pickOpen(k){ P.pick = { k, v:P[k] || (k === 'dob' ? 20000101 : ME[k]) }; P.sheet = 'pick'; }, // date of birth starts at 1 Jan 2000; // the wheel starts at 3 days / 45 min until one is picked
   // Do later (4 Dec): the exercise in progress goes to the end of today's list; the next one opens; Undo for 5 seconds
@@ -5630,7 +5787,11 @@ const A = {
   delAcctAsk(){ P.sheet = 'delAcct'; },
   delAcctGo(){ Object.assign(P, { route:'signin', signinStep:'phone', signinCase:'new', tab:'workout', sheet:null });
     document.querySelectorAll('#numJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === 'num-new')); toast('Account deleted'); },
-  sheetOpen(k){ P.sheet = k; P.reportOpen = false; },
+  sheetOpen(k){ P.sheet = k; P.reportOpen = false; if (k === 'sched'){ P.schD = null; P.schHint = false; } },
+  schLocked(){ P.schHint = true; },
+  schPref(i){ const d = schDraft(P), n = +i; P.schD = { ...d, prefDays:d.prefDays.includes(n) ? d.prefDays.filter(x => x !== n) : [...d.prefDays, n] }; },
+  schSave(){ const d = schDraft(P); if (!prefOk(d)) return;
+    Object.assign(P, { prefDays:[...d.prefDays].sort((a, b) => a - b), schD:null, schHint:false, sheet:null }); toast(`Saved · from ${CI.after}`); },
   unit(a){ const [k, v] = a.split(':'); P.units = { ...P.units, [k]:v }; },
   notif(k){ P.notif = { ...P.notif, [k]:!P.notif[k] }; },
   directions(){ toast('Opens Google Maps'); },
@@ -5720,7 +5881,8 @@ const A = {
   weighSave(){ const v = parseFloat(String(P.weighVal).replace(',', '.')); if (!(v >= 30 && v <= 300)){ toast('Enter a weight between 30 and 300 kg'); return; } P.weighToday = Math.round(v * 10) / 10; P.sheet = null; toast('Weight saved'); },
   ev(k){ const [f, v] = k.split(':'); P.ev[f] = v; },
   // the check-in needs today's weight; it becomes today's weigh-in on the Profile chart
-  evSubmit(){ if (!ciReady(P.ev)) return; P.ev.saved = true; P.weighToday = +P.ev.w; toast(`Sent to Coach ${COACH.first}`); }, evEdit(){ P.ev.saved = false; P.ciStep = 2; },
+  evSubmit(){ if (!ciReady(P.ev)) return; const sc = ciSched(P); P.ev.saved = true; P.ev.schedWas = P.days || ME.days; P.weighToday = +P.ev.w;
+    Object.assign(P, { days:sc.days, prefDays:[...sc.prefDays].sort((a, b) => a - b) }); toast(`Sent to Coach ${COACH.first}`); }, evEdit(){ P.ev.saved = false; P.ciStep = 2; },
   // the check-in pop-up: opens from where the member is, ✕ goes back there; Continue → step 2, back → step 1
   ciOpen(){ P.ciFrom = P.tab; P.tab = 'workout'; P.route = 'evaluation'; P.ciStep = 1; P.ciEnd = true; P.sheet = null; },
   ciClose(){ P.route = 'home'; P.tab = P.ciFrom || 'workout'; P.ciFrom = null; P.ciStep = 1; P.ciEnd = false; P.sheet = null; },

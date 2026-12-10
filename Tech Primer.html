@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body>
-<title>Gym Jodi Tech Primer</title>
+<title>Gym Jody Tech Primer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout: sticky contents rail on the left, one reading column on the right; the system map is the page's one big visual. Tokens follow Gym Jodi's own neutrals and brand accents. */
+/* Layout: sticky contents rail on the left, one reading column on the right; the system map is the page's one big visual. Tokens follow Gym Jody's own neutrals and brand accents. */
 :root{
   --bg:#F5F5F7; --surface:#FFFFFF; --surface-2:#EDEDF0; --line:#DEDEE3;
   --text:#111113; --text-2:#55555D; --text-3:#6E6E76;
@@ -192,7 +192,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <main>
 <header>
-  <div class="eyebrow">Gym Jodi · for the project lead</div>
+  <div class="eyebrow">Gym Jody · for the project lead</div>
   <h1>What runs behind the screens</h1>
   <p class="lede">The software, backend and process behind the member app, the trainer &amp; owner app and the admin console, explained against your own frames. It assumes CS basics and covers what changed since about 2022.</p>
   <div class="meta"><span>1 Dec 2026</span><span>Store, privacy and SMS rules checked on that date</span></div>
@@ -258,10 +258,10 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <section id="pieces">
   <h2>The pieces, and a sensible pilot stack</h2>
-  <p class="sub">Your developers own these choices. Use the right-hand column as a reference, and ask them to justify their picks against what each piece has to do in Jodi.</p>
+  <p class="sub">Your developers own these choices. Use the right-hand column as a reference, and ask them to justify their picks against what each piece has to do in Jody.</p>
   <div class="tbl wide">
     <table>
-      <thead><tr><th>Piece</th><th>What it does in Jodi</th><th>Usual choices</th><th>Reasonable pick</th></tr></thead>
+      <thead><tr><th>Piece</th><th>What it does in Jody</th><th>Usual choices</th><th>Reasonable pick</th></tr></thead>
       <tbody>
         <tr><td>Phone app</td><td class="wrap1">Member screens; trainer and owner screens by role, chosen from the phone number at sign-in</td><td class="wrap1">Flutter, React Native, native Kotlin</td><td class="wrap1"><span class="pick">Whatever the team knows best</span> of Flutter or React Native. iOS later costs little extra</td></tr>
         <tr><td>Admin console</td><td class="wrap1">Gyms, brands, branches, equipment catalog, photos, staff</td><td class="wrap1">React or Next.js web app</td><td class="wrap1"><span class="pick">React or Next.js</span>, behind its own sign-in</td></tr>
@@ -431,7 +431,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
     <li><div><b>Three environments</b><span>Development (developers' machines), staging (a test gym with made-up members; you test here) and production (real gyms). Never test on production data.</span></div></li>
     <li><div><b>Builds</b><span>An APK is an installable file, fine for a closed pilot installed directly or through Firebase App Distribution. The Play Store takes an AAB (app bundle) and builds the APKs itself.</span></div></li>
     <li><div><b>Play Console tracks</b><span>Internal testing, then closed testing, then production. A personal developer account created after 13 Nov 2023 needs at least 12 testers opted in to a closed test for the 14 days before it applies for production. Some guides say organisation accounts are exempt; check Google's page before relying on that.</span></div></li>
-    <li><div><b>Store paperwork</b><span>Privacy policy link. The Data safety form (phone number, health data, location). Account deletion both in the app and through a web link. Location only while the app is open, which Jodi already does, so it avoids the stricter review for background location.</span></div></li>
+    <li><div><b>Store paperwork</b><span>Privacy policy link. The Data safety form (phone number, health data, location). Account deletion both in the app and through a web link. Location only while the app is open, which Jody already does, so it avoids the stricter review for background location.</span></div></li>
     <li><div><b>SMS registration</b><span>DLT entity, header and OTP template approved before the first real code goes out.</span></div></li>
     <li><div><b>Privacy law</b><span>DPDP Act 2023. Its Rules were notified on 13 Nov 2025 and phase in over 18 months; the core duties (notices, security safeguards, breach reporting) apply from 13 May 2027. The pilot runs earlier, but consent screens and deletion should be built to the Act now. The legal check is already an open question.</span></div></li>
   </ol>
@@ -439,14 +439,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <section id="learn">
   <h2>A 4-week refresher</h2>
-  <p class="sub">About 5 hours a week. Each week ends with something you do on Jodi itself, which is the part that sticks.</p>
+  <p class="sub">About 5 hours a week. Each week ends with something you do on Jody itself, which is the part that sticks.</p>
   <div class="weeks">
     <div class="week"><div class="wk">Week 1</div><h3>How apps talk</h3><dl>
       <dt>Learn</dt><dd>HTTP methods and status codes, REST, JSON, tokens. Read one OpenAPI spec. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener">MDN HTTP guide</a></dd>
       <dt>Do</dt><dd>List the API calls behind five frames: Home, Exercise, the help sheet, trainer Plans, admin Equipment. Send a few requests to a public API with Bruno or Postman.</dd></dl></div>
     <div class="week"><div class="wk">Week 2</div><h3>Data</h3><dl>
       <dt>Learn</dt><dd>SQL again in Postgres: joins, transactions, indexes. <a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">Postgres tutorial</a></dd>
-      <dt>Do</dt><dd>Sketch Jodi's tables from the data model above. Write "Coach Ravi's members with a plan waiting" and the transaction "move 3 members to Imran".</dd></dl></div>
+      <dt>Do</dt><dd>Sketch Jody's tables from the data model above. Write "Coach Ravi's members with a plan waiting" and the transaction "move 3 members to Imran".</dd></dl></div>
     <div class="week"><div class="wk">Week 3</div><h3>AI as a backend part</h3><dl>
       <dt>Learn</dt><dd>LLM APIs, prompts, structured outputs, token costs, evals. <a href="https://docs.claude.com/" target="_blank" rel="noopener">Claude docs</a></dd>
       <dt>Do</dt><dd>Give a model Iron Temple's equipment list and Arjun's profile and ask for a JSON plan. Then break it: a machine the gym lacks, a knee hold. Whatever gets through is what the checks must catch.</dd></dl></div>
@@ -458,7 +458,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <section id="glossary">
   <h2>Glossary</h2>
-  <p class="sub">Terms you'll hear in stand-ups, with where each shows up in Jodi.</p>
+  <p class="sub">Terms you'll hear in stand-ups, with where each shows up in Jody.</p>
   <label class="small" for="gq" style="display:block;margin-bottom:6px">Filter terms</label>
   <input id="gq" class="gsearch" type="search" placeholder="e.g. token, queue, DLT" autocomplete="off">
   <dl class="gloss" id="gloss"></dl>
@@ -591,7 +591,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
     ['Region','The physical location of the cloud data centre.','Mumbai or Hyderabad.']
   ];
   const gl = document.getElementById('gloss'), gq = document.getElementById('gq'), ge = document.getElementById('gempty');
-  gl.innerHTML = G.map(([t,d,j]) => '<div class="gi"><dt>' + esc(t) + '</dt><dd>' + esc(d) + ' <i>In Jodi: ' + esc(j) + '</i></dd></div>').join('');
+  gl.innerHTML = G.map(([t,d,j]) => '<div class="gi"><dt>' + esc(t) + '</dt><dd>' + esc(d) + ' <i>In Jody: ' + esc(j) + '</i></dd></div>').join('');
   const items = [...gl.children];
   gq.addEventListener('input', () => {
     const q = gq.value.trim().toLowerCase(); let n = 0;

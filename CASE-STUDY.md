@@ -1,4 +1,4 @@
-# Gym Jodi: case study source pack
+# Gym Jody: case study source pack
 
 Use this file to write a UX case study, a report or a portfolio piece about the product. It is the full record of the work: what was designed and why, how every feature changed from one iteration to the next, what the product designer pushed back on, what was tried and reverted, what was discussed and decided, and what is still missing. It doesn't read like a finished case study; it's the material one is written from.
 
@@ -29,13 +29,13 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | | |
 |---|---|
 | Product | A B2B workout platform for independent gyms in India |
-| Apps | Member app (Gym Jodi), trainer app with an owner and manager view, and an admin console for Devpixel's team |
+| Apps | Member app (Gym Jody), trainer app with an owner and manager view, and an admin console for Devpixel's team |
 | The idea | An AI coach (Jod.ai) builds each member's plan from the gym's own equipment. A trainer approves it. The member follows it on the gym floor, with a trainer one tap away |
 | First audience | Beginners: people new to the gym who don't know what to do on the floor |
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
-| Dates | 19 Nov – 8 Dec 2026, design and prototyping |
+| Dates | 19 Nov – 9 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | Gym Jodi: 187 frames (119 member, 44 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 166 automated checks. Feature Bank: 47 cut or changed features recorded, 10 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | Gym Jody: 200 frames (129 member, 47 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 173 automated checks. Feature Bank: 49 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -49,7 +49,7 @@ Independent gyms in India sell memberships, but a new member walks onto a floor 
 - The member follows it with a clear path to a human trainer.
 - The owner sees whether that attention actually happened.
 
-**What design added.** The PRD was the starting point. The product designer tested each rule against how a gym works on a normal evening, and built a simpler beginner app, Gym Jodi, on top of it. Most of this case study is about the gap between the brief and the practical first version.
+**What design added.** The PRD was the starting point. The product designer tested each rule against how a gym works on a normal evening, and built a simpler beginner app, Gym Jody, on top of it. Most of this case study is about the gap between the brief and the practical first version.
 
 ---
 
@@ -98,7 +98,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 **How the work went:**
 1. **First mockup and roadmap (19 Nov).** An early member app and a feature roadmap (P0–P2: nutrition, payments, WhatsApp and more), with a presentation.
 2. **Build to the brief (24 Nov).** The PRD arrived. The mockup became *Gym Companion*: member app, trainer app, owner console, every screen labelled with its PRD screen ID. Plus the admin for onboarding gyms.
-3. **Practical v1 (25 Nov onwards).** A separate beginner app, *Gym Jodi*. Every PRD rule went through three questions:
+3. **Practical v1 (25 Nov onwards).** A separate beginner app, *Gym Jody*. Every PRD rule went through three questions:
    - Who does this step in real life?
    - Is it needed?
    - What happens if it's left half done?
@@ -127,7 +127,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 | Thu 19 Nov | First member app mockup (with streaks and muscle recovery percentages), feature roadmap (P0–P2) and roadmap presentation |
 | Mon 23 Nov | Gym Companion PRD v1.0 received |
 | Tue 24 Nov | Gym Companion rebuilt to the PRD: member app, trainer app, owner console, PRD screen IDs, a screen and feature index. Admin console: a full draft and a pilot version with prototype and developer rules; trainers stop verifying equipment |
-| Wed 25 Nov | Gym Jodi, the beginner app: location-checked Start, set-by-set workout, instant swaps, Log weight, Jod.ai chat, body scans instead of photos, 3-step onboarding, calmer red, and Jod.ai builds the plan with weights |
+| Wed 25 Nov | Gym Jody, the beginner app: location-checked Start, set-by-set workout, instant swaps, Log weight, Jod.ai chat, body scans instead of photos, 3-step onboarding, calmer red, and Jod.ai builds the plan with weights |
 | Thu 26 Nov | Phone sign-in; trainer app (plans, help, members); sets & reps tracking parked and the Feature Bank started; CLAUDE.md; admin email-code sign-in, brands and branches; Figma design system |
 | Fri 27 Nov | Home week strip with day cards and swipe; Add member; owner and manager view; invites stop expiring |
 | Sun 29 Nov | Admin brand page tidied |
@@ -138,7 +138,7 @@ The gym is the customer; members and trainers are the users. The product is desi
 | Fri 4 Dec | The client list (supervised tag, safety tips, health answers to the AI, no silent skip, Mark all done, Do later and Edit order in the app, missed workouts, Report a problem); every body value on a scroll picker; Goal & schedule in one answer style; warning signs replaced by a share consent; nothing pre-selected, visible empty and disabled states; faster help (Waiting → Resolve); Settings sheets with big tiles; trainer Messages and a More tab |
 | Mon 7 Dec | Health answers by category with "Other" quoted for the trainer; Profile without per-exercise weights and measurements; sticky workout header; Trainers in Settings; the 2-week check-in, rebuilt three times the same day into a streak pop-up with a streak save, plus a Workout streak page on Profile; this file expanded into a full iteration log; admin gym page in tabs, an Issues & feedback page and an exercise library; date of birth in onboarding and InBody only; check-in questions reworded; Add photo in Report a problem |
 | Tue 8 Dec | A trainer's profile details (degree, certificates, experience, joining month) entered in Add trainer and the admin, edited by the owner, shown to the trainer; the trainer app's More tab icon became a hamburger; the member's trainer chat opens over the tabs with a back button and a frosted top bar; the admin's gym page gained an Exercises tab that fills itself from the gym's equipment and the exercise library; Report a problem's photo button moved into the text box; the streak page gained a month calendar on glass and the longest streaks, and the streak now carries across plans |
-| Wed 9 Dec | The prototype's feature navigator pushed; the Figma file synced with the HTML: every current app frame in dark and light and every admin frame, grouped by feature, with the out-of-date screens moved to Exploration |
+| Wed 9 Dec | The prototype's feature navigator pushed; the Figma file synced with the HTML: every current app frame in dark and light and every admin frame, grouped by feature, with the out-of-date screens moved to Exploration; the master brand website (Go solo. Never alone.) with a scroll-linked How it works and walkthroughs for members, trainers and owners; then its proportions fixed for laptop windows and the hero line put on one line with a supporting line |
 
 ---
 
@@ -171,7 +171,7 @@ Each feature below follows the same shape:
 - **What we chose:** and the trade-off we accepted.
 - **Details that followed:** smaller choices that came out of it.
 
-Frame numbers refer to `App/Gym Jodi.html`. Quotes are the product designer's words from design reviews, as recorded in `CLAUDE.md`.
+Frame numbers refer to `App/Gym Jody.html`. Quotes are the product designer's words from design reviews, as recorded in `CLAUDE.md`.
 
 ### 1. Who writes the plan: the AI builds it, the trainer approves it
 - **The question:** the brief had the AI draft a plan without weights, and the trainer fill in every weight. In a gym where one trainer looks after dozens of members, is that the right job for the trainer?
@@ -183,7 +183,7 @@ Frame numbers refer to `App/Gym Jodi.html`. Quotes are the product designer's wo
   - **Trade-off:** the trainer's control moves from writing to reviewing. We made reviewing fast and traceable to compensate (see 2).
 - **Details that followed:**
   - **No early start:** members see "Plan in review" until approval, so nobody starts on an unapproved plan.
-  - **The one rule that never moves:** the trainer never types a weight in Gym Jodi. Getting this wrong once in a review caused real frustration.
+  - **The one rule that never moves:** the trainer never types a weight in Gym Jody. Getting this wrong once in a review caused real frustration.
 
 ### 2. How a trainer changes a plan without typing numbers
 - **The question:** if the trainer only reviews, how do they fix what's wrong?
@@ -316,7 +316,7 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
 - **Details that followed:**
   - **Moving members:** a trainer's page has Move members, which turns the list into a selection (or Select all, for someone leaving) before picking the new trainer (66b, 66c). The first version moved everyone; selecting came from review.
   - **Adding members:** next to it, Add members pulls members from other trainers into this one (66d). The list is grouped by current trainer, each group showing its count, with Select all per group and a search. The bar says where the selection comes from ("From Ravi 2 · Imran 1").
-    - **What the research found:** desk research showed platforms usually start from one member at a time. None of the pages read start from the trainer, or show the current trainer in the selection list. So Gym Jodi offers all three paths (member, source trainer, destination trainer), and the grouping is flagged for a test with owners (research/2026-11-30-assigning-members-to-trainers.md).
+    - **What the research found:** desk research showed platforms usually start from one member at a time. None of the pages read start from the trainer, or show the current trainer in the selection list. So Gym Jody offers all three paths (member, source trainer, destination trainer), and the grouping is flagged for a test with owners (research/2026-11-30-assigning-members-to-trainers.md).
   - **Removing a trainer:** the product designer set one rule: no member is ever without a trainer. Remove trainer on a trainer with members opens "Move members first", which starts the same Move members screen with everyone selected. When the last member has moved, the removal confirmation opens. One rule, and no new screens: the removal reuses a flow owners already know (66e–66g).
   - **Adding a trainer:** once owners could remove trainers, they needed to add them too. Add trainer copies Add member: name and phone only, duplicates caught. The confirmation offers Add members, so a new trainer gets members in the next tap (65a–65c).
     - **Kept out on purpose:** shifts (not decided yet) and adding managers, which stays with Devpixel's team in the admin.
@@ -402,7 +402,7 @@ The manager felt it asked too much of beginners, so it was parked (26 Nov). It i
   2. **A hero:** a drawn, flickering flame, the count of workouts in a row, a headline, a line and a nudge for each mood (every workout done, back on it, so close, out), and day circles per week.
   3. **A pop-up in two steps** when the two weeks end. Step 1 is the streak: the six workouts in one row ("compact it into a single row"), the best streak in the fire tag (the nudge sentence was "useless"), copy that doesn't repeat the numbers ("the content copy is repetitive"), no due date ("I don't understand what due date is here"). Step 2 is the new info ("like a second step"): "Has your weight changed?", pre-filled from the last log and optional, since Profile has Log weight (asked; the product designer picked optional). A **streak save**: one missed workout is forgiven if the member is back for the next, then it takes 3 in a row to earn another, so missing every other workout breaks it ("but if he is missing every alternate workout this shouldn't apply"). From Profile, the card opens a **Workout streak** page with the same hero and no steps ("if I go through the Profile page … it's just the workout streak page") (42–42h).
   - **Trade-off:** the one place in the app where copy talks to the member, accepted for motivation. The streak rules need the coach review like every other rule table.
-- **Still open:** the fire is a placeholder ("we need to think of something for our app, Jodi or link related"); does the streak carry across plans; is 3 the right recharge?
+- **Still open:** the fire is a placeholder ("we need to think of something for our app, Jody or link related"); does the streak carry across plans; is 3 the right recharge?
 
 ---
 
@@ -421,7 +421,7 @@ These rules shaped every screen. Most came from a correction in review; the date
 | Self-review every frame in both themes | 26 Nov | Alignment, casing and meaningless fields caught in review |
 | Summaries name experience changes | 26 Nov | Replies that listed internal refactors |
 | Never trash a feature | 26 Nov | Sets & reps tracking parked; the Feature Bank created |
-| The trainer never sets weights in Jodi | 25 Nov | Getting this wrong made the product designer angry |
+| The trainer never sets weights in Jody | 25 Nov | Getting this wrong made the product designer angry |
 | Brands next to gyms, never instead | 26 Nov | The gyms list was replaced with brand rows and had to come back |
 | A brief to share is a short message | 30 Nov | "Not doc, I said small brief, a small paragraph or a set of bullet points to share on Slack" |
 | Explanations stay in the chat | 1 Dec | "Why do you keep making artifacts? I wanted just an explanation here itself so I can ask doubts" |
@@ -431,12 +431,13 @@ These rules shaped every screen. Most came from a correction in review; the date
 | Log every iteration in this file | 7 Dec | "It needs to be an extensive document" |
 | Design for the device it's used on: no phone actions in the laptop admin | 7 Dec | "How will a person call the gym using their laptop" (Call contact removed from the gym page) |
 | Don't draw features the product doesn't have | 8 Dec | "There is no call feature in the app anyway" (a Call button in the chat that only showed a toast) |
+| One tagline per page; no generic "AI-looking" devices | 9 Dec | A supporting line under "Go solo. Never alone." and a hairline with a split row: "who puts two taglines? … so not our style across the app" |
 
 ---
 
 ## Design log: every iteration, day by day
 
-Everything that happened to the product, in order: what was asked, what was built, what the product designer pushed back on, what was kept, cut or reverted, and what was only discussed. Quotes are the product designer's words from reviews (typos fixed). Frame numbers are in `App/Gym Jodi.html` unless the entry says admin; "FB #" is the entry in `FEATURE-BANK.md`, where every cut or changed version is kept.
+Everything that happened to the product, in order: what was asked, what was built, what the product designer pushed back on, what was kept, cut or reverted, and what was only discussed. Quotes are the product designer's words from reviews (typos fixed). Frame numbers are in `App/Gym Jody.html` unless the entry says admin; "FB #" is the entry in `FEATURE-BANK.md`, where every cut or changed version is kept.
 
 Each entry reads: **what it's about** → the ask → what was built → what changed after review → where it ended up.
 
@@ -452,8 +453,8 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Admin console:** a full draft for after the pilot, then a pilot version with a working prototype and developer rules.
 - **Equipment verification cut:** trainers verifying equipment, Draft states and invites gated on 80% verified all went. Trainers have nothing to verify in their own gym, and half-done states leave gyms stuck; Devpixel's team now adds the full list in one go after a site visit (FB #11).
 
-### Wed 25 Nov · Gym Jodi, the practical v1
-- **A second app for beginners:** Gym Jodi, built on Gym Companion but tested rule by rule: who does this step in real life, is it needed, what happens if it's left half done.
+### Wed 25 Nov · Gym Jody, the practical v1
+- **A second app for beginners:** Gym Jody, built on Gym Companion but tested rule by rule: who does this step in real life, is it needed, what happens if it's left half done.
 - **Location instead of QR:** one location check at Start workout against the gym's Google Maps link, 100 m; "Are you at Iron Temple?" when it doesn't match (FB #5).
 - **No logging:** members tap a set when it's done and never type weights or reps (FB #2). The rest timer and the workout clock went ("pointless"; FB #6); only cardio keeps a countdown. "How did it feel?" is optional.
 - **Instant swaps:** approval per swap was "impractical and time wasting"; the alternatives and their weights are approved with the plan, and "Back to …" restores the original (FB #3).
@@ -461,10 +462,10 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Body scans instead of photos:** photos were a privacy problem, since even Devpixel staff could see them. DEXA or InBody reports, encrypted, visible only to the member and their trainer (FB #4).
 - **Onboarding to 3 steps:** Body, Goal & schedule, Health check; the weight ruler went (FB #7).
 - **A calmer red:** the old pink-red and the "too red" pain screens gave way to #E5534B / #CF222E as an accent on neutral cards.
-- **Jod.ai builds the plan with weights; the trainer approves** (FB #8). Writing anywhere that the trainer sets weights in Jodi made the product designer angry; it became a hard rule.
+- **Jod.ai builds the plan with weights; the trainer approves** (FB #8). Writing anywhere that the trainer sets weights in Jody made the product designer angry; it became a hard rule.
 - **Sets & reps tracking built:** "Couldn't complete" opens a number scroller starting at plan − 1; the next sets adjust (miss 1–2 reps: same weight; 3 or more: about 10% lighter); "How did it feel?" only after a full exercise. Rejected along the way: "Fewer reps" as the wording, a number grid, a copy of the onboarding ruler, a live next-set preview, a red pain link ("looks horrible").
 
-### Early Jodi reviews (25–26 Nov; the exact day wasn't recorded)
+### Early Jody reviews (25–26 Nov; the exact day wasn't recorded)
 - **Set taps:** tapping a done set toggled it back; the product designer called it "broken". Undo became an explicit small grey button.
 - **The current set:** a green tint, no badge or border.
 - **Rep colours:** orange for short reps ("32/36"), green for full reps ("36/36"), weights and feelings neutral.
@@ -507,7 +508,7 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - "need to incorporate number of items in the list better" → the count in the card header.
   - "the indicator that shows which step we are on gets scrolled up, what's the point then" → the same fixed layout on every Add a gym step.
   - "disable the field required, I can't check stuff fast" → a Check required fields switch in the prototype toolbar.
-- **Light-mode faint text darker** across the admin, Gym Jodi and Figma ("too light", then "darker in white mode").
+- **Light-mode faint text darker** across the admin, Gym Jody and Figma ("too light", then "darker in white mode").
 - **Process:** a brief for Slack means a short message, not a document ("Not doc, I said small brief").
 
 ### Tue 1 Dec · Health check, Add member in steps, admin pages
@@ -583,7 +584,7 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Date of birth and InBody:** "Yes date of birth is required there. For now InBody scan is the way we are going so change everything logically; in the developed app we have only manual weight and height and age, that's it, so this is low priority, so we can keep it as it is in the design for now" → onboarding step 1 asks the date of birth (required) on a three-wheel sheet; the trainer and Profile show the age; the upload rows say InBody only; the values (visceral fat in kg) stay as designed. Two fixes after the screenshots: the wheels sat too close ("Jan2000"), and "Date of birth" was both the question and the tile label, so the question became "Age". A first run of the tests crashed on constants used before they were defined (the same slip as the minutes picker on 4 Dec).
 - **Admin Issues & feedback:** "we need a page on the admin screen to handle the issues and feedback." Asked two things: which reports (every report, every gym, picked over app-and-other only, which would have needed an owner inbox) and what the team can do (a status and team notes, picked over replying in the app or status only). Built: Issues in the sidebar with the open count; status tabs, type chips, a gym filter, search; the list and the open report side by side with the screenshot, who sent it, the device, a status switch, team notes and activity (frames 15, 15a, 15b). Fixed from the screenshots: the sidebar label wrapped ("Issues & feedback" → "Issues", the page keeps the full title), the search wrapped onto its own row, the screenshot thumbnail was squashed, and the empty state wasn't centred.
 - **Check-in step 2, reworded:** "the questions are too bad, the framing is too casual as well, I can't believe Claude's English and understanding of the use of language is so bad." The fragments ("How's your progress?", "Enough help from your trainer?", "Any pain or new limits?") became two sections: Body measurements (optional) and The last two weeks, with four complete questions whose answers sit on one scale: how the workouts felt (Too easy · About right · Too hard, a new question for Jod.ai's rebuild), progress noticed (Clear progress · Some progress · No change yet), whether Coach Ravi was available (Always · Sometimes · Rarely), and how the body felt (No pain · Mild discomfort · Pain or injury). The weight heading that repeated the tile label went; the tile says "Logged 16 Nov".
-- **Admin exercise library:** "Need to add an exercise page in the admin. Like a library where the exercise name, the muscle groups, the equipments, the corresponding video can be mapped or uploaded. Edit and delete options." Built straight away, no questions, on stated defaults: one library for every gym (our team owns it, like the equipment catalog); Exercises in the sidebar; a table (video thumb with length or a dashed Add tile, name with the video source, muscle groups and equipment as first +N, Edit; the whole row opens Edit) with All / No video chips, muscle and equipment selects and search; a two-column Add / Edit pop-up (name, the 14 muscle chips, equipment searched from the catalog or No equipment, and a video by YouTube / Vimeo link or upload up to 100 MB); Delete only inside Edit, following the user's 1 Dec rule for equipment rows, with a confirm that counts the current plans using it. Kept to the four fields the user named; How-to steps, safety tips, a per-gym video and what happens to plans on delete went to Open questions. Self-review fixes before showing: the search placeholder was cut off ("Search exercise, muscle or equip…" → "Search name or equipment"), and the link's preview line repeated the URL already in the field (now just "YouTube" with Open). 52 sample exercises (Jodi's own included), 6 without a video. Frames 16, 16a–16e; admin frames 32 → 38; 9 new prototype checks.
+- **Admin exercise library:** "Need to add an exercise page in the admin. Like a library where the exercise name, the muscle groups, the equipments, the corresponding video can be mapped or uploaded. Edit and delete options." Built straight away, no questions, on stated defaults: one library for every gym (our team owns it, like the equipment catalog); Exercises in the sidebar; a table (video thumb with length or a dashed Add tile, name with the video source, muscle groups and equipment as first +N, Edit; the whole row opens Edit) with All / No video chips, muscle and equipment selects and search; a two-column Add / Edit pop-up (name, the 14 muscle chips, equipment searched from the catalog or No equipment, and a video by YouTube / Vimeo link or upload up to 100 MB); Delete only inside Edit, following the user's 1 Dec rule for equipment rows, with a confirm that counts the current plans using it. Kept to the four fields the user named; How-to steps, safety tips, a per-gym video and what happens to plans on delete went to Open questions. Self-review fixes before showing: the search placeholder was cut off ("Search exercise, muscle or equip…" → "Search name or equipment"), and the link's preview line repeated the URL already in the field (now just "YouTube" with Open). 52 sample exercises (Jody's own included), 6 without a video. Frames 16, 16a–16e; admin frames 32 → 38; 9 new prototype checks.
 - **Exercise video: one link field:** "Save this in feature bank and then in the main pilot admin remove the option for youtube and to upload video, we will buy an API or a library, only a link field is required, not upload." Saved first: Feature Bank #44 and section I (a 4-frame screenshot of Link / Upload and a working copy of the admin as it was). Then the live admin: one optional Video link field with Open; no Link / Upload switch, YouTube / Vimeo check, player preview or upload; the pop-up became one column; rows lost the video length and source line (a library link carries neither until we know the API). A helper name clashed in the prototype (two functions called exOpen) and was renamed before showing.
 - **Call contact questioned:** "why do you keep adding call contact to the gym details page, how will a person call the gym using their laptop." It came from the first admin draft (24 Nov) and only showed a number in a toast. Asked which Call buttons go (both, show the number instead, or the gym page only); the user picked **gym page only**: the header holds View alone; the numbers stay as text on Overview → Contacts and Details; the Issues report keeps Call. FB #45.
 - **Photo in Report a problem:** "you have given the screenshot in the feedback of the pilot admin so we should have upload photo in the mobile app feedback form." It existed as a small "Add a screenshot" row that was easy to miss → an Add photo tile, and the attached photo as a row with ✕, in both apps; disabled sheet buttons became the same solid grey as the bottom button.
@@ -652,9 +653,219 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **"And also push everything to Figma."** The file still held the 26 Nov build: about 53 component-built app screens (39 member, 14 trainer) and 19 admin screens, while the HTML had 187 app frames and 42 admin frames. Asked two things: how to build them (capture from the HTML, rebuild from components, or a mix) and what to do with the out-of-date screens. Answers: **"Mix of both"** and **"Move to Exploration"**.
   - **Kept and updated (the mix):** compared the likeliest Figma screens with the HTML one by one. 8 still matched: Before you start and its hold, Weekly plan, How did it feel?, Couldn't complete, Swap, and the two Jod.ai screens (17, 18, 19, 23, 24, 27, 35, 36), renamed to the HTML numbers. Their tab bar said Progress, so the Tab bar component's label became Profile (one change, every instance). Others looked close but weren't: the invite still said "Expires in 47 h" (invites don't expire since 27 Nov), the cardio, next-set and no-signal screens lack the 4 Dec safety line, Pain reported has older wording, Workout complete lacks ✕.
   - **Captured:** the other 179 app frames in dark and light (358) and all 42 admin frames (the old admin screens all had the sidebar from before Exercises and Issues). Each as editable layers (text, shapes, icons), not linked to the components.
-  - **Organised like the navigator:** "Gym Jodi · Member app" (18 feature sections) and a new "Gym Jodi · Trainer & owner app" (11 sections), each section a Dark row and a Light row with frames named by HTML number; the admin page in 8 area sections. The 26 Nov screens moved to "Exploration · Gym Jodi until 8 Dec" and "Exploration · Admin pilot until 8 Dec". The Read me's page table describes all of it.
+  - **Organised like the navigator:** "Gym Jody · Member app" (18 feature sections) and a new "Gym Jody · Trainer & owner app" (11 sections), each section a Dark row and a Light row with frames named by HTML number; the admin page in 8 area sections. The 26 Nov screens moved to "Exploration · Gym Jody until 8 Dec" and "Exploration · Admin pilot until 8 Dec". The Read me's page table describes all of it.
   - **What went wrong and was fixed on the way:** the streak flame and its big number didn't come through (the flame's colours live in a shared SVG and the number is drawn by CSS), so the capture page writes both in first; four captures run in parallel sat in "processing" for 12 minutes and never landed, so the rest ran one at a time (about 40 s each); the light captures came out half dark because their colours bound to the file's Color variables in Dark mode, so every light frame now sets the collection to Light.
   - **Trade-off to know:** captured screens look right but aren't built from the design system, so a token or component change won't update them; re-syncing changed screens is a capture again (CLAUDE.md §8 has the steps).
+
+### Wed 9 Dec · The brand website
+- **The ask:** "Let's work on creating a website for the company properly. This is a sample website I had prepared before to share with a client, let's use this, I like the font and everything here … Replace the website content with the actual content from the visual guide and the md file I have shared. Use the app screens that make sense. My favourite website is supersapiens.com … the styling they have, the storytelling." Inputs: the Iron Temple concept page, a brand and website brief, and a visual brand guide (both written 9 Dec). Mid-way: "the website can have a video section explaining how to use the app for members, owners and trainers", and "the website mockup screens won't work unless the person opening it has the HTML files … right?"
+- **Built `Website/index.html`:** kept the concept's black / lime / Inter / Jost look and phone-led layout; replaced every line with the brief's copy (Go solo. Never alone.; You don't need a partner to start. You already have one.; AI builds it. Your trainer approves it.; Your first workout starts here.; Give every new member a Jody.; Stop waiting. Start training.). Added the brief's emotional insight as a drifting line of beginner thoughts and a before / with Gym Jody shift. From Supersapiens (read by a fetch agent): short fragment headlines, numbered sequences, a with/without comparison, an app section with real screens; their stats and press strips were left out because there's nothing true to put there yet.
+- **Storytelling:** How it works pins a phone that changes screen as each of the three steps scrolls past; the **walkthroughs** (the asked video section) are a story-style player per audience (Members 7 steps, Trainers 5, Owners 5) built from real screens, with chapters, play / pause and autoplay only in view. Real filmed videos can replace them later.
+- **Answered:** yes, the concept page's phones were iframes of `assets/gym-app.html` and broke without that file. The new site uses 19 exported screen images (WebP, 832 KB), and `make-share-file.py` builds a single 1.1 MB file with them embedded for sending.
+- **Claims audit:** dropped every unsupported number, the USD plans and free trial, recovery scores, rest timer, form clips and security guarantees; privacy says only what the app is designed to do. "Partner with us" is a labelled pre-launch button until there's a real enquiry route.
+- **Name:** the user wrote "Jody"; built as Gym Jodi, the brief's spelling, and flagged. (Renamed Gym Jody on 10 Dec; see that day.)
+- Checked at 1440, 1280 and 390 px (no sideways scroll), the scroll story, the player, the tabs and the share file opened without the assets folder.
+
+### Wed 9 Dec · Website proportions and the hero line
+- **The ask:** "the proportions spacing is off for many things across the app … also we need better tag line, Go solo. Never alone. is not enough. also looks too narrow there, it can be in the same line as well" (with a screenshot of How it works on a laptop: the phone ran under the nav, the steps sat far apart).
+- **Checked at 1366 × 700 first** (a common laptop window): the hero line broke into two narrow lines, the coaching cards had a fixed 660px height with empty space in the middle, the walkthrough player was taller than the window, and How it works pinned a 340px phone at a fixed offset, so on short windows it slid under the nav.
+- **Hero:** "Go solo. Never alone." on one line on laptops and up (each half stays whole, so phones get two lines), smaller (42–92px). A supporting line under it, **"A plan built for you. A real trainer behind you."** (a proposal; it says what the tagline means without new claims), then a shorter lede: Jod.ai builds the workouts around the member's goals and the gym's equipment, the trainer approves the plan, help on the gym floor in one tap. Less space above the hero.
+- **How it works:** two equal halves; the phone is sized from the window height (230–330px wide) and centred vertically under the nav, so it never runs under it; steps 58% of the window apart (were 78%).
+- **Coaching cards:** height follows the content, screens 250–300px tall at the bottom; less space above the cards.
+- **Walkthroughs:** the phone is sized from the window height too, and only the playing chapter shows its line (the others show their titles), so the whole player fits a laptop window; tighter padding.
+- **Rhythm:** section padding 72–128px (was 80–150), less space at the top of Why Gym Jody, between the thoughts marquee, the before / after table and the three Your plan · Your trainer · Your pace columns, and above the co-branding card. The co-branding card (Your gym | gymjody) puts the lockup and its line side by side (the line sat under it, leaving half the card empty).
+- **Found while checking:** the How it works phone showed "Only equipment at your gym · **null** days a week" (the app's Plan in review screen, frames 12 and 48, when the member skips the optional schedule). Fixed in the app: the days part only shows when days were picked; screen re-exported. A scan of all 187 frames then found a hidden "undefined" text node behind every sheet opened over a screen without a footer (14 frames, not visible); fixed too. A new automated check fails if any frame shows null, undefined or NaN (167 checks).
+- Checked at 1366 × 700, 1440 × 900 and 390 × 844; share file rebuilt.
+
+### Wed 9 Dec · The hero, less crowded
+- **The ask:** "This part is a bit crowded, there is a tag on the very top and then there are 2 buttons and then one more redirecting link, and the paragraph is narrow as well, we should redesign this part" (screenshot of the hero: the "Your gym partner" pill, the headline, the supporting line, a three-line centred paragraph, Ask your gym and See how it works, then "Own a gym? Partner with us →").
+- **Built:** the headline alone at the top (larger, 44–104px, one line on laptops), then a hairline and **one row**: the supporting line on the left (two lines, "A plan built for you. / A real trainer behind you.") and on the right a two-line paragraph with the actions under it. Six stacked layers became two.
+- **Cut from the hero:** the "Your gym partner" pill (the descriptor stays in the footer and the page description) and the "Own a gym? Partner with us" link: the nav button now says **Partner with us** (it said For gyms, the same as the nav link beside it). **See how it works** is a text link with an arrow, not a second outlined button, so only Ask your gym is a button.
+- **Paragraph:** wider column and shorter copy so it's two lines: "Jod.ai builds your workouts from your goals and your gym's equipment. Your trainer approves the plan, and help is one tap away." (A balanced-wrap version made it three short lines again, which is the narrow look the user didn't like; reverted.)
+- **Found while checking:** at 1024px the longer nav button wrapped the nav links onto two lines; between 900 and 1100px the nav now hides Overview (the wordmark goes there) and tightens the gaps.
+- Tablet and phone: the row stacks, centred, the button full width on phones. Checked at 1920, 1366, 1024, 820 and 390; share file rebuilt.
+
+### Wed 9 Dec · Day / night, a shorter nav, and "A product of Devpixel"
+- **The ask:** "Also include powered by devpixel somewhere, it is our company product right. Or just by devpixel, product of devpixel, whichever is the best. Here are the proper logos, select the appropriate one. Can you give the night day mode switch? Also reduce the tabs, the For gyms is there twice." (Devpixel logo set: the 2027 SVG; horizontal white + yellow, all yellow, all white, navy; stacked; the icon alone.)
+- **The credit:** "Powered by" reads as the technology inside someone else's product (right for a white-label app, wrong for our own); "by Devpixel" is vague. Picked **"A product of" + the Devpixel logo**, in the footer's bottom row beside the disclaimer. Logo: the horizontal one, drawn inline from the SVG so it follows the theme: white DEV and diamond with yellow PIXEL and chevrons at night, the navy one-colour logo by day (yellow on white is too faint). The SVG is kept at `Website/assets/brand/devpixel-logo-2027.svg`.
+- **Day / night switch:** a small sun / moon pill in the nav (beside Partner with us; on phones beside the menu). **Night is the default** (the brand's look); the choice is remembered on that device and applied before the page draws, so it doesn't flash. Day mode turns the black sections light grey and keeps the white ones white, so the page still alternates; eyebrows and the gradient headline words turn olive and teal (lime is unreadable on white); the coaching tags get darker orange and violet; the nav button and the selected walkthrough tab turn black. The **For gym owners box stays black** in both modes, as a deliberate contrast. App screens stay dark (they're the app's dark theme). The footer now follows the theme too (it was always light grey).
+- **Nav:** "For gyms" appeared twice (a link and the Partner with us button, both to the same section). Removed the **For gyms** link and **Overview** (the wordmark goes there): How it works · Coaching · Walkthroughs · Privacy, then Partner with us and the switch. The phone menu keeps For gyms (it has no Partner button); its Ask your gym button pointed at For gyms and now goes to the members box.
+- **Found while checking:** the screens at the bottom of the first and third coaching cards faded into the card colour, which by day became a white wash over a dark screen; the fade is off in day mode.
+- Checked every section in both modes at 1366 and the hero and footer at 390; the switch clicked, kept after a reload, and switched back. Share file rebuilt.
+
+### Wed 9 Dec · One tagline (pushback)
+- **The pushback:** "the hero section is really disgusting and has no common sense. Who puts two taglines? It looks like something Claude or ChatGPT has created. The line in the middle, horizontal, in between, is so not our style across the app."
+- **What was wrong:** my supporting line ("A plan built for you. A real trainer behind you.", proposed earlier the same day) competed with "Go solo. Never alone." as a second tagline, and the hairline with a two-column row under the headline was a device used nowhere else on the site.
+- **Now:** the headline, one paragraph under it ("Jod.ai builds your workouts from your goals and your gym's equipment. Your trainer approves the plan, and help is one tap away.", centred, two lines on a laptop), then Ask your gym and See how it works →, then the phones. No second tagline, no divider, no tag, no extra link.
+- **Devpixel link:** the user gave https://devpixel.com/; the footer's "A product of Devpixel" now opens it in a new tab.
+- Checked at 1366 and 1440 (night and day) and 390; share file rebuilt.
+
+### Wed 9 Dec · Owners first, more air
+- **The ask:** "still needs another iteration. Also this website is for gym owners mainly, so the Ask your gym is good but needs to be less important, targeting owners. Also the spacing and all is still not premium. The mobile screens are also horizontally too close to each other."
+- **Audience (new fact):** the site is mainly for gym owners. **Partner with us** is now the main button in the hero, the closing section and the phone menu (it scrolls to For gyms); **Member? Ask your gym →** is a text link beside it (the "Member?" keeps an owner from reading it as their action). "See how it works →" left the hero to keep it to two actions; the nav still has How it works.
+- **Hero copy for owners:** "Every member gets a workout plan built for your gym's equipment, approved by your trainers, with help one tap away on the floor." (was the member's view: "Jod.ai builds your workouts …"). The headline stays.
+- **Spacing:** more room above the headline (96–168px), a larger headline (48–116px, tighter tracking), 36px to the paragraph, 48px to the actions, 88–128px to the phones. Phones: 36–72px apart (were 16), the side phones 280px and lower, the centre one 340px; the phone carousel on mobile 24px apart (was 14); the For gyms pair 28–48px apart (was 18).
+- **Small fixes:** the closing section's link sat higher than its button (now centred on it); headings break into even lines (Why Gym Jody left "You" alone on its first line's end); the first coaching card's label fits on one line.
+- Checked at 1440 and 1366 (night and day) and 390; share file rebuilt.
+
+### Wed 9 Dec · Live phones in the hero (the concept page's flow); website parked
+- **The ask:** "Remember the exact mockup flow we were showing in the original HTML file I had shared, the Gym Companion basic one; if we do something similar that will be the final push. I still am not satisfied with the hero section but we'll revisit soon."
+- **What the concept page did:** its three hero phones were the gym app itself in frames: Home scrolling slowly up and down, the workout logger running a scripted loop with tap dots (rest timer, Swap sheet, edit weight, log set), and the coach chat.
+- **Built the same with Gym Jody:** `Website/make-live-app.py` makes `Website/assets/jody-live.html` from `App/Gym Jody.html` (the app file is untouched): it skips the design canvas and opens one frame from the address (#f=13). Centre phone: **Home scrolls by itself** and the header shrinks into the week strip as it goes. Left phone: **a workout loop with tap dots**: Set 2 done → Trainer → Call a trainer to my station → Waiting → Resolve → Set 3 done → Finish exercise → How was Leg Press? → Just right → Saved, next exercise (Chest Press), then again. Right phone: **the trainer chat**. The screenshots stay underneath as the first paint and stay alone with reduced motion; the loops pause while the hero is off screen.
+- **Found while building:** a tap could land on a button that a re-render had just replaced (Resolve's confirmation clears a moment later), so the last set never completed; each tap now finds its button again before clicking.
+- **Share file:** the live app is embedded once and served from a blob address, so the single file still works without the folder (2.0 MB, was 1.2).
+- **Parked:** the website, with the hero to revisit (the user isn't satisfied with it yet); next is the trainer app's plan review flow.
+
+### Wed 9 Dec · Trainer plan review: rethink started (discussion, nothing built)
+- **The ask:** "Next we need to park this and rethink the trainer app because the flow to review plans is very unclear."
+- **Walked the current flow** (frames 43, 44, 46, 47, 49) and listed what makes it unclear: the Plans list mixes different jobs (a health hold, new plans, 4-week updates) with unlabelled times ("14 h") and a Rebuilding tab the trainer can't act on; Review plan is a 2,200px scroll that opens with nine profile rows, puts the one thing that needs a trainer's eye (the shoulder flag) fourth in a Checks list of green ticks, then 13 exercise rows of bare numbers ("3 × 12 · 40 · 45 · 45 kg") with no reasons; Regenerate shows the old plan under a "rebuilding" card and sends the trainer away; v2 repeats the whole plan with the changes shown twice. Version words (v1, v2) everywhere.
+- **Proposed** (waiting on the user): the list as a queue by what's needed and when (first workout date), the review led by "What to check" tied to exercises, the plan by workout with a reason per exercise, Approve / Ask for changes pinned, and a v2 that opens on what changed. Questions asked before building.
+
+### Wed 9 Dec · Plans in three groups, an injury flow, and the doctor case (discussion, nothing built)
+- **The user's answer and new asks:** "Yes it should be onboarded new users separate, the check-in plan changes separate and one for reporting I am injured. I think we need to add an injury flow as well. I am injured and I am not going to gym tomorrow, I go to that day / today and then the workout plan card only has View workout and Start; we need to report injury somewhere, maybe View workout, inside there somewhere, or safest option it can be in the more option. Option to report injury and also to push workout to next day (to tackle normal scenarios a user can't make it). In the injured we should take info on severity and body part (optional)."
+- **Settled:** the trainer's Plans become three groups: **New members** (first plans, holds included), **Check-ins** (plan changes after a check-in) and **Injuries** (a member reported one).
+- **The doctor case (user):** "advise to doctor wording and overall doesn't make sense. If the person is advised by doctor to not work out at all then there is no point joining a gym, so that case in a way doesn't exist. What should we do about that." Answered in chat: agreed. The hold means "talk first", not "can't train". The realistic outcome is that the doctor allows exercise with limits. Proposed: remove Advise a doctor, since it's a button that changes nothing. Clear to train would open an optional "Limits for Jod.ai" box ("Light cardio and machines only"), and Jod.ai builds the first plan with those limits. A member who still needs a check-up simply stays held in New members. The member's hold line would become "Coach Ravi talks to you before your first workout. Bring your doctor's advice if you have it."
+- **Proposed for the member** (waiting on the user):
+  - a ••• on today's and upcoming day cards with **Move to tomorrow** and **Report injury**
+  - Move to tomorrow: once per workout, not after a set is done; it follows the missed-workout rule if the next day has a workout, and it keeps the streak when the workout is done the next day
+  - Report injury: area optional (onboarding's area tiles), how bad required (Mild · I can train around it / Moderate · It hurts to use it / Severe · I can't train)
+  - the outcome by severity: mild means Jod.ai adjusts that area's exercises; moderate holds them until a trainer clears them; severe pauses workouts, with the streak frozen, until "I'm back"
+  - an injury card on Home while it's active
+  - the check-in's "Pain or injury" answer goes to the same Injuries group
+- **Proposed for the trainer:** each group opens on what needs a trainer. For an injury that's the report and what Jod.ai changed for it; for a check-in, the answers and what changed and why; for a new member, What to check. The Rebuilding tab would become a tag on the row, which needs its own yes.
+
+### Wed 9 Dec · Streak page for 4 to 7 workouts a week (built)
+- **The ask:** "While I go through this, for the streak page make scenarios for people who work 4, 5, 6 and 7 times a week as well."
+- **The problem:** the streak hero's row was built for Arjun's 3 a week (six workouts and a hairline). At 7 a week the plan's two weeks are 14 workouts.
+- **Built:**
+  - **The row:** it now takes whatever the two weeks hold, still in one row (the user rejected two week rows on 7 Dec). At 5 a week it uses 28px circles with "Mon" over "9"; at 6 and 7 a week, 25 / 22px circles with "M" over "9". The checks and crosses shrink with them.
+  - **Four sample members** (frames 42l–42o, in the Workout streak feature's states), each training the same days since 17 Aug, on the same rules:
+    - 4 a week: saved Tue 10, 13 in a row, best 21
+    - 5 a week: 32, a new best
+    - 6 a week: missed yesterday, frozen at 19
+    - 7 a week: two missed at the weekend, restarted Mon 16
+  - **Navigation:** the calendar and the longest streaks follow each member's history.
+- **Fixed on the way:** with nothing missed, the line said "Every workout, two weeks straight." even on Thu 19, before the two weeks were over. It now says "Every workout so far. Keep it going." until they are.
+- **Found:** the save counts workouts, not weeks, so someone on 7 a week can skip one day every week and never lose the streak. Logged as an open question; not changed.
+
+### Wed 9 Dec · Trainer Plans in three groups, each review led by what needs the trainer (built)
+- **The ask:** the user pasted back the trainer part of the proposal: one list, three sections with counts (Injuries first, New members with held plans on top, Check-ins last), the deadline on each row ("Next workout Fri 20" instead of "14 h"), and each group opening on what needs the trainer (an injury's report and what Jod.ai changed; a check-in's answers, then what changed and why; a new member's What to check, then the plan).
+- **Built:**
+  - **The list:** the three groups with counts and a "None" line when empty. Rows show "First workout" or "Next workout" with the day. The No plan and Rebuilding tags sit in the row's second line, and Approved plans is one row at the bottom (43c).
+  - **The review:**
+    - The member card on top carries the deadline.
+    - An injury opens on Injury report and What Jod.ai changed. Held exercises say "On hold · until you clear it" and carry a tag in the plan.
+    - A check-in opens on its answers.
+    - A new member opens on What to check (flags first, the health answers and the note, the routine checks merged into two lines).
+    - The onboarding profile moved to the end.
+  - **Samples:** two injury samples from the existing roster, Aditya Kulkarni (shoulder, moderate) and Lakshmi Iyer (no area, mild), to stand in until the member's Report injury is built. Sneha's update is now a week-4 check-in with answers.
+- **Moved, not cut:** Rebuilding from a tab to a row tag, and Approved from a tab to a row. This was part of "one list" in the pasted proposal, and both are named in the reply. The old screens are in Feature Bank K (#48).
+- **Found while checking:**
+  - An injury review showed the onboarding answers "Injuries or pain: None" right under a shoulder injury report. For injuries and check-ins the health answers now sit in the Profile card at the end.
+  - Status lines wrapped beside the deadline, so they were shortened ("Joined 9:13 AM").
+  - The tag ran into the row text for screen readers ("No planheart condition"), so a space now separates them.
+- **Not changed (waiting on the user's answers):** the Regenerate / Approve vN bar, the hold page's Advise a doctor, and the member's Report injury and Move to tomorrow.
+
+### Wed 9 Dec · Preferred days in onboarding (built)
+- **The ask:** "In the onboarding flow for user add preferred days. If the person has said workout days 5 then the preferred days selected has to be 5 or more."
+- **Built:** on Goal & schedule, under the Schedule rows, a **Preferred days** question with seven day tiles (Mon to Sun, one row, multi-select in the same accent border and tint as the other tiles).
+  - **While Days per week is empty:** it says optional.
+  - **Once Days per week is set:** the note reads "5 or more", orange while too few are picked, and Continue stays off until enough are picked. Picking more is fine and gives Jod.ai room.
+  - **Trainer side:** the trainer sees Preferred days on the plan review and the member record.
+  - **Samples:** every sample member got a value; Arjun's are Mon, Tue, Thu, Sat, which covers his Mon, Thu, Sat plan.
+- **Frames:** 09c (5 a week with 3 picked, Continue off) and 09d (6 picked).
+- **Left open:** whether Settings lets a member change the days later (Days per week isn't there either), and what Jod.ai does with a picked day the gym is closed.
+
+### Wed 9 Dec · Schedule in Settings (built)
+- **The ask:** I asked whether Days per week and Preferred days should be changeable in Settings (neither was), since a member's shifts change. The user: "Yes and add preferred days too there for settings."
+- **Built:** a **Schedule** row in Settings, above Diet ("3 days"), that opens a sheet.
+  - **Days per week:** seven number tiles.
+  - **Preferred days:** the seven day tiles from onboarding, with the same rule: the "3 or more" note turns orange and Save stays off while too few days are picked.
+  - **What Save does:** a new number of days means a new plan, so the toast says Jod.ai's new plan comes once Coach Ravi approves it. New days alone move the same workouts from next week.
+- **My defaults, to confirm:**
+  - The current plan runs until the new one is approved.
+  - Time per session stays out of Settings, since it wasn't asked for.
+- **Not wired yet:** the trainer's queue and the Home calendar don't react to a saved change.
+
+### Thu 10 Dec · Where a schedule change goes (deferred)
+- **Asked:** when a member changes their days in Settings, which group should the new plan land in on the trainer's Plans (Check-ins, or its own)?
+- **The user:** "we'll handle this later." Nothing built; it stays open in CLAUDE.md.
+
+### Thu 10 Dec · Website: the break under the hero (built)
+- **The ask** (day mode, a screenshot of the hero's bottom): "this is not right here, looks sudden and broken. I think the carousel thing could move up and show a more natural break. It should not be on the hero section viewport, it should start as soon as you scroll."
+- **What was wrong:** the hero's lime glow was centred below its bottom edge, so the edge cut straight through the brightest part. A white gap of about 56px followed before the strip of beginner thoughts.
+- **Built:**
+  - The glow sits higher and fades out about 60px above the edge.
+  - The stage's bottom space is tighter.
+  - The thoughts strip now opens the Why section with its top line on the hero's edge, so the strip itself is the break.
+- **Checked:** night, day and 390. The strip starts below the first screen at every size measured (1366 × 720 to 2560 × 1440; on a phone, 1202px down on a 757px screen), so it arrives as the hero scrolls away. Share file rebuilt.
+
+### Thu 10 Dec · Website: a new hero line with a slot-reel swap (built)
+- **The pushback:** "Member? Ask your gym → this doesn't make sense. Also Go solo. Never alone. doesn't even rhyme."
+- **Discussed:** the line was the brief's pick, and the brief bans forced rhymes. It was meant as a contrast (alone, but supported). Since the site speaks mainly to owners, I offered the brief's owner line first, a near-rhyme ("Train alone. Never on your own."), the Hinglish "Gym jaana hai? Jody hai." and keeping it. For the link I offered "For gym members →", "I'm a gym member →" and a long version.
+- **The user's picks:**
+  - "Give every new member a Jody.", with a twist: "the Jody word should swap after delay … to partner in the same gradient green … like a casino slot machine"
+  - **I'm a gym member →** for the link
+- **Built:**
+  - **The swap:** after 1.7 s the word spins like a slot reel through Jody. / partner. with a motion blur and a small overshoot, and lands on partner. Its width eases so the line re-centres. Reduced motion shows partner. straight away, and screen readers get the whole idea in one sentence.
+  - **Copy changes:** the For gyms section used the same line, so its heading became "Your gym. Your trainers." The page title follows the new line, and Go solo. Never alone. is off the site.
+  - **Screens:** while checking, the For gyms phone still showed yesterday's tabbed Plans list, so screens 09, 43, 44 and 46 were re-exported. Captions, the live hero copy and the share file were updated.
+- **Checked:** night and day at 1366, and phones at 390 and 360 (three lines). The live workout loop runs with no errors.
+
+### Thu 10 Dec · Renamed Gym Jody (built)
+- **The ask:** "Also it's now Jody, change everywhere possible." On 9 Dec the user had written "the name is now Jody"; I had built with the brief's "Jodi" and flagged it. This confirms the change.
+- **Done:** "Jodi" became "Jody" in 270 places across the repo: the website, the app (sign-in, invite, consent, the canvas), the Feature Bank, CLAUDE.md, README, this file, FEATURE-BANK, ROADMAP, the Tech Primer, the research files and the UX research skill. The memory notes changed too.
+  - **Renamed files:** `App/Gym Jody.html`, `Website/assets/jody-live.html` and the share file. The site's invite screenshot was re-exported, and the live hero copy and share file were regenerated.
+  - **Figma:** 3 page names and 23 text layers (Cover, Read me, the sign-in / invite / consent frames in both themes, old exploration screens, one component). The styling held.
+- **Kept:** Jod.ai (the coach), internal code keys, the brief's file names, old screenshots in the Feature Bank, and a note in the 9 Dec entry that the site was first built as Gym Jodi.
+- **Note for whoever writes the case study:** entries before 10 Dec now use the new name too, quotes included. Until 10 Dec the product was called Gym Jodi.
+- **Checked:** 172 app checks pass; no "Jodi" is left in the repo apart from the deliberate mentions; the site, the app's sign-in and Figma's sign-in frame show Gym Jody.
+
+### Thu 10 Dec · Website hero: smaller, balanced, and the reel loops (built)
+- **The ask:** "tagline on the website hero is too big and doesn't look balanced. Also the word should go back to Jody after a long delay, then short on Jody but long delays on partner."
+- **Built:**
+  - **Size:** the headline dropped to the brief's 88px top size (it reached 116) and now sits on two even lines, "Give every new / member a Jody." (it was "Give every new member / a partner.", one long line over one short). Phones get three lines. The breaks are fixed so the lines never reflow as the word changes width.
+  - **The loop:** Jody. briefly (about 2 s), a spin to partner., a long hold (about 6.5 s), a spin back, and round again. It pauses when the hero is off screen or the tab is hidden; reduced motion stays on partner.
+- **Checked:** night at 1366, 1024 and 390, day at 1366, watched for 15 s (Jody → partner → Jody) with no errors. The strip still starts below the first screen at every size. Share file rebuilt.
+
+### Thu 10 Dec · Days per week locked in Settings, changed at the check-in (built)
+- **The ask:** "in the preferred days I think the modal should show the number of days on top (horizontally like the normal settings options) and then that number should be locked; we need to tell that it can be changed when your 2-week assessment pop-up comes up. Of course improve the writing; if you think this is too much text to display then just show text when the user tries to tap it."
+- **Built:**
+  - **Settings → Schedule:** Days per week became a settings row with a lock, like the other Settings rows. A tap shows one line under it, "Change it at your 2-week check-in · Sun 22", only when tapped. Preferred days stay editable with the rule.
+  - **The check-in:** for that line to be true, step 2 gained Your schedule (Days per week on the wheel, Preferred days, both filled with the current schedule, and the same rule on Send). Sending applies it, and the sent line mentions a new number of days. I flagged this as my addition.
+- **Kept:** the editable tiles (one day old) are FEATURE-BANK #49 / Feature Bank L.
+- **Checked:** dark and light; 173 checks, including new ones for the locked row and the check-in schedule.
+
+### Thu 10 Dec · Website hero: the reel slower, the line still (built)
+- **The pushback:** "the changing of partner / Jody is too fast and it's shifting the whole line to the left. The line will always be left aligned, the word will move. It's doing too much movement."
+- **What was moving:** the slot's width eased between "Jody." and "partner.", so the centred line re-centred on every change, and each change rolled five places in 1.5 s with an overshoot and a heavy blur.
+- **Built:**
+  - **Fixed slot:** it's always "partner." wide, so the line never moves and both words start at the same left edge.
+  - **Calmer roll:** three places over 2.4 s, a plain ease-out, a light blur. Holds about 2.6 s (Jody) and 7 s (partner).
+- **Checked:** watched for 18 s; "member a" sits at the same spot with either word. Share file rebuilt.
+
+### Thu 10 Dec · Hevy reviewed; day mode inverts the whole site (built and discussed)
+- **The ask:** "https://www.hevyapp.com/ go through the whole website properly and then we'll discuss what we can adopt from this website. Other things: on switching night / day mode can you switch black screens to white and also the white ones to black. Even the mobile mockup light day view can be switched in these cases."
+- **Reviewed:** hevyapp.com and hevycoach.com (homepage, product, features, trainer platform, coach homepage, pricing), read in full with screenshots. Summary and proposals are in the reply to the user (desk review, not research with people). The headline patterns are listed under the day's discussion in the reply.
+- **Built, the inversion:**
+  - **Sections:** the white sections (Why, How it works, For gyms) go black by day, as the black ones already went light. Colours in those sections became tokens.
+  - **Screens:** every app screen switches to its light version by day (19 light exports), including the walkthrough player and the live hero phones, which change theme without reloading.
+- **Found:** "Your trainers." in the For gyms heading (added this morning) used the gradient meant for dark sections, so at night it was nearly invisible on white. Fixed with a gradient of the paper sections' own.
+- **Checked:** night and day at 1366 and 390; share file rebuilt (3.1 MB with both screen sets).
+
+### Thu 10 Dec · Website in four pages, with what we took from Hevy (built)
+- **The ask:** "Yeah I agree with all. Overall I think we can reduce the length of the page better, I mean we can arrange the sections in different pages in a proper manner, right now it's a bit too much to digest vertically … go ahead with it, then push it to GitHub and then copy to Figma."
+- **Built:**
+  - **Four pages:** Home, How it works, For gyms and Privacy, by address in one file, so the share file still works. Old links redirect.
+  - **Audience boxes:** every page but For gyms ends on the two audience boxes, the Hevy pattern.
+  - **For gyms gained four things:**
+    - a grid of what the team gets (nine cards, each a crop of a real screen)
+    - three steps to go live
+    - an owners' FAQ
+    - two zoomed callouts lifted off the phones
+  - **Proof:** a marked spot for pilot logos and quotes, empty until they're real.
+- **Found while checking:** the Messages card showed an empty stretch of the chat (cropped lower), the Injuries callout cut its heading, and two columns of cards were cramped on phones (one column there now).
+- **Checked:** every page in night and day at 1366 and 390; the share file opens a deep link (`#/for-gyms/faq`).
 
 ## Redesign histories
 
@@ -664,13 +875,19 @@ One table per feature: every version, why it changed, and where the earlier vers
 | Version | Date | What it was | Why it changed | Where it lives |
 |---|---|---|---|---|
 | 1 | 23–24 Nov | PRD: the AI drafts a plan without weights; the trainer types every weight | One trainer per dozens of members; typing weights is the slowest data entry in the product | Gym Companion |
-| 2 | 25 Nov | Jod.ai builds every set, rep and weight; the trainer approves each version; members never type | Current | Gym Jodi |
+| 2 | 25 Nov | Jod.ai builds every set, rep and weight; the trainer approves each version; members never type | Current | Gym Jody |
 
 **How a trainer changes a plan**
 | Version | Date | What it was | Why it changed | Where it lives |
 |---|---|---|---|---|
 | 1 | 26 Nov | Per exercise: Lighter / Heavier / Fewer reps / More reps / Shorter / Longer / Replace, plus a note; "Request changes · N" | One change at a time couldn't say "heavier but fewer reps", or anything about the whole plan | FB #30, Feature Bank F |
 | 2 | 3 Dec | Approve or Regenerate: one paragraph for Jod.ai; "Changes from v1" quotes it and lists every change | Current | 44, 46–49 |
+
+**The trainer's Plans list and review**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 26 Nov – 8 Dec | To review · Rebuilding · Approved chips, "Oldest first", the time waiting on each row; the review opened on the member's profile, then changes, then a Checks card with flags last, then the plan | "The flow to review plans is very unclear"; "onboarded new users separate, the check-in plan changes separate and one for reporting I am injured" | FB #48, Feature Bank K |
+| 2 | 9 Dec | One list in three groups (Injuries, New members, Check-ins) with counts; the next workout as each row's deadline; Rebuilding a tag, Approved a row at the bottom; each review opens on an injury's report, a check-in's answers or a new member's What to check, the profile last | Current | 43, 43a, 43c, 44, 44a, 44c, 44d, 44e |
 
 **Logging a workout**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -699,6 +916,7 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 7 | 8 Dec | The Workout streak page gains a month calendar on glass (swipe, ‹ ›, a month dropdown) and the five longest streaks; the streak carries across plans from one history (Arjun 6, best 15) | Kept | 42h–42k |
 | 8 | 8 Dec | The streak page's headline and line as one short paragraph above the six workouts; the prototype's check-in opens as on Sun 22 | Current ("taking too much vertical space"; "how is that view even possible") | 42h, 42 |
 | 9 | 8 Dec | Step 2 is the current weight and three questions; no scan, body composition or trainer question; Send waits for all four | Current ("only taking info that the AI model requires") | 42g, 42b; FB #47 |
+| 10 | 9 Dec | The streak page for 4, 5, 6 and 7 workouts a week: the row holds 8–14 workouts with smaller circles and the day over the date; four sample members (saved, new best, frozen, restarted) | Current ("make scenarios for people who work 4, 5, 6 and 7 times a week") | 42l–42o |
 
 **Onboarding**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -710,7 +928,8 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 5 | 3 Dec | Gender; step 4 renamed Before you start with a coach note | Kept | 07, 10c, 10d |
 | 6 | 4 Dec | Picker wheels for body values; one answer style; Pescatarian; warning signs out, share consent in; Fitness assessment consent merged; nothing pre-selected; Continue off until answered | Kept | FB #31–#36, #38 |
 | 7 | 7 Dec | "Other" instead of "Somewhere else"; the trainer sees typed answers by category | Kept | 10e, 10f, 44c |
-| 8 | 7 Dec | Date of birth, required, on a day · month · year wheel (the question reads Age); InBody reports only | Current | 07, 08e |
+| 8 | 7 Dec | Date of birth, required, on a day · month · year wheel (the question reads Age); InBody reports only | Kept | 07, 08e |
+| 9 | 9 Dec | Preferred days: seven day tiles under Schedule; with Days per week set, at least that many picked before Continue | Current ("if the person has said workout days 5 then the preferred days selected has to be 5 or more") | 09c, 09d |
 
 **Add member and Add trainer**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -739,7 +958,9 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 2 | 2 Dec | Profile tab; Settings page behind the gear; Theme | Kept | 38, 38j, 38i |
 | 3 | 4 Dec | Sticky header; Settings sheets as big tiles; Report a problem with an issue type | Kept | 38m, 38f, 38g, 38k, 38l; FB #33 |
 | 4 | 7 Dec | Trainers list and profiles; no per-exercise weights or measurements; Workout streak card | Kept | 38n, 38o, 42h; FB #40 |
-| 5 | 7 Dec | Height and Age tiles under the weight card; the body scan as a vertical list; InBody sample scans | Current | 38 |
+| 5 | 7 Dec | Height and Age tiles under the weight card; the body scan as a vertical list; InBody sample scans | Kept | 38 |
+| 6 | 9 Dec | Settings gains Schedule: Days per week and Preferred days in one sheet, with onboarding's rule; a new number of days asks for a new plan | Changed ("add preferred days too there for settings") | FB #49 |
+| 7 | 10 Dec | Days per week a locked row in Settings (a tap says where it changes); it changes in the check-in's Your schedule | Current ("that number should be locked … changed when your 2-week assessment pop-up comes up") | 38q, 38s, 38r, 42p |
 
 **Trainer app structure**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -785,9 +1006,27 @@ One table per feature: every version, why it changed, and where the earlier vers
 **Exercise library (admin)**
 | Version | Date | What it was | Why it changed | Where it lives |
 |---|---|---|---|---|
-| 0 | 24 Nov – 7 Dec | No exercise data in the admin: the equipment catalog held form cues, muscles and an AI description per machine; exercises, their videos and safety tips existed only as sample data in the member app | "Need to add an exercise page in the admin … a library" | Jodi sample data (How to, Swap) |
+| 0 | 24 Nov – 7 Dec | No exercise data in the admin: the equipment catalog held form cues, muscles and an AI description per machine; exercises, their videos and safety tips existed only as sample data in the member app | "Need to add an exercise page in the admin … a library" | Jody sample data (How to, Swap) |
 | 1 | 7 Dec | Exercises page: one library for every gym; table with video (length, source), muscle groups, equipment; a two-column Add / Edit pop-up with a YouTube / Vimeo link or an upload; Delete inside Edit with a confirm | "Remove the option for YouTube and to upload video, we will buy an API or a library, only a link field is required" | FB #44, Feature Bank section I |
 | 2 | 7 Dec | One Video link field with Open; a one-column pop-up; rows show a play tile or Add | Current | admin 16, 16a–16e |
+
+**Brand website**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 0 | before 9 Dec | The Iron Temple concept page for a client: iframed app phones, invented stats, USD pricing | The company needed its own site; the brief's claims audit | `06-launch-fitness-app.html` (outside the repo) |
+| 1 | 9 Dec | Gym Jody site from the brief: Go solo. Never alone. on two lines, scroll-linked How it works, walkthrough players, For gyms | Spacing off on laptops; the line "not enough" and "too narrow" | Not committed; changed in place the same day (described in the Design log) |
+| 2 | 9 Dec | One-line hero with "A plan built for you. A real trainer behind you."; phones sized to the window; cards and player fit a laptop screen | Hero "a bit crowded": tag, two buttons, a link, a narrow paragraph | Design log 9 Dec |
+| 3 | 9 Dec | Hero as the headline plus one row (supporting line left; two-line paragraph, Ask your gym and a See how it works link right); no tag or owner link; nav button Partner with us | For gyms still twice in the nav; no day mode; no company credit | Design log 9 Dec |
+| 4 | 9 Dec | Day / night switch (night default), nav of four links plus Partner with us, footer follows the theme with "A product of" and the Devpixel logo | Two taglines and a divider in the hero: "who puts two taglines? … so not our style" | Design log 9 Dec |
+| 5 | 9 Dec | Hero: one headline, one centred paragraph, Ask your gym + See how it works; Devpixel credit links to devpixel.com | The site is mainly for owners; spacing "not premium"; phones too close | Design log 9 Dec |
+| 6 | 9 Dec | Owner-first: Partner with us as the main action, Member? Ask your gym → as a link, owner copy under the headline; more air and wider phone gaps | The concept page's live phones wanted back | Design log 9 Dec |
+| 7 | 9 Dec | Live hero phones: Home auto-scroll, a scripted workout loop with tap dots, the trainer chat (the app itself, from make-live-app.py) | Kept; hero to revisit | `Website/index.html`, `Website/assets/jody-live.html` |
+| 8 | 10 Dec | The thoughts strip moved up to the hero's edge as the break; the hero glow fades before the edge | Kept ("looks sudden and broken … should start as soon as you scroll") | `Website/index.html` |
+| 9 | 10 Dec | Hero "Give every new member a Jody." with a slot-reel swap to "partner."; I'm a gym member →; For gyms heading Your gym. Your trainers.; app screens re-exported | Kept ("doesn't make sense"; "doesn't even rhyme") | `Website/index.html` |
+| 10 | 10 Dec | Headline at 88px on two even lines; the reel loops: Jody. short, partner. long | Kept ("too big and doesn't look balanced") | `Website/index.html` |
+| 11 | 10 Dec | The reel's slot fixed at the widest word (the line stays still); three places over 2.4 s, no overshoot | Kept ("too fast … shifting the whole line … too much movement") | `Website/index.html` |
+| 12 | 10 Dec | Day mode inverts every section (white ones go black) and shows the app's light screens, live phones included | Kept ("switch black screens to white and the white ones to black") | `Website/index.html`, `assets/screens/*_l.webp` |
+| 13 | 10 Dec | Four pages (Home, How it works, For gyms, Privacy); For gyms gains what your team gets, three steps to go live, an FAQ and callouts | Current ("too much to digest vertically") | `Website/index.html` |
 
 **Colour and type**
 | Change | Date | Why |
@@ -821,7 +1060,7 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 
 ## Feature inventory
 
-### Member app: Gym Jodi (119 frames)
+### Member app: Gym Jody (119 frames)
 - **Sign in and onboarding:**
   - phone and code, wrong code and lockout, number not linked
   - Invite & verify, consent
@@ -933,7 +1172,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 | Long onboarding (weight ruler, separate steps) | 4 short steps | Less fatigue |
 | Trainer fills in every weight | AI sets weights, trainer approves | Trainer time |
 | Invites that expire after 48 hours | No expiry | The number is in the system once the gym adds it |
-| Today queue, check-in logging, transfer or escalate (trainer) | Not in Gym Jodi yet | Focus on the trainer's three jobs |
+| Today queue, check-in logging, transfer or escalate (trainer) | Not in Gym Jody yet | Focus on the trainer's three jobs |
 | Streaks, recovery percentages (first mockup) | Muscle rings with honest data; a streak came back on 7 Dec in the 2-week check-in | The PRD rules out recovery percentages and leaves out gamification; the product designer chose the streak counter on 7 Dec |
 | Days per week as 2 / 3 / 4 / 5 tiles | A dropdown, 1–7 days | Client list item 12 (4 Dec) |
 | 4-week check-in (stepper weight, optional everything, pre-picked answers) | A 2-step pop-up every 2 weeks: a Duolingo-style streak (workouts in a row with one save, a flame and copy per scenario), then the new info with the last weight pre-filled | The product designer wanted a progress indicator and the body assessment every 2 weeks (7 Dec) |
@@ -984,7 +1223,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
   - 153 variables: primitives, colour (dark and light modes), spacing, radius, size
   - 25 text styles, 6 effect styles, 71 icons
   - 55 mobile, 7 trainer and 20 desktop components
-  - the Gym Jodi screens in dark and light, and the admin pilot; since 9 Dec every current frame (187 app frames in both themes, 42 admin), 8 of them component-built and the rest captured from the HTML, grouped by feature like the prototype's navigator
+  - the Gym Jody screens in dark and light, and the admin pilot; since 9 Dec every current frame (187 app frames in both themes, 42 admin), 8 of them component-built and the rest captured from the HTML, grouped by feature like the prototype's navigator
 - **States as a system (4 Dec):** empty fields have a dashed outline and no fill; filled ones are solid cards; disabled buttons are a solid grey pill, never faded.
 - **Motion:** step segments sweep in; the streak pops, counts up and flickers; all of it is off with reduced motion.
 - **Accessibility details:** icon-only buttons have labels (for example "Add member"). Text inside graphics avoids contrast-poor colours: the check on amber is dark, and warnings in light mode use a darker orange.
@@ -995,7 +1234,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 
 | File | What it is |
 |---|---|
-| `App/Gym Jodi.html` | The member app, trainer app and owner view: 178 frames plus the working prototype phone, dark and light, 162 automated checks |
+| `App/Gym Jody.html` | The member app, trainer app and owner view: 178 frames plus the working prototype phone, dark and light, 162 automated checks |
 | `App/Platform Admin Pilot.html` | Admin console for the pilot: prototype, developer rules, reference screens |
 | `App/Platform Admin.html` | Admin after the pilot (reference) |
 | `App/Gym Companion.html` | The PRD version (reference) |
@@ -1013,7 +1252,7 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 **Nothing has been measured yet.** The product is at prototype stage and hasn't been piloted, so this is no place for invented numbers.
 
 **What can be said today:**
-- **Scope:** 176 frames in Gym Jodi, covering every role. Each screen exists in dark and light mode and has its error, waiting, empty and confirmation states.
+- **Scope:** 176 frames in Gym Jody, covering every role. Each screen exists in dark and light mode and has its error, waiting, empty and confirmation states.
 - **Fewer steps:** removed for each role, compared with the brief:
   - the trainer never types a weight
   - the member never logs
@@ -1070,7 +1309,7 @@ Two features the product designer added to the plan on 30 Nov. Neither is design
     - heart rate during cardio could show on the summary
     - steps and sleep are context for the trainer and Jod.ai at the 4-week review, not daily auto-adjustment
     - no recovery scores: the PRD rules them out, and any rule needs the coach/physio review first
-  - **Nutrition:** keep the one-tap diet preference. A nutrition app could share daily calories and protein as context for the trainer. No food logging inside Gym Jodi.
+  - **Nutrition:** keep the one-tap diet preference. A nutrition app could share daily calories and protein as context for the trainer. No food logging inside Gym Jody.
   - **Privacy:** health data is sensitive. Consent per source in Privacy & consent, read only what's needed, disconnect anytime, and decide who can see it (like scans: the member and their trainer).
 - **Effect on the roadmap (decided 30 Nov):** the in-house nutrition tracker (#7, was P0), AI food photo logging (#13, was P1) and recipes (#18) stay on the roadmap at P2. If the integrations are built with nutrition apps, those three features are dropped. That's three features the team won't have to build and maintain, which is the point of staying focused.
 
@@ -1082,7 +1321,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 - **Finish workout and the ••• menu:** the product designer wants to rethink both.
 - **Next phase:** remove sets & reps tracking (the screens are already in the Feature Bank).
 - **Before launch:** a certified coach or physio reviews every rule table, including the streak save and the plan hold.
-- **The streak's look:** fire is a placeholder; a metaphor of Jodi's own ("Jodi or link related") is wanted.
+- **The streak's look:** fire is a placeholder; a metaphor of Jody's own ("Jody or link related") is wanted.
 - **Admin gym fields:** do opening hours change anything in the member app; does the admin's Manager become the manager account in the trainer app?
 
 ---
@@ -1091,7 +1330,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 
 **Check what can be public.**
 - **The PRD:** an internal document. Describe it in general terms, not by quoting it.
-- **Names:** "Gym Jodi", "Jod.ai" and "Iron Temple" may be working names. Check with the team.
+- **Names:** "Gym Jody", "Jod.ai" and "Iron Temple" may be working names. Check with the team.
 - **Client and pilot details:** don't publish them without approval.
 
 **Quotes.** The product designer's words in this file are raw review notes with typos fixed; a few are blunt. Tidy or paraphrase them before publishing.
@@ -1103,7 +1342,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 - **Team and credits:** names, roles and the length of the engagement.
 - **Final brand assets:** the app logo is a placeholder (an accent tile with a dumbbell).
 
-**Visuals to capture.** Open `App/Gym Jodi.html` in Chrome. Every frame is numbered, and the toggle at the top right switches dark and light.
+**Visuals to capture.** Open `App/Gym Jody.html` in Chrome. Every frame is numbered, and the toggle at the top right switches dark and light.
 
 | Story beat | Frames |
 |---|---|
@@ -1115,7 +1354,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 | Location instead of QR | 15, 16, 33a |
 | Owner oversight | 62, 65, 67, 66b |
 | Rigor: states and edge cases | 02a, 28a, 29b, 43a, 30c, 38b |
-| Before and after the brief | Gym Companion frames next to the Gym Jodi equivalents (trainer sets weights vs approve; photos vs scans; QR vs location) |
+| Before and after the brief | Gym Companion frames next to the Gym Jody equivalents (trainer sets weights vs approve; photos vs scans; QR vs location) |
 | Iteration in public | Feature Bank sections next to today's frames: per-exercise changes (F) vs Regenerate (46); grouped health cards (D) vs 10; the account sheet (FB #39) vs More (71) |
 | Motivation | 42a, 42, 42e, 42f, 42c (the streak's moods), 42g (the new info), 42h (Workout streak), 42i–42k (streak calendar, longest streaks) |
 | Home split | 14k, 14l |
@@ -1140,7 +1379,7 @@ The full list is in `CLAUDE.md` → Open questions. The ones that shape the prod
 **Report (internal):** At a glance → Problem → Business approach → Thought process behind the features → Feature inventory → States audit → What's next → Pilot metrics.
 
 **The iteration story (long, process-led):** built from the Design log and the Redesign histories.
-1. One brief, two apps: Gym Companion to the letter (24 Nov), Gym Jodi in practice (25 Nov)
+1. One brief, two apps: Gym Companion to the letter (24 Nov), Gym Jody in practice (25 Nov)
 2. Reviews as a design tool: a version a day, often several; what got kept, cut and reverted, and the Feature Bank that made cutting safe
 3. Four features told through their versions: how a trainer changes a plan (per exercise → one paragraph), help (four steps → one), onboarding (seven versions), the check-in (five versions in two weeks, three on one day)
 4. Rules born from corrections (Ways of working), and how they show up on screen

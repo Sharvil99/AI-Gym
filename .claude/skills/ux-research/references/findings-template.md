@@ -17,7 +17,7 @@ Two to four sentences: what we found and what we recommend. Someone who reads on
 ### 1. <A finding stated as a fact, e.g. "Crowd meters show a level, not a headcount">
 - **Evidence:** <what was seen, with counts> — [source](url), read <date>
 - **Strength:** measured | observed | claimed | inferred
-- **What it means for Gym Jodi:** adopt | adapt | avoid | test — <specifics: which screen or rule, and which open question it answers>
+- **What it means for Gym Jody:** adopt | adapt | avoid | test — <specifics: which screen or rule, and which open question it answers>
 
 ### 2. …
 
@@ -25,10 +25,10 @@ Two to four sentences: what we found and what we recommend. Someone who reads on
 | Product | Market | <Feature A> | <Feature B> | Notes |
 |---|---|---|---|---|
 | … | India / global | Yes / No / Partial / ? | … | … |
-| Gym Jodi | — | current or planned | … | … |
+| Gym Jody | — | current or planned | … | … |
 
 ## Gaps and opportunities
-What nobody does well, and where Gym Jodi could stand out.
+What nobody does well, and where Gym Jody could stand out.
 
 ## Recommendations for the product designer
 Numbered, each with the finding it rests on. These are proposals; nothing in the product changes until the designer agrees.

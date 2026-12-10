@@ -29,17 +29,17 @@ Each entry covers the following.
 
 ## Parked
 
-### 1. Sets & reps tracking and in-workout adjustment · Gym Jodi
+### 1. Sets & reps tracking and in-workout adjustment · Gym Jody
 
-**Status:** Parked on 26 Nov 2026. It's still in `App/Gym Jodi.html` and will be removed in the next phase.
+**Status:** Parked on 26 Nov 2026. It's still in `App/Gym Jody.html` and will be removed in the next phase.
 
 **Screens**
 
 | Where | Frames |
 |---|---|
 | `App/Feature Bank.html`, section A | Prototype A0 and frames A1–A7 |
-| `App/Gym Jodi.html` (until removed) | 22–25 and 34 |
-| Figma, Gym Jodi page | 19–22 and 31. Move them to Exploration when the feature leaves the app |
+| `App/Gym Jody.html` (until removed) | 22–25 and 34 |
+| Figma, Gym Jody page | 19–22 and 31. Move them to Exploration when the feature leaves the app |
 
 **What it is**
 
@@ -66,7 +66,7 @@ The manager felt it asks too much of members.
 | Weight steps | 1 kg up to 10 kg (dumbbells), 2.5 kg above |
 | Undo | Restores the plan |
 
-The code is `replan()` in Gym Jodi. A 0-rep save sets `skip: true`.
+The code is `replan()` in Gym Jody. A 0-rep save sets `skip: true`.
 
 **Thinking behind the choices**
 
@@ -112,14 +112,14 @@ Proposed details, not confirmed yet:
 **To bring it back**
 
 - Confirm the make-up set details.
-- Decide whether "How did it feel?" stays in Gym Jodi once this goes. Its "only after a full exercise" rule depends on Couldn't complete.
+- Decide whether "How did it feel?" stays in Gym Jody once this goes. Its "only after a full exercise" rule depends on Couldn't complete.
 - Get the coach/physio review.
 
 ---
 
-### 22. Live membership pass · Gym Jodi Add member
+### 22. Live membership pass · Gym Jody Add member
 
-**Status:** Parked on 1 Dec 2026 at the product designer's request. Gym Jodi's Add member uses big type with no boxes; the pass lives only in the Feature Bank.
+**Status:** Parked on 1 Dec 2026 at the product designer's request. Gym Jody's Add member uses big type with no boxes; the pass lives only in the Feature Bank.
 
 **Screens**
 
@@ -131,7 +131,7 @@ Proposed details, not confirmed yet:
 
 **Why it was built:** asked to make Add member "more futuristic" (1 Dec), I sketched three directions: this pass, big type with no boxes, and a timeline for the dates. The pass fills the empty space on the typing steps with the member's own data.
 
-**Who changed it and why:** the product designer chose big type with no boxes for Gym Jodi and asked for the pass in the Feature Bank. I first merged both into the app by mistake; it was taken out the same day.
+**Who changed it and why:** the product designer chose big type with no boxes for Gym Jody and asked for the pass in the Feature Bank. I first merged both into the app by mistake; it was taken out the same day.
 
 **Rules:** dark card in both themes, lit by the gym's accent, gym name top left. Empty lines are dimmed ("New member", "+91 ····· ·····", a dashed Start → End). The current step's line shows a caret; on the dates step the bar pulses. The badge says 1 / 3 / 6 / 12 months when the dates match one, otherwise N days ("Member" before dates). The footer names the trainer (the one who adds, or the owner's pick; "Trainer not set" until then) and "Valid till [end date]".
 
@@ -139,16 +139,16 @@ Proposed details, not confirmed yet:
 
 **To decide before bringing it back:** where else it shows (the member's own app as a membership card, the member record, the invited sheet); whether it still fits small phones with the keyboard up.
 
-## Replaced in Gym Jodi on 1 Dec (screens in the Feature Bank)
+## Replaced in Gym Jody on 1 Dec (screens in the Feature Bank)
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
-| 23 | Add member as one form: name and phone (27 Nov), then Start date and End date side by side with the phone's own date picker, Trainer field for the owner | Steps: Name, Phone number, Membership (dates stacked, 1 / 3 / 6 / 12-month chips below), Trainer for the owner; the app's own calendar | The product designer (1 Dec): "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style" | `App/Feature Bank.html` section C (`App/feature-bank/add-member-dates-side-by-side.jpg`); name-and-phone form: `git show 135e885:"App/Gym Jodi.html"` frames 57–58 |
+| 23 | Add member as one form: name and phone (27 Nov), then Start date and End date side by side with the phone's own date picker, Trainer field for the owner | Steps: Name, Phone number, Membership (dates stacked, 1 / 3 / 6 / 12-month chips below), Trainer for the owner; the app's own calendar | The product designer (1 Dec): "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style" | `App/Feature Bank.html` section C (`App/feature-bank/add-member-dates-side-by-side.jpg`); name-and-phone form: `git show 135e885:"App/Gym Jody.html"` frames 57–58 |
 | 24 | Add member steps with labelled bars ("Step 1 · Name", Add a gym style) and boxed fields | Big type with no boxes and thin glowing step segments with "1/3" | The product designer asked to make it "more futuristic" and picked big type from three sketched directions (1 Dec) | `App/Feature Bank.html` section C (`App/feature-bank/add-member-step-labels.jpg`) |
-| 25 | Onboarding health check as "Right now, do you have…" / "How do you feel today?": No pain · Some stiffness or muscle soreness (amber when picked, 30 Nov) · Sharp pain or unusual symptoms (hold), under a flat list of body areas | "Your health": medical conditions, injuries or pain (head to toe, Recent or Long-term), warning signs during exercise (hold) | The product designer (1 Dec): "how are you feeling today is a bit weird in the onboarding, it's about the whole health of the user". Today's pain is asked in the pre-workout check | `git show cdb2e02:"App/Gym Jodi.html"` frames 10, 10a |
-| 26 | Your trainer card on Home: Coach Ravi Kumar with the on-shift dot, "On shift until 10 PM", Next check-in Thu 26 Nov, and a Message link | Removed from Home; messaging is in the Trainer tab | The product designer (2 Dec): "remove message coach completely from this because that's done in the message tab too". The next check-in date only showed here; decide where it lives if it's needed | `git show cdb2e02:"App/Gym Jodi.html"` frame 13 (scroll down) |
+| 25 | Onboarding health check as "Right now, do you have…" / "How do you feel today?": No pain · Some stiffness or muscle soreness (amber when picked, 30 Nov) · Sharp pain or unusual symptoms (hold), under a flat list of body areas | "Your health": medical conditions, injuries or pain (head to toe, Recent or Long-term), warning signs during exercise (hold) | The product designer (1 Dec): "how are you feeling today is a bit weird in the onboarding, it's about the whole health of the user". Today's pain is asked in the pre-workout check | `git show cdb2e02:"App/Gym Jody.html"` frames 10, 10a |
+| 26 | Your trainer card on Home: Coach Ravi Kumar with the on-shift dot, "On shift until 10 PM", Next check-in Thu 26 Nov, and a Message link | Removed from Home; messaging is in the Trainer tab | The product designer (2 Dec): "remove message coach completely from this because that's done in the message tab too". The next check-in date only showed here; decide where it lives if it's needed | `git show cdb2e02:"App/Gym Jody.html"` frame 13 (scroll down) |
 
-## Simplified in Gym Jodi on 2 Dec (screens in the Feature Bank)
+## Simplified in Gym Jody on 2 Dec (screens in the Feature Bank)
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@ Proposed details, not confirmed yet:
 
 **#27, why it was built:** the user asked on 1 Dec to tell a chronic injury from a temporary one ("we don't consider chronic injury or temporary"), so Jod.ai could treat an old knee differently from last week's strain. **Thinking:** one switch per picked area, no default, so nothing is assumed. **To bring it back:** decide what each answer changes in the plan (the coach / physio review has to sign that off first); if it changes nothing, the trainer can ask in person.
 
-The removed code (from `App/Gym Jodi.html`, 2 Dec), to restore it:
+The removed code (from `App/Gym Jody.html`, 2 Dec), to restore it:
 
 ```js
 // state: areaType:{ shoulder:'recent' } next to areas
@@ -182,51 +182,51 @@ areaType(arg){ const [k, v] = arg.split(':'), at = { ...(P.areaType || {}) }; at
 
 **#23, to bring it back:** one form is quicker at a busy front desk when the trainer already knows everything. If that's needed, keep the steps for new staff and offer a single-page Edit.
 
-## Replaced in Gym Jodi on 3 Dec (screens in the Feature Bank)
+## Replaced in Gym Jody on 3 Dec (screens in the Feature Bank)
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
-| 30 | **Per-exercise changes in the trainer's plan review**: tap an exercise, pick one change (Lighter / Heavier / Fewer reps / More reps, Shorter / Longer for cardio, or Replace with an approved alternative) plus an optional note; changed rows got a tag; Approve gave way to "Request changes · N"; the sheet listed the changes above an "Anything else to change" box | **Regenerate** beside Approve: one paragraph for Jod.ai about the whole plan or any exercise ("Leg press heavier but fewer reps"); exercise rows are read-only | The product designer (3 Dec): "what if there's an overall suggestion the trainer wants to make, not some particular exercise … it is limited just one at a time … what if the trainer wants to select an exercise and say heavier but less reps, that option is not there; it is better to remove those options" | `App/Feature Bank.html` section F (`App/feature-bank/plan-review-exercise-changes.jpg`); code: `git show 4170712:"App/Gym Jodi.html"` frames 44–46 |
+| 30 | **Per-exercise changes in the trainer's plan review**: tap an exercise, pick one change (Lighter / Heavier / Fewer reps / More reps, Shorter / Longer for cardio, or Replace with an approved alternative) plus an optional note; changed rows got a tag; Approve gave way to "Request changes · N"; the sheet listed the changes above an "Anything else to change" box | **Regenerate** beside Approve: one paragraph for Jod.ai about the whole plan or any exercise ("Leg press heavier but fewer reps"); exercise rows are read-only | The product designer (3 Dec): "what if there's an overall suggestion the trainer wants to make, not some particular exercise … it is limited just one at a time … what if the trainer wants to select an exercise and say heavier but less reps, that option is not there; it is better to remove those options" | `App/Feature Bank.html` section F (`App/feature-bank/plan-review-exercise-changes.jpg`); code: `git show 4170712:"App/Gym Jody.html"` frames 44–46 |
 
-**#30, why it was built:** the PRD's trainer review, made safe for Jodi (26 Nov): the trainer never types a weight, so each change was a fixed step Jod.ai could apply exactly (about 10% lighter, one weight step heavier, ±2 reps, ±5 min), and Replace offered only the alternatives already approved with the plan. **Why it changed:** one fixed change per exercise couldn't express common asks (heavier *and* fewer reps), and there was no way to say something about the whole plan without first tapping an exercise. **To bring it back:** only as a shortcut alongside the paragraph, never instead of it; allow several changes per exercise; decide whether the trainer should see the exact numbers before sending (the old fixed steps did that) or only in the next version.
+**#30, why it was built:** the PRD's trainer review, made safe for Jody (26 Nov): the trainer never types a weight, so each change was a fixed step Jod.ai could apply exactly (about 10% lighter, one weight step heavier, ±2 reps, ±5 min), and Replace offered only the alternatives already approved with the plan. **Why it changed:** one fixed change per exercise couldn't express common asks (heavier *and* fewer reps), and there was no way to say something about the whole plan without first tapping an exercise. **To bring it back:** only as a shortcut alongside the paragraph, never instead of it; allow several changes per exercise; decide whether the trainer should see the exact numbers before sending (the old fixed steps did that) or only in the next version.
 
-## Replaced in Gym Jodi (screens kept in Gym Companion)
+## Replaced in Gym Jody (screens kept in Gym Companion)
 
-Gym Jodi replaced these. Their screens still work in `App/Gym Companion.html` (GC = its frame number).
+Gym Jody replaced these. Their screens still work in `App/Gym Companion.html` (GC = its frame number).
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
-| 2 | Logging weight and reps per set | Jod.ai sets every set, rep and weight; members tap a set when it's done | Jodi is for beginners, who shouldn't type weights and reps; they follow the plan (user, 25 Nov) | GC 17, 19 |
+| 2 | Logging weight and reps per set | Jod.ai sets every set, rep and weight; members tap a set when it's done | Jody is for beginners, who shouldn't type weights and reps; they follow the plan (user, 25 Nov) | GC 17, 19 |
 | 3 | Trainer approval for each swap | Instant swaps; the alternatives and their weights are approved with the plan | "Impractical and time wasting" (user, 25 Nov) | GC 21 |
 | 4 | Progress photos | Body scans: a DEXA or InBody report, kept encrypted, visible to the member and their trainer | A major privacy issue, since even Devpixel staff could see members' photos. Documents are fine (user, 25 Nov) | GC 31 |
 | 5 | QR check-in | Location check at Start workout (100 m), against the gym's Google Maps link from the admin | A QR check is difficult, and the admin already has the gym's exact location (user, 25 Nov) | GC 12 |
 | 6 | Rest timer between sets; running workout clock | Timer only on cardio | A timer between sets "is not helpful, makes no sense" (user, 25 Nov) | GC 17 |
 | 7 | Long onboarding: weight ruler, goal, experience & schedule, limits | 3 steps: Body (with body-scan upload), Goal & schedule, Health check | Less user fatigue; focus on goals and availability (user, 25 Nov) | GC 04–07 |
-| 8 | Trainer fills in every weight (PRD rule) | Jod.ai sets the weights; the trainer approves the plan | Jodi decision (user, 25 Nov). Gym Companion keeps the PRD rule | GC 36 |
-| 16 | Invites that expire after 48 hours, and the "Invite expired" screen (call the front desk for a new one) | A trainer, the owner or a manager adds the member's name and number; it stays valid until the member signs in or someone removes it. The invite shows who added them | "No need to expire it and their number is in the system once the manager or trainer puts it" (user, 27 Nov). Jodi frame 06 removed | GC 01, 03 |
+| 8 | Trainer fills in every weight (PRD rule) | Jod.ai sets the weights; the trainer approves the plan | Jody decision (user, 25 Nov). Gym Companion keeps the PRD rule | GC 36 |
+| 16 | Invites that expire after 48 hours, and the "Invite expired" screen (call the front desk for a new one) | A trainer, the owner or a manager adds the member's name and number; it stays valid until the member signs in or someone removes it. The invite shows who added them | "No need to expire it and their number is in the system once the manager or trainer puts it" (user, 27 Nov). Jody frame 06 removed | GC 01, 03 |
 
 **#16, to bring it back:** expiry matters again if invites become links sent by SMS or WhatsApp that anyone could forward. Then the invited member sheet in the trainer app needs Renew, and the expired screen should point to the person who added them, not "the front desk".
 
-## Not in Gym Jodi yet
+## Not in Gym Jody yet
 
 | # | Feature | Status | Screens |
 |---|---|---|---|
-| 9 | Trainer app pieces left out of Jodi's trainer app: Today queue with "needs attention" reasons, logging check-ins (attention coverage), transfer or escalate a request, filling in weights from a baseline test | Jodi's trainer app (26 Nov) covers the three jobs the user named: approve or rebuild plans, help requests, members. The rest can come later | GC 33, 34, 36, 38 |
-| 10 | Owner console: attention dashboard, follow-ups, orientation, equipment, staff | Not redesigned for Jodi yet | GC 39–43 |
+| 9 | Trainer app pieces left out of Jody's trainer app: Today queue with "needs attention" reasons, logging check-ins (attention coverage), transfer or escalate a request, filling in weights from a baseline test | Jody's trainer app (26 Nov) covers the three jobs the user named: approve or rebuild plans, help requests, members. The rest can come later | GC 33, 34, 36, 38 |
+| 10 | Owner console: attention dashboard, follow-ups, orientation, equipment, staff | Not redesigned for Jody yet | GC 39–43 |
 
 ## Designed in the Feature Bank (not in the app)
 
 | # | Feature | Status | Screens |
 |---|---|---|---|
-| 29 | **Edit exercise order and Do later** (Gym Jodi workout): drag today's exercises into another order; **Do later** in the exercise's ••• menu moves the one in progress to the end and opens the next, with Undo | **In Gym Jodi since 4 Dec** (client list items 17–18, built as drawn: frames 20a, 20b, 30b, 30d). Designed first on 3 Dec. The product designer asked for it in the Feature Bank, not the app: "create a flow where the user can edit the workout exercise order, maybe say do later so that exercise is pushed to next" | `App/Feature Bank.html` section E: E0 working prototype, E1–E4 |
+| 29 | **Edit exercise order and Do later** (Gym Jody workout): drag today's exercises into another order; **Do later** in the exercise's ••• menu moves the one in progress to the end and opens the next, with Undo | **In Gym Jody since 4 Dec** (client list items 17–18, built as drawn: frames 20a, 20b, 30b, 30d). Designed first on 3 Dec. The product designer asked for it in the Feature Bank, not the app: "create a flow where the user can edit the workout exercise order, maybe say do later so that exercise is pushed to next" | `App/Feature Bank.html` section E: E0 working prototype, E1–E4 |
 
 **#29, why:** on a busy gym floor the next machine is often taken; waiting wastes the session and skipping loses the exercise. **Rules as drawn:** Edit order sits beside "7 exercises" on the workout page and in the ••• menu; rows move by a drag handle; done exercises, the one in progress and the warm-up are locked; **Reset to plan order** appears once the order differs. Do later is the first item in the ••• menu ("Moves to the end of today's list"), opens the next exercise and shows "Leg Press moved to the end" with **Undo** for 5 seconds; it's off for the last exercise left. Like Swap, both lock once a set is done or the cardio timer starts. The plan itself doesn't change (same exercises, sets and weights); Jod.ai and the trainer see the order actually done. **To decide before building:** Do later to the end (drawn) or one place back; whether some orders should be blocked (a heavy compound lift after isolation work; coach / physio review); whether a changed order carries to the next time the workout comes round; whether Jod.ai should learn busy times and suggest an order.
 
-## Replaced in Gym Jodi on 4 Dec
+## Replaced in Gym Jody on 4 Dec
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
-| 31 | Onboarding **Days per week** as four tiles: 2 / 3 / 4 / 5 | A dropdown with 1 to 7 days | Client list item 12 ("replace the fixed day options with a days dropdown"); the product designer picked the dropdown over weekday chips and 1–7 tiles (4 Dec) | `git show 4170712:"App/Gym Jodi.html"` frame 09 |
+| 31 | Onboarding **Days per week** as four tiles: 2 / 3 / 4 / 5 | A dropdown with 1 to 7 days | Client list item 12 ("replace the fixed day options with a days dropdown"); the product designer picked the dropdown over weekday chips and 1–7 tiles (4 Dec) | `git show 4170712:"App/Gym Jody.html"` frame 09 |
 
 | 32 | Onboarding **Body values typed in the tiles** (height, weight, body fat, lean mass, fat mass, visceral fat), with a small **cm / ft** switch inside the Height tile (ft: two small inputs for feet and inches). Gender sat on its own at the top, above the scan | **A picker sheet** for every value: vertical scroll wheels, cm / ft or kg / lb at the top right (none for body fat), Save, and Clear for an optional value. Gender moved down beside height and weight | The product designer, the same day it was built (4 Dec): "What kind of shit design is this, male female randomly placed above the scanning button, and the ft cm thing is so small, how can someone possibly tap those toggle buttons, and the input is also so condensed. I think we should have a scroll selection pop-up on the modal sheet, top right corner have the toggle for the units, weight and height both same logic, vertical scroll", then "do same for the fields below like lean mass bf etc" | `App/Feature Bank.html` section G (`App/feature-bank/onboarding-height-typed.jpg`); never committed |
 
@@ -275,20 +275,26 @@ Gym Jodi replaced these. Their screens still work in `App/Gym Companion.html` (G
 | 43 | **Point of contact** as its own person in Add a gym step 2 (Name, Email, Mobile, Alternate mobile, Same as owner), on the gym page's Details, and as the brand page's Contact column | Merged into **Manager** (added the same day from the live build's gym page): one person with Same as owner; Call contact, the brand page's column (now "Manager") and its search use the manager | The product designer (7 Dec 2026), asked whether Manager and Point of contact are the same person: "Yes merge" | `git show f048d8a:"App/Platform Admin Pilot.html"`: frames 08, 09, 11 and the prototype's step 2 |
 | 44 | **Exercise video by YouTube / Vimeo link or upload** (admin Exercises, frames 16–16e, built and replaced 7 Dec): a Link / Upload switch in Add / Edit exercise; a YouTube or Vimeo link checked and previewed in a 16:9 player with Open, or an MP4 / MOV up to 100 MB played in the pop-up with Replace; × removed it and switching never dropped a video. The table showed each video's length on the thumb and its source under the name; the pop-up had two columns (fields, then the video) | One **Video link** field: no switch, no upload, no YouTube / Vimeo check; the form is one column; the table shows a play thumb or Add, with no length or source | The product designer (7 Dec 2026): "remove the option for YouTube and to upload video, we will buy an API or a library, only a link field is required, not upload." Built because the request asked for a video that "can be mapped or uploaded" | `App/Feature Bank.html` section I (screenshot, and a working copy of the admin at `App/feature-bank/exercise-library-link-upload.html`: open Exercises in the sidebar) |
 | 45 | **Call contact** at the top right of every gym page (from the first admin draft, 24 Nov): in the prototype it showed the contact's name and number in a toast; since 7 Dec it used the manager | Removed; the header holds View only. The numbers stay as text on Overview → Contacts and the Details tab. The Issues report keeps its Call button | The product designer (7 Dec 2026): "why do you keep adding call contact to the gym details page, how will a person call the gym using their laptop." Asked which Call buttons go: gym page only | `git show f048d8a:"App/Platform Admin Pilot.html"`: frames 11, 11a and the prototype's gym page |
-| 46 | **Ravi's card in the member's chat** (frame 37 until 8 Dec): under the "My Trainer" heading, a card with Ravi's photo, name, role (Strength & Conditioning) and "On shift until 10 PM", a **Call** button (a hand during a workout: "Call to my station" opened the help sheet; otherwise a phone that only showed "Calling Ravi…") and **Message** (jumped to the message bar) | The top bar: back · Ravi's photo (green dot on shift) and name · •••; no Call or Message | The product designer (8 Dec 2026): "that coach block … is taking too much space, all that info is not needed, rest can be in the top bar"; then "there is no call feature in the app anyway and we are anyway in the chat, so chat is not required" | `git show f048d8a:"App/Gym Jodi.html"`: frame 37 and the prototype's Trainer tab |
+| 46 | **Ravi's card in the member's chat** (frame 37 until 8 Dec): under the "My Trainer" heading, a card with Ravi's photo, name, role (Strength & Conditioning) and "On shift until 10 PM", a **Call** button (a hand during a workout: "Call to my station" opened the help sheet; otherwise a phone that only showed "Calling Ravi…") and **Message** (jumped to the message bar) | The top bar: back · Ravi's photo (green dot on shift) and name · •••; no Call or Message | The product designer (8 Dec 2026): "that coach block … is taking too much space, all that info is not needed, rest can be in the top bar"; then "there is no call feature in the app anyway and we are anyway in the chat, so chat is not required" | `git show f048d8a:"App/Gym Jody.html"`: frame 37 and the prototype's Trainer tab |
 | 47 | **Body scan, body composition and "Was Coach Ravi available" in the 2-week check-in** (frames 42g and 42b, 7–8 Dec): step 2 opened with Body measurements (optional): the Weight tile starting at the last logged weight ("Logged 16 Nov", "Today" once changed), **Upload InBody report** (PDF or photo; once added the scan showed with a check) and four composition tiles (Body fat, Lean mass, Fat mass, Visceral fat); then four questions, one of them **Was Coach Ravi available when you needed help?** (Always · Sometimes · Rarely; Rarely showed "Iron Temple will follow up with you", and the sent screen repeated it). Send was always on; the sent line listed weight, body fat and "scan added" | **What's your current weight?** (empty until set, the wheel from the last weight, shown as "Last 85.0 kg · 16 Nov"), then three questions (how the workouts felt, progress noticed, how the body felt); Send stays off until all four are answered; the sent line reads "Weight 84.6 kg · how the two weeks felt" | The product designer (8 Dec 2026): "ask current weight and then no need for that InBody scan portion, the 3 questions are enough, did the trainer respond not required. Here we are only taking info that the AI model requires to update the plan." Built because the check-in was first framed as a body assessment ("ask for their body assessment again", 7 Dec) and help status was a trust signal for the gym | `App/Feature Bank.html` section J (a screenshot of step 2, scrolled step 2 and the sent screen); a scan can still be uploaded from Profile (Upload new scan) |
+| 48 | **The trainer's Plans list in tabs, and a review that opened on the profile** (frames 43, 44, 44a until 9 Dec): Plans had To review · Rebuilding · Approved chips with counts and "Oldest first"; one list held held plans, first plans and 4-week updates, each with the time waiting ("14 h"). Review plan opened on the member card with the onboarding profile, the health answers and the note, then Changes from vN, then a Checks card (flags last), then the plan | One list in three groups with counts (Injuries, New members, Check-ins), the next workout as each row's deadline, a Rebuilding tag in the row, Approved plans as a row at the bottom; each review opens on what needs the trainer (an injury's report, a check-in's answers, a new member's What to check, flags first) and the profile comes last | The product designer (9 Dec 2026): "the flow to review plans is very unclear", then "it should be onboarded new users separate, the check-in plan changes separate and one for reporting I am injured." Built 26 Nov around a single queue of plans to approve, before check-ins and injuries made the reasons differ | `App/Feature Bank.html` section K (a screenshot of the old Plans list, Arjun's review and Sneha's 4-week update) |
+| 49 | **Days per week editable in Settings** (frames 38q, 38r, 9 Dec): the Schedule sheet had Days per week as seven number tiles (1–7) above Preferred days; a new number of days saved with "Saved · new plan once Coach Ravi approves" | Days per week is a locked settings row (a lock; a tap says "Change it at your 2-week check-in · Sun 22"); it changes in the 2-week check-in's new Your schedule section; Preferred days stay editable in Settings | The product designer (10 Dec): "the number of days on top, horizontally like the normal settings options, and that number should be locked … it can be changed when your 2-week assessment pop-up comes up." A new number of days means a new plan, which the check-in already feeds | `App/Feature Bank.html` section L (a screenshot of both sheets) |
 
 **#17, to bring it back:** the dropdown suits adding one item at a time to a long list. If our team finds ticking slow for a few additions, the field could also take Enter to add the top match. Decide whether added items still go to the top.
 
-**#18, to bring it back:** decide where plate sizes come from for weight steps and plate-loading hints (Jodi shows a plate breakdown). A standard set (1.25–25 kg) may be enough. Ask whether women's or EZ bars change any plan.
+**#18, to bring it back:** decide where plate sizes come from for weight steps and plate-loading hints (Jody shows a plate breakdown). A standard set (1.25–25 kg) may be enough. Ask whether women's or EZ bars change any plan.
 
 **#19, to bring it back:** useful if site-visit lists arrive as text (WhatsApp, notes). Decide whether unmatched lines become New equipment (global) or gym-only rows.
 
 **#21, to bring it back:** a whole-table editor is faster for a bulk pass, such as changing many quantities after a second site visit. If that's needed, an Edit all mode on the new page could turn every row into fields with one Save.
 
-**#44, to bring it back:** decide who films the videos (Jodi's How to says "Filmed at Iron Temple"), where uploads are stored and transcoded, whether YouTube or Vimeo links are allowed in a paid app, and whether a gym can add its own video over the bought library's.
+**#44, to bring it back:** decide who films the videos (Jody's How to says "Filmed at Iron Temple"), where uploads are stored and transcoded, whether YouTube or Vimeo links are allowed in a paid app, and whether a gym can add its own video over the bought library's.
 
 **#47, to bring it back:** decide what Jod.ai actually uses from a scan (body fat or lean mass changing starting weights or goals?) before asking for one every two weeks; most members won't have a fresh InBody report that often. The trainer-availability question is a gym-quality signal, not plan input: if owners want it, ask it somewhere that reaches the owner (a monthly pulse, or Report a problem's Trainer issue) rather than in the plan check-in.
+
+**#48, to bring it back:** a tab per status suits a trainer who reviews in batches; the groups suit one who works through what's due. If trainers want "everything I approved this week", the Approved row already holds it. A time-waiting sort only matters if plans are reviewed long before the first workout.
+
+**#49, to bring it back:** only if members need to change days between check-ins (a new job, exams). Then a change outside the check-in should send the plan to Jod.ai and the trainer at once, and the trainer's Plans need a group for it (deferred 10 Dec).
 
 ## Admin: after the pilot
 

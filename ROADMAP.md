@@ -256,7 +256,7 @@ The roadmap has 22 features: 7 at P0, 9 at P1 and 6 at P2. The nutrition tracker
   - heart rate during cardio (shown on the summary)
   - steps and sleep as context for the trainer and Jod.ai at the 4-week review, not daily auto-adjustment
   - no recovery scores (the PRD rules them out; coach/physio review first)
-- **Nutrition:** keep the one-tap diet preference. A nutrition app can share daily calories and protein as trainer context. No food logging in Gym Jodi.
+- **Nutrition:** keep the one-tap diet preference. A nutrition app can share daily calories and protein as trainer context. No food logging in Gym Jody.
 - **Privacy:** health data is sensitive. Consent per source in Privacy & consent, read only what's needed, disconnect anytime. Visible to the member and their trainer, like scans (to confirm).
 - **Where:** Settings → Connected apps (not designed yet).
 - **If we build this, 3 roadmap features are dropped:** the nutrition tracker (#7), AI food photo logging (#13) and recipes (#18). Decided 30 Nov 2026; until then they stay at P2.
@@ -312,7 +312,7 @@ Book group classes (Zumba, yoga, HIIT) with capacity limits and waitlists. High 
 Show how busy the gym is right now, so members can pick quieter times. It builds on the "machine is busy, swap exercise" idea. Check-ins (#3) only record arrivals, so it needs check-out scans or an estimated session length of about 75 minutes.
 
 **Update, 30 Nov 2026 (product designer):** *"Since we have the info of the number of members in the gym through location, we can give all users that number so they know how busy or empty the gym is. This is really useful for spreading the people across the whole day."*
-- **Arrivals:** the location check at Start workout (Gym Jodi has no QR check-in).
+- **Arrivals:** the location check at Start workout (Gym Jody has no QR check-in).
 - **Departures:** the workout's Finish when there is one. Otherwise assume the member left **1–1.5 hours after starting** (the designer's rule). A refinement to consider: session length plus a buffer, capped at 90 minutes. Still no background tracking.
 - **Show a level, not a number (product designer, 30 Nov 2026):** Quiet / Usual / Busy, compared with the gym's own usual pattern. The count is approximate (only app users who tap Start are counted, and departures are estimated), and a level stays honest where a headcount wouldn't. No raw count is shown to members.
 - **Planning, not just now:** a "usually" chart by hour and weekday from recent weeks helps members pick a time. The same pattern helps the owner plan trainer shifts.

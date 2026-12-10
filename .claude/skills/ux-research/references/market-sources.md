@@ -88,4 +88,4 @@ When comparing many products, use a matrix with **products as rows** and feature
 - **Yes / No / Partial**, with a short note
 - **"?"** when it couldn't be verified (never guess)
 
-Add a final row for Gym Jodi (current or planned), so the gaps are visible.
+Add a final row for Gym Jody (current or planned), so the gaps are visible.

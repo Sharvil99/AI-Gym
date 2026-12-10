@@ -1,10 +1,10 @@
 ---
 name: ux-research
-description: UX and market research for the Gym Jodi gym platform (member app, trainer app, owner view, admin) in India. Researches what features exist in the market and what evidence says works (competitor apps, app-store reviews, gym-industry sources), plans primary research (interview guides, screeners, surveys, gym-floor observation, usability tests on the prototype), synthesises notes the team brings back, and writes dated findings that feed feature decisions and CASE-STUDY.md. Use this whenever the user asks what competitors or other gyms/apps do, whether a feature idea is common or proven, how others solve something (crowd meters, wearables, trainer apps, onboarding, pricing pages), wants evidence before deciding a feature, wants to talk to members/trainers/owners, needs an interview guide, survey or test script, pastes interview or survey notes to make sense of, or wants research material for the case study — even if they never say the word "research".
+description: UX and market research for the Gym Jody gym platform (member app, trainer app, owner view, admin) in India. Researches what features exist in the market and what evidence says works (competitor apps, app-store reviews, gym-industry sources), plans primary research (interview guides, screeners, surveys, gym-floor observation, usability tests on the prototype), synthesises notes the team brings back, and writes dated findings that feed feature decisions and CASE-STUDY.md. Use this whenever the user asks what competitors or other gyms/apps do, whether a feature idea is common or proven, how others solve something (crowd meters, wearables, trainer apps, onboarding, pricing pages), wants evidence before deciding a feature, wants to talk to members/trainers/owners, needs an interview guide, survey or test script, pastes interview or survey notes to make sense of, or wants research material for the case study — even if they never say the word "research".
 compatibility: Market research needs web search (WebSearch) and page reading (WebFetch, or the web-fetch agent where there's no WebFetch tool).
 ---
 
-# UX research for Gym Jodi
+# UX research for Gym Jody
 
 This skill turns questions about the market and about real people into evidence the team can act on. Each study:
 - answers a question tied to a decision,
@@ -68,7 +68,7 @@ Read `references/market-sources.md` for where to look and how to search well. In
    - read recent reviews on the Play Store first, then the App Store
    - count what comes up
    - quote short snippets with the store and date
-4. **Note what nobody does.** The gaps are where Gym Jodi can stand out, for example plans built from the gym's own equipment with trainer approval.
+4. **Note what nobody does.** The gaps are where Gym Jody can stand out, for example plans built from the gym's own equipment with trainer approval.
 
 Use WebSearch with `mode: "standard"` first. Switch to `"extended"` when results are thin or niche, or when the topic is recent or about prices. Read the pages that matter with WebFetch or the web-fetch agent; search snippets alone aren't evidence.
 
@@ -76,7 +76,7 @@ Use WebSearch with `mode: "standard"` first. Switch to `"extended"` when results
 Read `references/primary-methods.md`. Produce what the team needs to go and do it:
 - the plan (question, method, participants, schedule)
 - a screener
-- the discussion guide or survey, or the usability test script for `App/Gym Jodi.html`
+- the discussion guide or survey, or the usability test script for `App/Gym Jody.html`
 - a consent script
 - the synthesis plan
 
