@@ -440,7 +440,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .wchip.fut b{color:var(--text-3)}
 .dayrow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;position:relative}
 .dayrow+.dayrow{margin-top:4px}
-.dayrow .dd{width:44px;text-align:center;flex:none}
+.dayrow .dd{width:44px;text-align:center;flex:none;display:block;height:auto;padding:0;background:none;border:0;border-radius:0;box-shadow:none} /* the dropdown's .dd (4 Dec) had been styling this date box too (10 Dec) */
 .dayrow .dd span{display:block;font-size:11px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.04em}
 .dayrow .dd b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .dayrow .mn{flex:1;min-width:0}
@@ -628,6 +628,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .recap li .b{width:24px;height:24px;border-radius:8px;background:var(--raised);display:grid;place-items:center;flex:none}
 .theme-light .recap li .b{background:var(--card-2)}
 .inputbar{position:absolute;left:16px;right:16px;bottom:104px;height:56px;border-radius:999px;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-line);display:flex;align-items:center;gap:6px;padding:0 6px;z-index:33}
+/* Notifications (10 Dec) */
+.nf-bar{align-items:center;min-height:32px;margin-top:4px}
+.nf-all{font-size:13px;font-weight:600;color:var(--accent-text,var(--accent))}
+.theme-light .nf-all{color:var(--accent)}
+.nf-list{margin:0 16px;padding:2px 16px}
+.nf-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 0;text-align:left}
+.nf-row+.nf-row{border-top:1px solid var(--line-2)}
+.theme-light .nf-row+.nf-row{border-color:var(--line)}
+.nf-row .tile-ic{flex:none}
+.nf-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nf-t{font-size:15px;font-weight:600}
+.nf-d{font-size:13px;line-height:18px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nf-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.nf-w{font-size:12px;color:var(--text-2)}
+.nf-r i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nf-row:not(.unread) .nf-t{font-weight:500}
+/* photos in the chats (10 Dec: attach and camera did nothing) */
+.att-chip{position:absolute;left:24px;bottom:168px;z-index:33;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 6px;border-radius:14px;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-line)}
+.att-th{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--raised);color:var(--text-2)}
+.att-n{font-size:13px;font-weight:600;padding-right:4px}
+.att-chip button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--raised);color:var(--text-2)}
+.msg.has-ph{padding-top:6px}
+.msg-ph{display:grid;place-items:center;width:200px;max-width:100%;height:140px;border-radius:14px;margin-bottom:6px;background:color-mix(in srgb,currentColor 12%,transparent);opacity:.9}
+/* Your plan: weeks 3 and 4 open (10 Dec) */
+.pl-wk{padding:0 12px}
+.pl-wk-h{width:100%;padding:16px 8px;text-align:left}
+.pl-wk-h .ic{transition:transform .2s;color:var(--text-2)}
+.pl-wk.open .pl-wk-h .ic{transform:rotate(180deg)}
+.pl-wk-b{padding:0 0 8px}
 .inputbar .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);flex:none}
 .inputbar input{flex:1;min-width:0;background:none;border:0;outline:0;font:inherit;font-size:15px;color:var(--text)}
 .inputbar input::placeholder{color:var(--text-3)}
@@ -1640,6 +1669,10 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .neutico{width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--raised);color:var(--text-2);display:grid;place-items:center}
 /* ===== Trainer app (j5) ===== */
 .tr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 20px 0}
+.home-head.sticky,.done-head{position:sticky;top:-54px;z-index:5;margin-top:-54px;padding:60px 16px 8px;border-bottom:1px solid transparent;transition:border-color .2s,background-color .2s}
+.home-head.sticky.scrolled,.done-head.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--line-2)}
+.tr-head.sticky{position:sticky;top:-54px;z-index:5;margin-top:-54px;padding-top:62px;padding-bottom:10px;border-bottom:1px solid transparent;transition:border-color .2s,background-color .2s}
+.tr-head.sticky.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom-color:var(--line-2)}
 .tr-head .h1{margin-top:2px}
 .tr-chips{display:flex;gap:5px;padding:16px 16px 0;overflow-x:auto;scrollbar-width:none}
 .tr-chips::-webkit-scrollbar{display:none}
@@ -2183,7 +2216,7 @@ const WEEK = [ // week 2: 16–22 Nov 2026
   { d:'Thu', n:19, t:'Full Body A', tags:['Legs','Chest','Back'], st:'today' },
   { d:'Fri', n:20, t:'Rest day', sub:'Mobility · 10 min (optional)', st:'rest' },
   { d:'Sat', n:21, t:'Full Body B', tags:['Legs','Back','Chest'], st:'next' },
-  { d:'Sun', n:22, t:'Rest day', sub:'Full rest', st:'rest' },
+  { d:'Sun', n:22, t:'Rest day', sub:'2-week check-in', st:'rest' },
 ];
 // The Home week strip. Day 0 = Mon 9 Nov 2026, the start of the current 4-week program (to Sun 6 Dec).
 // Workouts on Mon, Thu and Sat, alternating Full Body A and B. Today is day 10 (Thu 19 Nov).
@@ -2432,8 +2465,11 @@ const C = {
     </span></div>`;
   },
   phone(scr){
+    // every page's top bar floats (10 Dec, the product designer: "every page the back button and top bar is not floating, it's scrolling up with the
+    // page"): a page that opens with the nav bar or the trainer's tab header gets the sticky header, frosted once content scrolls under it
+    const body = (scr.body || '').replace(/^(\s*)<div class="nav">/, '$1<div class="nav act-head">').replace(/^(\s*)<div class="tr-head">/, '$1<div class="tr-head sticky">').replace(/^(\s*)<div class="home-head">/, '$1<div class="home-head sticky">');
     return `${C.statusBar()}<div class="island"></div><div class="sb-fade"></div>
-      <div class="scroll" ${scr.scrollEnd ? 'data-end' : ''} style="padding-bottom:${scr.pb ?? 140}px">${scr.body}</div>
+      <div class="scroll" ${scr.scrollEnd ? 'data-end' : ''} style="padding-bottom:${scr.pb ?? 140}px">${body}</div>
       ${scr.fixed || ''}<div class="home-ind"></div>`;
   },
   nav({ left = 'chev-l', leftAct = 'back', title = '', sub = '', right = 'more', rightAct = '' } = {}){
@@ -2847,7 +2883,7 @@ S.planHold = (s) => { const why = holdWhy(s);
   return { body:`
   <div class="home-head">
     <div class="row gap12"><div class="logo">${BRAND.logo(22)}</div><div><div class="eyebrow">${BRAND.name}</div><div class="greet">Hi, ${ME.first}</div></div></div>
-    <button class="btn-ic">${icon('bell')}<span class="dot"></span></button></div>
+    <button class="btn-ic" data-act="notifOpen" aria-label="Notifications">${icon('bell')}${notifUnread(s) ? '<span class="dot"></span>' : ''}</button></div>
   <div class="card" style="margin:20px 16px 0">
     <div class="row between"><span class="pill"><i class="d" style="background:var(--orange)"></i>No plan yet</span></div>
     <div class="mt16">${C.hold('Your plan waits for a trainer check', `Coach ${COACH.first} talks to you before your first workout. Check with a doctor before you start training.`)}</div>
@@ -2864,7 +2900,7 @@ S.pending = (s) => {
   return { body:`
   <div class="home-head">
     <div class="row gap12"><div class="logo">${BRAND.logo(22)}</div><div><div class="eyebrow">${BRAND.name}</div><div class="greet">Hi, ${ME.first}</div></div></div>
-    <button class="btn-ic">${icon('bell')}<span class="dot"></span></button></div>
+    <button class="btn-ic" data-act="notifOpen" aria-label="Notifications">${icon('bell')}${notifUnread(s) ? '<span class="dot"></span>' : ''}</button></div>
   <div class="card" style="margin:20px 16px 0">
     <div class="row between"><span class="pill"><i class="d" style="background:var(--orange)"></i>${first ? 'Being built' : redo ? 'Being updated' : 'Plan in review'}</span><span class="t12 muted" style="font-weight:600">Draft v${v}</span></div>
     <div class="h2" style="margin-top:14px">${first ? `${AI_NAME} is building your plan` : redo ? `${AI_NAME} is updating your plan` : `Coach ${COACH.first} is checking your plan`}</div>
@@ -2883,7 +2919,7 @@ S.pending = (s) => {
     <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px">Gym orientation</div><div class="t13 muted" style="margin-top:2px">6:30 PM · equipment walkthrough with ${COACH.first}</div></div>
     <span class="tag good">Booked</span></div>
   <div class="card row gap12" style="margin:8px 16px 0;padding:14px 16px" data-act="tab" data-arg="coach">${C.avatarDot('coach', 44)}
-    <div style="flex:1;min-width:0"><div style="font-weight:600">Coach ${COACH.name}</div><div class="t13 muted">Your trainer · on shift ${COACH.shift}</div></div><button class="btn-ic">${icon('chat',18)}</button></div>`,
+    <div style="flex:1;min-width:0"><div style="font-weight:600">Coach ${COACH.name}</div><div class="t13 muted">Your trainer · on shift ${COACH.shift}</div></div><button class="btn-ic" data-act="tab" data-arg="coach" aria-label="Message Coach ${COACH.first}">${icon('chat',18)}</button></div>`,
   fixed: C.tabBar('workout'), pb:128 };
 };
 
@@ -2913,7 +2949,7 @@ S.home = (s) => {
     <div class="home-top">
     <div class="home-head">
       <div class="row gap12"><div class="logo">${BRAND.logo(22)}</div><div><div class="eyebrow">${BRAND.name}</div><div class="greet">Good evening, ${ME.first}</div></div></div>
-      <button class="btn-ic">${icon('bell')}<span class="dot"></span></button></div>
+      <button class="btn-ic" data-act="notifOpen" aria-label="Notifications">${icon('bell')}${notifUnread(s) ? '<span class="dot"></span>' : ''}</button></div>
     ${calStrip(s, sel, wk)}
     </div>
 
@@ -2987,7 +3023,7 @@ const calDay = (i) => {
   const dt = new Date(CAL.start[0], CAL.start[1], CAL.start[2] + i), wd = ((i % 7) + 7) % 7, slot = (i < 0 ? CAL.prevSlots : CAL.slots).indexOf(wd);
   const d = { i, wd, wk:Math.floor(i / 7), n:dt.getDate(), dow:DOW[wd], mon:MON[dt.getMonth()] };
   d.label = `${d.dow}, ${d.n} ${d.mon}`;
-  if (slot < 0){ d.rest = true; d.sub = i === CAL.days - 1 ? '4-week check-in' : (i < 0 ? REST_PREV : REST_SUB)[wd]; }
+  if (slot < 0){ d.rest = true; d.sub = i === CAL.days - 1 || i === CAL.days - 15 ? '2-week check-in' : (i < 0 ? REST_PREV : REST_SUB)[wd]; }
   else d.w = i < 0 ? WORKOUT['AB'[((d.wk + 4) * 3 + slot) % 2]] : WORKOUT['BA'[sessionOf(i) % 2]];
   d.st = i === CAL.today ? 'today' : i > CAL.today ? 'next' : d.rest ? 'past' : CAL.missed.includes(i) ? 'missed' : 'done';
   return d;
@@ -3138,20 +3174,21 @@ S.plan = (s) => {
     return `<div class="dayrow ${d.st === 'rest' ? 'rest' : ''} ${d.st === 'today' ? 'today' : ''}"><div class="dd"><span>${d.d}</span><b>${d.n}</b></div><div class="mn"><div class="tt">${d.t}</div>${tags}</div>${status}</div>`;
   }).join('');
   const v1 = s.planVer === 1;
-  return { body:`${C.nav({ title:'Your plan', sub:PROGRAM.name })}
+  return { body:`${C.nav({ title:'Your plan', sub:PROGRAM.name, rightAct:'planMenu' })}
     <div class="card" style="margin:8px 16px 0;padding:16px 18px">
       <div class="row gap12">${C.avatar('coach', 40)}<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">Plan v${s.planVer} · approved by ${COACH.first}</div><div class="t12 muted" style="margin-top:2px">${v1 ? 'Today · your first version' : '16 Nov · replaces v1 from 9 Nov'}</div></div><span style="color:var(--green)">${icon('badge',22)}</span></div>
       ${v1 ? '' : `<div class="divider mt16"></div><div class="t13 mt12"><span class="muted">What changed:</span> leg press up to 40 kg, after your feedback.</div>`}</div>
     <div class="px mt12"><div class="note">
       <div class="row gap12">${C.avatar('coach', 36)}<div style="flex:1"><div style="font-weight:600;font-size:14px">Note from Coach ${COACH.first}</div><div class="t12 muted">Mon, 16 Nov</div></div></div>
       <q>“Rate each exercise after you do it. It goes into your next plan. Keep the shoulder press light until I’ve watched a set.”</q></div></div>
-    <div class="px row between mt24"><div><div class="h3">4-week program</div><div class="t13 muted" style="margin-top:2px">Started 9 Nov · check-in on 6 Dec</div></div>${C.coachBadge('Approved')}</div>
+    <div class="px row between mt24"><div><div class="h3">4-week program</div><div class="t13 muted" style="margin-top:2px">Started 9 Nov · check-ins on 22 Nov and 6 Dec</div></div>${C.coachBadge('Approved')}</div>
     <div class="wchips mt16">${chips}</div>
     <div class="card" style="margin:12px 16px 0;padding:12px">
       <div class="row between" style="padding:8px 8px 12px"><div><div style="font-weight:700;font-size:16px">Week 2 · 16–22 Nov</div><div class="t12 muted" style="margin-top:2px">3 workouts · 4 rest days</div></div><span class="pill acc">1 of 3 done</span></div>
       ${rows}</div>
-    <div class="card row between" style="margin:12px 16px 0;padding:16px 20px"><div><div style="font-weight:600">Week 3 · 23–29 Nov</div><div class="t13 muted" style="margin-top:2px">Same exercises · weights from your plan</div></div>${icon('chev-d',20)}</div>
-    <div class="card row between" style="margin:8px 16px 0;padding:16px 20px"><div><div style="font-weight:600">Week 4 · 30 Nov – 6 Dec</div><div class="t13 muted" style="margin-top:2px">Ends with your 4-week check-in</div></div>${icon('chev-d',20)}</div>`,
+    ${[[3, 14, 'Week 3 · 23–29 Nov', 'Same exercises · weights from your plan'], [4, 21, 'Week 4 · 30 Nov – 6 Dec', 'Ends with your 2-week check-in and a new plan']].map(([w, from, t, d], k) => { const open = (s.planOpen || {})[w];
+      return `<div class="card pl-wk${open ? ' open' : ''}" style="margin:${k ? 8 : 12}px 16px 0"><button class="row between pl-wk-h" data-act="planWk" data-arg="${w}" aria-expanded="${!!open}"><div><div style="font-weight:600">${t}</div><div class="t13 muted" style="margin-top:2px">${d}</div></div>${icon('chev-d',20)}</button>
+        ${open ? `<div class="pl-wk-b">${Array.from({ length:7 }, (_, j) => calDay(from + j)).map(c => `<div class="dayrow ${c.rest ? 'rest' : ''}"><div class="dd"><span>${c.dow}</span><b>${c.n}</b></div><div class="mn"><div class="tt">${c.rest ? 'Rest day' : c.w.title}</div><div class="t12 muted" style="margin-top:4px">${c.rest ? c.sub : `${c.w.sub} · ${c.w.mins} min`}</div></div>${c.rest ? `<span class="faint">${icon('moon',18)}</span>` : '<span class="st-next"></span>'}</div>`).join('')}</div>` : ''}</div>`; }).join('')}`,
     fixed:`${s.running ? C.miniBar(s) : ''}${C.tabBar('workout')}`, pb: s.running ? 200 : 128 };
 };
 
@@ -3181,7 +3218,7 @@ S.detail = (s) => {
     <div class="sec-title" style="margin-top:12px"><h3>${EX.length} exercises</h3></div>
     <div class="px">${order.map(row).join('')}</div>`,
     fixed:`<div class="fade-b"></div><button class="cta" data-act="ordSave">Done</button>` };
-  return { body:`${C.nav({ title:TODAY.title, sub:TODAY.sub })}
+  return { body:`${C.nav({ title:TODAY.title, sub:TODAY.sub, rightAct:'wkMenu' })}
   <div class="stats3"><div><span>EXERCISES</span><b>${EX.length}</b></div><div><span>TARGET</span><b>${TODAY.mins} <small>min</small></b></div><div><span>PLAN</span><b>v${s.planVer}</b></div></div>
   <div class="sec-title" style="margin-top:28px"><h3>Target muscles</h3><a>Share of ${metrics(s).total} sets</a></div>
   <div class="rings px">${MUSCLES.map(m => { const n = setsFor(s, m); return C.muscleRing({ ...m, pct:n / metrics(s).total * 100, label:`${n} sets` }, 76); }).join('')}</div>
@@ -3262,7 +3299,7 @@ S.active = (s) => {
       ${actionRow(s)}
     </div>
     ${held ? `<div class="px mt12">${C.hold(`${ex.name} is on hold`, holdText(s))}</div>` : ''}
-    ${nextEx ? `<div class="px mt16"><div class="t12 muted" style="font-weight:600;letter-spacing:.06em;margin:0 4px 8px">UP NEXT</div><div class="ex-card">${C.thumb(nextEx.mus, nextEx.view, 48)}<div style="flex:1;min-width:0"><div style="font-weight:600">${nextEx.name}</div><div class="t13 muted" style="margin-top:2px">${exMeta(nextEx)}</div></div>${icon('chev-r',18)}</div></div>` : ''}`,
+    ${nextEx ? `<div class="px mt16"><div class="t12 muted" style="font-weight:600;letter-spacing:.06em;margin:0 4px 8px">UP NEXT</div><div class="ex-card" data-act="go" data-arg="detail" role="button" aria-label="Today’s workout">${C.thumb(nextEx.mus, nextEx.view, 48)}<div style="flex:1;min-width:0"><div style="font-weight:600">${nextEx.name}</div><div class="t13 muted" style="margin-top:2px">${exMeta(nextEx)}</div></div>${icon('chev-r',18)}</div></div>` : ''}`,
     fixed:`${s.where === 'outside' ? `<div class="outtag">${icon('pin',12)}Not at ${BRAND.short}</div>` : ''}<div class="fade-b" style="height:130px"></div>${bottom}` };
 };
 
@@ -3316,6 +3353,22 @@ const menuSheet = (s) => { const last = nextOf(s) == null, warm = EX[s.ex].tags 
   <button class="hrow ro-mrow" style="width:100%;text-align:left" data-act="allDoneAsk"><span class="hi">${icon('check-check',20)}</span><span class="mid"><div class="ht">Mark all done</div></span>${icon('chev-r',18)}</button>
   <button class="hrow" style="width:100%;text-align:left" data-act="pain"><span class="hi">${icon('alert',20)}</span><span class="mid"><div class="ht">Report pain</div></span>${icon('chev-r',18)}</button>
   <button class="hrow" style="width:100%;text-align:left" data-act="finishAsk"><span class="hi">${icon('check',20)}</span><span class="mid"><div class="ht">Finish workout</div></span>${icon('chev-r',18)}</button>`); };
+// ••• on Your plan (10 Dec, it did nothing): the plan's versions, each approved by the trainer, and a way to ask about it
+const planHistSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Plan history</div>${C.closeBtn()}</div>
+  <div class="card set-card">${[...(s.planVer > 1 ? [['v2', '16 Nov', 'Leg press up to 40 kg, after your feedback', true]] : []), ['v1', '9 Nov', 'Your first plan', s.planVer === 1]].map(([v, d, w, cur]) => `<div class="kv kv-st"><span>Plan ${v} · ${d}${cur ? ' · current' : ''}</span><b>${w}</b><div class="t12 muted" style="margin-top:2px">Approved by Coach ${COACH.first}</div></div>`).join('')}</div>
+  <button class="btn sec block mt16" data-act="tab" data-arg="coach">${icon('chat', 18)}Message Coach ${COACH.first}</button>`);
+// ••• on the workout list (10 Dec, it did nothing): the workout-level actions, the same ones as on the exercise's ••• menu
+const wkMenuSheet = (s) => { const run = s.running && !s.completed;
+  return C.sheet(`<div class="sheet-head"><div class="h2">${TODAY.title}</div>${C.closeBtn()}</div>
+  <button class="hrow ro-mrow" style="width:100%;text-align:left" data-act="ordEdit"><span class="hi">${icon('order',20)}</span><span class="mid"><div class="ht">Edit order</div></span>${icon('chev-r',18)}</button>
+  ${run ? `<button class="hrow ro-mrow" style="width:100%;text-align:left" data-act="allDoneAsk"><span class="hi">${icon('check-check',20)}</span><span class="mid"><div class="ht">Mark all done</div></span>${icon('chev-r',18)}</button>
+  <button class="hrow" style="width:100%;text-align:left" data-act="finishAsk"><span class="hi">${icon('check',20)}</span><span class="mid"><div class="ht">Finish workout</div></span>${icon('chev-r',18)}</button>` : `<button class="hrow" style="width:100%;text-align:left" data-act="tab" data-arg="coach"><span class="hi">${icon('chat',20)}</span><span class="mid"><div class="ht">Message Coach ${COACH.first}</div></span>${icon('chev-r',18)}</button>`}`); };
+// ⓘ on Jod.ai (10 Dec, it did nothing): what Jod.ai knows, what it hands to the trainer, and the daily limit
+const aiInfoSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">About ${AI_NAME}</div>${C.closeBtn()}</div>
+  <div class="card set-card">${[['clipboard', 'Knows your plan', `Today’s workout, your weights and ${BRAND.short}’s equipment`], ['pin', 'Knows the gym', 'Where each station is'],
+    ['headset', `Brings in Coach ${COACH.first}`, 'For pain, injuries or changing a weight'], ['clock', 'A daily limit', 'Quick answers keep working after it'],
+    ['shield', 'Not medical advice', 'For symptoms, stop and see a doctor']].map(([ic, t, d]) => `<div class="trow"><span class="ti">${icon(ic,19)}</span><div style="flex:1;min-width:0"><div class="tt">${t}</div><div class="ts">${d}</div></div></div>`).join('')}</div>
+  <button class="btn pri block mt16" data-act="closeSheet">Done</button>`);
 // Mark all done (4 Dec): for a member who did the workout without tapping every set. Exercises on hold stay on hold.
 const allDoneSheet = (s) => { const left = EX.filter((_, i) => !s.exDone[i] && !s.holds[i]).length, held = EX.map((_, i) => i).filter(i => s.holds[i]).map(i => liveEx(s, i).name);
   return C.sheet(`<div class="sheet-head" style="padding-bottom:0"><span></span>${C.closeBtn()}</div>
@@ -3398,7 +3451,7 @@ S.complete = (s) => {
   return { pb:120, body:`
     ${partial ? '' : `<div class="confetti">${conf.map(([x, y, c, w, h, r], i) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};transform:rotate(${r}deg);--r2:${r + 30}deg;opacity:${c === '#fff' ? .35 : .9};animation-delay:${i * .2}s"></i>`).join('')}</div>`}
     <div style="position:relative;z-index:1">
-      <div class="row" style="justify-content:space-between;padding:6px 16px 0"><button class="btn-ic" data-act="done">${icon('x',20)}</button><span class="row gap8">${s.where === 'outside' ? `<span class="pill" style="color:var(--orange)">${icon('pin',13)}Outside ${BRAND.short}</span>` : ''}<span class="pill">${icon('cal',13)}${TODAY.date}</span></span></div>
+      <div class="row done-head" style="justify-content:space-between"><button class="btn-ic" data-act="done">${icon('x',20)}</button><span class="row gap8">${s.where === 'outside' ? `<span class="pill" style="color:var(--orange)">${icon('pin',13)}Outside ${BRAND.short}</span>` : ''}<span class="pill">${icon('cal',13)}${TODAY.date}</span></span></div>
       <div class="row gap16" style="padding:12px 24px 0">
         <div class="medal" style="width:72px;height:72px;margin:6px 6px 0;flex:none">${icon(partial ? 'check' : 'trophy', 32)}</div>
         <div><div class="h1" style="font-size:28px;line-height:32px">${partial ? 'Workout<br>saved' : 'Workout<br>complete!'}</div><div class="t13 muted" style="margin-top:4px">${TODAY.title} · ${TODAY.sub}</div></div></div>
@@ -3434,7 +3487,7 @@ S.ai = (s) => {
     <div style="height:${s.aiCapped ? 166 : 96}px"></div>
     <div class="chat" style="padding-top:16px"><div class="ans"><div class="src">${icon('sparkles',14)}${AI_NAME}</div>Ask about today’s plan, how to do an exercise or where things are at ${BRAND.short}. For pain or weight changes, I’ll bring in Coach ${COACH.first}.</div>${s.ai.map(aiMsg).join('')}</div>`,
     fixed:`<div class="coach-top" style="padding-bottom:20px">
-      <div class="nav" style="height:56px;padding-top:0"><div><div class="eyebrow">${BRAND.short} · gym-specific</div><div class="h1" style="font-size:28px;line-height:32px">${AI_NAME}</div></div><button class="btn-ic">${icon('info')}</button></div>
+      <div class="nav" style="height:56px;padding-top:0"><div><div class="eyebrow">${BRAND.short} · gym-specific</div><div class="h1" style="font-size:28px;line-height:32px">${AI_NAME}</div></div><button class="btn-ic" data-act="sheetOpen" data-arg="aiInfo" aria-label="About ${AI_NAME}">${icon('info')}</button></div>
       <div class="ctx px" style="margin-top:4px"><span class="pill">${icon('building',13)}${BRAND.short}</span><span class="pill">${icon('clipboard',13)}${TODAY.title} · plan v${s.planVer}</span>${run ? `<span class="pill">${icon('pin',13)}${liveEx(s).station}</span>` : ''}</div>
       ${s.aiCapped ? `<div class="offline" style="margin-top:12px">${icon('clock',18)}<span><b>${AI_NAME} has reached today’s limit.</b> Quick answers still work, and so do your plan and trainer help.</span></div>` : ''}</div>
     <div class="qchips" style="bottom:${run ? 236 : 168}px">${[['next','What’s next?'],['breathe','Breathing'],['where','Where is cable stack 1?'],['sore','I feel sore'],['ravi','Talk to Ravi']].map(([k, l]) => `<button data-act="aiQuick" data-arg="${k}">${l}</button>`).join('')}</div>
@@ -3448,8 +3501,8 @@ S.coach = (s) => {
   const run = s.running && !s.completed;
   const msgs = s.chat.map(m => {
     if (m.who === 'sep') return `<div class="daysep">${m.t}</div>`;
-    if (m.who === 'me') return `<div class="msg me">${m.t}<span class="tm">${m.tm}</span></div>`;
-    if (m.who === 'them') return `<div class="mrow them">${C.avatar('coach', 28)}<div class="msg them">${m.t}<span class="tm">${m.tm}</span></div></div>`;
+    if (m.who === 'me') return `<div class="msg me${m.photo ? ' has-ph' : ''}">${m.photo ? `<span class="msg-ph">${icon('image',22)}</span>` : ''}${m.t}<span class="tm">${m.tm}</span></div>`;
+    if (m.who === 'them') return `<div class="mrow them">${C.avatar('coach', 28)}<div class="msg them${m.photo ? ' has-ph' : ''}">${m.photo ? `<span class="msg-ph">${icon('image',22)}</span>` : ''}${m.t}<span class="tm">${m.tm}</span></div></div>`;
     if (m.who === 'voice') return `<div class="mrow them">${C.avatar('coach', 28)}<div class="msg them voice"><span class="pb">${icon('play',14)}</span><span class="wave">${wave.map((h, i) => `<i class="${i < 9 ? 'p' : ''}" style="height:${h}px"></i>`).join('')}</span><span class="t12 muted num">${m.dur}</span></div></div>`;
     if (m.who === 'shared') return `<div class="shared"><div class="row gap8"><span class="tile-ic acc" style="width:32px;height:32px">${icon('dumbbell',16)}</span><div style="flex:1"><div style="font-weight:600;font-size:14px">Full Body B · completed</div><div class="t12 muted">Mon 16 Nov · shared with ${COACH.first}</div></div></div>
       <div class="row between t12 mt12" style="padding-top:10px;border-top:1px solid var(--line-2)"><span><b style="font-size:14px">38</b> <span class="muted">min</span></span><span><b style="font-size:14px">6</b> <span class="muted">exercises</span></span><span><b style="font-size:14px">5</b> <span class="muted">rated</span></span><span><b style="font-size:14px">15</b> <span class="muted">min cardio</span></span></div></div>`;
@@ -3470,7 +3523,7 @@ S.coach = (s) => {
       <div class="nav coach-nav"><button class="btn-ic" data-act="coachBack" aria-label="Back">${icon('chev-l', 20)}</button>
         <button class="cn-who" data-act="coachInfo">${trainerOf(COACH.first, s).on ? C.avatarDot('coach', 36) : C.avatar('coach', 36)}<span class="cn-n">Coach ${COACH.name}</span></button>
         <button class="btn-ic" data-act="coachInfo" aria-label="Coach ${COACH.first}’s profile" title="Profile">${icon('info', 20)}</button></div></div>
-      <div class="inputbar"><button class="ib">${icon('clip',20)}</button><input placeholder="Message ${COACH.first}…" data-input /><button class="ib">${icon('camera',20)}</button><button class="ib send" data-act="send">${icon('send',18)}</button></div>${run ? C.miniBar(s).replace('class="minibar"', 'class="minibar" style="bottom:96px"') : ''}` };
+      ${s.chatPhoto ? `<div class="att-chip"><span class="att-th">${icon('image',18)}</span><span class="att-n">Photo</span><button data-act="chatPhotoX" aria-label="Remove photo">${icon('x',14)}</button></div>` : ''}<div class="inputbar"><button class="ib" data-act="chatPhoto" aria-label="Add a photo">${icon('clip',20)}</button><input placeholder="Message ${COACH.first}…" data-input /><button class="ib" data-act="chatPhoto" aria-label="Take a photo">${icon('camera',20)}</button><button class="ib send" data-act="send">${icon('send',18)}</button></div>${run ? C.miniBar(s).replace('class="minibar"', 'class="minibar" style="bottom:96px"') : ''}` };
 };
 
 /* ---------- Profile (MEM-17; the tab was called Progress until 2 Dec) ---------- */
@@ -3558,6 +3611,25 @@ const delAcctSheet = (s) => C.sheet(`<div class="sheet-head" style="padding-bott
   <button class="btn sec block mt24 btn-out" data-act="delAcctGo">Delete account</button>
   <button class="btn sec block mt8" data-act="closeSheet">Cancel</button>`);
 const NOTIF = [['help','headset','Help requests','Resolved'],['plan','clipboard','Plan updates',''],['msg','chat',`Messages from Coach ${COACH.first}`,'']];
+/* Notifications (10 Dec, the product designer: "the notification page is just fake"; the bell on Home did nothing). The bell opens the list of what
+   happened: Coach Ravi's messages, plan updates, help requests, check-ins, the streak, membership. Today's are unread until opened or marked read;
+   a row opens what it's about. The gear opens the alert settings (what reaches the phone); the list keeps everything. */
+const notifItems = (s) => [
+  { k:'msg1', ic:'chat', t:`Coach ${COACH.first}`, d:'Saw your feedback. Leg press is 40 kg today. I’ll watch your first shoulder press set.', when:'5:51 PM', g:'Today', act:'tab', arg:'coach' },
+  ...(s.req && s.req.status === 'resolved' ? [{ k:'help1', ic:'headset', t:'Help request resolved', d:`${s.req.station} · ${REQ_SHORT[s.req.type]}`, when:'Now', g:'Today' }] : []),
+  ...(memState(s.memEnd) !== 'active' ? [{ k:'mem1', ic:'cal', t:memState(s.memEnd) === 'ended' ? 'Membership ended' : `Membership ${memLine(s.memEnd).toLowerCase()}`, d:'Renew at the front desk', when:'9:00 AM', g:'Today', act:'sheetOpen', arg:'gym' }] : []),
+  { k:'ci1', ic:'flame', t:`2-week check-in on ${CI.due}`, d:'Your streak, your weight and three quick questions', when:'8:00 AM', g:'Today', act:'streakOpen' },
+  { k:'plan2', ic:'clipboard', t:`Plan v2 approved by Coach ${COACH.first}`, d:'Leg press up to 40 kg, after your feedback', when:'Mon 16', g:'Earlier', act:'go', arg:'plan' },
+  { k:'sum1', ic:'sparkles', t:'Weekly summary', d:`Week 1 · 3 of 3 workouts · reviewed by Coach ${COACH.first}`, when:'Mon 16', g:'Earlier', act:'tab', arg:'coach' },
+  { k:'streak1', ic:'snow', t:'Streak saved!', d:'You missed Thu 12 and came straight back', when:'Sat 14', g:'Earlier', act:'streakOpen' },
+  { k:'plan1', ic:'check', t:'Your first plan is ready', d:`Approved by Coach ${COACH.first}`, when:'Mon 9', g:'Earlier', act:'go', arg:'plan' } ];
+const notifRead = (s, k) => (s.notifRead || []).includes(k) || !['msg1', 'help1', 'mem1', 'ci1'].includes(k);
+const notifUnread = (s) => notifItems(s).filter(n => !notifRead(s, n.k)).length;
+S.notifs = (s) => { const L = notifItems(s), n = notifUnread(s);
+  const row = (x) => `<button class="nf-row${notifRead(s, x.k) ? '' : ' unread'}" data-act="notifGo" data-arg="${x.k}"><span class="tile-ic">${icon(x.ic, 18)}</span><span class="nf-m"><span class="nf-t">${x.t}</span><span class="nf-d">${x.d}</span></span><span class="nf-r"><span class="nf-w">${x.when}</span>${notifRead(s, x.k) ? '' : '<i></i>'}</span></button>`;
+  return { pb:48, body:`${C.nav({ leftAct:'notifBack', title:'Notifications', right:'settings', rightAct:'notifSettings' })}
+    <div class="px row between nf-bar"><span class="t13 muted">${n ? `${n} unread` : 'All read'}</span>${n ? '<button class="nf-all" data-act="notifAllRead">Mark all read</button>' : ''}</div>
+    ${['Today', 'Earlier'].map(g => (list => list.length ? `<div class="sec-title"><h3>${g}</h3></div><div class="card nf-list">${list.map(row).join('')}</div>` : '')(L.filter(x => x.g === g))).join('')}` }; };
 const notifVal = (s) => { const n = NOTIF.filter(([k]) => s.notif[k]).length; return n === NOTIF.length ? 'On' : n ? `${n} of ${NOTIF.length}` : 'Off'; };
 const notifSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Notifications</div>${C.closeBtn()}</div>
   <div class="card set-card">${NOTIF.map(([k, ic, t, sub]) => `<div class="trow"><span class="ti">${icon(ic,19)}</span><div style="flex:1;min-width:0"><div class="tt">${t}</div>${sub ? `<div class="ts">${sub}</div>` : ''}</div><span class="toggle ${s.notif[k] ? 'on' : ''}" data-act="notif" data-arg="${k}"></span></div>`).join('')}</div>`);
@@ -4677,15 +4749,15 @@ T.msgs = (s) => {
 // the other side of the member's Trainer tab: Arjun's messages on the left, the trainer's on the right
 const trChat = (s) => s.chat.map(m => {
   if (m.who === 'sep') return `<div class="daysep">${m.t}</div>`;
-  if (m.who === 'me') return `<div class="mrow them">${C.avatar('me', 28)}<div class="msg them">${m.t}<span class="tm">${m.tm}</span></div></div>`;
-  if (m.who === 'them') return `<div class="msg me">${m.t}<span class="tm">${m.tm}</span></div>`;
+  if (m.who === 'me') return `<div class="mrow them">${C.avatar('me', 28)}<div class="msg them${m.photo ? ' has-ph' : ''}">${m.photo ? `<span class="msg-ph">${icon('image',22)}</span>` : ''}${m.t}<span class="tm">${m.tm}</span></div></div>`;
+  if (m.who === 'them') return `<div class="msg me${m.photo ? ' has-ph' : ''}">${m.photo ? `<span class="msg-ph">${icon('image',22)}</span>` : ''}${m.t}<span class="tm">${m.tm}</span></div>`;
   if (m.who === 'voice') return `<div class="msg me th-voice">${icon('play',14)}Voice note · ${m.dur}<span class="tm">${m.tm}</span></div>`;
   if (m.who === 'shared') return `<div class="mrow them">${C.avatar('me', 28)}<div class="shared" style="margin:0"><div class="row gap8"><span class="tile-ic acc" style="width:32px;height:32px">${icon('dumbbell',16)}</span><div><div style="font-weight:600;font-size:14px">Full Body B · completed</div><div class="t12 muted">Mon 16 Nov · 38 min · 6 exercises</div></div></div></div></div>`;
   if (m.who === 'recap') return `<div class="shared th-sys"><div class="lbl">${icon('sparkles',14)}Weekly summary sent to ${ME.first}</div><div style="font-weight:600;font-size:14px;margin-top:6px">Week 1 · 3 of 3 workouts · reviewed by you</div></div>`;
   return ''; }).join('');
 T.thread = (s) => ({ pb:110, scrollEnd:true, body:`<div style="height:72px"></div><div class="chat">${trChat(s)}</div>`,
   fixed:`<div class="th-top">${C.nav({ leftAct:'trnBackThread', title:ME.name, sub:inGym(s) ? 'In the gym now' : `Member since ${ME.since}`, right:null })}</div>
-    <div class="inputbar" style="bottom:28px"><button class="ib">${icon('clip',20)}</button><input placeholder="Message ${ME.first}…" data-tinput /><button class="ib">${icon('camera',20)}</button><button class="ib send" data-act="trMsgSend">${icon('send',18)}</button></div>` });
+    ${s.trPhoto ? `<div class="att-chip" style="bottom:96px"><span class="att-th">${icon('image',18)}</span><span class="att-n">Photo</span><button data-act="trPhotoX" aria-label="Remove photo">${icon('x',14)}</button></div>` : ''}<div class="inputbar" style="bottom:28px"><button class="ib" data-act="trPhoto" aria-label="Add a photo">${icon('clip',20)}</button><input placeholder="Message ${ME.first}…" data-tinput /><button class="ib" data-act="trPhoto" aria-label="Take a photo">${icon('camera',20)}</button><button class="ib send" data-act="trMsgSend">${icon('send',18)}</button></div>` });
 
 /* ---------- 5 · Profile (4 Dec): like the member app's Settings page, one row per page or setting ---------- */
 const prow = (act, arg, ic, label, val = '', red = false) => `<button class="setrow2" style="width:100%;text-align:left" data-act="${act}"${arg ? ` data-arg="${arg}"` : ''}><span class="si"${red ? ' style="color:var(--red)"' : ''}>${icon(ic,18)}</span><span class="st"${red ? ' style="color:var(--red)"' : ''}>${label}</span>${red ? '' : `<span class="sv">${val}${icon('chev-r',16)}</span>`}</button>`;
@@ -4782,8 +4854,8 @@ const TRN_ACTIONS = {
   msgFilter(f){ P.msgFilter = f; },
   trnOpenThread(){ P.threadFrom = P.trn === 'member' ? 'member' : 'msgs'; P.trn = 'thread'; P.trnSheet = null; },
   trnBackThread(){ P.trRead = P.chat.length; P.trn = P.threadFrom || 'msgs'; },
-  trMsgSend(){ const inp = document.querySelector('#protoDevice [data-tinput]'), v = inp?.value.trim(); if (!v) return 'noRender'; inp.value = '';
-    P.chat.push({ who:'them', t:esc(v), tm:'Now' }); P.trRead = P.chat.length; setTimeout(scrollChat, 0); },
+  trMsgSend(){ const inp = document.querySelector('#protoDevice [data-tinput]'), v = inp?.value.trim(); if (!v && !P.trPhoto) return 'noRender'; if (inp) inp.value = '';
+    P.chat.push({ who:'them', t:esc(v || ''), tm:'Now', photo:!!P.trPhoto }); P.trPhoto = false; P.trRead = P.chat.length; setTimeout(scrollChat, 0); },
   eqGo(){ P.eqFrom = P.trn; P.trn = 'equip'; P.trnSheet = null; },
   eqBack(){ P.trn = P.eqFrom || 'more'; P.trnSheet = null; },
   eqOpen(n){ P.eqFor = n; P.trnSheet = 'eq'; },
@@ -4993,6 +5065,14 @@ const IDX_FEAT = {
   '30e':'Mark all done: for a member who did the workout without tapping every set; every set left counts as done; exercises on hold stay on hold',
   '38k':'Report a problem (Settings): issue type, what happened, an optional screenshot; Send stays off until a type is picked and something is written',
   '38l':'Issue type dropdown: App or technical issue, Gym issue, Trainer issue, Other (replaced Problem / Feedback, 4 Dec)',
+  '13b':'Notifications (10 Dec, the product designer: “the notification page is just fake”; the bell did nothing): what happened, newest first. Coach Ravi’s message, the 2-week check-in, plan updates, the weekly summary, the streak (and a resolved help request or a membership ending, when there is one). Today’s are unread (a dot) until opened or marked read; a row opens what it’s about. The gear opens the alert settings; the bell on Home shows a dot only while something is unread',
+  '13c':'All read: no dots, and the bell on Home loses its dot',
+  '19a':'••• on Your plan (it did nothing): Plan history, each version with what changed and who approved it, and Message Coach Ravi',
+  '19b':'Weeks 3 and 4 open (their chevron did nothing): that week’s days from the calendar. Check-ins are every two weeks now, so the copy says so (Sun 22 and Sun 6 Dec; it said “4-week check-in”)',
+  '20c':'••• on the workout list (it did nothing): Edit order, and during a workout Mark all done and Finish workout, the same actions as the exercise’s ••• menu',
+  '35a':'ⓘ on Jod.ai (it did nothing): what Jod.ai knows, that pain, injuries and weight changes go to Coach Ravi, the daily limit, and that it isn’t medical advice',
+  '37a':'Attach and camera in the chat (they did nothing): a photo waits above the message bar with ✕, then goes as a photo bubble with the text',
+  '70a':'The trainer sees the member’s photo; attach and camera work on the trainer’s side too',
   '44b':`No silent skip: a heart condition in the health check, so ${AI_NAME} didn’t build a plan. The trainer sees why, then Clear to train (${AI_NAME} builds v1) or Advise a doctor (stays held)`,
   '10e':'Your health, example: Asthma and Other (“Kidney stone last year”); the trainer sees it in 44c',
   '10f':'The same, scrolled: Shoulder, Knee and Other (“Had a hernia before”)',
@@ -5165,9 +5245,9 @@ const IDX_FEAT = {
 const MODULES = [
   ['M02','Sign in & onboarding','Phone sign-in with a 6-digit code, gym-bound invite, consent, plan review before the first workout',['01','02','02a','02b','03','04','05','12','38a','38b','38c','38d']],
   ['M03','Fitness assessment','Body on one screen (an InBody report fills it, or pick date of birth, height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries; then Before you start: a note for the coach and the consent to share',['07','07a','07b','08','08a','08b','08c','08d','08e','09','09a','09b','09c','09d','10','10a','10b','10c','10d','10e','10f']],
-  ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or writes what should change and ${AI_NAME} regenerates it`,['11','12','12a','19','42','43','43a','43c','44','44a','44b','44c','44d','44e','46','47','48','49']],
+  ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or writes what should change and ${AI_NAME} regenerates it`,['11','12','12a','19','19a','19b','42','43','43a','43c','44','44a','44b','44c','44d','44e','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
-  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14m','14n','14i','14j','14k','14l','17','18','20','20a','20b','22a','34a','13a']],
+  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14m','14n','14i','14j','14k','14l','17','18','20','20a','20c','20b','22a','34a','13a','13b','13c']],
   ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','22b','30b','30c','30d','30e','33','34','34b']],
   ['New','Exercise feedback',`Optional rating after each exercise, reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
@@ -5175,8 +5255,8 @@ const MODULES = [
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name, phone and membership dates; ending soon and ended memberships, Renew',['54','54a','54c','55','55a','55b','55c','55d','56','57','57b','57c','57a','57d','57e','58','59','60','61']],
   ['M09','Progress & check-in','Visits, weights over time, body weight log, body scans, the 2-week check-in',['38','38m','38j','38n','38o','38e','38f','38i','38q','38s','38r','38g','38h','38k','38l','39','40','40a','40b','41','42','42a','42e','42f','42c','42d','42g','42b','42i','42j','42k','42h','42l','42m','42n','42o','42p']],
   ['M13','Owner & manager','The owner or a manager in the trainer app: all members with their trainer, all trainers with their members, assign or change a trainer, plan and attendance per member',['62','63','64','65','65a','65b','65c','66','66a','66b','66c','66d','66e','66f','66g','67','68','71b']],
-  ['M14','Trainer messages & profile','Messages with the trainer’s own members (live with the member app); More: a compact card to Profile (with this week), Equipment, Notifications, Theme, Report a problem, Log out',['69','69a','70','71','71a','72','72a','73']],
-  ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','36','37']],
+  ['M14','Trainer messages & profile','Messages with the trainer’s own members (live with the member app); More: a compact card to Profile (with this week), Equipment, Notifications, Theme, Report a problem, Log out',['69','69a','70','70a','71','71a','72','72a','73']],
+  ['M12',`${AI_NAME} & trainer chat`,'Answers with sources, hand-off to trainer, daily-limit fallback',['35','35a','36','37','37a']],
 ];
 /* Feature navigator (8 Dec, the product designer: "this whole mockup is difficult to follow because all the steps are not easily selectable … I want
    to share this with my CEO, want to make the features obvious and easy to navigate, and whenever a feature is selected we need a separate toggle / tabs
@@ -5191,13 +5271,13 @@ const FX = [
     { k:'goals', t:'Onboarding · goal & health', d:'Steps 2–4: goal, experience, schedule and diet; medical conditions and injuries; a note for the coach and consent.',
       s:[['09','Goal & schedule'],['09a','Days per week'],['09b','Time per session'],['09c','Preferred days · too few'],['09d','Preferred days · enough'],['10','Your health'],['10a','Conditions'],['10b','Injuries'],['10e','Other, typed'],['10f','Other, scrolled'],['10c','Before you start'],['10d','Note for the coach']] },
     { k:'plan', t:'AI plan', d:'Jod.ai builds the plan from the gym’s own equipment, weights included; a trainer approves it before the first workout.',
-      s:[['11','Being built'],['12','In review'],['12a','Held for a trainer'],['13a','Plan ready'],['19','Weekly plan']] },
+      s:[['11','Being built'],['12','In review'],['12a','Held for a trainer'],['13a','Plan ready'],['19','Weekly plan'],['19a','Plan history'],['19b','Weeks 3 and 4']] },
     { k:'home', t:'Home & calendar', d:'Today’s workout, the week strip (tap a day, or swipe for other weeks) and the week’s summary.',
-      s:[['13','Today'],['14','Scrolled'],['14k','Week summary'],['14l','Summary title pinned'],['14a','Past day'],['14f','Past workout'],['14b','Rest day'],['14h','Rest day today'],['14c','Next workout'],['14g','Another day’s workout'],['14d','Swiping back']] },
+      s:[['13','Today'],['14','Scrolled'],['14k','Week summary'],['14l','Summary title pinned'],['14a','Past day'],['14f','Past workout'],['14b','Rest day'],['14h','Rest day today'],['14c','Next workout'],['14g','Another day’s workout'],['14d','Swiping back'],['13b','Notifications'],['13c','Notifications · read']] },
     { k:'missed', t:'Missed days & membership', d:'A missed workout is done at the next visit and the rest move back one. Membership ending soon, or ended.',
       s:[['14e','Missed workout'],['14m','Missed · next visit'],['14n','Missed · next workout day'],['14i','Membership ending'],['14j','Membership ended']] },
     { k:'start', t:'Start workout', d:'Start checks the phone is at the gym (no QR codes), asks how the body feels today, then shows the workout.',
-      s:[['15','At the gym'],['16','Are you at the gym?'],['16a','Location off'],['33a','Not at the gym'],['17','Body check'],['18','Body check · on hold'],['20','Workout preview'],['20a','In progress'],['20b','Edit order']] },
+      s:[['15','At the gym'],['16','Are you at the gym?'],['16a','Location off'],['33a','Not at the gym'],['17','Body check'],['18','Body check · on hold'],['20','Workout preview'],['20c','Workout menu'],['20a','In progress'],['20b','Edit order']] },
     { k:'workout', t:'Guided workout', d:'One exercise at a time with the plan’s sets and weights. A timer only on cardio; How to and an instant Swap.',
       s:[['21','Cardio timer'],['22','Strength sets'],['22b','Supervised'],['26','How to'],['27','Swap'],['30b','Exercise menu'],['30d','After Do later'],['30e','Mark all done'],['30c','Finish early'],['22a','Running in the background'],['33','No signal']] },
     { k:'sets', t:'Sets & feedback', d:'Couldn’t complete lowers the next sets; how it felt is asked after a full exercise. Parked for the next phase.',
@@ -5209,7 +5289,7 @@ const FX = [
     { k:'done', t:'Workout done', d:'A summary of the workout, then Home shows the day as done.',
       s:[['34','Summary'],['34b','Finished early'],['34a','Home after']] },
     { k:'chat', t:'Trainer chat & Jod.ai', d:'Chat with Coach Ravi, whose profile is one tap away; Jod.ai answers questions in its own tab.',
-      s:[['37','Trainer chat'],['35','Jod.ai'],['36','Jod.ai · daily limit']] },
+      s:[['37','Trainer chat'],['37a','Photo'],['35','Jod.ai'],['35a','About Jod.ai'],['36','Jod.ai · daily limit']] },
     { k:'checkin', t:'2-week check-in', d:'A pop-up every two weeks: the streak, then the weight and three questions Jod.ai uses to rebuild the plan.',
       s:[['42','Streak saved'],['42a','Every workout'],['42e','Not saved'],['42f','Frozen'],['42c','Lost'],['42d','Under half'],['42g','Weight & questions'],['42p','New schedule'],['42b','Sent']] },
     { k:'streak', t:'Workout streak', d:'Workouts done in a row, a month calendar of them and the longest streaks.',
@@ -5231,7 +5311,7 @@ const FX = [
     { k:'taddm', t:'Add member', d:'Name, phone and membership dates; the member then signs in with that number.',
       s:[['57','Name'],['57b','Phone'],['57c','Membership'],['57a','No end date yet'],['57d','Calendar'],['58','Number in use'],['59','Member added']] },
     { k:'tmsg', t:'Messages', d:'Chats with the trainer’s own members.',
-      s:[['69','Messages'],['69a','Unread'],['70','Chat with Arjun']] },
+      s:[['69','Messages'],['69a','Unread'],['70','Chat with Arjun'],['70a','Photo']] },
     { k:'tmore', t:'More & profile', d:'The trainer’s profile and week, equipment status and notifications.',
       s:[['71','More'],['73','Profile & this week'],['71a','Notifications'],['72','Equipment'],['72a','Mark a station']] },
   ] },
@@ -5307,7 +5387,7 @@ function openFrame(n){
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
 const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbSigns, S.onbBuild];
-const SHEETS = { trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, sched:schedSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
+const SHEETS = { trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, sched:schedSheet, planHist:planHistSheet, wkMenu:wkMenuSheet, aiInfo:aiInfoSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
   // a frame posed after today counts today's workout as missed unless it was completed
@@ -5323,6 +5403,7 @@ function build(s){
   else if (s.route === 'gymTrainers') base = S.gymTrainers(s);
   else if (s.route === 'trProfile') base = S.trProfile(s);
   else if (s.route === 'streak') base = S.streak(s);
+  else if (s.route === 'notifs') base = S.notifs(s);
   else if (s.tab === 'ai') base = S.ai(s);
   else if (s.tab === 'coach') base = S.coach(s);
   else if (s.tab === 'profile') base = S.profile(s);
@@ -5389,6 +5470,8 @@ const FRAMES = [
     ['12a','Plan waits for a trainer check','MEM-05', ph({ planStatus:'hold', planVer:0, medical:'yes', conditions:['heart'] }), 'Heart condition in Your health'],
     ['13','Home / today','MEM-06', ph(), 'scroll ↓'],
     ['13a','Home · plan ready','MEM-06', ph({ planNew:true }), 'trainer approved'],
+    ['13b','Notifications','MEM-06', ph({ route:'notifs' }), 'the bell on Home · rows open what they’re about'],
+    ['13c','Notifications · all read','MEM-06', ph({ route:'notifs', notifRead:['msg1', 'help1', 'mem1', 'ci1'] }), 'Mark all read'],
     ['14','Home · scrolled','MEM-06', ph(), 'sticky header', 560],
     ['14k','Home · week summary','MEM-06', ph(), 'its own panel · follows the week in the strip', 430],
     ['14l','Home · week summary, title pinned','MEM-06', ph(), 'title pins under the greeting · strip folds away · ‹ › switch weeks', 900],
@@ -5410,8 +5493,11 @@ const FRAMES = [
     ['17','Before you start','MEM-04', ph({ route:'ready', where:'gym', readiness:'ready' })],
     ['18','Before you start · on hold','MEM-04', ph({ route:'ready', where:'gym', readiness:'pain' }), 'start blocked'],
     ['19','Weekly plan','MEM-08', ph({ route:'plan' }), 'scroll ↓'],
+    ['19a','Plan history','MEM-08', ph({ route:'plan', sheet:'planHist' }), '••• on Your plan'],
+    ['19b','Weekly plan · week 3 open','MEM-08', ph({ route:'plan', planOpen:{ 3:true } }), 'weeks 3 and 4 open', 820],
     ['20','Workout preview','MEM-09', ph({ route:'detail' }), 'scroll ↓'],
     ['20a','Workout · in progress','MEM-09', act({ route:'detail' }), 'Edit order · Mark all done', 700],
+    ['20c','Workout · menu','MEM-09', act({ route:'detail', sheet:'wkMenu' }), '••• on the workout'],
     ['20b','Edit order','MEM-09', act({ route:'detail', ordEdit:[0, 1, 2, 4, 3, 5, 6], ordDrag:{ k:4, off:-18 } }), 'drag by the handle · done, in progress and warm-up stay put'],
   ]},
   { section:'In the gym', items:[
@@ -5445,8 +5531,10 @@ const FRAMES = [
   ]},
   { section:`${AI_NAME}, trainer & progress`, items:[
     ['35',AI_NAME,'MEM-15', ph({ tab:'ai' })],
+    ['35a',`About ${AI_NAME}`,'MEM-15', ph({ tab:'ai', sheet:'aiInfo' }), 'ⓘ on Jod.ai'],
     ['36',`${AI_NAME} · daily limit`,'MEM-15', ph({ tab:'ai', aiCapped:true, ai:AI_CAPPED.slice() }), 'fallback'],
     ['37','Trainer chat','MEM-16', () => Object.assign(activeState(), { tab:'coach' }), 'live workout · back button, no tab bar'],
+    ['37a','Trainer chat · photo','MEM-16', () => { const s = Object.assign(activeState(), { tab:'coach', chatPhoto:true }); s.chat = [...s.chat, { who:'me', t:'Is this the right seat height?', tm:'Now', photo:true }]; return s; }, 'attach or camera · a photo to send'],
     ['38','Profile','MEM-17', ph({ tab:'profile' }), 'scroll ↓ · gear opens Settings · was Progress'],
     ['38m','Profile · scrolled','MEM-17', ph({ tab:'profile' }), 'title and gear stay at the top', 560],
     ['38j','Settings','MEM-17', ph({ tab:'profile', route:'settings' }), 'the gear on Profile · every row opens'],
@@ -5561,6 +5649,7 @@ const FRAMES = [
     ['69','Messages','TRN-05', tr({ trn:'msgs' }), 'own members · only Arjun’s row opens'],
     ['69a','Messages · new','TRN-05', () => { const s = tr({ trn:'msgs' })(); s.chat = [...CHAT_DEFAULT, { who:'me', t:'Can we move my check-in to Saturday?', tm:'6:40 PM' }]; return s; }, 'unread count on the tab'],
     ['70','Chat with Arjun','TRN-05', tr({ trn:'thread' }), 'the member’s Trainer tab, other side'],
+    ['70a','Chat with Arjun · photo','TRN-05', () => { const s = tr({ trn:'thread', trPhoto:true })(); s.chat = [...s.chat, { who:'me', t:'Is this the right seat height?', tm:'Now', photo:true }]; return s; }, 'the member’s photo · the trainer can send one too'],
     ['71','More · trainer','TRN-01', tr({ trn:'more' }), 'compact card opens Profile'],
     ['71a','Notifications','TRN-01', tr({ trn:'more', trnSheet:'notif' }), 'More'],
     ['72','Equipment','TRN-01', tr({ trn:'equip', eqFrom:'more' }), 'More · out of order first'],
@@ -5777,6 +5866,15 @@ const A = {
   privOpen(){ P.route = 'privacy'; P.sheet = null; },
   privBack(){ P.route = 'settings'; P.sheet = null; },
   settingsOpen(){ P.tab = 'profile'; P.route = 'settings'; P.sheet = null; },
+  notifOpen(){ P.notifFrom = P.route; P.route = 'notifs'; P.sheet = null; },
+  notifBack(){ P.route = P.notifFrom && P.notifFrom !== 'notifs' ? P.notifFrom : 'home'; P.sheet = null; },
+  notifSettings(){ P.sheet = 'notif'; },
+  notifAllRead(){ P.notifRead = notifItems(P).map(n => n.k); },
+  notifGo(k){ const n = notifItems(P).find(x => x.k === k); P.notifRead = [...new Set([...(P.notifRead || []), k])]; if (n && n.act && A[n.act]) A[n.act](n.arg); },
+  planMenu(){ P.sheet = 'planHist'; }, wkMenu(){ P.sheet = 'wkMenu'; },
+  planWk(w){ P.planOpen = { ...(P.planOpen || {}), [w]:!(P.planOpen || {})[w] }; },
+  chatPhoto(){ P.chatPhoto = true; }, chatPhotoX(){ P.chatPhoto = false; },
+  trPhoto(){ P.trPhoto = true; }, trPhotoX(){ P.trPhoto = false; },
   settingsBack(){ P.route = 'home'; P.sheet = null; },
   gymTrOpen(){ P.route = 'gymTrainers'; P.sheet = null; },
   gymTrBack(){ P.route = 'settings'; },
@@ -5872,8 +5970,8 @@ const A = {
   /* trainer chat */
   callFromCoach(){ if (P.running){ P.tab = 'workout'; P.route = 'active'; P.sheet = 'help'; } else toast(`Calling ${COACH.first}…`); },
   focusInput(){ document.querySelector('#protoDevice [data-input]')?.focus(); return 'noRender'; },
-  send(){ const inp = document.querySelector('#protoDevice [data-input]'), v = inp?.value.trim(); if (!v) return 'noRender'; inp.value = '';
-    P.chat.push({ who:'me', t:esc(v), tm:'Now' });
+  send(){ const inp = document.querySelector('#protoDevice [data-input]'), v = inp?.value.trim(); if (!v && !P.chatPhoto) return 'noRender'; if (inp) inp.value = '';
+    P.chat.push({ who:'me', t:esc(v || ''), tm:'Now', photo:!!P.chatPhoto }); P.chatPhoto = false;
     setTimeout(scrollChat, 0); },
   /* progress + check-in */
   weigh(){ P.weighVal = lastWeigh(P).toFixed(1); P.sheet = 'weigh'; },
@@ -5976,7 +6074,7 @@ document.addEventListener('pointerup', ordDrop); document.addEventListener('poin
 /* collapsing sticky header: hysteresis avoids flicker when the header height changes */
 const headRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const sc = e.target.closest('.scroll'); if (sc) syncPanel(sc); })) : null;
 function syncSticky(sc){
-  const ah = sc.querySelector('.amx-head, .pf-head, .act-head'); if (ah) ah.classList.toggle('scrolled', sc.scrollTop > 4);
+  const ah = sc.querySelector('.amx-head, .pf-head, .act-head, .tr-head.sticky, .home-head.sticky, .done-head'); if (ah) ah.classList.toggle('scrolled', sc.scrollTop > 4);
   const h = sc.querySelector('.home-top'); if (!h) return;
   const on = h.classList.contains('compact'), t = sc.scrollTop;
   if (!on && t > 24) h.classList.add('compact');

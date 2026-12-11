@@ -189,9 +189,11 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 .c-card h3{font-size:clamp(24px,2.2vw,28px);font-weight:500;letter-spacing:-.035em;line-height:1.08;margin-top:12px}
 .c-card p{font-weight:300;font-size:16px;line-height:1.6;color:var(--soft-d);margin-top:14px}
 .c-card .tier{font-family:Jost,Inter,sans-serif;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:11px;letter-spacing:.12em;color:var(--dim-d);margin-top:18px;margin-bottom:36px}
-.c-vis{position:relative;margin-top:auto;height:clamp(250px,22vw,300px);border-radius:26px 26px 0 0;overflow:hidden;border:1px solid var(--cvis-line);border-bottom:none;background:var(--cvis-bg)}
-.c-vis img{width:100%;height:auto}
-.c-vis.bottom img{position:absolute;left:0;right:0;bottom:0}
+.c-vis{position:relative;margin-top:auto;height:clamp(270px,24vw,330px);border-radius:26px 26px 0 0;overflow:hidden;border:1px solid var(--cvis-line);border-bottom:none;background:var(--cvis-bg)}
+.c-vis img{width:100%;height:auto;transform:translateY(calc(var(--y, 0) / 844 * -100%))}
+.c-vis iframe.live{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.c-vis iframe.live.on{opacity:1}
+.c-vis.bottom img{position:absolute;left:0;right:0;bottom:0;transform-origin:50% 100%;transform:scale(var(--z, 1))}
 .c-vis.bottom::after{display:none}
 .c-vis::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,var(--card-d));pointer-events:none}
 :root[data-theme="light"] .c-vis::after{display:none}
@@ -279,20 +281,16 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 .access .act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
 .access .soon{font-size:13px;color:#8e8e93}
 .audiences,#partner{padding-top:clamp(56px,6vw,88px)}
-/* For gyms (10 Dec, from the Hevy review): callouts lifted out of the phones, what your team gets, getting started, FAQ */
-.callout{position:absolute;z-index:3;width:calc(var(--cw) * var(--z) * 1px);height:calc(var(--ch) * var(--z) * 1px);border-radius:18px;overflow:hidden;background:var(--cvis-bg);box-shadow:0 30px 60px -18px rgba(0,0,0,.5),0 0 0 1px rgba(127,127,127,.18)}
-.callout img{position:absolute;left:0;top:0;width:calc(390px * var(--z));max-width:none;height:auto;transform:translate(calc(var(--cx) * var(--z) * -1px),calc(var(--cy) * var(--z) * -1px))}
-.co-a{left:-64px;top:48%}
-.co-b{right:-44px;top:30%}
+/* For gyms (10 Dec, from the Hevy review): what your team gets (six icon cards), getting started, FAQ; the zoomed callouts were removed the same day (cropped too tight, overlapping the phones) */
 .f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
-.f-card{background:var(--card-d);border:1px solid var(--edge-d);border-radius:28px;padding:16px 16px 26px;display:flex;flex-direction:column}
-.f-vis{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--cvis-bg);border:1px solid var(--cvis-line)}
-.f-vis img{width:100%;height:100%;object-fit:cover;object-position:50% var(--py,6%)}
-.f-card h3{font-size:19px;font-weight:500;letter-spacing:-.02em;margin:22px 8px 0}
-.f-card p{font-weight:300;font-size:15px;line-height:1.55;color:var(--soft-d);margin:8px 8px 0}
-.gs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:56px;border-top:1px solid var(--line);padding-top:40px}
-.gs .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:Jost,Inter,sans-serif;font-weight:500}
-.gs h3{font-size:clamp(22px,2vw,26px);font-weight:500;letter-spacing:-.03em;margin-top:22px}
+.f-card{background:var(--card-d);border:1px solid var(--edge-d);border-radius:28px;padding:32px 30px 34px;display:flex;flex-direction:column}
+.f-card .ic{width:48px;height:48px;border-radius:14px;background:var(--ic-bg);display:grid;place-items:center;border:1px solid var(--ic-line);color:var(--fg-d)}
+.f-card h3{font-size:clamp(20px,1.7vw,22px);font-weight:500;letter-spacing:-.02em;margin-top:28px}
+.f-card p{font-weight:300;font-size:16px;line-height:1.6;color:var(--soft-d);margin-top:10px}
+.gs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.gs li{background:var(--paper2);border-radius:28px;padding:34px 32px 38px}
+.gs .n{display:block;font-size:clamp(56px,5vw,72px);font-weight:500;letter-spacing:-.05em;line-height:.9;color:var(--acc-p)}
+.gs h3{font-size:clamp(22px,2vw,26px);font-weight:500;letter-spacing:-.03em;margin-top:30px}
 .gs p{font-size:16px;line-height:1.6;color:var(--body-p);margin-top:10px;max-width:320px}
 #start .cobrand{margin-top:72px}
 .faq-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
@@ -363,9 +361,8 @@ footer .fine p{max-width:720px}
   .player .ch{width:100%}
   .gyms-grid{grid-template-columns:1fr;gap:80px}
   .gym-phones .phone{--pw:min(240px,42vw)}
-  .callout{display:none}
   .f-grid{grid-template-columns:1fr 1fr}
-  .gs{grid-template-columns:1fr;gap:36px}
+  .gs{grid-template-columns:1fr;gap:16px}
   .faq-wrap{grid-template-columns:1fr;gap:28px}
   .cobrand{grid-template-columns:1fr}
   .access{grid-template-columns:1fr}
@@ -406,7 +403,7 @@ footer .fine p{max-width:720px}
   <div class="wrap">
     <a href="#/" class="wm" aria-label="Gym Jody, home"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span></a>
     <div class="nav-links">
-      <a href="#/how-it-works" data-nav="how">How it works</a><a href="#/for-gyms" data-nav="gyms">For gyms</a><a href="#/privacy" data-nav="privacy">Privacy</a>
+      <a href="#/" data-nav="home">Home</a><a href="#/how-it-works" data-nav="how">How it works</a><a href="#/for-gyms" data-nav="gyms">For gyms</a><a href="#/privacy" data-nav="privacy">Privacy</a>
     </div>
     <div class="nav-end">
       <a href="#/for-gyms/partner" class="nav-cta desk">Partner with us</a>
@@ -478,21 +475,21 @@ footer .fine p{max-width:720px}
         <h3>A plan that fits.</h3>
         <p>Jod.ai creates your workout plan from your goals, experience, health answers and the equipment at your gym. Your trainer reviews it before you start.</p>
         <div class="tier">Trainer approved · rebuilt every four weeks</div>
-        <div class="c-vis"><img src="assets/screens/s_19.webp" data-k="19" width="390" height="844" loading="lazy" alt="Your plan: Plan v2, approved by Ravi, with a note from your coach and this week's workouts"></div>
+        <div class="c-vis" style="--y:114"><img src="assets/screens/s_19.webp" data-k="19" width="390" height="844" loading="lazy" alt="Your plan: Plan v2, approved by Ravi, with a note from your coach and this week's workouts"></div>
       </article>
       <article class="c-card reveal">
         <div class="tag" style="color:var(--t-coral)">Human support</div>
         <h3>Help when you need it.</h3>
         <p>Not sure about an exercise? Request help from a trainer on the gym floor, or message your trainer.</p>
         <div class="tier">Sent to the trainers on shift</div>
-        <div class="c-vis bottom"><img src="assets/screens/s_29.webp" data-k="29" width="390" height="844" loading="lazy" alt="A help request sent to the trainers on shift, waiting, with Message Ravi and Resolve"></div>
+        <div class="c-vis bottom" data-live="f=29" data-anchor="bottom" style="--z:1.07"><img src="assets/screens/s_29.webp" data-k="29" width="390" height="844" loading="lazy" alt="A help request sent to the trainers on shift, waiting, with Message Ravi and Resolve"></div>
       </article>
       <article class="c-card reveal">
         <div class="tag" style="color:var(--t-violet)">Your progress</div>
         <h3>One workout at a time.</h3>
         <p>Follow your workouts and see your routine take shape. Jod.ai reviews your progress and feedback as it prepares your next four-week plan for your trainer to approve.</p>
         <div class="tier">Every workout counts</div>
-        <div class="c-vis"><img src="assets/screens/s_42h.webp" data-k="42h" width="390" height="844" loading="lazy" alt="Workout streak: 6 workouts in a row, with the last six workouts"></div>
+        <div class="c-vis" data-live="f=42h" style="--y:112"><img src="assets/screens/s_42h.webp" data-k="42h" width="390" height="844" loading="lazy" alt="Workout streak: 6 workouts in a row, with the last six workouts"></div>
       </article>
     </div>
   </div>
@@ -596,8 +593,6 @@ footer .fine p{max-width:720px}
       <figure class="gym-phones reveal">
         <div class="phone"><div class="scr"><img src="assets/screens/s_43.webp" data-k="43" width="390" height="844" loading="lazy" alt="Trainer app: plans to review, grouped as injuries, new members and check-ins, each with the member's next workout"></div></div>
         <div class="phone"><div class="scr"><img src="assets/screens/s_65.webp" data-k="65" width="390" height="844" loading="lazy" alt="Owner view: the gym's trainers, who's on shift and their members"></div></div>
-        <div class="callout co-a" style="--cx:12;--cy:124;--cw:366;--ch:198;--z:.92" aria-hidden="true"><img src="assets/screens/s_43.webp" data-k="43" width="390" height="844" loading="lazy" alt=""></div>
-        <div class="callout co-b" style="--cx:16;--cy:148;--cw:358;--ch:74;--z:1" aria-hidden="true"><img src="assets/screens/s_65.webp" data-k="65" width="390" height="844" loading="lazy" alt=""></div>
         <figcaption>The trainer app and the owner's view</figcaption>
       </figure>
     </div>
@@ -610,21 +605,18 @@ footer .fine p{max-width:720px}
     <div class="eyebrow reveal">In the app</div>
     <h2 class="d h2 reveal" style="margin-top:22px">What your team gets.</h2>
     <div class="f-grid">
-      <article class="f-card reveal"><div class="f-vis" style="--py:9%"><img src="assets/screens/s_43.webp" data-k="43" width="390" height="844" loading="lazy" alt=""></div><h3>Plans to approve</h3><p>Injuries, new members and check-ins, each with the member’s next workout.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:8%"><img src="assets/screens/s_44.webp" data-k="44" width="390" height="844" loading="lazy" alt=""></div><h3>What to check first</h3><p>Each plan opens on what needs a trainer: flags, health answers and the member’s note.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:100%"><img src="assets/screens/s_46.webp" data-k="46" width="390" height="844" loading="lazy" alt=""></div><h3>Ask for changes</h3><p>Write what should change. Jod.ai rebuilds the plan for a trainer to approve.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:9%"><img src="assets/screens/s_50.webp" data-k="50" width="390" height="844" loading="lazy" alt=""></div><h3>Help on the floor</h3><p>Members ask from their station. Any trainer on shift can resolve it.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:88%"><img src="assets/screens/s_70.webp" data-k="70" width="390" height="844" loading="lazy" alt=""></div><h3>Messages</h3><p>Trainers keep in touch with their own members between workouts.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:9%"><img src="assets/screens/s_62.webp" data-k="62" width="390" height="844" loading="lazy" alt=""></div><h3>Every member</h3><p>Each member with their trainer, membership dates and who’s ending soon.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:9%"><img src="assets/screens/s_63.webp" data-k="63" width="390" height="844" loading="lazy" alt=""></div><h3>Add members</h3><p>Name, mobile number and membership dates. They sign in with that number.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:9%"><img src="assets/screens/s_65.webp" data-k="65" width="390" height="844" loading="lazy" alt=""></div><h3>Your trainers</h3><p>Who’s on shift, and the members each one looks after.</p></article>
-      <article class="f-card reveal"><div class="f-vis" style="--py:9%"><img src="assets/screens/s_72.webp" data-k="72" width="390" height="844" loading="lazy" alt=""></div><h3>Equipment</h3><p>Every station by type. Mark one out of order when it breaks.</p></article>
+      <article class="f-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><h3>Plans to approve</h3><p>Jod.ai builds each member’s plan from your equipment. A trainer approves it, or asks for changes.</p></article>
+      <article class="f-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div><h3>Help on the floor</h3><p>Members ask from their station. Any trainer on shift sees it and resolves it.</p></article>
+      <article class="f-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Every member</h3><p>Add members with their number and dates. See each one’s trainer and who’s ending soon.</p></article>
+      <article class="f-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><h3>Your trainers</h3><p>Who’s on shift, and the members each one looks after. Move members in a few taps.</p></article>
+      <article class="f-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><h3>Messages</h3><p>Trainers keep in touch with their own members between workouts.</p></article>
+      <article class="f-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></div><h3>Equipment</h3><p>Every station by type. Mark one out of order when it breaks.</p></article>
     </div>
   </div>
 </section>
 
 <!-- Getting started for the business (10 Dec, from the Hevy review) -->
-<section class="light" id="start" data-page="gyms">
+<section class="light" id="start" data-page="home gyms">
   <div class="wrap">
     <div class="eyebrow reveal">Getting started</div>
     <h2 class="d h2 reveal" style="margin-top:22px">Three steps to go live.</h2>
@@ -642,7 +634,7 @@ footer .fine p{max-width:720px}
 </section>
 
 <!-- FAQ for owners (10 Dec, from the Hevy review). Answers state only what the product is designed to do. -->
-<section id="faq" data-page="gyms">
+<section id="faq" data-page="home gyms">
   <div class="wrap faq-wrap">
     <div><div class="eyebrow reveal">FAQ</div><h2 class="d h2 reveal" style="margin-top:22px">Questions owners ask.</h2></div>
     <div class="faq">
@@ -709,7 +701,7 @@ footer .fine p{max-width:720px}
   <div class="wrap">
     <div class="row">
       <div class="brand"><span class="wm small"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span></span><span class="tagline">Your gym partner</span></div>
-      <div class="fl"><a href="#/how-it-works">How it works</a><a href="#/how-it-works/walkthroughs">Walkthroughs</a><a href="#/for-gyms">For gyms</a><a href="#/for-gyms/faq">FAQ</a><a href="#/privacy">Privacy</a></div>
+      <div class="fl"><a href="#/how-it-works">How it works</a><a href="#/how-it-works/walkthroughs">Walkthroughs</a><a href="#/for-gyms">For gyms</a><a href="#/home/faq">FAQ</a><a href="#/privacy">Privacy</a></div>
     </div>
     <div class="fine">
       <p>Gym Jody is a fitness product and does not diagnose or treat medical conditions. Speak to a clinician before starting a new exercise programme. Availability depends on your gym. App screens show sample data from an example gym.<br>© 2026 Gym Jody</p>
@@ -769,42 +761,22 @@ footer .fine p{max-width:720px}
   // like the concept page. The screenshots stay underneath as the first paint and the fallback; reduced motion keeps them.
   const LIVE = 'assets/jody-live.html';
   if (!reduce) window.addEventListener('load', () => {
-    document.querySelectorAll('.scr[data-live]').forEach((scr, i) => setTimeout(() => {
+    document.querySelectorAll('.scr[data-live], .c-vis[data-live]').forEach((box, i) => setTimeout(() => {
       const f = document.createElement('iframe');
-      f.className = 'live'; f.title = scr.querySelector('img').alt; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('scrolling', 'no');
-      const fit = () => { f.style.transform = 'scale(' + (scr.clientWidth / 390) + ')'; };
+      f.className = 'live'; f.title = box.querySelector('img').alt; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('scrolling', 'no');
+      // fit: the screen's width to the box; a card's crop moves it up (--y), or shows its bottom (data-anchor="bottom")
+      const fit = () => { const cs = getComputedStyle(box), z = +(cs.getPropertyValue('--z') || 1), k = box.clientWidth / 390 * z,
+          x = (390 - box.clientWidth / k) / 2, y = box.dataset.anchor === 'bottom' ? 844 - box.clientHeight / k : +(cs.getPropertyValue('--y') || 0);
+        f.style.transform = 'scale(' + k + ') translate(' + (-x) + 'px,' + (-y) + 'px)'; };
       f.addEventListener('load', () => setTimeout(() => f.classList.add('on'), 500));
-      f.src = LIVE + '#' + scr.dataset.live + '&t=' + (root.dataset.theme === 'light' ? 'light' : 'dark');
-      scr.insertBefore(f, scr.firstChild.nextSibling); fit();
-      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(scr);
+      f.src = LIVE + '#' + box.dataset.live + '&t=' + (root.dataset.theme === 'light' ? 'light' : 'dark');
+      box.insertBefore(f, box.querySelector('img').nextSibling); fit();
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
       lives.push(f);
+      // each live screen plays only while it's on screen
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { try { f.contentWindow.postMessage({ jodiLive: en.isIntersecting ? 'play' : 'pause' }, '*'); } catch (e) {} })).observe(box);
     }, i * 300));
-    const stage = document.querySelector('.stage');
-    if (stage && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => lives.forEach(f => {
-      try { f.contentWindow.postMessage({ jodiLive: en.isIntersecting ? 'play' : 'pause' }, '*'); } catch (e) {}
-    }))).observe(stage);
   });
-
-  // pages (10 Dec): #/ home, #/how-it-works, #/for-gyms, #/privacy; a second part scrolls to a section (#/for-gyms/faq).
-  // The old single-page anchors (#how, #gyms …) still land on the right page.
-  const PAGES = { '':'home', home:'home', 'how-it-works':'how', 'for-gyms':'gyms', privacy:'privacy' };
-  const TITLES = { home:'Gym Jody · Give every new member a partner', how:'How it works · Gym Jody', gyms:'For gyms · Gym Jody', privacy:'Privacy & safety · Gym Jody' };
-  const OLD = { overview:'/', why:'/home/why', coaches:'/home/coaches', how:'/how-it-works', walkthroughs:'/how-it-works/walkthroughs', privacy:'/privacy', gyms:'/for-gyms', plans:'/for-gyms', members:'/home/members' };
-  let shown = null;
-  const route = () => { let h = decodeURIComponent(location.hash.slice(1));
-    if (!h.startsWith('/')){ if (OLD[h]){ history.replaceState(null, '', '#' + OLD[h]); h = OLD[h]; }
-      else { const el = h && document.getElementById(h); if (el && !el.closest('[hidden]')) el.scrollIntoView(); if (shown) return; h = '/'; } }
-    const [, slug = '', anchor = ''] = h.split('/'), page = PAGES[slug] || 'home', changed = page !== shown;
-    if (changed){ shown = page; document.body.dataset.page = page;
-      document.querySelectorAll('[data-page]').forEach(sec => { sec.hidden = !sec.dataset.page.split(' ').includes(page); });
-      document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-      document.title = TITLES[page]; }
-    const el = anchor && document.getElementById(anchor);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior:changed ? 'auto' : 'smooth' }));
-    else if (changed) window.scrollTo({ top:0, behavior:'auto' }); };
-  addEventListener('hashchange', route); route();
-  // a link that isn't live yet (Partner with us, pre-launch) goes nowhere
-  document.addEventListener('click', e => { if (e.target.closest('a[aria-disabled="true"]')) e.preventDefault(); });
 
   // mobile menu
   const mb = document.querySelector('.menu-btn'), mm = document.getElementById('mobileMenu');
