@@ -2,7 +2,7 @@
 
 Use this file to write a UX case study, a report or a portfolio piece about the product. It is the full record of the work: what was designed and why, how every feature changed from one iteration to the next, what the product designer pushed back on, what was tried and reverted, what was discussed and decided, and what is still missing. It doesn't read like a finished case study; it's the material one is written from.
 
-- **Last updated:** 7 Dec 2026.
+- **Last updated:** 10 Dec 2026.
 - **Built from:** `CLAUDE.md` (decisions, with the product designer's words), `README.md` (what each screen does), `FEATURE-BANK.md` (what was cut and why), `ROADMAP.md` (planned features), `research/`, the HTML prototypes in `App/`, and the git history.
 - **Keep it current:** every iteration goes into the [Design log](#design-log-every-iteration-day-by-day) the same day: the ask, what was built, the pushback, and what was kept, cut or reverted. A feature's [Redesign history](#redesign-histories) gains a row whenever it changes. Settled decisions also update the sections above the log.
 - **Before anything goes public,** read [Before you publish](#before-you-publish).
@@ -35,7 +35,7 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
 | Dates | 19 Nov – 9 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | Gym Jody: 200 frames (129 member, 47 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 173 automated checks. Feature Bank: 49 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | Gym Jody: 208 frames (136 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 49 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -432,6 +432,9 @@ These rules shaped every screen. Most came from a correction in review; the date
 | Design for the device it's used on: no phone actions in the laptop admin | 7 Dec | "How will a person call the gym using their laptop" (Call contact removed from the gym page) |
 | Don't draw features the product doesn't have | 8 Dec | "There is no call feature in the app anyway" (a Call button in the chat that only showed a toast) |
 | One tagline per page; no generic "AI-looking" devices | 9 Dec | A supporting line under "Go solo. Never alone." and a hairline with a split row: "who puts two taglines? … so not our style across the app" |
+| Fix the whole class, not the instance; audit for gaps before calling it done | 10 Dec | Sticky top bars had been added page by page as asked; the user: "If I am fixing that in 2-3 pages why can't you cover the rest". Now shared components carry the fix, and scripted audits find dead buttons, look-tappable rows and non-sticky headers |
+| From a reference, take content and placement, never its styling | 10 Dec | The Hevy-styled steps (round badges, a hairline) and screen-crop cards were rejected: "only the content and placement of it was superior to us; our style you have been building is better" |
+| No artifacts, ever: pages are HTML files in the repo | 10 Dec | The case study page was also published as a claude.ai artifact: "why are you making an artifact??? Only a html page. no artifact delete it" (the second time, after 1 Dec) |
 
 ---
 
@@ -885,6 +888,68 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - **Brand files in the repo:** the brand & website brief and the visual brand guide now sit in `assets/` with the logo files and a README. They're inputs from 9 Dec, so they still say Jodi.
 - **Discussed, the story:** I proposed building the narrative from what really happened. The design log, the pivots, the 49 cut features and the brand work give plenty of real tension. Where research is missing, either run it quickly now or present it as hypotheses. Invented interviews, quotes or metrics presented as real would be the line not to cross. Waiting on the user (see the reply).
 
+### Thu 10 Dec · Gaps across the app, and top bars that float everywhere (built)
+- **The ask:** "Now solve the various gaps in the design that exist, you have left many gaps which we had to solve later, check the consistency across the app. The more button didn't work in some places, the notification page is just fake." Then, mid-way: "every page the back button and top bar is not floating, it's scrolling up with the page. If I am fixing that in 2-3 pages why can't you cover the rest when I ask you the gaps and issues."
+- **The pushback, and the lesson:** the sticky header had been added page by page as the user asked (onboarding, Profile, the workout, the streak page, the chat), never as the rule. It's now the shared default, and "fix the whole class, not the instance" is a working rule.
+- **How the gaps were found:** three scripted audits over all 200 frames:
+  - controls with no action, or an action with no handler
+  - chevron rows that look tappable but aren't
+  - what each page opens with, and whether that header is sticky
+
+  Nothing pointed to a missing handler. Real gaps:
+  - the bell on Home (24 frames)
+  - ••• on Your plan and the workout list
+  - ⓘ on Jod.ai
+  - attach and camera in both chats
+  - Up next on every exercise screen
+  - weeks 3 and 4 on Your plan
+  - top bars scrolling away on about 60 pages
+- **Built:**
+  - **Top bars:** every page's top bar floats, set once in the shared screen assembly; Plan in review and Workout done got theirs too.
+  - **Notifications:** a real page fed by the app's state, with read and unread, rows that open things and the alert settings behind the gear.
+  - **Menus and sheets:** Plan history, the workout's ••• menu, About Jod.ai.
+  - **Chats:** photos in both directions.
+  - **Up next:** opens the workout list.
+  - **Your plan:** the weeks expand.
+- **Found on the way:**
+  - The check-in still said "4-week" in three places after it became every two weeks.
+  - Your plan's day boxes had been broken since 4 Dec, because the Report a problem dropdown reused the class name `.dd`.
+- **Checked:** both audits are clean, 175 checks pass (new ones for the gaps and for sticky headers), and the new frames look right in dark and light (13b, 13c, 19a, 19b, 20c, 35a, 37a, 70a).
+
+### Thu 10 Dec · Website: a fuller Home, a Home tab, callouts removed, a calmer team grid (built)
+- **The pushback:** "you kept the home page too short, also give a home page tab, users are getting confused. The FAQs is also not part of the first page. The elements popping out look really bad and unpolished, the cropping is not done properly, it's too tight, they are also overlapping mockup screens. 'What your team gets' … is a mess, too many screens to pop, confusing. Style of the overall website is really good, I like it."
+- **Built:**
+  - **Navigation:** a Home tab in the nav.
+  - **Home:** gained Three steps to go live and the FAQ, which stay on For gyms too.
+  - **Callouts:** the zoomed screen callouts are gone.
+  - **What your team gets:** six icon cards in the Privacy section's style instead of nine screen crops.
+- **What went wrong:** the callouts and the crop cards were the Hevy ideas carried out too literally. Hevy's floating crops work on a white page with one phone; ours overlapped two phones and cut into the UI.
+- **Checked:** Home and For gyms in night and day at 1366; share file rebuilt.
+
+### Thu 10 Dec · Website: coaching cards cropped and live, the steps in our own style (built)
+- **The pushback:** "AI builds it. Your trainer approves it: examples under this are not looking good enough, crop the screen better, also show the animation of the trainer waiting and also the flame. Three steps to go live has a line below it, it looks incomplete, style the points better. The Hevy styling is not something I wanted, only the content and placement of it was superior to us; our style you have been building is better."
+- **Built:**
+  - **Crops:** each card's screen now starts at its content (the approved-plan card, the waiting request, the flame and count) instead of the top of a phone.
+  - **Live cards:** the help request and the streak run the app live, so the trainer request's pulse and the flame's flicker play.
+  - **Three steps:** now three rounded panels with large accent numerals, in the site's style; the hairline and the round badges are gone.
+- **The lesson:** from a reference, take the content and the placement, not the look. Logged as a rule.
+- **Checked:** night and day at 1366, two screenshots a second apart showing the animation; share file rebuilt.
+
+### Thu 10 Dec · The UX case study as one page (built)
+- **The ask:** "create a good ux portfolio case study and the style needs to be like the website with the dark and light mode switching website and mockups, make it really good." Then, mid-build: "I want a single page explaining the app, not a website, just clarifying."
+- **Built:** `Portfolio/index.html`, one scrolling page in the website's look (its tokens, type, phone frames and night / day switch; day mode inverts the bands like the site), with a chapter bar: Problem · The app · Approach · Decisions · Process · System · Outcome.
+  - **Hero:** "A gym app a beginner can follow." with role, timeline, scope and status, and three phones: the trainer's Plans, the live workout loop and the live streak.
+  - **Overview and problem:** challenge / what I did / where it is; four facts (3 weeks, 208 screens, 175 checks, 49 features); the four people and where each meets the product.
+  - **The app:** how it works in four steps with the sticky phone (the gym adds you, Jod.ai builds and a trainer approves, train with help, check in every two weeks), and the admin console.
+  - **Approach:** the three questions, and the brief against Gym Jody, rule by rule (weights, logging, swaps, photos, QR, timers).
+  - **Five decisions,** each with the question, what was weighed or wrong, the choice and the trade-off, and a before / after pair of phones switched by one set of tabs: the AI writes the plan and a trainer approves it; Plans by what needs the trainer; help that says what's true (the after phone runs the waiting pulse live); one answer style in onboarding; motivation without targets. The before screens are rendered from older versions of the app in git (commits of 2 Dec and 8 Dec), so each pair matches in both themes.
+  - **Try the save:** twelve tappable workouts on the prototype's own streak engine (`stEngine`), with the run, the best and why.
+  - **Smaller calls** (eight cards), **Process** (a dated timeline, a drifting strip of the product designer's review notes, the rules that came from corrections, and what the Feature Bank keeps), **System** (a dark / light slider on Home, the type scale, colour roles, empty / filled and off / on states, the numbers), **Brand** (the new wordmark, the app icon, the website), **Outcome** (fewer steps, what the pilot will measure, what to test first), **Reflection**, and a last phone that runs the member app for the reader to tap.
+- **Honest by design:** no invented research, users, quotes or results. Quotes are the product designer's own review notes; the page says nothing has been measured and that the decisions rest on the brief, domain review, design reviews and one desk study. It names the AI build partner (Claude Code) once, in Process, for the user to keep or cut. No personal name; the role reads "Product designer".
+- **Files:** `Portfolio/assets/` holds the screens (night and day), the admin and website shots, the brand files and a copy of `jody-live.html`; `Portfolio/build.py` refreshes the shared screens and the live app, so the folder works on its own.
+- **Pushback:** I also published it as a private claude.ai artifact. The user: "why are you making an artifact??? Only a html page. no artifact delete it." Deleted the same minute; the page is the local HTML file only, and "no artifacts, ever" is now a rule (CLAUDE.md §2 rule 16).
+- **Checked:** every screen of the page in night and day at 1440 and at 390; the live phones with motion on; a tap inside the last phone (Sat 21 opened its day card). Fixed on the way: the hero line broke after "a"; the Dark / Light tags sat over the app's header; at phone width the before / after row stretched the column and cut the text.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -1044,7 +1109,9 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 10 | 10 Dec | Headline at 88px on two even lines; the reel loops: Jody. short, partner. long | Kept ("too big and doesn't look balanced") | `Website/index.html` |
 | 11 | 10 Dec | The reel's slot fixed at the widest word (the line stays still); three places over 2.4 s, no overshoot | Kept ("too fast … shifting the whole line … too much movement") | `Website/index.html` |
 | 12 | 10 Dec | Day mode inverts every section (white ones go black) and shows the app's light screens, live phones included | Kept ("switch black screens to white and the white ones to black") | `Website/index.html`, `assets/screens/*_l.webp` |
-| 13 | 10 Dec | Four pages (Home, How it works, For gyms, Privacy); For gyms gains what your team gets, three steps to go live, an FAQ and callouts | Current ("too much to digest vertically") | `Website/index.html` |
+| 13 | 10 Dec | Four pages (Home, How it works, For gyms, Privacy); For gyms gains what your team gets, three steps to go live, an FAQ and callouts | Changed ("too much to digest vertically") | `Website/index.html` |
+| 14 | 10 Dec | A Home tab; Home gains the three steps and the FAQ; callouts removed; What your team gets as six icon cards | Kept ("home page too short"; "elements popping out look really bad"; "too many screens") | `Website/index.html` |
+| 15 | 10 Dec | Coaching cards cropped to their point, the help request and the streak live (pulse, flame); three steps as rounded panels with large numerals | Current ("crop the screen better"; "our style you have been building is better") | `Website/index.html` |
 
 **Colour and type**
 | Change | Date | Why |

@@ -7,6 +7,7 @@ Visual identity and brand positioning files, kept here so the website and the ca
 | `gym-jody-mark-colour.svg` | The mark: a slanted G with a lime J (white G, for dark backgrounds) | Not final: one more iteration coming (product designer, 10 Dec) |
 | `gym-jody-mark-black.svg` / `gym-jody-mark-white.svg` | One-colour versions of the mark | Not final |
 | `gym-jody-app-icon.svg` | The mark on a black square, for the app icon and the browser tab | Not final |
+| `GymJody_Final_Wordmark_4K.png` / `GymJody_Final_Wordmark_Transparent_4K.png` | The `gymjody` wordmark: white, slanted, with a lime dot on the j (4096 × 930; one on black, one transparent) | Saved by the product designer on 10 Dec as Final. Used in the case study's Brand section (`Portfolio/assets/brand/wordmark.webp`); the website still uses the mark and the text wordmark |
 | `Gym_Jodi_Brand_and_Website_Brief.md` | Brand positioning and website brief: master brand, Jod.ai, the tagline library, messaging by stage, the claims audit | Input from 9 Dec. Written before the rename, so it says "Jodi" |
 | `Gym_Jodi_Visual_Brand_Guide.html` | Visual brand guide: colour, type, logo directions, examples | Input from 9 Dec, says "Jodi" |
 
