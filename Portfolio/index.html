@@ -20,12 +20,12 @@
    Dark-first: bare :root holds the night palette; day mode is the website's full inverse (dark bands go light, paper bands go black). */
 :root{
   color-scheme:dark;
-  --lime:#d4ff3a;--olive:#5b6b12;--coral:#ff8c72;--violet:#bca8fa;--charcoal:#121212;
+  --lime:#d4ff3a;--orange:#ff6b35;--coral:#ff8c72;--violet:#bca8fa;--charcoal:#121212;
   --gut:clamp(20px,5vw,64px);
   --font:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--label:Jost,Inter,-apple-system,"Segoe UI",sans-serif;
   /* dark bands */
   --bg-d:#000;--fg-d:#f5f5f7;--soft-d:#c7c7c7;--dim-d:#8e8e93;--faint-d:#77777c;--card-d:#141416;--edge-d:#1f1f22;--rule-d:#26262a;--lede-d:#a9a9ae;
-  --acc-d:var(--lime);--inv-bg:#fff;--inv-fg:#000;--o-line:rgba(255,255,255,.35);--nav-bg:rgba(0,0,0,.72);--nav-line:rgba(255,255,255,.08);--menu-bg:rgba(0,0,0,.95);
+  --acc-d:var(--lime);--acc-ink-d:#000;--acc-soft-d:rgba(212,255,58,.25);--inv-bg:#fff;--inv-fg:#000;--o-line:rgba(255,255,255,.35);--nav-bg:rgba(0,0,0,.72);--nav-line:rgba(255,255,255,.08);--menu-bg:rgba(0,0,0,.95);
   --ic-bg:#1c1c1e;--ic-line:#2c2c2e;
   --glow-hero:rgba(212,255,58,.16);--glow-stage:rgba(212,255,58,.22);--glow-close:rgba(212,255,58,.18);
   --grad:linear-gradient(92deg,#fff 0%,#d4ff3a 55%,#7ee0c3 100%);
@@ -33,10 +33,10 @@
   --dp-a:#fff;--dp-b:#fbbc3f;
   /* paper bands */
   --paper:#fff;--paper2:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;
-  --grad-p:linear-gradient(92deg,#1d1d1f 0%,#5b6b12 55%,#0f7f63 100%);
-  --acc-p:var(--olive);--body-p:#55555a;--from-p:#9a9aa0;--strike-p:rgba(0,0,0,.18);
+  --grad-p:linear-gradient(92deg,#1d1d1f 0%,#ff6b35 55%,#d9480f 100%);
+  --acc-p:var(--orange);--acc-ink-p:#fff;--acc-soft-p:rgba(255,107,53,.22);--body-p:#55555a;--from-p:#9a9aa0;--strike-p:rgba(0,0,0,.18);
   --phone-shadow-p:inset 0 0 0 1.5px #5a5a60,inset 0 0 0 5px #0a0a0b,0 50px 90px -40px rgba(17,24,39,.55);
-  /* the app's own colours, for the system chapter (Iron Temple's accent is the sample gym's) */
+  /* the app's own colours, for the system chapter: the primary is lime on dark, orange on light */
   --app-acc:#d7f45b;--ok:#3ddc84;--warn:#ff9f43;--pain:#e5534b;--app-bg:#121212;--app-card:#1e1e20;--app-tx:#fff;--app-tx3:#5e5e5e;--app-off:#2c2c2e;--app-cta:#fff;--app-cta-tx:#000;
   /* the streak's illustration colours */
   --fl-a:#ffb547;--fl-b:#ff6a1a;--ice-a:#9ad8ff;--ice-b:#4ba3f0;
@@ -44,36 +44,36 @@
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   color-scheme:light;
   --bg-d:#f5f5f7;--fg-d:#1d1d1f;--soft-d:#424245;--dim-d:#6e6e73;--faint-d:#86868b;--card-d:#fff;--edge-d:#e3e3e8;--rule-d:#d9d9de;--lede-d:#55555a;
-  --acc-d:var(--olive);--inv-bg:#1d1d1f;--inv-fg:#fff;--o-line:rgba(0,0,0,.2);--nav-bg:rgba(255,255,255,.8);--nav-line:rgba(0,0,0,.08);--menu-bg:rgba(255,255,255,.97);
+  --acc-d:var(--orange);--acc-ink-d:#fff;--acc-soft-d:rgba(255,107,53,.22);--inv-bg:#1d1d1f;--inv-fg:#fff;--o-line:rgba(0,0,0,.2);--nav-bg:rgba(255,255,255,.8);--nav-line:rgba(0,0,0,.08);--menu-bg:rgba(255,255,255,.97);
   --ic-bg:#fff;--ic-line:#e3e3e8;
-  --glow-hero:rgba(212,255,58,.34);--glow-stage:rgba(212,255,58,.32);--glow-close:rgba(212,255,58,.34);
-  --grad:linear-gradient(92deg,#1d1d1f 0%,#5b6b12 55%,#0f7f63 100%);
+  --glow-hero:rgba(255,107,53,.16);--glow-stage:rgba(255,107,53,.18);--glow-close:rgba(255,107,53,.16);
+  --grad:linear-gradient(92deg,#1d1d1f 0%,#ff6b35 55%,#d9480f 100%);
   --phone-shadow:inset 0 0 0 1.5px #5a5a60,inset 0 0 0 5px #0a0a0b,0 50px 90px -40px rgba(17,24,39,.55);
   --dp-a:#183f53;--dp-b:#183f53;
   --paper:#000;--paper2:#141416;--ink:#f5f5f7;--mute:#a1a1a6;--line:#2c2c2e;
   --grad-p:linear-gradient(92deg,#fff 0%,#d4ff3a 55%,#7ee0c3 100%);
-  --acc-p:var(--lime);--body-p:#a9a9ae;--from-p:#6e6e73;--strike-p:rgba(255,255,255,.25);
+  --acc-p:var(--lime);--acc-ink-p:#000;--acc-soft-p:rgba(212,255,58,.25);--body-p:#a9a9ae;--from-p:#6e6e73;--strike-p:rgba(255,255,255,.25);
   --phone-shadow-p:inset 0 0 0 1.5px #5a5a60,inset 0 0 0 5px #0a0a0b,0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);
   --app-acc:#ff6b35;--pain:#cf222e;--app-bg:#f5f5f7;--app-card:#fff;--app-tx:#1d1d1f;--app-tx3:#76767e;--app-off:#dcdce1;--app-cta:#1d1d1f;--app-cta-tx:#fff;
 }}
 :root[data-theme="light"]{
   color-scheme:light;
   --bg-d:#f5f5f7;--fg-d:#1d1d1f;--soft-d:#424245;--dim-d:#6e6e73;--faint-d:#86868b;--card-d:#fff;--edge-d:#e3e3e8;--rule-d:#d9d9de;--lede-d:#55555a;
-  --acc-d:var(--olive);--inv-bg:#1d1d1f;--inv-fg:#fff;--o-line:rgba(0,0,0,.2);--nav-bg:rgba(255,255,255,.8);--nav-line:rgba(0,0,0,.08);--menu-bg:rgba(255,255,255,.97);
+  --acc-d:var(--orange);--acc-ink-d:#fff;--acc-soft-d:rgba(255,107,53,.22);--inv-bg:#1d1d1f;--inv-fg:#fff;--o-line:rgba(0,0,0,.2);--nav-bg:rgba(255,255,255,.8);--nav-line:rgba(0,0,0,.08);--menu-bg:rgba(255,255,255,.97);
   --ic-bg:#fff;--ic-line:#e3e3e8;
-  --glow-hero:rgba(212,255,58,.34);--glow-stage:rgba(212,255,58,.32);--glow-close:rgba(212,255,58,.34);
-  --grad:linear-gradient(92deg,#1d1d1f 0%,#5b6b12 55%,#0f7f63 100%);
+  --glow-hero:rgba(255,107,53,.16);--glow-stage:rgba(255,107,53,.18);--glow-close:rgba(255,107,53,.16);
+  --grad:linear-gradient(92deg,#1d1d1f 0%,#ff6b35 55%,#d9480f 100%);
   --phone-shadow:inset 0 0 0 1.5px #5a5a60,inset 0 0 0 5px #0a0a0b,0 50px 90px -40px rgba(17,24,39,.55);
   --dp-a:#183f53;--dp-b:#183f53;
   --paper:#000;--paper2:#141416;--ink:#f5f5f7;--mute:#a1a1a6;--line:#2c2c2e;
   --grad-p:linear-gradient(92deg,#fff 0%,#d4ff3a 55%,#7ee0c3 100%);
-  --acc-p:var(--lime);--body-p:#a9a9ae;--from-p:#6e6e73;--strike-p:rgba(255,255,255,.25);
+  --acc-p:var(--lime);--acc-ink-p:#000;--acc-soft-p:rgba(212,255,58,.25);--body-p:#a9a9ae;--from-p:#6e6e73;--strike-p:rgba(255,255,255,.25);
   --phone-shadow-p:inset 0 0 0 1.5px #5a5a60,inset 0 0 0 5px #0a0a0b,0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);
   --app-acc:#ff6b35;--pain:#cf222e;--app-bg:#f5f5f7;--app-card:#fff;--app-tx:#1d1d1f;--app-tx3:#76767e;--app-off:#dcdce1;--app-cta:#1d1d1f;--app-cta-tx:#fff;
 }
 /* every band reads its colours through these, so a component works on dark and paper bands alike */
-section,footer,nav.top,.mobile-menu{--tx:var(--fg-d);--tx2:var(--soft-d);--tx3:var(--dim-d);--ac:var(--acc-d);--ln:var(--rule-d);--cd:var(--card-d);--cd-ln:var(--edge-d);--sbg:var(--bg-d);--gr:var(--grad);--ph:var(--phone-shadow);--sel-bg:var(--inv-bg);--sel-fg:var(--inv-fg)}
-section.light{--tx:var(--ink);--tx2:var(--body-p);--tx3:var(--mute);--ac:var(--acc-p);--ln:var(--line);--cd:var(--paper2);--cd-ln:var(--line);--sbg:var(--paper);--gr:var(--grad-p);--ph:var(--phone-shadow-p);--sel-bg:var(--ink);--sel-fg:var(--paper)}
+section,footer,nav.top,.mobile-menu{--tx:var(--fg-d);--tx2:var(--soft-d);--tx3:var(--dim-d);--ac:var(--acc-d);--ac-ink:var(--acc-ink-d);--ac-soft:var(--acc-soft-d);--ln:var(--rule-d);--cd:var(--card-d);--cd-ln:var(--edge-d);--sbg:var(--bg-d);--gr:var(--grad);--ph:var(--phone-shadow);--sel-bg:var(--inv-bg);--sel-fg:var(--inv-fg)}
+section.light{--tx:var(--ink);--tx2:var(--body-p);--tx3:var(--mute);--ac:var(--acc-p);--ac-ink:var(--acc-ink-p);--ac-soft:var(--acc-soft-p);--ln:var(--line);--cd:var(--paper2);--cd-ln:var(--line);--sbg:var(--paper);--gr:var(--grad-p);--ph:var(--phone-shadow-p);--sel-bg:var(--ink);--sel-fg:var(--paper)}
 
 html.theme-anim,html.theme-anim *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -84,7 +84,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac,var(--acc-d));outline-offset:4px;border-radius:6px}
-.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--lime);color:#000;padding:10px 16px;border-radius:999px;font-weight:600}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--acc-d);color:var(--acc-ink-d);padding:10px 16px;border-radius:999px;font-weight:600}
 .skip:focus{top:12px}
 .wrap{width:100%;max-width:calc(1200px + 2 * var(--gut));margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -181,7 +181,7 @@ iframe.live.on{opacity:1}
 .how-steps .step{min-height:50vh;display:flex;flex-direction:column;justify-content:center;max-width:480px}
 .how-steps .step:first-child{min-height:40vh}
 .step .num{width:44px;height:44px;border-radius:50%;background:var(--tx);color:var(--sbg);display:grid;place-items:center;font-family:var(--label);font-weight:500;transition:background .3s,color .3s}
-.step.on .num{background:var(--lime);color:#000}
+.step.on .num{background:var(--ac);color:var(--ac-ink)}
 .step h3{font-size:clamp(25px,2.5vw,32px);font-weight:500;letter-spacing:-.03em;margin-top:26px}
 .step p{font-size:17px;line-height:1.6;color:var(--tx2);margin-top:14px}
 .step .inline-phone{display:none}
@@ -207,7 +207,7 @@ iframe.live.on{opacity:1}
 .shift > div:not(.hd){border-bottom:1px solid var(--ln);padding:20px 24px 20px 0;font-size:clamp(18px,1.8vw,23px);letter-spacing:-.02em;line-height:1.3}
 .shift .from{color:var(--tx3);text-decoration:line-through;text-decoration-color:var(--o-line);text-decoration-thickness:1px}
 .shift .to-v{font-weight:500;display:flex;gap:14px;align-items:baseline}
-.shift .to-v::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(212,255,58,.25);transform:translateY(-2px)}
+.shift .to-v::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--ac-soft);transform:translateY(-2px)}
 
 /* decisions: text on the left, a before / after pair of phones on the right */
 .dec-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,5.5vw,88px);align-items:start}
@@ -296,7 +296,7 @@ iframe.live.on{opacity:1}
 .cmp-bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);z-index:4;pointer-events:none}
 .cmp-bar span{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
-.cmp input:focus-visible + .cmp-bar span{outline:2px solid var(--lime);outline-offset:3px}
+.cmp input:focus-visible + .cmp-bar span{outline:2px solid var(--ac);outline-offset:3px}
 .cmp-c{font-size:13px;color:var(--tx3);margin-top:16px;text-align:center}
 .sys-h{font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.02em}
 .sys-p{font-size:15.5px;line-height:1.6;color:var(--tx2);margin-top:8px;max-width:560px}
@@ -971,9 +971,9 @@ footer p{max-width:640px;line-height:1.7}
     <div class="sys-row">
       <div class="reveal">
         <h3 class="sys-h">Colour roles</h3>
-        <p class="sys-p">Status colours stay apart from the gym's own accent. Values change with the theme.</p>
+        <p class="sys-p">Each colour has one job. Values change with the theme.</p>
         <ul class="sw">
-          <li><i style="--c:var(--app-acc)"></i><div><b>The gym's accent</b><span>Iron Temple, the sample gym: lime #D7F45B in dark, orange #FF6B35 in light</span></div></li>
+          <li><i style="--c:var(--app-acc)"></i><div><b>Primary</b><span>Lime #D7F45B on dark, orange #FF6B35 on light</span></div></li>
           <li><i style="--c:var(--ok)"></i><div><b>Done</b><span>Full reps, a finished set · #3DDC84</span></div></li>
           <li><i style="--c:var(--warn)"></i><div><b>Warning</b><span>Short reps, soreness, form errors · #FF9F43</span></div></li>
           <li><i style="--c:var(--pain)"></i><div><b>Pain</b><span>Only pain, and only as an accent · #E5534B dark, #CF222E light</span></div></li>

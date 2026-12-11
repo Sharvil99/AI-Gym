@@ -2,7 +2,7 @@
 
 Use this file to write a UX case study, a report or a portfolio piece about the product. It is the full record of the work: what was designed and why, how every feature changed from one iteration to the next, what the product designer pushed back on, what was tried and reverted, what was discussed and decided, and what is still missing. It doesn't read like a finished case study; it's the material one is written from.
 
-- **Last updated:** 10 Dec 2026.
+- **Last updated:** 11 Dec 2026.
 - **Built from:** `CLAUDE.md` (decisions, with the product designer's words), `README.md` (what each screen does), `FEATURE-BANK.md` (what was cut and why), `ROADMAP.md` (planned features), `research/`, the HTML prototypes in `App/`, and the git history.
 - **Keep it current:** every iteration goes into the [Design log](#design-log-every-iteration-day-by-day) the same day: the ask, what was built, the pushback, and what was kept, cut or reverted. A feature's [Redesign history](#redesign-histories) gains a row whenever it changes. Settled decisions also update the sections above the log.
 - **Before anything goes public,** read [Before you publish](#before-you-publish).
@@ -950,6 +950,24 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Pushback:** I also published it as a private claude.ai artifact. The user: "why are you making an artifact??? Only a html page. no artifact delete it." Deleted the same minute; the page is the local HTML file only, and "no artifacts, ever" is now a rule (CLAUDE.md §2 rule 16).
 - **Checked:** every screen of the page in night and day at 1440 and at 390; the live phones with motion on; a tap inside the last phone (Sat 21 opened its day card). Fixed on the way: the hero line broke after "a"; the Dark / Light tags sat over the app's header; at phone width the before / after row stretched the column and cut the text.
 
+### Fri 11 Dec · Pushed to GitHub; the case study stays out of Figma (done)
+- **GitHub:** two commits on main, pushed.
+  - The first is the app and website work from 10 Dec: the gaps closed, top bars that float on every page, the fuller Home and the live coaching cards.
+  - The second is the case study (`Portfolio/`), the final wordmark PNGs and the docs.
+  - Left out: `Website.zip`, the user's zip of the site, which isn't source.
+- **Figma:** the user: "Keep portfolio out of the figma its okay." The case study page isn't synced; a Figma sync covers the app, the admin and the website. Yesterday's later app and website changes aren't in Figma yet (CLAUDE.md §8 lists them).
+
+### Fri 11 Dec · Orange on light backgrounds (built)
+- **The ask:** "our primary color on light bg is orange so make the changes accordingly."
+- **What was off:** the app's light theme has always used orange #FF6B35 as its accent. The website and the case study used olive #5B6B12 and teal on light backgrounds instead, following the brief ("On a white background use dark ink or the existing darker olive label"). So the light app screens sat beside green accents.
+- **Built:**
+  - **The rule:** lime on dark backgrounds, orange on light ones, on both pages.
+  - **Website:** day mode's light sections and the white sections at night use orange for the buttons (white text), eyebrows, headline gradients, step numerals, the mark's accent, glows and focus rings. The sections that turn black by day keep lime. The share file was rebuilt.
+  - **Coaching tags by day:** Built for you is orange. Human support moved from burnt orange to teal, so the two don't read as the same colour.
+  - **Case study:** the same change. The colour roles now name the Primary (lime on dark, orange on light) instead of "the gym's accent", and the day screenshot of the website was re-captured.
+- **Found:** in light mode, the primary orange #FF6B35 sits close to the warning orange #FF9F43 (short reps, soreness, Supervised); the case study's colour roles show them side by side. Raised with the user, not changed.
+- **Checked:** every changed section of both pages in night and day at 1366 and 1440, and the hero, coaching cards, three steps and colour roles at 390.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -1111,7 +1129,8 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 12 | 10 Dec | Day mode inverts every section (white ones go black) and shows the app's light screens, live phones included | Kept ("switch black screens to white and the white ones to black") | `Website/index.html`, `assets/screens/*_l.webp` |
 | 13 | 10 Dec | Four pages (Home, How it works, For gyms, Privacy); For gyms gains what your team gets, three steps to go live, an FAQ and callouts | Changed ("too much to digest vertically") | `Website/index.html` |
 | 14 | 10 Dec | A Home tab; Home gains the three steps and the FAQ; callouts removed; What your team gets as six icon cards | Kept ("home page too short"; "elements popping out look really bad"; "too many screens") | `Website/index.html` |
-| 15 | 10 Dec | Coaching cards cropped to their point, the help request and the streak live (pulse, flame); three steps as rounded panels with large numerals | Current ("crop the screen better"; "our style you have been building is better") | `Website/index.html` |
+| 15 | 10 Dec | Coaching cards cropped to their point, the help request and the streak live (pulse, flame); three steps as rounded panels with large numerals | Kept ("crop the screen better"; "our style you have been building is better") | `Website/index.html` |
+| 16 | 11 Dec | Orange #FF6B35 on light backgrounds (day mode and the white sections at night), lime on dark; the Human support tag teal by day | Current ("our primary color on light bg is orange") | `Website/index.html` |
 
 **Colour and type**
 | Change | Date | Why |
@@ -1124,6 +1143,7 @@ One table per feature: every version, why it changed, and where the earlier vers
 | Visible disabled buttons | 4 Dec | The faded state "almost merges with the bg" |
 | Quotes 13 → 15px | 7 Dec | "Too small" |
 | Fire orange and ice blue as illustration colours in the streak | 7 Dec | The Duolingo-style streak |
+| Orange #FF6B35 as the primary on light backgrounds on the website and the case study too (they used olive); lime stays on dark | 11 Dec | "Our primary color on light bg is orange" |
 
 ---
 
