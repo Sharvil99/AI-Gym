@@ -1,22 +1,22 @@
-<!doctype html>
+<!₹doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gym Jody Case Study</title>
-<meta name="description" content="A UX case study of Gym Jody: an AI-built, trainer-approved workout app for independent gyms in India.">
+<title>GymJody Case Study</title>
+<meta name="description" content="A UX case study of GymJody: an AI-built, trainer-approved workout app for independent gyms in India.">
 <script>try{var t=localStorage.getItem('gj-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
 <!--
-  Gym Jody: UX case study (10 Dec 2026). One page, in the Gym Jody website's style (Website/index.html): the same tokens, type, phone frames and night / day switch.
+  GymJody: UX case study (10 Dec 2026). One page, in the GymJody website's style (Website/index.html): the same tokens, type, phone frames and night / day switch.
   Content comes from CASE-STUDY.md, CLAUDE.md and FEATURE-BANK.md. Nothing here is invented: no research participants, quotes from users or results.
-  Quotes are the product designer's own review notes. App screens are exported from App/Gym Jody.html; the "before" screens are rendered from older
+  Quotes are the product designer's own review notes. App screens are exported from App/GymJody.html; the "before" screens are rendered from older
   versions of the same file in git. Live phones run assets/jody-live.html (built by Website/make-live-app.py). Run Portfolio/build.py after changes.
 -->
 <style>
-/* Layout: one long chaptered page; dark and paper bands alternate like the Gym Jody website, every band on the same 1200px column.
+/* Layout: one long chaptered page; dark and paper bands alternate like the GymJody website, every band on the same 1200px column.
    Dark-first: bare :root holds the night palette; day mode is the website's full inverse (dark bands go light, paper bands go black). */
 :root{
   color-scheme:dark;
@@ -454,7 +454,7 @@ footer p{max-width:640px;line-height:1.7}
 
 <nav class="top" aria-label="Chapters">
   <div class="wrap">
-    <a href="#top" class="wm" aria-label="Gym Jody case study, back to the top"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span><span class="cs">Case study</span></a>
+    <a href="#top" class="wm" aria-label="GymJody case study, back to the top"><svg class="mk" aria-hidden="true"><use href="#gjMark"/></svg><span>gymjody</span><span class="cs">Case study</span></a>
     <div class="nav-links">
       <a href="#problem" data-nav="problem">Problem</a><a href="#app" data-nav="app">The app</a><a href="#approach" data-nav="approach">Approach</a><a href="#decisions" data-nav="decisions">Decisions</a><a href="#process" data-nav="process">Process</a><a href="#system" data-nav="system">System</a><a href="#outcome" data-nav="outcome">Outcome</a>
     </div>
@@ -476,9 +476,9 @@ footer p{max-width:640px;line-height:1.7}
 <!-- 1 · Hero -->
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Gym Jody · UX case study</div>
+    <div class="eyebrow">GymJody · UX case study</div>
     <h1 class="d">A gym app <span class="grad">a beginner can follow.</span></h1>
-    <p class="lede">Gym Jody is a workout app for independent gyms in India. Jod.ai, its AI coach, builds each new member's plan from the gym's own machines. A trainer approves it, and help is one tap away on the gym floor.</p>
+    <p class="lede">GymJody is a workout app for independent gyms in India. Jod.ai, its AI coach, builds each new member's plan from the gym's own machines. A trainer approves it, and help is one tap away on the gym floor.</p>
     <dl class="meta">
       <div><dt>Role</dt><dd>Product designer. Product decisions, UX, UI, prototype and design system</dd></div>
       <div><dt>Timeline</dt><dd>19 Nov – 10 Dec 2026</dd></div>
@@ -532,7 +532,7 @@ footer p{max-width:640px;line-height:1.7}
 <section class="light" id="app" data-ch="app">
   <div class="wrap">
     <div class="eyebrow reveal">The app</div>
-    <h2 class="d h2 reveal">How Gym Jody works.</h2>
+    <h2 class="d h2 reveal">How GymJody works.</h2>
     <p class="sub reveal">Three apps share one plan. Jod.ai writes it, a trainer approves it, and the member follows it on the floor.</p>
     <div class="how-grid">
       <div class="how-steps">
@@ -587,14 +587,14 @@ footer p{max-width:640px;line-height:1.7}
   <div class="wrap">
     <div class="eyebrow reveal">Approach</div>
     <h2 class="d h2 reveal">Three questions <span class="grad">for every rule.</span></h2>
-    <p class="sub reveal">I built the brief first, screen for screen. The next day I started Gym Jody beside it, and every rule from the brief had to answer the same three questions.</p>
+    <p class="sub reveal">I built the brief first, screen for screen. The next day I started GymJody beside it, and every rule from the brief had to answer the same three questions.</p>
     <div class="qs">
       <div class="reveal"><div class="big">Who does it?</div><p>If it's a trainer with twenty members waiting, the step has to be quick, or gone.</p></div>
       <div class="reveal"><div class="big">Is it needed?</div><p>If nobody would miss it, it goes.</p></div>
       <div class="reveal"><div class="big">What if it's half done?</div><p>If the answer is unsafe or a broken record, the step stays and gets simpler.</p></div>
     </div>
-    <div class="shift reveal" role="table" aria-label="The brief compared with Gym Jody">
-      <div class="hd from-h" role="columnheader">The brief</div><div class="hd to" role="columnheader">Gym Jody</div>
+    <div class="shift reveal" role="table" aria-label="The brief compared with GymJody">
+      <div class="hd from-h" role="columnheader">The brief</div><div class="hd to" role="columnheader">GymJody</div>
       <div class="from" role="cell">A trainer types every weight</div><div class="to-v" role="cell">Jod.ai sets every set, rep and weight; the trainer approves</div>
       <div class="from" role="cell">Members log weight and reps for every set</div><div class="to-v" role="cell">Members tap a set when it's done</div>
       <div class="from" role="cell">Every swap waits for a trainer</div><div class="to-v" role="cell">Alternatives are approved with the plan, so swaps are instant</div>
@@ -862,12 +862,12 @@ footer p{max-width:640px;line-height:1.7}
       <li class="reveal"><time>19 Nov</time><b>First mockup</b><p>A member app and a feature roadmap, before any brief.</p></li>
       <li class="reveal"><time>23 Nov</time><b>The brief</b><p>A PRD for a member app, a trainer app and an owner console.</p></li>
       <li class="reveal"><time>24 Nov</time><b>Built to the brief</b><p>Every screen as written, plus the admin for setting up gyms.</p></li>
-      <li class="reveal"><time>25 Nov</time><b>Gym Jody</b><p>A separate beginner app: Jod.ai sets the weights, swaps are instant, scans replace photos.</p></li>
+      <li class="reveal"><time>25 Nov</time><b>GymJody</b><p>A separate beginner app: Jod.ai sets the weights, swaps are instant, scans replace photos.</p></li>
       <li class="reveal"><time>26 Nov</time><b>Trainer app, Feature Bank</b><p>Plans, help and members for trainers. Rep tracking parked. The Figma system started.</p></li>
       <li class="reveal"><time>30 Nov</time><b>States audit</b><p>Errors, waiting, empty lists and confirmations: 42 screens added.</p></li>
       <li class="reveal"><time>1–4 Dec</time><b>Daily review loops</b><p>Onboarding rebuilt, help cut to one state, Messages and More for trainers.</p></li>
       <li class="reveal"><time>7 Dec</time><b>Check-in and streak</b><p>Three versions in one day, from a report to a streak with a save.</p></li>
-      <li class="reveal"><time>9 Dec</time><b>Plans in groups, a brand</b><p>Trainer plans sorted by what needs them. The Gym Jody website.</p></li>
+      <li class="reveal"><time>9 Dec</time><b>Plans in groups, a brand</b><p>Trainer plans sorted by what needs them. The GymJody website.</p></li>
       <li class="reveal"><time>10 Dec</time><b>Gaps closed</b><p>Every menu wired, a real notifications page, top bars that stay on screen.</p></li>
     </ol>
 
@@ -1002,17 +1002,17 @@ footer p{max-width:640px;line-height:1.7}
 <section class="light" id="brand" data-ch="system">
   <div class="wrap">
     <div class="eyebrow reveal">Brand</div>
-    <h2 class="d h2 reveal">Gym Jody, and <span class="grad">the coach inside it.</span></h2>
+    <h2 class="d h2 reveal">GymJody, and <span class="grad">the coach inside it.</span></h2>
     <div class="brand-grid">
       <div class="reveal">
         <div class="tiles">
           <div class="tile"><img src="assets/brand/wordmark.webp" width="1600" height="363" loading="lazy" alt="The gymjody wordmark, white with a lime dot on the j"></div>
-          <div class="tile icon"><img src="assets/brand/app-icon.svg" width="200" height="200" loading="lazy" alt="The Gym Jody app icon"></div>
+          <div class="tile icon"><img src="assets/brand/app-icon.svg" width="200" height="200" loading="lazy" alt="The GymJody app icon"></div>
         </div>
-        <p class="brand-p">Jodi means a pair, or a partner, in Hindi. Gym Jody is the brand and Jod.ai is the coach inside it, while every gym keeps its own name in the app. The website speaks to gym owners and switches between night and day, like this page.</p>
+        <p class="brand-p">Jodi means a pair, or a partner, in Hindi. GymJody is the brand and Jod.ai is the coach inside it, while every gym keeps its own name in the app. The website speaks to gym owners and switches between night and day, like this page.</p>
       </div>
       <figure class="reveal">
-        <div class="shot"><img src="assets/site.webp" data-img="site" width="1800" height="1125" loading="lazy" alt="The Gym Jody website's hero: Give every new member a partner, with three app phones"></div>
+        <div class="shot"><img src="assets/site.webp" data-img="site" width="1800" height="1125" loading="lazy" alt="The GymJody website's hero: Give every new member a partner, with three app phones"></div>
         <figcaption class="brand-c">The website, for gym owners</figcaption>
       </figure>
     </div>
@@ -1024,7 +1024,7 @@ footer p{max-width:640px;line-height:1.7}
   <div class="wrap">
     <div class="eyebrow reveal">Outcome</div>
     <h2 class="d h2 reveal">Ready for a pilot. <span class="dim">Nothing measured yet.</span></h2>
-    <p class="sub reveal">Gym Jody hasn't been piloted, so there are no results to report. So far the decisions rest on the brief, domain review, design reviews and one desk study. Here's what the design takes away, and what the pilot will measure.</p>
+    <p class="sub reveal">GymJody hasn't been piloted, so there are no results to report. So far the decisions rest on the brief, domain review, design reviews and one desk study. Here's what the design takes away, and what the pilot will measure.</p>
     <div class="out">
       <div class="reveal"><h3>Fewer steps for everyone</h3><ul>
         <li>Trainers never type a weight.</li>
@@ -1082,7 +1082,7 @@ footer p{max-width:640px;line-height:1.7}
 <footer>
   <div class="wrap">
     <div class="row">
-      <p>Gym Jody UX case study, December 2026. App screens show sample data from an example gym, Iron Temple in Hyderabad.</p>
+      <p>GymJody UX case study, December 2026. App screens show sample data from an example gym, Iron Temple in Hyderabad.</p>
       <a class="by" href="https://devpixel.com/" target="_blank" rel="noopener"><span>A product of</span><svg class="dp" viewBox="98 18 654 92" role="img" aria-label="Devpixel"><title>Devpixel</title><path class="b" d="M510.22 27.049 L478.993 27.049 L478.993 101.328 L504.503 101.328 L504.503 78.615 L511.385 78.615 C533.202 78.615 544.73 69.337 544.73 51.78 C544.73 27.049 518.754 27.049 510.212 27.049 Z M504.503 45.095 L509.579 45.095 C519.22 45.095 519.22 50.957 519.22 52.879 C519.22 56.433 517.567 60.664 509.681 60.664 L504.496 60.664 L504.496 45.095 Z"/><rect class="b" x="543.747" y="27.049" width="25.509" height="74.279"/><polygon class="b" points="620.064,63.198 641.19,27.049 613.583,27.049 604.983,46.704 596.099,27.049 566.3,27.049 587.2,63.388 565.339,101.328 592.916,101.328 602.463,80.21 612.003,101.328 641.904,101.328"/><path class="b" d="M664.384 81.979 C663.525 81.295 663.088 80.304 663.088 77.799 L663.088 71.813 L690.687 71.813 L690.687 53.564 L663.088 53.564 L663.088 46.398 L691.751 46.398 L691.751 27.049 L637.578 27.049 L637.578 79.998 C637.578 90.223 640.855 97.119 647.606 101.08 L648.036 101.328 L693.345 101.328 L693.345 81.979 L664.391 81.979 Z"/><polygon class="b" points="721.047,81.178 721.047,27.049 695.537,27.049 695.537,101.328 751.297,101.328 751.297,81.178"/><polygon class="a" points="446.02,27.151 430.45,74.129 414.786,27.151 388.577,27.151 415.813,101.328 445,101.328 472.126,27.151"/><polygon class="a" points="389.575,46.5 389.575,27.151 338.061,27.151 338.061,101.328 389.575,101.328 389.575,81.979 362.507,81.979 362.507,72.913 386.393,72.913 386.393,54.365 362.507,54.365 362.507,46.5"/><path class="a" d="M333.91 44.949 C330.56 39.335 325.717 34.914 319.52 31.797 L319.52 31.797 C313.389 28.717 306.165 27.151 298.06 27.151 L266.622 27.151 L266.622 101.328 L298.06 101.328 C306.099 101.328 313.294 99.726 319.433 96.573 C325.623 93.398 330.473 88.941 333.852 83.341 C337.231 77.741 338.942 71.296 338.942 64.189 C338.942 57.081 337.245 50.542 333.91 44.949 Z M291.069 47.804 L296.465 47.804 C302.05 47.804 306.463 49.246 309.565 52.078 C312.668 54.911 314.175 58.873 314.175 64.189 C314.175 69.505 312.668 73.343 309.573 76.146 C306.463 78.957 302.057 80.377 296.465 80.377 L291.069 80.377 Z"/><polygon class="a" points="149.144,64.238 176.814,36.568 204.483,64.238 176.814,91.908"/><polygon class="b" points="208.972,110.073 192.279,93.38 221.406,64.253 192.259,35.096 208.952,18.403 254.773,64.223 254.753,64.243 246.451,72.604"/><polygon class="b" points="144.662,110.073 98.773,64.174 107.213,55.872 144.691,18.403 161.384,35.096 132.257,64.223 132.336,64.292 132.307,64.322 161.365,93.38"/></svg></a>
     </div>
   </div>
@@ -1121,7 +1121,7 @@ footer p{max-width:640px;line-height:1.7}
   const mount = (box) => {
     if (box.querySelector('iframe.live')) return;
     const img = box.querySelector('img'), f = document.createElement('iframe'), tap = box.hasAttribute('data-interactive');
-    f.className = 'live'; f.title = tap ? 'Gym Jody prototype, member app' : (img ? img.alt : 'Gym Jody');
+    f.className = 'live'; f.title = tap ? 'GymJody prototype, member app' : (img ? img.alt : 'GymJody');
     if (!tap) { f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); }
     f.setAttribute('scrolling', 'no');
     const fit = () => { f.style.transform = 'scale(' + (box.clientWidth / 390) + ')'; };
@@ -1180,7 +1180,7 @@ footer p{max-width:640px;line-height:1.7}
         const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; show(n); tabs[n].focus(); }); });
   });
 
-  // the streak save, with the prototype's own rule (App/Gym Jody.html, stEngine): one missed workout is saved when the next is done;
+  // the streak save, with the prototype's own rule (App/GymJody.html, stEngine): one missed workout is saved when the next is done;
   // after a save, or any miss, it takes 3 done in a row before a miss can be saved again; a last miss with nothing after it is frozen
   const engine = (sts) => {
     let run = 0, charge = 3, top = 0, lost = false, why = '', save = false, frozen = false;

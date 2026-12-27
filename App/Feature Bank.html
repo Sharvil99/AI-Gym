@@ -993,7 +993,7 @@ html{scroll-behavior:smooth}
 .ix-link:hover,.idx .acts a:hover{background:#E5E7EB}
 .ix-link.wide{padding:3px 8px}
 .ix-top{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:#6B7280;text-decoration:none}
-/* ---------- Gym Jody: trainer-set prescription, set chips, cardio timer, feedback ---------- */
+/* ---------- GymJody: trainer-set prescription, set chips, cardio timer, feedback ---------- */
 .rx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .rx>div{background:var(--card-2);border-radius:16px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px}
 .theme-light .rx>div{background:var(--raised)}
@@ -1247,7 +1247,7 @@ button.tag{border:0;font-family:inherit;cursor:pointer}
 .bk-proto{margin-bottom:64px}
 .bk-git{display:inline-block;font-size:12px;font-weight:600;color:#9CA3AF;padding:5px 11px}
 
-/* ===== B · Live membership pass (Gym Jody Add member, 1 Dec 2026). Parked: Gym Jody uses big type without it. ===== */
+/* ===== B · Live membership pass (GymJody Add member, 1 Dec 2026). Parked: GymJody uses big type without it. ===== */
 .pb-head{display:flex;align-items:center;gap:14px;padding:6px 16px;height:56px}
 .pb-steps{flex:1;display:grid;gap:6px}
 .pb-steps i{display:block;height:3px;border-radius:2px;background:var(--raised-2)}
@@ -1363,7 +1363,7 @@ const BRAND = {
    Members don't log weights or reps: Jod.ai's plan sets them and the trainer approves the plan.
    Cardio exercises have a timer; strength exercises don't.
    ========================================================= */
-const APP = 'Gym Jody';
+const APP = 'GymJody';
 const AI_NAME = 'Jod.ai'; // the AI coach: builds the plan on day one, restructures it every 4 weeks, answers questions
 const ME = { name:'Arjun Reddy', first:'Arjun', age:28, since:'Aug 2026', heightCm:178, phone:'+91 98480 ••214' };
 const COACH = { name:'Ravi Kumar', first:'Ravi', role:'Strength & Conditioning', rating:4.9, shift:'until 10 PM' };
@@ -2934,7 +2934,7 @@ document.querySelector('[data-theme="light"]').innerHTML = icon('sun', 16) + 'Li
 
 /* =========================================================
    FEATURE BANK: parked features with their screens, a working
-   prototype and the reasoning. Built on the Gym Jody code as it
+   prototype and the reasoning. Built on the GymJody code as it
    was on 26 Nov 2026, so the prototype behaves exactly as it did.
    ========================================================= */
 const zeroState = () => { const s = activeState(); const l = s.log[1]; Object.assign(l[0], { done:false, skip:true, got:null }); replan(l); return s; };
@@ -2958,7 +2958,7 @@ const ELSEWHERE = [
   ['Rest timer between sets', 'Gym Companion', 'Timer only on cardio', 'Doesn’t help on sets', [['Gym Companion.html#f17','GC 17']]],
   ['Long onboarding (weight, goal, experience, limits)', 'Gym Companion', '3 steps, starting with a body-scan upload', 'Less fatigue before the first workout', [['Gym Companion.html#f04','GC 04–07']]],
   ['Trainer fills in every weight', 'Gym Companion (PRD)', 'Jod.ai sets weights; the trainer approves', 'Jody decision, 25 Nov', [['Gym Companion.html#f36','GC 36']]],
-  ['Trainer: Today queue, check-in logging, transfer / escalate', 'Gym Companion', 'Jody’s trainer app: Plans, Help, Members', 'Jody’s trainer app starts with the three main jobs', [['Gym Companion.html#f33','GC 33–38'],['Gym Jody.html#f43','Jody 43–56']]],
+  ['Trainer: Today queue, check-in logging, transfer / escalate', 'Gym Companion', 'Jody’s trainer app: Plans, Help, Members', 'Jody’s trainer app starts with the three main jobs', [['Gym Companion.html#f33','GC 33–38'],['GymJody.html#f43','Jody 43–56']]],
   ['Owner console', 'Gym Companion', 'Not redesigned for Jody yet', 'Jody has the member and trainer apps only', [['Gym Companion.html#f39','GC 39–43']]],
   ['Invites that expire after 48 h; Invite expired screen', 'Gym Companion', 'The number a trainer or manager adds stays valid until the member signs in', 'The number is in the system once added (user, 27 Nov)', [['Gym Companion.html#f01','GC 01'],['Gym Companion.html#f03','GC 03']]],
   ['Trainers verify equipment; draft states; 80% gate', 'Gym Companion (git 7c12734)', 'Our team adds the full list in one go', 'Trainers have nothing to verify in their own gym; half-done states leave gyms stuck', []],
@@ -2977,7 +2977,7 @@ function renderCanvas(){
   <header class="cv-head"><div class="cv-title"><div class="lg">${icon('layers', 24)}</div><div><h1>Feature Bank</h1><p>Parked features · screens, working prototype and reasoning</p></div></div></header>
   <p class="cv-sub">Features we built and took out, or plan to, kept so they can come back without starting over. Full written list: <span style="white-space:nowrap">FEATURE-BANK.md</span>.</p>
 
-  <section class="cv-section" id="bank-a"><h2>A · Sets & reps tracking · Gym Jody</h2>
+  <section class="cv-section" id="bank-a"><h2>A · Sets & reps tracking · GymJody</h2>
     <div class="bk-grid">
       <div class="panel-card bk">
         <div class="bk-status"><span class="bk-pill">Parked</span>26 Nov 2026</div>
@@ -2986,7 +2986,7 @@ function renderCanvas(){
         <h4>Why it was built</h4>
         <p>To collect as much as possible from each workout (reps per set, how each exercise felt) so ${AI_NAME}’s next plan fits the member better. The trainer sees it when approving the plan.</p>
         <h4>Why it was parked</h4>
-        <p>The manager felt it asks too much of members. It stays in Gym Jody until the next phase removes it.</p>
+        <p>The manager felt it asks too much of members. It stays in GymJody until the next phase removes it.</p>
       </div>
       <div class="panel-card bk">
         <h4>Adjustment rule (built)</h4>
@@ -3030,7 +3030,7 @@ function renderCanvas(){
         <ul class="bk-l">
           <li><span>Decide the make-up set details above.</span></li>
           <li><span>Decide whether “How did it feel?” stays when this goes. Its “only after a full exercise” rule depends on Couldn’t complete.</span></li>
-          <li><span>Figma: Gym Jody frames 19–22 and 31 move to Exploration when the feature leaves the app.</span></li>
+          <li><span>Figma: GymJody frames 19–22 and 31 move to Exploration when the feature leaves the app.</span></li>
         </ul>
       </div>
     </div>
@@ -3038,7 +3038,7 @@ function renderCanvas(){
     <div class="proto-wrap bk-proto">
       <div class="frame is-proto"><div class="frame-label" style="justify-content:center;padding:0"><span class="n">A0</span>Interactive prototype</div><div id="protoDevice"></div></div>
       <div class="panel left">
-        <div class="panel-card"><h3>Jump to</h3><p class="sub">The full Gym Jody prototype as of 26 Nov 2026.</p>
+        <div class="panel-card"><h3>Jump to</h3><p class="sub">The full GymJody prototype as of 26 Nov 2026.</p>
           <div class="jump"><button data-bjump="active">Strength exercise</button><button data-bjump="complete">Workout complete</button></div>
           <div class="jump" style="margin-top:14px"><button data-bjump="active" class="dark">Reset</button></div></div>
         <div class="panel-card"><h3>Things to try</h3><p class="sub">Leg press, planned 35 · 40 · 40 kg × 12.</p>
@@ -3057,7 +3057,7 @@ function renderCanvas(){
   ${pbSection()}
   ${roSection()}
 
-  <section class="cv-section" id="bank-f"><h2>F · Per-exercise changes in plan review · Gym Jody trainer app</h2>
+  <section class="cv-section" id="bank-f"><h2>F · Per-exercise changes in plan review · GymJody trainer app</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Replaced</span>3 Dec 2026</div>
@@ -3068,7 +3068,7 @@ function renderCanvas(){
     </div>
   </section>
 
-  <section class="cv-section" id="bank-g"><h2>G · Body values typed in the tiles · Gym Jody onboarding</h2>
+  <section class="cv-section" id="bank-g"><h2>G · Body values typed in the tiles · GymJody onboarding</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Replaced</span>4 Dec 2026</div>
@@ -3079,7 +3079,7 @@ function renderCanvas(){
     </div>
   </section>
 
-  <section class="cv-section" id="bank-h"><h2>H · Exercise progress and body measurements · Gym Jody Profile</h2>
+  <section class="cv-section" id="bank-h"><h2>H · Exercise progress and body measurements · GymJody Profile</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Removed</span>7 Dec 2026</div>
@@ -3105,7 +3105,7 @@ function renderCanvas(){
     </div>
   </section>
 
-  <section class="cv-section" id="bank-j"><h2>J · Body scan, body composition and the trainer question in the 2-week check-in · Gym Jody</h2>
+  <section class="cv-section" id="bank-j"><h2>J · Body scan, body composition and the trainer question in the 2-week check-in · GymJody</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Removed</span>8 Dec 2026</div>
@@ -3120,7 +3120,7 @@ function renderCanvas(){
     </div>
   </section>
 
-  <section class="cv-section" id="bank-k"><h2>K · The trainer's Plans list in tabs, and the review that opened on the profile · Gym Jody</h2>
+  <section class="cv-section" id="bank-k"><h2>K · The trainer's Plans list in tabs, and the review that opened on the profile · GymJody</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Changed</span>9 Dec 2026</div>
@@ -3135,7 +3135,7 @@ function renderCanvas(){
     </div>
   </section>
 
-  <section class="cv-section" id="bank-l"><h2>L · Days per week editable in Settings · Gym Jody</h2>
+  <section class="cv-section" id="bank-l"><h2>L · Days per week editable in Settings · GymJody</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Changed</span>10 Dec 2026</div>
@@ -3163,8 +3163,8 @@ function renderCanvas(){
   });
 }
 
-/* ===== B · Live membership pass (Gym Jody Add member, 1 Dec 2026) =====
-   Parked at the product designer's request: Gym Jody's Add member uses big type with no boxes; the pass lives here with
+/* ===== B · Live membership pass (GymJody Add member, 1 Dec 2026) =====
+   Parked at the product designer's request: GymJody's Add member uses big type with no boxes; the pass lives here with
    its own small prototype. Self-contained (this file's code is frozen at 26 Nov, before Add member existed). */
 const PB_TODAY = '2026-11-19', PB_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], PB_LENS = [1, 3, 6, 12];
 const pbT = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
@@ -3247,7 +3247,7 @@ function pbSection(){
     + fr('B2', 'Step 2 · phone', 'number pad', pbScreen(1, { ...m, end:'' }))
     + fr('B3', 'Step 3 · membership', 'range and length on the pass', pbScreen(2, m))
     + fr('B4', 'Member added', 'the finished pass', pbAdded(m));
-  return `<section class="cv-section" id="bank-b"><h2>B · Live membership pass · Gym Jody Add member</h2>
+  return `<section class="cv-section" id="bank-b"><h2>B · Live membership pass · GymJody Add member</h2>
     <div class="bk-grid">
       <div class="panel-card bk">
         <div class="bk-status"><span class="bk-pill">Parked</span>1 Dec 2026</div>
@@ -3256,7 +3256,7 @@ function pbSection(){
         <h4>Why it was built</h4>
         <p>Asked to make Add member “more futuristic”, three directions were sketched: this pass, big type with no boxes, and a timeline for the dates. The pass fills the empty space on the typing steps with the member’s own data.</p>
         <h4>Why it’s parked</h4>
-        <p>The product designer picked big type with no boxes for Gym Jody and asked for the pass to be kept here (1 Dec). It was in the app for part of that day by mistake.</p>
+        <p>The product designer picked big type with no boxes for GymJody and asked for the pass to be kept here (1 Dec). It was in the app for part of that day by mistake.</p>
       </div>
       <div class="panel-card bk">
         <h4>Rules (built)</h4>
@@ -3294,7 +3294,7 @@ function pbSection(){
     <div class="cv-row bk-frames">${frames}</div>
   </section>
 
-  <section class="cv-section" id="bank-c"><h2>C · Earlier Add member versions · Gym Jody</h2>
+  <section class="cv-section" id="bank-c"><h2>C · Earlier Add member versions · GymJody</h2>
     <div class="bk-grid">
       <div class="panel-card bk">
         <div class="bk-status"><span class="bk-pill alt">Replaced</span>1 Dec 2026</div>
@@ -3311,7 +3311,7 @@ function pbSection(){
     </div>
   </section>
 
-  <section class="cv-section" id="bank-d"><h2>D · Health check with Recent / Long-term · Gym Jody onboarding</h2>
+  <section class="cv-section" id="bank-d"><h2>D · Health check with Recent / Long-term · GymJody onboarding</h2>
     <div class="bk-grid">
       <div class="panel-card bk" style="grid-column:1 / -1">
         <div class="bk-status"><span class="bk-pill alt">Simplified</span>2 Dec 2026</div>
@@ -3327,7 +3327,7 @@ document.addEventListener('click', e => {
   P = b.dataset.bjump === 'complete' ? completedState() : activeState(); lastKey = ''; renderProto();
 });
 
-/* ===== E · Edit exercise order and Do later (Gym Jody workout, 3 Dec 2026) =====
+/* ===== E · Edit exercise order and Do later (GymJody workout, 3 Dec 2026) =====
    Asked for in the Feature Bank by the product designer: let a member change today's exercise order, and push an exercise
    back with Do later (e.g. the leg press is busy). Self-contained: its own state, screens and E0 prototype. */
 const RO_ICON = { grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
@@ -3427,14 +3427,14 @@ function roSection(){
     f('E2', 'Edit order · dragging', 'drag by the handle · done, in progress and warm-up stay put', lifted),
     f('E3', 'Exercise · ••• menu', 'Do later and Edit order at the top', Object.assign(roFresh(), { view:'ex', menu:true })),
     f('E4', 'After Do later', 'next one opens · moved to the end · Undo', after)].join('');
-  return `<section class="cv-section" id="bank-e"><h2>E · Edit exercise order and Do later · Gym Jody workout</h2>
+  return `<section class="cv-section" id="bank-e"><h2>E · Edit exercise order and Do later · GymJody workout</h2>
     <div class="bk-grid">
       <div class="panel-card bk">
         <div class="bk-status"><span class="bk-pill alt">In the app since 4 Dec</span>Designed here 3 Dec 2026</div>
         <h4>What it is</h4>
         <p>Members change the order of today’s exercises, or push the one they’re on to the end with <b>Do later</b>, then come back to it.</p>
         <h4>Why</h4>
-        <p>On a busy gym floor the next machine is often taken. Waiting wastes the session; skipping loses the exercise. Designed here first; on 4 Dec it moved into Gym Jody as drawn (frames 20a, 20b, 30b, 30d), from the client list (“Do later”, “Flexible order”). This prototype stays as the record of the first design.</p>
+        <p>On a busy gym floor the next machine is often taken. Waiting wastes the session; skipping loses the exercise. Designed here first; on 4 Dec it moved into GymJody as drawn (frames 20a, 20b, 30b, 30d), from the client list (“Do later”, “Flexible order”). This prototype stays as the record of the first design.</p>
         <h4>Where it lives</h4>
         <p><b>Edit order</b> on the workout page (beside “7 exercises”) and in the exercise’s ••• menu. <b>Do later</b> in the ••• menu, first item.</p>
       </div>

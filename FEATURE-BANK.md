@@ -29,17 +29,17 @@ Each entry covers the following.
 
 ## Parked
 
-### 1. Sets & reps tracking and in-workout adjustment · Gym Jody
+### 1. Sets & reps tracking and in-workout adjustment · GymJody
 
-**Status:** Parked on 26 Nov 2026. It's still in `App/Gym Jody.html` and will be removed in the next phase.
+**Status:** Parked on 26 Nov 2026. It's still in `App/GymJody.html` and will be removed in the next phase.
 
 **Screens**
 
 | Where | Frames |
 |---|---|
 | `App/Feature Bank.html`, section A | Prototype A0 and frames A1–A7 |
-| `App/Gym Jody.html` (until removed) | 22–25 and 34 |
-| Figma, Gym Jody page | 19–22 and 31. Move them to Exploration when the feature leaves the app |
+| `App/GymJody.html` (until removed) | 22–25 and 34 |
+| Figma, GymJody page | 19–22 and 31. Move them to Exploration when the feature leaves the app |
 
 **What it is**
 
@@ -66,7 +66,7 @@ The manager felt it asks too much of members.
 | Weight steps | 1 kg up to 10 kg (dumbbells), 2.5 kg above |
 | Undo | Restores the plan |
 
-The code is `replan()` in Gym Jody. A 0-rep save sets `skip: true`.
+The code is `replan()` in GymJody. A 0-rep save sets `skip: true`.
 
 **Thinking behind the choices**
 
@@ -112,14 +112,14 @@ Proposed details, not confirmed yet:
 **To bring it back**
 
 - Confirm the make-up set details.
-- Decide whether "How did it feel?" stays in Gym Jody once this goes. Its "only after a full exercise" rule depends on Couldn't complete.
+- Decide whether "How did it feel?" stays in GymJody once this goes. Its "only after a full exercise" rule depends on Couldn't complete.
 - Get the coach/physio review.
 
 ---
 
-### 22. Live membership pass · Gym Jody Add member
+### 22. Live membership pass · GymJody Add member
 
-**Status:** Parked on 1 Dec 2026 at the product designer's request. Gym Jody's Add member uses big type with no boxes; the pass lives only in the Feature Bank.
+**Status:** Parked on 1 Dec 2026 at the product designer's request. GymJody's Add member uses big type with no boxes; the pass lives only in the Feature Bank.
 
 **Screens**
 
@@ -131,7 +131,7 @@ Proposed details, not confirmed yet:
 
 **Why it was built:** asked to make Add member "more futuristic" (1 Dec), I sketched three directions: this pass, big type with no boxes, and a timeline for the dates. The pass fills the empty space on the typing steps with the member's own data.
 
-**Who changed it and why:** the product designer chose big type with no boxes for Gym Jody and asked for the pass in the Feature Bank. I first merged both into the app by mistake; it was taken out the same day.
+**Who changed it and why:** the product designer chose big type with no boxes for GymJody and asked for the pass in the Feature Bank. I first merged both into the app by mistake; it was taken out the same day.
 
 **Rules:** dark card in both themes, lit by the gym's accent, gym name top left. Empty lines are dimmed ("New member", "+91 ····· ·····", a dashed Start → End). The current step's line shows a caret; on the dates step the bar pulses. The badge says 1 / 3 / 6 / 12 months when the dates match one, otherwise N days ("Member" before dates). The footer names the trainer (the one who adds, or the owner's pick; "Trainer not set" until then) and "Valid till [end date]".
 
@@ -139,7 +139,7 @@ Proposed details, not confirmed yet:
 
 **To decide before bringing it back:** where else it shows (the member's own app as a membership card, the member record, the invited sheet); whether it still fits small phones with the keyboard up.
 
-## Replaced in Gym Jody on 1 Dec (screens in the Feature Bank)
+## Replaced in GymJody on 1 Dec (screens in the Feature Bank)
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
@@ -148,7 +148,7 @@ Proposed details, not confirmed yet:
 | 25 | Onboarding health check as "Right now, do you have…" / "How do you feel today?": No pain · Some stiffness or muscle soreness (amber when picked, 30 Nov) · Sharp pain or unusual symptoms (hold), under a flat list of body areas | "Your health": medical conditions, injuries or pain (head to toe, Recent or Long-term), warning signs during exercise (hold) | The product designer (1 Dec): "how are you feeling today is a bit weird in the onboarding, it's about the whole health of the user". Today's pain is asked in the pre-workout check | `git show cdb2e02:"App/Gym Jody.html"` frames 10, 10a |
 | 26 | Your trainer card on Home: Coach Ravi Kumar with the on-shift dot, "On shift until 10 PM", Next check-in Thu 26 Nov, and a Message link | Removed from Home; messaging is in the Trainer tab | The product designer (2 Dec): "remove message coach completely from this because that's done in the message tab too". The next check-in date only showed here; decide where it lives if it's needed | `git show cdb2e02:"App/Gym Jody.html"` frame 13 (scroll down) |
 
-## Simplified in Gym Jody on 2 Dec (screens in the Feature Bank)
+## Simplified in GymJody on 2 Dec (screens in the Feature Bank)
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@ Proposed details, not confirmed yet:
 
 **#27, why it was built:** the user asked on 1 Dec to tell a chronic injury from a temporary one ("we don't consider chronic injury or temporary"), so Jod.ai could treat an old knee differently from last week's strain. **Thinking:** one switch per picked area, no default, so nothing is assumed. **To bring it back:** decide what each answer changes in the plan (the coach / physio review has to sign that off first); if it changes nothing, the trainer can ask in person.
 
-The removed code (from `App/Gym Jody.html`, 2 Dec), to restore it:
+The removed code (from `App/GymJody.html`, 2 Dec), to restore it:
 
 ```js
 // state: areaType:{ shoulder:'recent' } next to areas
@@ -182,7 +182,7 @@ areaType(arg){ const [k, v] = arg.split(':'), at = { ...(P.areaType || {}) }; at
 
 **#23, to bring it back:** one form is quicker at a busy front desk when the trainer already knows everything. If that's needed, keep the steps for new staff and offer a single-page Edit.
 
-## Replaced in Gym Jody on 3 Dec (screens in the Feature Bank)
+## Replaced in GymJody on 3 Dec (screens in the Feature Bank)
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
@@ -190,9 +190,9 @@ areaType(arg){ const [k, v] = arg.split(':'), at = { ...(P.areaType || {}) }; at
 
 **#30, why it was built:** the PRD's trainer review, made safe for Jody (26 Nov): the trainer never types a weight, so each change was a fixed step Jod.ai could apply exactly (about 10% lighter, one weight step heavier, ±2 reps, ±5 min), and Replace offered only the alternatives already approved with the plan. **Why it changed:** one fixed change per exercise couldn't express common asks (heavier *and* fewer reps), and there was no way to say something about the whole plan without first tapping an exercise. **To bring it back:** only as a shortcut alongside the paragraph, never instead of it; allow several changes per exercise; decide whether the trainer should see the exact numbers before sending (the old fixed steps did that) or only in the next version.
 
-## Replaced in Gym Jody (screens kept in Gym Companion)
+## Replaced in GymJody (screens kept in Gym Companion)
 
-Gym Jody replaced these. Their screens still work in `App/Gym Companion.html` (GC = its frame number).
+GymJody replaced these. Their screens still work in `App/Gym Companion.html` (GC = its frame number).
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|
@@ -207,7 +207,7 @@ Gym Jody replaced these. Their screens still work in `App/Gym Companion.html` (G
 
 **#16, to bring it back:** expiry matters again if invites become links sent by SMS or WhatsApp that anyone could forward. Then the invited member sheet in the trainer app needs Renew, and the expired screen should point to the person who added them, not "the front desk".
 
-## Not in Gym Jody yet
+## Not in GymJody yet
 
 | # | Feature | Status | Screens |
 |---|---|---|---|
@@ -218,11 +218,11 @@ Gym Jody replaced these. Their screens still work in `App/Gym Companion.html` (G
 
 | # | Feature | Status | Screens |
 |---|---|---|---|
-| 29 | **Edit exercise order and Do later** (Gym Jody workout): drag today's exercises into another order; **Do later** in the exercise's ••• menu moves the one in progress to the end and opens the next, with Undo | **In Gym Jody since 4 Dec** (client list items 17–18, built as drawn: frames 20a, 20b, 30b, 30d). Designed first on 3 Dec. The product designer asked for it in the Feature Bank, not the app: "create a flow where the user can edit the workout exercise order, maybe say do later so that exercise is pushed to next" | `App/Feature Bank.html` section E: E0 working prototype, E1–E4 |
+| 29 | **Edit exercise order and Do later** (GymJody workout): drag today's exercises into another order; **Do later** in the exercise's ••• menu moves the one in progress to the end and opens the next, with Undo | **In GymJody since 4 Dec** (client list items 17–18, built as drawn: frames 20a, 20b, 30b, 30d). Designed first on 3 Dec. The product designer asked for it in the Feature Bank, not the app: "create a flow where the user can edit the workout exercise order, maybe say do later so that exercise is pushed to next" | `App/Feature Bank.html` section E: E0 working prototype, E1–E4 |
 
 **#29, why:** on a busy gym floor the next machine is often taken; waiting wastes the session and skipping loses the exercise. **Rules as drawn:** Edit order sits beside "7 exercises" on the workout page and in the ••• menu; rows move by a drag handle; done exercises, the one in progress and the warm-up are locked; **Reset to plan order** appears once the order differs. Do later is the first item in the ••• menu ("Moves to the end of today's list"), opens the next exercise and shows "Leg Press moved to the end" with **Undo** for 5 seconds; it's off for the last exercise left. Like Swap, both lock once a set is done or the cardio timer starts. The plan itself doesn't change (same exercises, sets and weights); Jod.ai and the trainer see the order actually done. **To decide before building:** Do later to the end (drawn) or one place back; whether some orders should be blocked (a heavy compound lift after isolation work; coach / physio review); whether a changed order carries to the next time the workout comes round; whether Jod.ai should learn busy times and suggest an order.
 
-## Replaced in Gym Jody on 4 Dec
+## Replaced in GymJody on 4 Dec
 
 | # | Feature | Replaced by | Why (who, when) | Screens |
 |---|---|---|---|---|

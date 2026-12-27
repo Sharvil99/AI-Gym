@@ -3,8 +3,8 @@
 Portfolio/index.html is the source and opens straight from disk. It uses:
   - app screens in Portfolio/assets/screens/ as s_<key>.webp (night) and s_<key>_l.webp (day). Screens the website also uses
     are copied here from Website/assets/screens/. The case study's own screens (44d, 49, 10c, 42, 42g, and the "before"
-    screens s_old*.webp rendered from older versions of App/Gym Jody.html in git) live only here.
-  - the live app, assets/jody-live.html, copied from Website/assets/ (built by Website/make-live-app.py from App/Gym Jody.html).
+    screens s_old*.webp rendered from older versions of App/GymJody.html in git) live only here.
+  - the live app, assets/jody-live.html, copied from Website/assets/ (built by Website/make-live-app.py from App/GymJody.html).
   - assets/admin(_l).webp, assets/site(_l).webp and assets/brand/ (the wordmark from assets/, the app icon).
 
 Run it after changing the app, the website screens or the page:

@@ -12,13 +12,15 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 | File | What it is | Status |
 |---|---|---|
-| `App/Gym Jody.html` | Beginner member app plus its trainer app: 208 frames (136 member, 72 trainer app incl. 24 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
+| `App/GymJody.html` | Beginner member app plus its trainer app: 208 frames (136 member, 72 trainer app incl. 24 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms, the exercise library and handling reports: prototype, developer rules, 42 frames | **Build now** (pilot) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
-| `Website/index.html` + `Website/assets/` | The Gym Jody master brand website (9 Dec), adapted from the Iron Temple concept page with the brand brief's copy and real app screens; the hero phones run the app live (`make-live-app.py` → `assets/jody-live.html`); `make-share-file.py` builds `gym-jody-website-share.html`, one file with everything embedded, for sending | Draft, parked 9 Dec (§3a) |
+| `Website/index.html` + `Website/assets/` | The GymJody master brand website (9 Dec), adapted from the Iron Temple concept page with the brand brief's copy and real app screens; the hero phones run the app live (`make-live-app.py` → `assets/jody-live.html`); `make-share-file.py` builds `gym-jody-website-share.html`, one file with everything embedded, for sending | **Version 1**, kept as it is (user, 28 Dec: "keep ours as it is"). Menu fixed 28 Dec (§3a) |
+| `Website-v2/` | **Version 2** (28 Dec), the manager's brief: one page for gym owners (Bring GymJody to your gym / Contact us, benefits, members, trainers and owners, How it works and the walkthroughs, FAQ, the members' store slot) plus draft `privacy-policy.html`, `terms.html`, `support.html` and `account-deletion.html`. Built from v1's sections and style; `assets/site.css` and `site.js` are shared by all five pages (the contact and store links are set in `site.js`); `build.py` copies the screens and the live app from `Website/assets/`. The pages are the source: edit them directly | Draft for the user and the manager (28 Dec). Legal text, contact address and store links to come (§3a) |
 | `Portfolio/index.html` + `Portfolio/assets/` | The UX case study (10 Dec): one page in the website's style (night / day, live phones), the story from `CASE-STUDY.md` with before / after screens rendered from older app versions in git, a playable streak save and a tappable member app at the end. `Portfolio/build.py` refreshes the shared screens and the live app, so the folder works on its own. A plain HTML page: never published as an artifact (§2 rule 16). Keep it honest: nothing measured, no invented research or quotes | Draft for the user's review (10 Dec). Not in Figma (user, 11 Dec; §8) |
-| `assets/` | Brand identity and positioning: the Gym Jody mark (colour, black, white) and app icon SVGs, **not final** (the user will do one more iteration, 10 Dec), plus the 9 Dec brand & website brief and visual brand guide (they still say Jodi). `assets/README.md` lists them | Keep for the website and the case study (added 10 Dec) |
+| `assets/` | Brand identity and positioning: the GymJody mark (colour, black, white) and app icon SVGs, **not final** (the user will do one more iteration, 10 Dec), plus the 9 Dec brand & website brief and visual brand guide (they still say Jodi). `assets/play-store/` (16 Dec) is the Google Play set built from a new neon logo the user supplied as "the logo for now" (a G and J with plates in a lime-rimmed tile; the original is in `play-store/source/`): icon, feature graphic, 8 screenshots, Android launcher and notification icons, draft listing. `assets/README.md` lists them | Keep for the website and the case study (added 10 Dec). Rebuild the Play set when the logo is final |
+| `Pitch/` | The business pitch for gym owners (16 Dec): `GymJody Business Pitch.html` (A4, 3 pages, the team's own wording with real app screens) printed to `GymJody_Business_Pitch_2026-12-16_v2.pdf` with headless Chrome (`Page.printToPDF`, backgrounds on). The team's original 2-page PDF is in `Pitch/source/`. No blurred shadows or alpha gradients in it: macOS Preview draws them as boxes, so the glows are baked into `assets/bg-*.jpg` | Draft for the user's review (16 Dec) |
 | `research/` + `.claude/skills/ux-research/` | Research log (one dated findings file per study) and the skill that writes it: market and competitor research, plans for interviews, surveys and prototype tests, and synthesis of notes the team brings back | Add to it whenever research is run (added 30 Nov). Findings recommend; the user decides |
 | `CASE-STUDY.md` | The raw record a UX case study, report or portfolio piece is written from: problem, people, process, timeline, principles and the corrections behind them, every key decision, a **Design log** (every day, every iteration: asks, builds, pushback, reverts, discussions), **Redesign histories** (each feature's versions), inventory, cuts, outcomes, gaps | Log every iteration the same turn (§2, rule 14; added 30 Nov, made a raw daily log 7 Dec) |
 | `FEATURE-BANK.md` + `App/Feature Bank.html` | Features we built and then cut or changed: the reasoning, plus screens and a working prototype. Sections: A sets & reps tracking, B live membership pass, C earlier Add member versions, D health check with Recent / Long-term (C and D are screenshots in `App/feature-bank/`), E edit exercise order and Do later (designed there, not in the app; own prototype), F per-exercise changes in plan review (screenshot), G Body values typed in the tiles, with a small cm / ft switch (screenshot), H exercise progress and body measurements on Profile (live frames from the 26 Nov copy), I the admin exercise video by YouTube / Vimeo link or upload (screenshot, plus a working copy of the admin at `App/feature-bank/exercise-library-link-upload.html`), J the check-in's body scan, composition and trainer question (screenshot), K the trainer's Plans list in tabs and the review that opened on the profile (screenshot), L days per week editable in Settings (screenshot) | Add to it whenever a feature is cut (§2, rule 10) |
@@ -29,14 +31,14 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 
 **Sample data** is the same everywhere: member Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjara Hills, Hyderabad, Thu 19 Nov. The admin user is Nikhil.
 
-### Gym Companion vs Gym Jody: different rules
+### Gym Companion vs GymJody: different rules
 
 - **Gym Companion** follows the manager's PRD (*Gym Companion PRD v1.0*, a PDF from the Director of Engineering, 23 Nov 2026; not in the repo):
   - the trainer sets every weight
   - swaps wait for trainer approval
   - progress photos
   - the old red #FF5A5F
-- **Gym Jody** follows the user's later decisions (§3). **Jod.ai builds the plan, including every set, rep and weight; the trainer only approves it.**
+- **GymJody** follows the user's later decisions (§3). **Jod.ai builds the plan, including every set, rep and weight; the trainer only approves it.**
   - Never write that the trainer sets weights in Jody. Getting this wrong made the user angry (25 Nov 2026).
 - Gym Companion has **not** been updated to match Jody. Ask before porting anything across.
 
@@ -92,9 +94,9 @@ These rules came from corrections. Breaking one costs a round trip and the user'
 
 ---
 
-## 3. Gym Jody: decisions and why
+## 3. GymJody: decisions and why
 
-`README.md` → "Gym Jody" lists what the screens do. This section adds who decided what, and why.
+`README.md` → "GymJody" lists what the screens do. This section adds who decided what, and why.
 
 - **Who it's for:** beginners. Strip anything that doesn't help them.
 - **Plan ownership (25 Nov):**
@@ -274,17 +276,17 @@ These rules came from corrections. Breaking one costs a round trip and the user'
 
 ### 3a. Brand and website (9 Dec 2026)
 
-- **The ask (user, 9 Dec):** "Let's work on creating a website for the company … this is a sample website I had prepared before to share with a client, let's use this, I like the font and everything here … Replace the website content with the actual content from the visual guide and the md file … use the app screens that make sense; my favourite website is supersapiens.com … the styling they have, the storytelling." Then: "the website can have a video section explaining how to use the app for members, owners and trainers." Sources: `06-launch-fitness-app.html` (Desktop/ISTE Sample 2027 Pitch/New Samples, left untouched), `Gym_Jodi_Brand_and_Website_Brief.md` and `Gym_Jodi_Visual_Brand_Guide.html` (Downloads). The user wrote "the name is now Jody"; it was first built as Gym Jodi (the brief's spelling) and flagged. **Renamed Gym Jody everywhere on 10 Dec (user: "Also it's now Jody, change everywhere possible")**, see Brand below.
-- **Brand (proposals from the brief, the user liked the direction):** Gym Jody is the master brand (two words in prose; provisional lowercase `gymjody` text wordmark, no logo yet); Jod.ai is the coach inside it; partner gyms keep their identity. Line: **Go solo. Never alone.**; descriptor "Your gym partner." Black, white and the site lime #D4FF3A on dark (the app keeps #D7F45B until a token decision); **orange #FF6B35 on light**, the app's light accent (11 Dec, see Orange on light below); Inter medium headlines, light body, tracked Jost labels. Iron Temple appears only inside app screens, labelled sample data.
-- **The site (`Website/index.html`):** hero (Go solo. Never alone., three real phones: exercise, Home, trainer chat) → Why Gym Jody (a drifting line of beginner thoughts, the before / with Gym Jody shift, Your plan · Your trainer · Your pace) → AI builds it. Your trainer approves it. (three cards with screens: plan approved by Ravi, help request, streak) → How it works (three steps; a sticky phone changes screen as each step scrolls past; inline phones on mobile) → **Walkthroughs** (the video section: Members · Trainers · Owners tabs, a story-style player of real screens, 7 / 5 / 5 steps at about 4 s each, chapters to jump, play / pause, autoplay only while in view and never with reduced motion) → Privacy & safety → For gyms (Give every new member a Jody., trainer and owner phones, co-branding, member and owner boxes) → Stop waiting. Start training. → footer. Supersapiens patterns kept honest: short fragment headlines, numbered sequences, a with/without comparison; no invented stats, press quotes or testimonials.
+- **The ask (user, 9 Dec):** "Let's work on creating a website for the company … this is a sample website I had prepared before to share with a client, let's use this, I like the font and everything here … Replace the website content with the actual content from the visual guide and the md file … use the app screens that make sense; my favourite website is supersapiens.com … the styling they have, the storytelling." Then: "the website can have a video section explaining how to use the app for members, owners and trainers." Sources: `06-launch-fitness-app.html` (Desktop/ISTE Sample 2027 Pitch/New Samples, left untouched), `Gym_Jodi_Brand_and_Website_Brief.md` and `Gym_Jodi_Visual_Brand_Guide.html` (Downloads). The user wrote "the name is now Jody"; it was first built as Gym Jodi (the brief's spelling) and flagged. **Renamed GymJody everywhere on 10 Dec (user: "Also it's now Jody, change everywhere possible")**, see Brand below.
+- **Brand (proposals from the brief, the user liked the direction):** GymJody is the master brand (one word since 28 Dec, two words before; lowercase `gymjody` text wordmark, no logo yet); Jod.ai is the coach inside it; partner gyms keep their identity. Line: **Go solo. Never alone.**; descriptor "Your gym partner." Black, white and the site lime #D4FF3A on dark (the app keeps #D7F45B until a token decision); **orange #FF6B35 on light**, the app's light accent (11 Dec, see Orange on light below); Inter medium headlines, light body, tracked Jost labels. Iron Temple appears only inside app screens, labelled sample data.
+- **The site (`Website/index.html`):** hero (Go solo. Never alone., three real phones: exercise, Home, trainer chat) → Why GymJody (a drifting line of beginner thoughts, the before / with GymJody shift, Your plan · Your trainer · Your pace) → AI builds it. Your trainer approves it. (three cards with screens: plan approved by Ravi, help request, streak) → How it works (three steps; a sticky phone changes screen as each step scrolls past; inline phones on mobile) → **Walkthroughs** (the video section: Members · Trainers · Owners tabs, a story-style player of real screens, 7 / 5 / 5 steps at about 4 s each, chapters to jump, play / pause, autoplay only while in view and never with reduced motion) → Privacy & safety → For gyms (Give every new member a Jody., trainer and owner phones, co-branding, member and owner boxes) → Stop waiting. Start training. → footer. Supersapiens patterns kept honest: short fragment headlines, numbered sequences, a with/without comparison; no invented stats, press quotes or testimonials.
 - **Claims audit applied (brief §09):** removed the old stats, response times, USD pricing and free trial, recovery scores, rest timer, form clips, encryption and deletion promises, 140+ gyms, 14 languages. Privacy copy states only what the app is designed to do (consent before health answers are shared, scans for the member and trainer, pain holds an exercise, not medical advice). The pricing table became the For gyms section (the brief's proposal, taken as approved by "replace the website content with the content from the md file").
-- **Screens:** 19 dark-theme screens exported from `App/Gym Jody.html` at 2× as WebP (832 KB in all). No iframes, so the site works wherever `index.html` and `assets/` go together; the share file embeds them (1.1 MB). Re-export after app changes (see CASE-STUDY 9 Dec for the method).
+- **Screens:** 19 dark-theme screens exported from `App/GymJody.html` at 2× as WebP (832 KB in all). No iframes, so the site works wherever `index.html` and `assets/` go together; the share file embeds them (1.1 MB). Re-export after app changes (see CASE-STUDY 9 Dec for the method).
 - **Proportions and the hero line (user, 9 Dec):** "the proportions spacing is off for many things … Go solo. Never alone. is not enough … looks too narrow there, it can be in the same line." The line is now on one line on laptops (each half stays whole, so phones get two lines), and a shorter lede (a supporting line I added under it was rejected the same day, below). Phones in How it works and the walkthroughs are sized from the window height, so they fit a 1366 × 700 laptop window and the pinned phone never runs under the nav; the walkthrough shows only the playing chapter's line; the coaching cards follow their content; section spacing is tighter. Check the site at 1366 × 700 as well as 1440 and 390.
 - **Hero less crowded (user, 9 Dec):** "a tag on the very top and then 2 buttons and then one more redirecting link and the paragraph is narrow." The hero is now the headline, a hairline, and one row: the supporting line left; a two-line paragraph with **Ask your gym** (the only button) and a **See how it works →** text link right; stacked and centred under 900px. The "Your gym partner" pill is gone from the hero (the descriptor stays in the footer and meta description) and so is "Own a gym? Partner with us": the nav button says **Partner with us** (was For gyms, a duplicate of the nav link). Between 900 and 1100px the nav hides Overview so it stays on one line.
 - **Day / night, nav, Devpixel credit (user, 9 Dec):** "include powered by devpixel somewhere … or product of devpixel, whichever is the best … give the night day mode switch … reduce the tabs, the For gyms is there twice." Built: **"A product of" + the Devpixel logo** in the footer's bottom row (not "Powered by", which means a technology supplier inside someone else's product). The logo is the horizontal one, inline from `Website/assets/brand/devpixel-logo-2027.svg`: white + yellow at night, navy (#183f53) by day. A **sun / moon switch** in the nav, night by default, remembered per device (`localStorage` gj-theme, set before paint); day mode turns the black sections light grey, accents orange (olive and teal until 11 Dec), and keeps the For gym owners box black and the app screens dark; colours are CSS variables (`--bg-d`, `--fg-d`, `--acc-d` …) overridden under `:root[data-theme="light"]`, so new dark-section styles must use them. Nav: How it works · Coaching · Walkthroughs · Privacy + Partner with us (For gyms and Overview removed; the phone menu keeps For gyms). To confirm: night as the default, or follow the visitor's system setting? The credit links to https://devpixel.com/ (user, 9 Dec).
 - **One tagline, no dividers (user, 9 Dec, angry):** "who puts two taglines? it looks like something Claude or ChatGPT has created. The line in the middle, horizontal, in between, is so not our style." The hero is now "Go solo. Never alone.", one centred paragraph, Ask your gym and See how it works →, then the phones. Rules for the site: **one tagline per page; don't add a second "supporting" line under a headline; no decorative hairlines or split rows that the rest of the site doesn't use.** The hero row, the hairline and the "A plan built for you…" line are gone.
 - **The site is mainly for gym owners (user, 9 Dec):** "this website is for gym owners mainly, so the Ask your gym is good but needs to be less important." **Partner with us** is the main action everywhere (hero, close, phone menu, nav); **Member? Ask your gym →** is a text link. The hero line under the headline speaks to owners ("Every member gets a workout plan built for your gym's equipment, approved by your trainers, with help one tap away on the floor."). Spacing was opened up ("not premium") and the phones spread apart ("too close"). The middle sections (Why, Coaching, How it works) still tell the member's story; whether to rewrite them for owners is open.
-- **Live hero phones, then parked (user, 9 Dec):** "the exact mockup flow we were showing in the original HTML file … if we do something similar that will be the final push. I still am not satisfied with the hero section but we'll revisit soon." The hero phones are the app itself, like the concept page: `Website/make-live-app.py` builds `Website/assets/jody-live.html` from `App/Gym Jody.html` (untouched) and opens one frame from the hash (`#f=13&m=scroll`, `#f=22&m=workout`, `#f=37`). Home auto-scrolls; the exercise screen loops Set done → Trainer → call → Resolve → last set → Finish exercise → feedback → next exercise with tap dots; the chat is static. Screenshots stay underneath (first paint, reduced motion); loops pause off screen. **Re-run `make-live-app.py` (then `make-share-file.py`) after app changes**; it fails loudly if the app's boot block changes. **The website is parked; the hero is to be revisited.**
+- **Live hero phones, then parked (user, 9 Dec):** "the exact mockup flow we were showing in the original HTML file … if we do something similar that will be the final push. I still am not satisfied with the hero section but we'll revisit soon." The hero phones are the app itself, like the concept page: `Website/make-live-app.py` builds `Website/assets/jody-live.html` from `App/GymJody.html` (untouched) and opens one frame from the hash (`#f=13&m=scroll`, `#f=22&m=workout`, `#f=37`). Home auto-scrolls; the exercise screen loops Set done → Trainer → call → Resolve → last set → Finish exercise → feedback → next exercise with tap dots; the chat is static. Screenshots stay underneath (first paint, reduced motion); loops pause off screen. **Re-run `make-live-app.py` (then `make-share-file.py`) after app changes**; it fails loudly if the app's boot block changes. **The website is parked; the hero is to be revisited.**
 - **Hero-to-Why seam (user, 10 Dec):** "this is not right here, looks sudden and broken … the carousel thing could move up and show a more natural break. It should not be on the hero section viewport, it should start as soon as you scroll." The hero's lime glow was cut by its bottom edge, then a white gap came before the thoughts strip. Now:
   - **The glow:** it sits higher and fades out before the edge.
   - **Spacing:** the stage's bottom space is tighter (96px, 88 on phones).
@@ -295,7 +297,7 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - **Reduced motion and screen readers:** reduced motion shows "partner." at once. Screen readers hear "Give every new member a Jody, a partner." On phones the line wraps to three lines ("Give every / new member / a partner.").
   - **The member link** (hero and close) reads **I'm a gym member →** (it jumps to the For members box).
   - **For gyms heading:** it used the same line, so it's now **Your gym. Your trainers.**
-  - **Page title:** "Gym Jody · Give every new member a partner".
+  - **Page title:** "GymJody · Give every new member a partner".
   - **Go solo. Never alone. is no longer on the site.** It stays in the brief as a brand line, if wanted elsewhere.
   - **App screens re-exported (10 Dec) after the 9 Dec app changes:** 09 (Preferred days), 43 (Plans in groups), 44 (What to check first) and 46. The walkthrough captions for 43 and 44 and the For gyms alt text were updated. `jody-live.html` and the share file were regenerated. Export method: render the frame's bare `.screen` at 390 × 844 with device scale 2, then `cwebp -q 80`.
 - **Hero line smaller, the reel loops (user, 10 Dec):** "tagline on the website hero is too big and doesn't look balanced. Also the word should go back to Jody after a long delay, then short on Jody but long delays on partner."
@@ -343,12 +345,12 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - **App screens follow the theme:** every screen image carries `data-k`, and day mode swaps it for `s_<key>_l.webp` (the 19 light exports, 808 KB). The walkthrough player uses the same `shotSrc`. The live hero phones open with `&t=light` and switch on a `{jodiLive:'theme'}` message (`make-live-app.py`).
   - **Share file:** it embeds both sets, so it's now 3.1 MB.
   - **Fixed on the way:** "Your trainers." (For gyms) used the dark sections' gradient, which starts white, so it was half invisible on the white section at night. The paper sections now have their own gradient (`--grad-p`).
-- **Renamed Gym Jody (user, 10 Dec: "Also it's now Jody, change everywhere possible").** The product is **Gym Jody** everywhere it shows:
+- **Renamed Gym Jody (user, 10 Dec: "Also it's now Jody, change everywhere possible"), then GymJody (28 Dec, below).** On 10 Dec the product became Gym Jody (two words) everywhere it shows:
   - **The website:** wordmark `gymjody`, the hero reel "Jody." → "partner.", title and footer.
   - **The app:** sign-in, invite, consent and the canvas.
   - **The Feature Bank, every doc in the repo, the research skill and the memory notes.**
   - **Figma:** page names, plus 23 text layers on the Cover, Read me, the member app's sign-in / invite / consent frames, the old exploration screens and one component.
-  - **Renamed files:** `App/Gym Jody.html` (git mv), `Website/assets/jody-live.html`, and the share file `gym-jody-website-share.html` (the old `gym-jodi-…` copy was deleted). The site's invite screen (`s_04`) was re-exported.
+  - **Renamed files:** `App/GymJody.html` (git mv), `Website/assets/jody-live.html`, and the share file `gym-jody-website-share.html` (the old `gym-jodi-…` copy was deleted). The site's invite screen (`s_04`) was re-exported.
   - **Kept on purpose:**
     - **Jod.ai,** the coach's name.
     - **Internal code keys nobody sees:** `jodi-theme` in localStorage and the `jodiLive` message.
@@ -363,9 +365,60 @@ These rules came from corrections. Breaking one costs a round trip and the user'
   - **Coaching tags by day:** Built for you is orange. Human support is teal #0F7F63; it was burnt orange #C2410C, which read as a second orange beside it.
   - **Tokens:** `--acc-d` / `--acc-p`, each with its ink (`--acc-ink-*`: black on lime, white on orange) and the hover and soft tints. `--olive` is gone, so new styles on any surface must use these tokens, never lime or a hex.
   - **Case study:** the same tokens. Its colour roles now name the **Primary** (lime on dark, orange on light; it said "the gym's accent"). The day screenshot of the website was re-captured (`Portfolio/assets/site_l.webp`).
+- **The manager's brief (27 Dec): two versions (28 Dec).** Reviewed on 27 Dec (below). Then (user, 28 Dec): "Make two versions keep ours as it is apply the changes to a new website."
+  - **The two versions:** `Website/` is version 1 (four pages), unchanged except the menu fix. `Website-v2/` is version 2, the brief applied (§1 table; CASE-STUDY 28 Dec).
+  - **How it works stays in v2,** walkthroughs included (user, 28 Dec: "I will argue in the group to keep how it works as well"). That answers the removal question below.
+  - **Spelling: GymJody, one word (user, 28 Dec: "GymJody is the one", then "yes change it everywhere").** It replaced "Gym Jody" in every text file in the repo:
+    - both websites, the app and the Feature Bank
+    - the Play listing, the docs, the research skill and the memory notes
+    - Figma: four page names, 55 text layers and 9 layer names (Cover, Read me, a mobile component, the member app's sign-in and invite frames, the website page, Exploration)
+    - the invite screen on the websites and in the case study (`s_04`, re-exported), and the live app copies (`jody-live.html`, rebuilt)
+    - The app file is now `App/GymJody.html` (git mv).
+    - **Kept on purpose:**
+      - the old path in `git show <commit>:"App/Gym Jody.html"` lines, since that's what the file was called in those commits
+      - the lowercase file slugs (`gym-jody-website-share.html`, `assets/gym-jody-mark-*.svg`)
+      - the `gymjody` wordmark and Jod.ai
+      - old screenshots inside the Feature Bank
+  - **Contact and store links are the developers' job (user, 28 Dec: "The developers will add the proper contact info and links dont worry").**
+    - Contact goes in `GJ.CONTACT` in `Website-v2/assets/site.js`; until it's set, the button waits, with "Contact details to come".
+    - The stores go in `GJ.STORES`, using the official Google Play and App Store badges at launch.
+    - Don't chase these.
+  - **The required pages** are drafts: product facts written plainly, and everything only legal can write in dashed "For the legal review" boxes. Account deletion covers Google Play's points (app and developer name, steps, a way to ask without the app, what's deleted or kept). The live app must have Delete account too.
+  - **v1's menu (user, 28 Dec: "the menu isn't working"):**
+    - **The cause:** the 10 Dec "fuller Home" edit (commit 9417d23) deleted the page router by accident, so every section showed on one page and the menu's `#/` links did nothing.
+    - **The fix:** the router is restored. The logo or Home now goes back to the top, and a new page jumps rather than glides. The share file was rebuilt.
+    - **Rule:** after editing `Website/index.html`, click every menu link before saying it's done.
+  - **The 27 Dec review:**
+    - **The brief:** "a simple, single-page official GymJody website, aimed at gym owners", with:
+      - an introduction, what the app does for members, trainers and owners, benefits and FAQs
+      - the main action "Bring GymJody to your gym" / Contact us
+      - Google Play and App Store links second, "For members of partner gyms", once the apps are live
+      - required pages Privacy policy, Terms, Support and Account deletion (for Play), waiting on legal review
+      - "Keep detailed features and user interactions inside the mobile apps."
+    - **The user's rule:** "If what we made is already covered let's not change it, I think we made it well."
+    - **Covered, so kept:** owner focus, the hero, the members' story and the FAQ.
+    - **Gaps:**
+      - trainers and owners appear only on For gyms, as one grid
+      - there's no benefits section (the 16 Dec pitch's "Why gyms need it" is the team's wording for one)
+      - the call to action has the wrong wording and no destination
+      - there are no store links
+      - none of the four required pages exists
+    - **Conflicts:**
+      - single page against the four pages (10 Dec)
+      - "keep detailed features in the apps" against the How it works page and its walkthroughs
+    - **Recommended:**
+      - one main page plus the four required pages, from the current sections and style
+      - store links as "Coming soon" text until the listings exist
+      - the required pages as shells with their structure and the legal text left for legal
+    - **Waiting on the user (27 Dec):**
+      - one page or four (answered 28 Dec: two versions)
+      - remove How it works and its walkthroughs? (answered 28 Dec: keep them)
+      - the contact address (28 Dec: the developers add it)
+      - GymJody or Gym Jody (answered 28 Dec: GymJody, everywhere)
+    - Details are in CASE-STUDY 27 and 28 Dec.
 - **Still to approve or supply:** the partner enquiry destination ("Partner with us" is a labelled pre-launch button, "Enquiries opening soon"); the legal entity for the copyright line; privacy policy and terms links; launch wording and date; final logo, the dark accent token (the site's lime #D4FF3A or the app's #D7F45B) and tagline hierarchy; real filmed walkthrough videos to replace the screen players if wanted.
 
-### Gym Jody trainer app (26 Nov 2026, frames 43–68)
+### GymJody trainer app (26 Nov 2026, frames 43–68)
 
 The user named the trainer's main jobs for this iteration:
 1. Approve AI plans. If the trainer doesn't approve, they give instructions and inputs, and the AI redoes the plan.
@@ -424,7 +477,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - The member record covers the profile, plan, body scans with report files, workouts and help history.
 - **Add member (user, 27 Nov):** "the trainer app will also have owner/manager login"; trainers and managers register a new member's basic info so the member can sign in with that number by OTP.
   - Fields: name, phone (+91), **Start date and End date** (user, 1 Dec: "in the add member form we need to add start date and end date, two fields"), plus Trainer for the owner/manager. Don't add more fields without the user's say-so.
-  - **Add member in steps (user, 1 Dec):** "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style." Then "make it more futuristic": the user picked **Big type, no boxes** for Gym Jody and asked for the **live membership pass** (the other sketched direction) to go in the Feature Bank. I merged both into the app first; the user was angry ("I asked the card thing in feature bank and the other one in our jodi one"); the pass is now only in `App/Feature Bank.html` section B (`FEATURE-BANK.md` #22). Then "disabled add member button and next buttons when the fields are not filled at all".
+  - **Add member in steps (user, 1 Dec):** "have start and end date vertically … give option of months below … divide the name, phone number and dates into separate pages with the keyboard active; the calendar design needs to be the app style." Then "make it more futuristic": the user picked **Big type, no boxes** for GymJody and asked for the **live membership pass** (the other sketched direction) to go in the Feature Bank. I merged both into the app first; the user was angry ("I asked the card thing in feature bank and the other one in our jodi one"); the pass is now only in `App/Feature Bank.html` section B (`FEATURE-BANK.md` #22). Then "disabled add member button and next buttons when the fields are not filled at all".
     - **Steps:** Name → Phone number → Membership, plus Trainer for the owner and managers. Thin glowing step segments in the header with "1/3"; done steps can be tapped to go back, and in Edit member every step can. (A labelled "Step 1 · Name" bar came first, the same day, and gave way to this.)
     - **Big type, no boxes:** a small "Add member" eyebrow, a 32px heading, and the value typed at 28px on a glowing underline (orange with an error).
     - **Keyboard up:** Name shows the letter keyboard (capitals at the start of each word), Phone the number pad; Next sits above the keyboard. In the prototype the drawn keys type, and so does the computer keyboard (the phone field keeps to 10 digits).
@@ -491,7 +544,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 - **Why it was parked:** the manager felt it asks too much of members.
 
 **What happens next**
-- It stays in `App/Gym Jody.html` until the next phase. The user will ask for the removal; don't remove it unprompted.
+- It stays in `App/GymJody.html` until the next phase. The user will ask for the removal; don't remove it unprompted.
 - The full record is in `FEATURE-BANK.md` #1: the rules, the thinking, rejected variants, and the make-up set design that was never built.
 - The screens and a working prototype are in `App/Feature Bank.html`, section A.
 
@@ -503,7 +556,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 |---|---|
 | Edit exercise order / Do later (in the app since 4 Dec) | Built as drawn in Feature Bank E. Still open: Do later to the end or one place back; block some orders (coach review)?; does a changed order carry over?; should Jod.ai suggest an order from busy times? |
 | Make-up set details | Only if sets & reps tracking comes back. `FEATURE-BANK.md` #1 |
-| Does "How did it feel?" stay once sets & reps tracking leaves Gym Jody? | Its "only after a full exercise" rule depends on Couldn't complete |
+| Does "How did it feel?" stay once sets & reps tracking leaves GymJody? | Its "only after a full exercise" rule depends on Couldn't complete |
 | Can the plan change weights between the 4-week reviews? | Plan v2 says "leg press up to 40 kg, after your feedback", and the weekly chat summary says "so it goes up to 40 kg". Both imply mid-cycle changes, which conflicts with Jod.ai restructuring only every 4 weeks. Also noted on the Figma Read me page |
 | Admin sign-in method | Email + code (built) or Google Workspace sign-in |
 | Admin gym fields (7 Dec) | Settled 7 Dec: Point of contact merged into Manager; required fields as built. Still open: does Jod.ai or the member app use opening hours (e.g. no Start outside hours)? Should Members in the admin open a member's record? Does the admin's Manager become the manager account in the trainer app (owner view)? |
@@ -549,9 +602,9 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 ## 6. Planned and maybe
 
 **Planned**
-- **Next phase: remove sets & reps tracking from Gym Jody** (the user's plan, 26 Nov; wait for them to ask).
+- **Next phase: remove sets & reps tracking from GymJody** (the user's plan, 26 Nov; wait for them to ask).
   - Screens and prototype are already kept in `App/Feature Bank.html`.
-  - In Figma, Gym Jody frames 19–22 and 31 move to Exploration.
+  - In Figma, GymJody frames 19–22 and 31 move to Exploration.
 - Coach/physio review of the rule tables before launch.
 - **Missing states (audit, 30 Nov).** The user asked which states and screens are missing and chose group 1 first.
   - **Group 1, done 30 Nov:** frames for states the prototype already had: 07a, 10a, 16a, 22a, 29a, 30a, 30b, 33a, 34a, 40a, and trainer empty lists 43a, 50a, 54a. Letter suffixes keep the existing numbers. The user's review added 30c, 38a and 38b (the confirmations above).
@@ -614,10 +667,10 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **No bulk Upload photos:** "how the hell will the admin upload photos universally … that button makes no sense at all." It gave photos to items in list order. Matching by file name was rejected: "we'll click photos on phone and transfer to PC … how will we name the machines." The user said not to record it in `FEATURE-BANK.md`.
   - **Up to 3 photos per machine** (user: "for a single machine we can add multiple photos maybe 3 max"), added on its row. No photos: the camera opens the file picker. With photos: the thumb shows the first and +N and opens Photos (3 slots, × removes, an empty slot adds). Frame 13c.
 - **Item count in the card header (user, 30 Nov):** "need to incorporate number of items in the list better." "Equipment" carries the count; "N without a photo" sits under it. The row under the table is gone.
-- **Faint text darker in light mode (user, 30 Nov):** "the color of these things everywhere are too light", then "darker in white mode". Light mode only, in the admin pilot, Gym Jody and Figma: `--text-3` #AEAEB5 → #76767E (about 2.2:1 → 4.5:1 on white), and `--text-2` #6E6E76 → #5E5E66 so it stays darker than `--text-3`. Dark mode is unchanged (#5E5E5E, about 2.6:1 on cards); ask before raising it.
-- **Secondary text brighter in Gym Jody dark mode (user, 2 Dec):** "this grey you are using everywhere … contrast is not enough, looks like a disabled state text." `--text-2` dark #9A9A9A → #B4B4B4 (5.5:1 → 7.5:1 on the panel cards, 9:1 on the page), still a clear step below white. `--text-3` (#5E5E5E) stays the placeholder / disabled grey, and light mode is unchanged (#5E5E66, darkened 30 Nov). Figma's `color/text/secondary` Dark value needs the same change at the next sync.
+- **Faint text darker in light mode (user, 30 Nov):** "the color of these things everywhere are too light", then "darker in white mode". Light mode only, in the admin pilot, GymJody and Figma: `--text-3` #AEAEB5 → #76767E (about 2.2:1 → 4.5:1 on white), and `--text-2` #6E6E76 → #5E5E66 so it stays darker than `--text-3`. Dark mode is unchanged (#5E5E5E, about 2.6:1 on cards); ask before raising it.
+- **Secondary text brighter in GymJody dark mode (user, 2 Dec):** "this grey you are using everywhere … contrast is not enough, looks like a disabled state text." `--text-2` dark #9A9A9A → #B4B4B4 (5.5:1 → 7.5:1 on the panel cards, 9:1 on the page), still a clear step below white. `--text-3` (#5E5E5E) stays the placeholder / disabled grey, and light mode is unchanged (#5E5E66, darkened 30 Nov). Figma's `color/text/secondary` Dark value needs the same change at the next sync.
 - **No Gym QR (user, 30 Nov):** "qr not required." The gym page's Gym QR download row is gone; members are invited by number and Start workout checks location (`FEATURE-BANK.md` #20).
-- **Log out asks first (user, 1 Dec):** the admin had no log out. Built like Gym Jody's (38a): the sidebar's profile row (name, role, •••) opens a menu with the signed-in email and Log out in red text; Log out asks "Log out?" with "Signed in as …", Cancel and Log out. With unsaved work (Add a gym, Edit gym, or the Equipment page changed since it opened) the pop-up names it ("The new gym isn't saved") and offers Keep editing / Discard and log out. Afterwards: sign-in with the same email filled in. Frames 03a, 03b, 06a. The admin's red is still the older `--red` (#FF5A5F) it uses for field errors.
+- **Log out asks first (user, 1 Dec):** the admin had no log out. Built like GymJody's (38a): the sidebar's profile row (name, role, •••) opens a menu with the signed-in email and Log out in red text; Log out asks "Log out?" with "Signed in as …", Cancel and Log out. With unsaved work (Add a gym, Edit gym, or the Equipment page changed since it opened) the pop-up names it ("The new gym isn't saved") and offers Keep editing / Discard and log out. Afterwards: sign-in with the same email filled in. Frames 03a, 03b, 06a. The admin's red is still the older `--red` (#FF5A5F) it uses for field errors.
   - **Pop-up layout and hover (user, 1 Dec):** "there is no button hover in the pop-up, the alignment is lazy too." The pop-up is now a centred card (logout icon in a raised circle, title, one line, two equal 40px buttons). Every admin button now has hover (primary lighter, or darker in light mode; secondary raised; Log out a faint red tint), a 98% press and a 2px accent focus outline.
 - **Gym page rows open their flow (user, 1 Dec):** "the 3 items need a hover state even on clicking the line we should open the add and edit flows." The setup rows (Gym details & logo, Equipment, Trainers) and a live gym's rows: the whole row opens the same flow as its button, with a hover tint; Enter or Space works from the keyboard. The Gym details & logo row opens the logo upload, like its button. Frame 11.
 - **Back link on the gym page (user, 1 Dec):** "gym detail page has no back button." It now starts with "‹ Gyms", or "‹ [brand]" when the gym was opened from that brand's page (kept through Equipment and Edit gym). Frame 11.
@@ -667,20 +720,20 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 
 The HTML files are design references, not production code; developers choose their own structure. Each file in `App/` is self-contained, with no build step, and it's the source of truth. Edit it directly.
 
-`App/Feature Bank.html` is a frozen copy of the Gym Jody code from 26 Nov 2026, with its own canvas. To park another Jody feature, add a section, and frames whose state shows it, to that file's canvas script at the end of the file. Features built after 26 Nov need their own self-contained code there (section B's pass and its B0 prototype use `pb`-prefixed CSS and JS; section E's reorder flow and its E0 prototype use `ro`; sections C and D show screenshots from `App/feature-bank/`).
+`App/Feature Bank.html` is a frozen copy of the GymJody code from 26 Nov 2026, with its own canvas. To park another Jody feature, add a section, and frames whose state shows it, to that file's canvas script at the end of the file. Features built after 26 Nov need their own self-contained code there (section B's pass and its B0 prototype use `pb`-prefixed CSS and JS; section E's reorder flow and its E0 prototype use `ro`; sections C and D show screenshots from `App/feature-bank/`).
 
 **Code structure inside each file**
 
 | Piece | What it is |
 |---|---|
 | `S.<name>(state)` | Member screens. Each returns `{ body, fixed, pb }` |
-| `T.<name>` | Trainer screens (Gym Companion, and Gym Jody's trainer app) |
+| `T.<name>` | Trainer screens (Gym Companion, and GymJody's trainer app) |
 | `D.<name>` / `O.<name>` | Desktop pages (owner console / admin) |
 | `C` | Components |
 | `A` | Prototype actions |
 | `BRAND` | Gym branding |
 | `FRAMES` | Canvas frames: `[id, label, ref, state, hint, scrollTo]` |
-| `FX` (Gym Jody) | The prototype's feature navigator: features by app (Member app · Trainer app · Owner), each `{ k, t, d, s:[[frameId, state label], …] }`; a state can be `'@jump'` for a live jump (`FX_NOTE` explains it). **Every frame must sit in exactly one feature**: add a new frame to `FX` the same turn (a test fails otherwise). Its hint shows as "What you're seeing" from `IDX_FEAT` |
+| `FX` (GymJody) | The prototype's feature navigator: features by app (Member app · Trainer app · Owner), each `{ k, t, d, s:[[frameId, state label], …] }`; a state can be `'@jump'` for a live jump (`FX_NOTE` explains it). **Every frame must sit in exactly one feature**: add a new frame to `FX` the same turn (a test fails otherwise). Its hint shows as "What you're seeing" from `IDX_FEAT` |
 
 - Put demo notes in frame hints, never in the screens.
 - **Top bars float everywhere (10 Dec):** `C.phone` gives the sticky header (`.act-head`, `.tr-head.sticky`, `.home-head.sticky`) to any page whose content opens with the nav bar, the trainer's tab header or the home header. `syncSticky` frosts it once content scrolls under. A new page gets it for free if it opens with `C.nav`/`trHead`. A page with its own header must use one of those classes (Workout done uses `.done-head`). Chats keep their header in `fixed`. A test fails if a page opens with a non-sticky header.
@@ -691,7 +744,7 @@ The HTML files are design references, not production code; developers choose the
   - ••• or ⓘ that open nothing
 
   The scripts used are in the 10 Dec case study entry.
-- **Gym Jody type scale (font check, user, 2 Dec: "we need to do a font check … you have been making mistakes").** Use these and nothing in between: page heading `.h1` 30/36 800 (-.025em) · card title `.h2` 22/28 700 · Home panel title 22/28 500 (17 when pinned) · section title 19/700 · card heading, nav title, CTA 17/600 · list title 16/600 · onboarding question `.onb-q` 17/600 · body 15 · small 13 · caption 12 · eyebrow and tag 11/600 (eyebrow uppercase, .08em, text-2) · big-type values in Add member 28/600. Display numbers (stat 44, timers) and the drawn keyboard are the only exceptions. Grep the scale before adding a size.
+- **GymJody type scale (font check, user, 2 Dec: "we need to do a font check … you have been making mistakes").** Use these and nothing in between: page heading `.h1` 30/36 800 (-.025em) · card title `.h2` 22/28 700 · Home panel title 22/28 500 (17 when pinned) · section title 19/700 · card heading, nav title, CTA 17/600 · list title 16/600 · onboarding question `.onb-q` 17/600 · body 15 · small 13 · caption 12 · eyebrow and tag 11/600 (eyebrow uppercase, .08em, text-2) · big-type values in Add member 28/600. Display numbers (stat 44, timers) and the drawn keyboard are the only exceptions. Grep the scale before adding a size.
 - Before naming a new CSS class, grep for it: `.wt`, `.wk`, `.live` and `.ph` (a 150px photo placeholder) already exist in the base CSS and once clashed. `.ph` broke the empty Trainer field in Add member (30 Nov); it's now `.am-ph`. The removed rest timer's `.rest` bar (position absolute) made the weekly plan's rest-day rows float over the list; it's now `.rest-bar` (2 Dec).
 
 **Checking screens**
@@ -711,6 +764,7 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026, synced with the HT
   - the app's 10 Dec gap fixes: new frames 13b, 13c, 19a, 19b, 20c, 35a, 37a and 70a, plus the frames those fixes touched
   - the website changes after the 10 Dec sync: the mark, the Home tab and fuller Home, the coaching cards and the steps
   - orange on light (11 Dec): the website's day pages and white sections, and the admin's input focus ring, which is still green in Figma
+  - the website's version 2 (`Website-v2/`, 28 Dec) and its four document pages
 
 | Page | Contents |
 |---|---|
@@ -720,11 +774,11 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026, synced with the HT
 | Icons | 71 icon components |
 | Components · Mobile | 55 components; the 7 trainer ones are in Docs · Trainer (Tab bar · Trainer, Filter chip, Member row, Plan exercise row, Check row, Detail row, Text area) |
 | Components · Desktop | 21 components, including Tab, Brand row and Table header · Brands. Gym row has a Setup variant (Done / 2 of 3 / 1 of 3). Equipment row has Photos = 0 / 1 / 2 / 3 (+N badge); Catalog row (Default / Ticked, Name and Meta text properties) is for the catalog list (1 Dec) |
-| Gym Jody · Member app | 129 screens (10 Dec) in 18 feature sections (the prototype's feature list: Sign in … Gym trainers), Dark row then Light row, named `<HTML id> · <label>` (light ones end in ` · Light`). 8 are the 26 Nov component-built screens that still matched (17, 18, 19, 23, 24, 27, 35, 36; the Tab bar's Progress tab is now Profile); the rest are captured from the HTML (9 Dec) as editable layers, not linked to components. Every frame sets the Color collection's mode explicitly (Dark or Light) |
-| Gym Jody · Trainer & owner app | 71 screens (10 Dec): 6 trainer sections (Approve plans, Help requests, Members, Add member, Messages, More & profile) and 5 owner sections (Members, Trainers, Add trainer, Move & remove trainers, More), Dark and Light, captured 9 Dec |
+| GymJody · Member app | 129 screens (10 Dec) in 18 feature sections (the prototype's feature list: Sign in … Gym trainers), Dark row then Light row, named `<HTML id> · <label>` (light ones end in ` · Light`). 8 are the 26 Nov component-built screens that still matched (17, 18, 19, 23, 24, 27, 35, 36; the Tab bar's Progress tab is now Profile); the rest are captured from the HTML (9 Dec) as editable layers, not linked to components. Every frame sets the Color collection's mode explicitly (Dark or Light) |
+| GymJody · Trainer & owner app | 71 screens (10 Dec): 6 trainer sections (Approve plans, Help requests, Members, Add member, Messages, More & profile) and 5 owner sections (Members, Trainers, Add trainer, Move & remove trainers, More), Dark and Light, captured 9 Dec |
 | Platform Admin · Pilot | 42 screens at 1280 × 800 (the app area, no browser bar), Light, in 8 sections: Sign in, Gyms & brands, Add a gym, Gym page, Equipment, Issues & feedback, Exercises, After the pilot. Captured 9 Dec; numbers match the HTML |
-| Website · Gym Jody | The website's four pages (Home, How it works, For gyms, Privacy & safety), each a section with Night and Day at 1440 wide, captured 10 Dec |
-| Exploration · Gym Jody until 8 Dec | The 26 Nov component-built app screens that no longer matched (moved 9 Dec, as they were: sections 1–5), and a section "Replaced on 10 Dec" with the 9 Dec captures of 09, 38j, 42g and the plan review frames (43–49), dark and light |
+| Website · GymJody | The website's four pages (Home, How it works, For gyms, Privacy & safety), each a section with Night and Day at 1440 wide, captured 10 Dec |
+| Exploration · GymJody until 8 Dec | The 26 Nov component-built app screens that no longer matched (moved 9 Dec, as they were: sections 1–5), and a section "Replaced on 10 Dec" with the 9 Dec captures of 09, 38j, 42g and the plan review frames (43–49), dark and light |
 | Exploration · Admin pilot until 8 Dec | The 19 admin screens from 26 Nov – 1 Dec (moved 9 Dec) |
 | Exploration · Gym Companion | Locked capture |
 | Exploration · Admin after pilot | Locked capture, plus a section with the admin pilot's replaced equipment screens (dropdown search, Bars & plates; before 30 Nov) |

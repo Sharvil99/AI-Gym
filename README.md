@@ -47,13 +47,13 @@ Phones scale to your window height; the owner console frames scale to its width.
 - **AI is bounded.** Standard answers come from approved cues and the plan; free text is the only AI path. At the daily limit, quick answers, logging and trainer help keep working.
 - **Attention counts humans.** Owner coverage metrics count logged trainer check-ins, not automated messages or AI chats. Retention stays hidden until membership dates exist.
 
-## Gym Jody website (9 Dec)
+## GymJody website (9 Dec)
 
-`Website/index.html` is the master brand website: "Go solo. Never alone.", the beginner insight, how coaching works, a scroll-linked How it works, walkthroughs for members, trainers and owners (a video-style player of real app screens), privacy and safety, and a For gyms section. The screens are images in `Website/assets/screens/` (exported from `App/Gym Jody.html`). To send one file, run `python3 Website/make-share-file.py`; it writes `Website/gym-jody-website-share.html` with the screens embedded. Copy and brand come from the 9 Dec brand brief and are still proposals.
+`Website/index.html` is the master brand website: "Go solo. Never alone.", the beginner insight, how coaching works, a scroll-linked How it works, walkthroughs for members, trainers and owners (a video-style player of real app screens), privacy and safety, and a For gyms section. The screens are images in `Website/assets/screens/` (exported from `App/GymJody.html`). To send one file, run `python3 Website/make-share-file.py`; it writes `Website/gym-jody-website-share.html` with the screens embedded. Copy and brand come from the 9 Dec brand brief and are still proposals.
 
-## Gym Jody (beginner member app)
+## GymJody (beginner member app)
 
-`App/Gym Jody.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 138 screens (85 member, 53 trainer app, 17 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
+`App/GymJody.html` is a separate, simpler version of the member app for beginners, plus its trainer app: 138 screens (85 member, 53 trainer app, 17 of them for the owner or a manager) and one interactive prototype phone. Jump between the member, trainer and owner sides and the state carries over. The owner and managers sign in to the trainer app; there's no separate owner console.
 
 - **Sign in with a phone number.** Enter the number the gym has on file, then a 6-digit code. A new number the gym has added continues to Invite & verify (the invite shows who added them and doesn't expire, so frame 06 "Invite expired" is gone; user, 27 Nov); a returning member goes straight to Home; a number no gym has added gets "This number isn't linked to a gym" with Try another number. The prototype panel's Phone number switch shows all three.
 - **4-step onboarding:** Body → Goal & schedule → Your health → Before you start (the warning signs became their own step on 2 Dec; on 3 Dec it was renamed and gained a note for the coach; on 4 Dec the warning signs were removed and a share consent added). The header shows the same glowing step segments as Add member, with "1/4"; tap a done step to go back.
@@ -76,7 +76,7 @@ Phones scale to your window height; the owner console frames scale to its width.
 - **No logging.** Jod.ai's plan sets sets, reps and weight (weights can differ per set), and the trainer approves the plan. The exercise screen shows the current set's reps and weight in large type and lists every set; members tap a set when it's done (with an explicit Undo).
 - **Couldn't complete, set by set.** "Couldn't complete" sits next to "Set N done" and opens a number scroller: the selected number sits large on a lens and its neighbours fade; drag or tap (0 = not done). The exercise carries on.
   - **Beginner rule:** missed by 1–2 reps keeps the weight; missed by 3 or more drops the remaining sets about 10% (shown as "35 kg · was 40"). Undo restores the plan.
-  - **Parked (26 Nov 2026).** Set-by-set tracking and adjustment will leave Gym Jody in the next phase, because it asks too much of members. Its rules, reasoning, screens and a working prototype are kept in the [Feature Bank](FEATURE-BANK.md). So is the make-up set design: after 0 reps, an extra set at a lighter weight so the member still completes every planned set.
+  - **Parked (26 Nov 2026).** Set-by-set tracking and adjustment will leave GymJody in the next phase, because it asks too much of members. Its rules, reasoning, screens and a working prototype are kept in the [Feature Bank](FEATURE-BANK.md). So is the make-up set design: after 0 reps, an extra set at a lighter weight so the member still completes every planned set.
   - **Feedback:** "How did it feel?" (Too easy / Just right / Hard, optional) appears only after a fully completed exercise. If any set was short, the reps say it and the button goes straight to the next exercise.
   - **Colour:** reps are orange when short ("32/36") and green when complete ("36/36"). Weights and feelings stay neutral.
 - **Pain and stop states are calm.** Red (#E5534B dark, #CF222E light) is only an accent: the alert icon, the selected option's border and check. Hold and medical-guidance boxes are neutral cards; nothing is a filled red box.
@@ -137,7 +137,7 @@ Phones scale to your window height; the owner console frames scale to its width.
   - **Finished early (34b).** Workout saved; an exercise with some sets done shows "1 of 3 sets", untouched ones Skipped.
   - **Settings (38j, with 38a–38i).** Its own page behind the gear on Profile (2 Dec; it used to sit at the bottom of the page). Every row opens. Theme (2 Dec): Dark or Light, each a small preview; it applies at once. Units uses the same big tiles (previewing the member's own weight and height in each unit), and Diet is a vertical list of big rows (4 Dec). **Schedule (9 Dec; 10 Dec, 38q, 38s, 38r):** Days per week is a locked settings row (a tap says "Change it at your 2-week check-in · Sun 22"); Preferred days (seven day tiles) stay editable, with onboarding's rule: at least as many days as workouts a week, or Save stays off. New days move the same workouts from next week. The number of days changes in the 2-week check-in's **Your schedule** (42p), which feeds Jod.ai's next plan. Report a problem starts with an Issue type dropdown (App or technical issue, Gym issue, Trainer issue, Other); Send needs a type and a description (38k, 38l). Privacy & consent: the required consents with the date agreed (locked; withdrawing them means deleting the account), the location toggle, how many body scan reports there are and who can open them, and Delete account (red, asks first). Notifications: help requests, plan updates, trainer messages. Units: kg or lb, cm or ft. Diet: the four options. My gym: gym, branch, trainer, member since, sign-in number, Directions. **Report a problem** (4 Dec, before Log out): Problem or Feedback, what happened, an optional screenshot; Send stays off until something is written. It goes to our team with the app version and phone model attached (38k).
 
-### Gym Jody trainer app (frames 43–68)
+### GymJody trainer app (frames 43–68)
 
 The trainer's three jobs, one tab each:
 
@@ -210,7 +210,7 @@ Not carried over from the Gym Companion trainer app: the Today queue, logging ch
 
 When a feature is cut or changed, usually after stakeholder feedback, it isn't thrown away:
 - [FEATURE-BANK.md](FEATURE-BANK.md) records why it was built, why it changed, the rules and the rejected variants.
-- `App/Feature Bank.html` keeps the screens and a working prototype of features that would otherwise be lost. The first entry is Gym Jody's sets & reps tracking.
+- `App/Feature Bank.html` keeps the screens and a working prototype of features that would otherwise be lost. The first entry is GymJody's sets & reps tracking.
 
 ## Platform admin
 
@@ -331,7 +331,7 @@ Everything is in one file: inline CSS, then inline JS.
 ```
 App/
   Gym Companion.html        # member app, trainer app, owner console (self-contained)
-  Gym Jody.html             # beginner member app + trainer app: no logging, cardio-only timer, Jod.ai plans the trainer approves (self-contained)
+  GymJody.html             # beginner member app + trainer app: no logging, cardio-only timer, Jod.ai plans the trainer approves (self-contained)
   Platform Admin Pilot.html # our team's console, pilot version we build now (self-contained)
   Platform Admin.html       # our team's console, full version for after the pilot (self-contained)
   Feature Bank.html         # parked features: screens and working prototype, kept for later (self-contained)
