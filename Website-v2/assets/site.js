@@ -3,7 +3,7 @@
 window.GJ = {
   // Where "Contact us" goes: 'mailto:…', 'tel:…' or a form's address. Empty: the button shows but does nothing yet.
   // The nav and the hero's "Bring GymJody to your gym" go to the contact section either way.
-  CONTACT: '',
+  CONTACT: 'mailto:gymjody@devpixel.com',
   // The store listings. The official badges (assets/badges/) always show and link once set.
   // Google Play is live (28 Dec): put its listing address in play. The App Store is in review: it says "Coming soon" until appStore is set.
   STORES: { play: '', appStore: '' },

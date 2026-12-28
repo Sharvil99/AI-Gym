@@ -1213,6 +1213,18 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - Request rows show the note under the name and a photo icon when a photo was sent. Cancel request always shows.
 - **Checked:** both themes, Members and Equipment.
 
+### Mon 28 Dec · Website v2: the contact card and the co-brand card
+- **The ask (user, with screenshots):** "these two need to be designed better. in the gray card why is the sentence being cut in half? when there is so much space on the right … even the your gym and gj logo isn't looking proportional. shift the GJ to left and your gym after it."
+- **Co-brand card:**
+  - The GymJody lockup comes first, then a divider, then YOUR GYM. YOUR GYM is now 16/600 in ink rather than grey, so it holds its own beside the 24px wordmark.
+  - The line no longer stops at 560px. It runs across the card in two even lines.
+- **Contact card:** the developers had added email, WhatsApp and phone as underlined links in a row under Contact us. They're now three pill rows with an icon, the label and the value. A first try put them side by side as tiles, but at this width the email and numbers were cut off ("gymjody@de…"), so they're stacked instead. Contact us now opens the email.
+- **Checked:** night and day at 1440, and on a phone at 390. `Website-v2.zip` was rebuilt.
+- **Then, two cuts (user):** "should we remove the contact us button … even the descriptive line in the left side block is repetitive right? Personalised, trainer-approved workout guidance for every member of your gym." I agreed with both: the Email row opens the same email as the button, and the hero and benefits already say what the line says. The owners' card is now the eyebrow, "Bring GymJody to your gym." and the three contact rows. The Contact us buttons elsewhere (nav, hero) stay.
+  - **Discussed, not built:** the gap in the members' card ("Walk in with a plan."), where the store badges sit at the bottom of a card stretched to the owners' card height. I suggested moving the badges up under the text; the user didn't follow it and asked for the two cuts first.
+  - Checked night and day at 1440 and on a phone; zip rebuilt.
+- **Headings the same size (user):** "why are both the titles different size". "Bring GymJody to your gym." was up to 48px (I had enlarged it as the owners' main card) beside "Walk in with a plan." at up to 30px. I explained, recommended one size, then asked which size; the user, angry: "then why are you asking … stop wasting time." Both now use the shared card heading size (up to 30px). Rule: when I recommend something clear, build it rather than ask.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
