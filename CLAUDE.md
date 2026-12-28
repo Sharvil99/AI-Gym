@@ -13,7 +13,8 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 | File | What it is | Status |
 |---|---|---|
 | `App/GymJody.html` | Beginner member app plus its trainer app: 208 frames (136 member, 72 trainer app incl. 24 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
-| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms, the exercise library and handling reports: prototype, developer rules, 42 frames | **Build now** (pilot) |
+| `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms, the exercise library and handling reports: prototype, developer rules, 44 frames | **Build now** (pilot) |
+| `App/Owner Console.html` | The owner app on desktop (28 Dec): the owner's side of the trainer app in the admin pilot's style, plus a new Home page; Equipment has its own place in the sidebar. A working prototype and 38 reference screens. Self-contained: the admin's styles and icons are copied in | Draft for the user's review (28 Dec). The mobile owner app is unchanged until the user has discussed it (§3) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
 | `Website/index.html` + `Website/assets/` | The GymJody master brand website (9 Dec), adapted from the Iron Temple concept page with the brand brief's copy and real app screens; the hero phones run the app live (`make-live-app.py` → `assets/jody-live.html`); `make-share-file.py` builds `gym-jody-website-share.html`, one file with everything embedded, for sending | **Version 1**, kept as it is (user, 28 Dec: "keep ours as it is"). Menu fixed 28 Dec (§3a) |
@@ -539,6 +540,51 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 
 ---
 
+### Owner console on desktop (28 Dec, `App/Owner Console.html`)
+
+The ask (user, 28 Dec): "Next we need to make the owner app desktop version needs to have same features as the app however we don't have to arrange equipments inside the menu actually. We can follow our admin style for this one. Make a home page as well which is not there currently."
+
+- **Same features as the app's owner view:**
+  - **Members:** every member with their trainer, invited first, then in the gym.
+    - Filters: All, In the gym, Ending soon, Ended, Invited, with counts; a filter at 0 is hidden.
+    - Search by name or phone.
+  - **Member record:** trainer with Change; membership with Renew; the plan read only; November attendance; the profile from onboarding; body values; workouts; help requests.
+  - **Members' invites:** Add member, plus the invited member's pop-up with Edit and Remove.
+  - **Trainers:** today's shift, members, in the gym, degree, experience and joining month.
+  - **A trainer's page:** the profile with Edit and the certificates list, and their members.
+    - Add members: from other trainers, grouped by trainer.
+    - Move members: the list becomes a selection, then a trainer is picked.
+    - Remove trainer: move members first, then confirm.
+  - **Add trainer:** name and number, then degree, certificates and experience, all optional.
+  - **Account:** Profile, Theme, Report a problem (issue type, photo button in the box) and Log out, which asks first.
+  - **Sign in:** mobile number and code.
+- **Not for the owner, as in the app:** Plans and Help stay with trainers. Messages stay out too (no owner chat, 4 Dec).
+- **Changed for desktop:**
+  - **The layout:** the admin's sidebar holds Home, Members, Trainers and Equipment; the account row sits at the bottom.
+  - **Equipment:** has its own page, not a row in More.
+    - Out of order comes first, with who marked it and when.
+    - One click marks a station out of order or back in order. Mark out of order shows on a row's hover, since 24 identical buttons read as noise.
+  - **Forms:** Add member and Add trainer are one pop-up each, with no steps and no drawn keyboard (those were for the phone).
+    - Dates use the date field, with the 1 / 3 / 6 / 12-month chips.
+    - Same checks as the app: 10 digits, 6–9, and numbers already in use.
+  - **Pages, not sheets:** a member and a trainer are pages with a back link that remembers where you came from (Home, Members, a trainer).
+- **Filters are tabs, and owners can request equipment (user, 28 Dec):** "arrange the tabs better right above the table would be better no need for this pill style there. these tabs are merging with the search bar taking its space. Also add equipment request button just like add member."
+  - **Members and Equipment:** the pill filters became underline tabs (the admin's `.ptabs`) on their own row, right above the table, with counts. A tab at 0 is hidden unless it's the open one. Search sits alone on the right of the card header. The column titles sit in a soft rounded band under the tabs (user, 28 Dec, "fix the table": they had been hugging the tab line).
+  - **Request equipment:** a main button top right of Equipment, like Add member. It opens a pop-up with Equipment (name), Type, Quantity (1 to start), a Note (optional) and the photo button in the box. Send request stays off until a name and a type are in.
+  - **Requested tab:** it follows Out of order and the types. It lists what was asked for (× N when more than one; the note under the name; a photo icon when one was attached), with type and the date sent, and Cancel request on every row. After sending, the page opens on it. The card's sub-line adds "· N requested". Sample: Hip thrust machine, sent 16 Nov. Frames 40b, 40c.
+  - **Our side (user, 28 Dec: "Add equipment request in the admin too. in the gym details page we have equipment tab anyway there we can have it"):** see Admin pilot rules, "Equipment requests".
+  - **Not built:** what the owner sees once a request is added or declined. See Open questions.
+- **Degree stays one typed field (user, 28 Dec):** asked "What if trainer has multiple degrees?"; I proposed a list like Certificates, and the user said "no not a list let them type it we cant cover every random degree." Several degrees go in the one field as typed ("B.Sc. Physical Education, M.Sc. Sports Science"). Nothing changed in the app, the admin or the console.
+- **Home (new):** plain counts and lists, no targets.
+  - **Four counts, each opening its list:** In the gym now (with visits today), Members (with invited, not signed in), Ending soon (7 days or fewer, with ended), Out of order (of 24 stations).
+  - **Visits this week by day:** today in the accent; days to come dashed. Counted from Start workout's location check.
+  - **Trainers today:** shift, members, in the gym.
+  - **Memberships:** ending soon, then ended, five at most with View all N; Renew on each row.
+  - **Not signed in yet:** the invited members.
+- **Every member opens** (in the app only Arjun's row did). Members other than Arjun get generated sample attendance and onboarding answers.
+- **Mobile owner app: not changed (user, 28 Dec):** "we should also update the owner app for the mobile next but I need to discuss that first. So I'll get approval on that." Don't touch the app's owner screens until the user comes back with a decision.
+- **Defaults to confirm** are in Open questions ("Owner console").
+
 ## 4. Sets & reps tracking is parked
 
 **Parked on 26 Nov 2026.** This covers Couldn't complete, the rep scroller, in-workout weight adjustment and feedback only after a full exercise.
@@ -598,6 +644,7 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
 | "Their plan and their calendar attendance" | Built as each member's plan and attendance calendar. Confirm the user didn't mean trainer attendance |
 | Should the owner see Plans and Help? | Left out: approving plans and help requests stay with trainers. A manager who also coaches might want them |
 | Trainer chat on the trainer side | Built 4 Dec (Messages tab, own members only). Still open: can a trainer message another trainer's member (e.g. covering a shift)? Should the owner see or join chats? Voice notes and photos from the trainer side? |
+| Owner console (28 Dec) | Built on defaults, to confirm. **Home:** is it the right set (four counts, visits by day, trainers today, memberships ending with Renew, invited not signed in)? **Body values:** the owner sees them on the member record, as in the app, but not the scan files (the earlier rule: the member and their trainer only). **Equipment:** one click, with no confirmation. **Forms:** one pop-up instead of steps. **Theme:** it lives in the account menu. **Address:** `owner.gymjody.app` is a placeholder. **Equipment requests:** settled 28 Dec, they reach our team on the gym's Equipment tab in the admin. Still open: does the owner see Added / Declined, or does an added machine simply appear in the list? Should a request also show in the Gyms list or the sidebar, so our team sees it without opening the gym? **Managers:** do they get the same console? And should the mobile owner app take any of this (Home, Equipment out of More)? Waiting on the user's discussion |
 
 ---
 
@@ -695,6 +742,12 @@ They hadn't fully reviewed the Gym Companion trainer screens. Build on these thr
   - **Adding equipment says what it unlocked:** "1 item added · 2 new exercises" (Equipment tab and Add a gym's step 3).
   - **Sample data fixed to match:** the reference gym's "Adjustable incline bench" and "Seated cable row" now use their catalog names (Adjustable bench, Cable row station); Barbell Back Squat needs only the Power rack (the catalog's rack comes with its 20 kg bar); Pulse's Overview says 1 without a photo (it said 2 while the Equipment tab said 1).
   - **Not built (my suggestions, waiting on the user):** a per-gym Hide; a flag for equipment that unlocks nothing; the developer's "map from the gym exercise tab" (see Open questions).
+- **Equipment requests (user, 28 Dec):** "Add equipment request in the admin too. in the gym details page we have equipment tab anyway there we can have it." What the owner sends from the owner console's Request equipment shows on that gym's **Equipment tab**.
+  - **Requests card:** a card above the equipment table, only while requests are open. "Requests" with the count; each row has a camera tile when a photo came with it (otherwise the dumbbell), the name (× N when more than one), the type and the note, who sent it ("Suresh Menon · Owner") and when, then **Decline** and **Add**. The list scrolls inside the card after three rows.
+  - **Add:** opens the usual Add equipment pop-up with the request's name in the search, ticked when the catalog has it. Adding closes the request ("1 item added · 1 new exercise · request closed"). When the catalog doesn't have it, New equipment is there as usual. Closing the pop-up keeps the request.
+  - **Decline:** takes effect at once, with Undo in the toast, like Remove.
+  - **The tab:** Equipment gets a small orange dot while requests are open.
+  - **Sample:** Iron Temple Banjara Hills has Leg extension (with a photo and a note, 22 Nov) and Hip thrust machine (16 Nov) from Suresh Menon; the reference frames show the same for Pulse, from Kavitha Rao. Frames 12c, 13d.
 - **Gym page in tabs (user, 7 Dec):** "remove the locked feature block and we need to have the list of members in the gym in a table and we should probably break down the page into tabs, this additional info is also there", with a screenshot of the live build's gym page (Gym card with Equipment / Trainers / Logo, Gym card with Brand, Owner, Manager, Gym phone, Location, and More details: Short name, Website, Instagram, Gym type, Opening hours). Asked three things; answers:
   - **Tabs:** Overview · Members · Equipment · Trainers · Details (picked), then **Exercises** after Equipment (8 Dec, below). The header (back link, name with status, View) stays above them; each tab fills the rest and its table scrolls inside the card.
     - **Overview:** setting up = Setup (logo, equipment, trainers with the meter), **Going live** (the date and "Goes live on this date once equipment is in", or "Date passed · waiting on …" in orange) and Contacts. Live = four counts that open their tab (Members "16 signed in", Trainers, Equipment "2 without a photo", Live since "3 days"), the Setup rows with Edit (unchanged), and Contacts (owner, manager, gym phone, owner console).
@@ -767,6 +820,7 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026, synced with the HT
   - the website changes after the 10 Dec sync: the mark, the Home tab and fuller Home, the coaching cards and the steps
   - orange on light (11 Dec): the website's day pages and white sections, and the admin's input focus ring, which is still green in Figma
   - the website's version 2 (`Website-v2/`, 28 Dec) and its four document pages
+  - the owner console on desktop (`App/Owner Console.html`, 28 Dec), and the admin's equipment requests (12c, 13d)
 
 | Page | Contents |
 |---|---|

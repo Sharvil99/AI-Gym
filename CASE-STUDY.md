@@ -35,7 +35,7 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
 | Dates | 19 Nov – 9 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | GymJody: 208 frames (136 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 49 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 42 frames, prototype and developer rules. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | GymJody: 208 frames (136 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 49 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -1142,6 +1142,77 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Then (user):** "it's live on Play Store but App Store iOS is under review, so for that we do have to say coming soon." The Google Play badge now stands on its own; "Coming soon" sits only under the App Store badge. The Play listing's address is still to be added in `site.js`, since it isn't in the repo.
 - **Version 1 unchanged.**
 
+### Mon 28 Dec · The owner app on desktop (built)
+- **The ask (user):** "Next we need to make the owner app desktop version needs to have same features as the app however we don't have to arrange equipments inside the menu actually. We can follow our admin style for this one. Make a home page as well which is not there currently."
+- **Built:** `App/Owner Console.html`, a working prototype and 36 reference screens, on the admin pilot's styles (copied into the file).
+  - **Sidebar:** Home, Members, Trainers, Equipment; the owner's account row at the bottom.
+  - **Account menu:** Profile, Theme (Dark / Light), Report a problem, Log out.
+- **Home, new:** four counts that open their lists.
+  - The counts: in the gym now, members, ending soon, out of order.
+  - Visits this week by day.
+  - Trainers today.
+  - Memberships ending, with Renew.
+  - Invited members who haven't signed in.
+  - Counts and dates only, no targets.
+- **The app's owner features, laid out for a laptop:**
+  - **Members:** a table with filters and search. A member's page has the trainer (Change), the membership (Renew), the plan (read only, Jod.ai's plan approved by the trainer), attendance, profile, body, workouts and help.
+  - **Trainers:** a table, and each trainer's page. It has the profile (Edit, certificates), members, Add members, Move members, and Remove trainer, which moves the members first.
+  - **Add member and Add trainer:** one pop-up each instead of steps, with the same number checks.
+  - **Equipment:** its own page instead of a row in More. Out of order first, one click either way.
+- **Every member row opens** (in the app, only Arjun's did).
+- **Fixed before showing:**
+  - The admin's `.soon` badge style made "Ends in 3 days" uppercase, and its field style boxed every div inside a form field (certificates, the photo thumbnail).
+  - Selected rows showed empty checkboxes.
+  - Home counted 24 members where the sidebar and Members said 25. All counts now include invited members.
+  - An invited row's phone ran off the card.
+  - The sentences under the Add member and Add trainer titles were removed (rule 4).
+  - Mark out of order now shows on a row's hover.
+  - A trainer's page lost its back link to Home after opening a member.
+- **Checked:** every screen in dark and light. These flows clicked through:
+  - add, edit and remove an invite
+  - renew from today and from the day after the end
+  - change trainer
+  - move members, then remove the trainer
+  - add a trainer, then Add members
+  - edit a trainer's profile
+  - mark equipment out of order
+  - report a problem
+  - log out and sign in again
+- **Then (user, mid-turn):** "we should also update the owner app for the mobile next but I need to discuss that first. So I'll get approval on that." The mobile owner app is unchanged.
+- **Defaults to confirm:** Home's contents; the owner seeing body values but not scan files; one-click equipment; pop-up forms; Theme in the account menu.
+
+### Mon 28 Dec · Owner console: tabs above the table, Request equipment
+- **The ask (user):** "arrange the tabs better right above the table would be better no need for this pill style there. these tabs are merging with the search bar taking its space. Also add equipment request button just like add member."
+- **Built:**
+  - **Tabs:** on Members and Equipment the pills are now underline tabs with counts, on their own row right above the table. Search stands alone on the right of the card header, wider.
+  - **Request equipment:** a main button on Equipment, like Add member. The pop-up asks for Equipment, Type, Quantity and an optional Note with a photo. Sent requests sit in a new **Requested** tab with the date, and Cancel request shows on hover.
+- **Self-review:** the tab labels line up with the table's first column. On the Requested tab, the "Requested" tag repeated the tab's name, so the column became Sent with the date only.
+- **Checked:** both themes. Flow: send is off until a name and type are in; sending opens Requested with the new row and a toast; Cancel request removes it; at 0 the tab shows "No requests".
+- **Asked mid-turn (user):** "What if trainer has multiple degrees?" Answered in chat with a recommendation (Degree as a list like Certificates). Nothing built yet.
+- **Open:** where a request reaches our team, and whether the owner hears back.
+
+### Mon 28 Dec · Equipment requests reach the admin; Degree stays typed
+- **Degree (user):** "no not a list let them type it we cant cover every random degree." My list proposal was dropped; nothing changed.
+- **The ask (user):** "Add equipment request in the admin too. in the gym details page we have equipment tab anyway there we can have it."
+- **Built in `App/Platform Admin Pilot.html`:**
+  - A **Requests** card sits above the gym's equipment table, only while requests are open. Each request shows the name, type, note, photo, who sent it and when, with **Decline** (Undo) and **Add**.
+  - Add opens the existing catalog pop-up with the name searched and ticked. Adding closes the request.
+  - The Equipment tab gets an orange dot while requests are open.
+  - Frames 12c and 13d.
+- **Self-review:** the card first used the default card padding, so its rows didn't line up with the table under it. They now share the same edges.
+- **Checked:** both themes. Live flow on Iron Temple: Add on Leg extension opens the catalog on it, ticked, and adding gives "1 item added · 1 new exercise · request closed". Decline, then Undo, brings it back. Closing the pop-up keeps the request, and Add equipment afterwards opens with an empty search.
+- **Open:** whether the owner sees Added / Declined; whether requests should also show outside the gym page.
+
+### Mon 28 Dec · Owner console: the table under the tabs fixed
+- **The ask (user):** a screenshot of the Requested tab, then "fix the table".
+- **What was wrong:**
+  - Once the filters moved into tabs, the column titles sat right under the tab line, with almost no space above them.
+  - A sent request showed only its name, type and date. The note and photo the owner sent were missing, and Cancel request appeared only on hover, so the row looked dead.
+- **Fixed:**
+  - On Members and Equipment, the column titles now sit in a soft rounded band right under the tabs, with even padding. The tabs' own line is gone, so the two read as one header.
+  - Request rows show the note under the name and a photo icon when a photo was sent. Cancel request always shows.
+- **Checked:** both themes, Members and Equipment.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -1321,6 +1392,13 @@ One table per feature: every version, why it changed, and where the earlier vers
 | Fire orange and ice blue as illustration colours in the streak | 7 Dec | The Duolingo-style streak |
 | Orange #FF6B35 as the primary on light backgrounds on the website and the case study too (they used olive); lime stays on dark | 11 Dec | "Our primary color on light bg is orange" |
 
+**The owner's view**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 27–30 Nov | Owner and manager inside the trainer app: Members and Trainers tabs, member record, move and add members, remove trainer | Current on mobile | `App/GymJody.html` 62–68 |
+| 2 | 4 Dec | A More tab: Equipment, Theme, Report a problem, Log out | Current on mobile | 71b |
+| 3 | 28 Dec | Desktop console in the admin's style: a Home page, Equipment in the sidebar, pop-up forms, every member opens. The same day: filters as tabs above the table, Request equipment | Current on desktop ("make the owner app desktop version … make a home page as well"). Mobile waits on the user's discussion | `App/Owner Console.html` |
+
 ---
 
 ## Research and evidence
@@ -1406,11 +1484,17 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 - **Memberships:** Ending soon and Ended filters, a Membership card with Renew.
 - **More:** the compact card, Equipment, Theme, Report a problem, Log out.
 
-### Admin console: pilot (42 frames, prototype and developer rules)
+### Owner console: desktop (38 frames, prototype)
+- **Home:** in the gym now, members, ending soon, out of order; visits this week by day; trainers today; memberships ending with Renew; invited, not signed in.
+- **Members and the member record**, as in the app, every row opening.
+- **Trainers and a trainer's page:** Edit profile, certificates, Add members, Move members, Remove trainer.
+- **Equipment** on its own page, with Request equipment and a Requested tab; account menu with Profile, Theme, Report a problem, Log out; sign in by number and code.
+
+### Admin console: pilot (44 frames, prototype and developer rules)
 - **Sign in:** team email and a 6-digit code.
 - **Gyms:** the Gyms tab (every gym, filters, search) and the Brands tab (each brand, its branches, owner, members); a brand page.
 - **Add a gym:** a 3-step wizard (details including the Google Maps link, contacts, setup). Brand and branch are always asked.
-- **Equipment:** the whole catalog to tick at setup (search filters it), an Add equipment pop-up later, new items at the top, and New equipment for items not in the catalog (name, form cues, primary muscles, AI description). Up to 3 photos per machine, added on its row.
+- **Equipment:** the whole catalog to tick at setup (search filters it), an Add equipment pop-up later, new items at the top, and New equipment for items not in the catalog (name, form cues, primary muscles, AI description). Up to 3 photos per machine, added on its row. Owners' equipment requests (28 Dec) show on the gym's Equipment tab with Add and Decline.
 - **Gym setup:** done by Devpixel in one go after a site visit (details and logo, equipment, trainers). Equipment is picked from the whole catalog list. A gym goes live only when all three are in.
 - **Gym page in tabs (7 Dec):** Overview, Members (every member in a read-only table with filters and search), Equipment, Trainers, Details (including short name, gym type, opening hours, website, Instagram and the manager, all asked in Add a gym).
 - **Issues & feedback (7 Dec):** every report from every gym; filters by status, type and gym; the report beside the list with a status switch, team notes and activity.
