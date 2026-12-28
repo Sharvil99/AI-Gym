@@ -1091,6 +1091,57 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Kept on purpose:** the old path in `git show` lines (the file had that name in those commits), the lowercase file names (`gym-jody-website-share.html`, `gym-jody-mark-*.svg`), the `gymjody` wordmark, Jod.ai, and old Feature Bank screenshots. This log's history lines say when each name applied.
 - **Checked:** the five main pages load with no errors; nothing on screen says Gym Jody except the two `git show` paths in the Feature Bank.
 
+### Mon 28 Dec · Member onboarding guide with screens (built)
+- **The ask:** the team's 4-page *Member Onboarding Guide* (a PDF for gym owners and trainers): "can we make this better and easier maybe with images?"
+- **Built:** `Guides/GymJody Member Onboarding Guide.html`, printed to a 4-page A4 PDF in the business pitch's style (dark cover with lime, light pages with orange).
+  - **Cover:** the question new members have, the sign-up script, three phones (today's workout, an exercise, a help request), and the two tips (start with their goal; give them a reason to come back).
+  - **The five questions:** each has its sub-questions as short chips, a "Say" box with the line to use, and the screens that answer it (plan approved by the trainer and the 2-week check-in; Home, an exercise and How to; Get help and the waiting request; Profile's visits; the workout streak).
+  - **On the gym floor:** the five steps in a row, each under the screen the member sees at that step (invite, Goal & schedule, plan in review, the first exercise, Home), then what the gym gains and what the member gets, and the closing quote.
+  - Twelve dark screens captured from the app at 2x.
+- **Wording changed to match the app:** "Gym Jody" became GymJody. "Your trainer can … adjust your plan" became "your trainer approves every version of your plan, and every two weeks the app checks in". "Log a set" became "tick off a set". "Request help" became "tap Trainer". Every line was shortened.
+- **Left out:** the line about a future public showcase of member achievements, since it describes a feature that doesn't exist. Flagged to the user.
+- **Pushback (user):** "feels a bit too cluttered and congested and black is not easy to read in bg."
+- **Rebuilt the same day:**
+  - **Colour:** white pages throughout with orange, and the app's light-theme screens. The black cover and dark screens are gone.
+  - **Five pages, not four,** so each question has room:
+    1. the cover
+    2. questions 01–02
+    3. questions 03–04
+    4. question 05 and the two tips, which moved off the cover
+    5. the floor steps
+  - **One screen per question** (it was up to three). The grey tag chips became a short dotted list.
+  - **The floor steps** are a plain numbered list with no phones.
+  - **The closing quote** is plain text, not a black band.
+- **Then (user):** "make one version with phone screens black, I meant the black bg for the ppt was hard to read." Added a second version, `GymJody Member Onboarding Guide (dark screens).html` and its `_dark-screens.pdf`: the same white pages, with the app in dark theme and dark phone frames.
+
+### Mon 28 Dec · Version 2: walkthroughs stepped by hand, store badges, contact button (built)
+- **The ask:** "in the marketing website see it in action section what is this 0:29." It was the walkthrough's length (7 screens × 4.2 s). Then: "eww it makes no sense … normal people won't get it and even tech-savvy people won't wait so much, there is no obvious indication that we are displaying all the screens."
+- **Offered:** (1) every screen of the flow in one numbered row, no autoplay; (2) one phone with clear Next / Back and every step listed. **The user picked 2, "only edit version 2".**
+- **Built (`Website-v2/index.html`):**
+  - The autoplay, the progress bars, the play button and the "7 steps · 0:29" line are gone.
+  - Beside the phone: the title, "Step 3 of 7", and ‹ › buttons (‹ is off on the first step, › on the last), then all the steps listed with the current one marked by an accent bar and its line.
+  - Tapping a step, swiping the screen or the arrow keys move it too.
+  - The buttons first sat under the phone, below the fold at 1366 × 800, so they moved up beside the title. On phones the screen is smaller (220px) so the buttons show with it.
+  - Sub-line: "Step through the app as a member, a trainer or a gym owner."
+- **Then (user, mid-turn):** "also the contact card and the get it on google play isn't good. we should have the google play logo there."
+  - **Store badges:** the members' card shows the official Google Play and App Store badges (downloaded from Google and Apple into `assets/badges/`, not redrawn) under a small "Coming soon" tag. Each one links once `GJ.STORES` has its address; the tag goes when both do.
+  - **Contact us:** a full-strength button on all five pages. "Contact details to come" is gone, since the dim button beside it read as broken. It does nothing until `GJ.CONTACT` is set.
+- **Checked:** night, day and phone width. ‹ › and the step list work; the Owners tab stops at "Step 5 of 5"; no console errors.
+- **Pushback (user):** "the section with arrows feels disconnected, the arrow on top right, the mobile is on the left, we are changing the points and the position of the points as well is weird. Position when selected with the line giving a box feel."
+  - **The arrows:** ‹ Step 3 of 7 › now sits right under the phone, which is a little smaller so the arrows still fit on a 1366 × 800 laptop screen.
+  - **The step list:** every step's line is always shown, so nothing moves when the step changes. The accent bar and the indent on the current step are gone; it's marked only by brighter text and an accent number, with the other steps dimmer.
+- **Then (user):** "shift the point to the right a bit and increase the phone size." The gap between the phone and the steps grows with the window (64–120px, it was 64), and the phone is bigger: up to 340px wide (it was 300), sized from the window height so ‹ › still fit on a 1366 × 800 screen (275px there, 325px at 1440 × 900).
+- **Then (user, with a marked-up screenshot):** "the resting position of the 3rd point should be at the vertical center of the screen, vertically aligning with the mobile screen on the right, so let the left side scroll a bit more … same for the For trainers and owners section."
+  - **The cause:** step 3 was 464px tall against a 606px pinned phone, so the section ran out before step 3 reached the phone's middle.
+  - **How it works:** step 3 is now as tall as the pinned phone, so it comes to rest level with it (measured 3px apart at 1366 × 800).
+  - **For trainers and owners:** the phones pin at the middle of the window (they were pinned 120px from the top). The owners list is as tall as them, so it rests level with them (2px apart). On phones nothing pins, so neither changes there.
+- **Then (user):** "keep the old play button as well in the See it in action section, and also the descriptive line below the step title should come only when we are on that step or clicked on the step."
+  - **The play button** is back beside the title. Nothing plays until it's pressed. Then it moves on every 4.2 s, with a ring filling round the button, and stops on the last step; pressing it there starts again from step 1. The arrows and the list still work while it plays.
+  - **Each step's line** shows only on the current step.
+- **Then (user):** "after done create zip file, delete the other zip file I made for this folder earlier." Deleted the user's `Website-v2.zip` from 11:40 and made a new one from the current folder (55 files, 2.1 MB). `Website.zip` (version 1, 9 Dec) was left alone.
+- **Then (user):** "it's live on Play Store but App Store iOS is under review, so for that we do have to say coming soon." The Google Play badge now stands on its own; "Coming soon" sits only under the App Store badge. The Play listing's address is still to be added in `site.js`, since it isn't in the repo.
+- **Version 1 unchanged.**
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.

@@ -16,7 +16,7 @@
 <!--
   GymJody website, version 2 (27 Dec 2026): the manager's brief. One page for gym owners (introduction, what the app does for members,
   trainers and owners, benefits, FAQ), "Bring GymJody to your gym" / Contact us as the main action, the store links for members of partner
-  gyms once the apps are live, and the four required pages (privacy policy, terms, support, account deletion), drafts until the legal review.
+  gyms (Google Play live 28 Dec, App Store in review), and the four required pages (privacy policy, terms, support, account deletion), drafts until the legal review.
   Built from Website/index.html (version 1, four pages), which stays as it is; same sections, same style.
   Contact and store links: set GJ.CONTACT and GJ.STORES in assets/site.js. Screens and the live app: python3 Website-v2/build.py
 -->
@@ -103,15 +103,17 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 :root[data-theme="light"] .c-vis::after{display:none}
 
 /* how it works: sticky phone, steps scroll past */
-.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:24px}
+.how-grid{--pw:clamp(230px,calc((100vh - 200px) * .46),330px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:24px}
 .how-steps .step{min-height:58vh;display:flex;flex-direction:column;justify-content:center;max-width:480px}
 .how-steps .step:first-child{min-height:48vh}
+/* the last step is as tall as the pinned phone, so it comes to rest level with it before the section scrolls on */
+.how-steps .step:last-child{min-height:max(58vh,calc(var(--pw) * 2.07 + 34px));padding-bottom:34px}
 .step .num{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:Jost,Inter,sans-serif;font-weight:500;transition:background .3s,color .3s}
 .step.on .num{background:var(--acc-p);color:var(--acc-ink-p)}
 .step h3{font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;margin-top:28px}
 .step p{font-size:17px;line-height:1.6;color:var(--body-p);margin-top:14px}
 .step .inline-phone{display:none}
-.how-sticky{--pw:clamp(230px,calc((100vh - 200px) * .46),330px);position:sticky;top:calc((100vh - var(--pw) * 2.07 - 34px) / 2 + 28px);height:max-content;align-self:start}
+.how-sticky{position:sticky;top:calc((100vh - var(--pw) * 2.07 - 34px) / 2 + 28px);height:max-content;align-self:start}
 .how-sticky .phone{--pw:inherit;margin-inline:auto}
 .how-dots{display:flex;gap:8px;justify-content:center;margin-top:26px}
 .how-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
@@ -120,24 +122,31 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 .prompts .lbl{font-family:Jost,Inter,sans-serif;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;color:var(--mute);margin-right:8px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-size:14px;color:var(--ink);background:var(--paper)}
 
-/* walkthroughs: video-style player */
+/* walkthroughs: one phone, stepped by hand (no autoplay) */
 .video{background:radial-gradient(900px 520px at 15% 0%,var(--glow-video),transparent 60%),var(--bg-d)}
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card-d);border:1px solid var(--edge-d);margin-top:32px}
 .tabs button{height:42px;padding:0 22px;border-radius:999px;font-family:Jost,Inter,sans-serif;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d);transition:background .2s,color .2s}
 .tabs button[aria-selected="true"]{background:var(--inv-bg);color:var(--inv-fg)}
-.player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;margin-top:24px;padding:40px 48px;border-radius:32px;background:var(--card-d);border:1px solid var(--edge-d)}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(64px,8vw,120px);align-items:center;margin-top:24px;padding:40px 48px;border-radius:32px;background:var(--card-d);border:1px solid var(--edge-d)}
 .player .phone{--pw:320px}
 .player .pv .phone{--pw:inherit}
-.player .pv{--pw:clamp(240px,calc((100vh - 200px) * .44),300px);width:var(--pw)}
-.player .bars{display:flex;gap:4px;margin:22px auto 0;width:78%}
-.player .bars i{flex:1;height:3px;border-radius:2px;background:var(--bar);overflow:hidden}
-.player .bars i b{display:block;height:100%;width:0;background:var(--fg-d)}
-.player .bars i.done b{width:100%}
+.player .pv{--pw:clamp(240px,calc((100vh - 250px) * .5),340px);width:var(--pw)}
+.vnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.vnav button{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge-d);color:var(--fg-d);transition:background .2s,color .2s,opacity .2s}
+.vnav button:hover:not(:disabled){background:var(--acc-d);color:var(--acc-ink-d);border-color:transparent}
+.vnav button:disabled{opacity:.3;cursor:default}
+.vnav button svg{width:20px;height:20px}
+.vnav .count{font-family:Jost,Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-d);white-space:nowrap}
+.vnav .count b{color:var(--fg-d);font-weight:600}
+.player .pv .scr{touch-action:pan-y;cursor:grab}
+.play{position:relative;flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc-d);color:var(--acc-ink-d);display:grid;place-items:center}
+.play svg.ic{width:20px;height:20px}
+.play svg.ring{position:absolute;inset:-5px;width:66px;height:66px;transform:rotate(-90deg);pointer-events:none}
+.play svg.ring circle{fill:none;stroke:var(--acc-d);stroke-width:2;stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201;opacity:0;transition:opacity .2s}
+.play.on svg.ring circle{opacity:1}
 .ch-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .ch-head h3{font-size:clamp(24px,2.4vw,32px);font-weight:500;letter-spacing:-.03em}
 .ch-head .meta{font-family:Jost,Inter,sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-d);margin-top:8px}
-.play{flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc-d);color:var(--acc-ink-d);display:grid;place-items:center}
-.play svg{width:20px;height:20px}
 .chapters{list-style:none;margin-top:22px;border-top:1px solid var(--rule-d)}
 .chapters li button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:14px 0;border-bottom:1px solid var(--rule-d);color:var(--dim-d);transition:color .2s}
 .chapters li button:hover{color:var(--soft-d)}
@@ -147,6 +156,9 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 .chapters b + span{display:block;font-size:14px;line-height:1.5;font-weight:300;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
 .chapters li.on b + span{max-height:64px;opacity:1;margin-top:4px}
 .chapters li.on button{color:var(--fg-d)}
+.chapters li:not(.on) button{color:var(--faint-d)}
+.chapters li:not(.on) button:hover{color:var(--soft-d)}
+.chapters li.on b + span{color:var(--soft-d)}
 .chapters li.on .n{color:var(--acc-d)}
 .vnote{font-size:12px;color:var(--faint-d);margin-top:18px}
 
@@ -219,7 +231,12 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 .benefits .big{font-size:clamp(26px,2.5vw,32px);font-weight:400;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
 .benefits p{max-width:340px;margin-top:14px}
 #team .gyms-grid{align-items:start}
-#team .gym-phones{position:sticky;top:120px;padding-bottom:40px}
+/* the phones pin at the middle of the window; the owners list is as tall as them, so it comes to rest level with them */
+#team{--tp:270px;--th:calc(var(--tp) * 2.07)}
+#team .gym-phones .phone{--pw:var(--tp)}
+#team .gym-phones{position:sticky;top:calc((100vh - var(--th)) / 2 + 28px);height:var(--th);align-items:flex-start}
+#team .role:last-child{min-height:var(--th);display:flex;flex-direction:column;justify-content:center}
+#team .role:last-child h3{margin-top:0}
 .role h3{font-family:Jost,Inter,sans-serif;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:48px}
 .role .caps{margin-top:16px}
 .caps .k svg{width:20px;height:20px;display:block}
@@ -232,8 +249,15 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
 .access.contact .box{padding:clamp(36px,4.6vw,60px)}
 .access.contact .box.dark h3{font-size:clamp(32px,3.6vw,48px);letter-spacing:-.035em;line-height:1.05}
 .access.contact .box.dark p{font-size:17px}
-.access .stores{gap:12px}
-.access .stores .soon{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--body-p)}
+.access .stores{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.access .stores .soon{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-family:Jost,Inter,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--body-p)}
+.badges{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 16px}
+.badge-soon{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.badge-soon .soon{font-size:11px}
+.badge{display:block;line-height:0;border-radius:10px;transition:transform .2s}
+.badge[href]:hover{transform:translateY(-2px)}
+.badge img{display:block;height:48px;width:auto}
+.badge.gp img{height:72px;margin:-12px -11px}
 .access .stores .soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc-p);box-shadow:0 0 0 4px var(--acc-soft-p)}
 
 /* responsive */
@@ -241,8 +265,8 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
   .stage .p-side{--pw:240px;margin-top:80px}
   .stage .p-main{--pw:290px}
   .t-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .player{gap:44px;padding:36px}
-  .player .pv{--pw:min(280px,calc((100vh - 200px) * .44))}
+  .player{gap:56px;padding:36px}
+  .player .pv{--pw:clamp(240px,calc((100vh - 250px) * .5),300px)}
 }
 @media (max-width:900px){
   .stage{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 88px;gap:24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -255,11 +279,13 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
   .c-vis{height:300px}
   .how-grid{grid-template-columns:1fr;gap:0}
   .how-sticky{display:none}
-  .how-steps .step,.how-steps .step:first-child{min-height:0;padding:44px 0;border-top:1px solid var(--line);max-width:none}
+  .how-steps .step,.how-steps .step:first-child,.how-steps .step:last-child{min-height:0;padding:44px 0;border-top:1px solid var(--line);max-width:none}
   .step .inline-phone{display:block;margin-top:34px}
   .step .inline-phone .phone{--pw:min(300px,78vw);margin-inline:auto}
   .player{grid-template-columns:1fr;padding:28px 20px;justify-items:center}
   .player .ch{width:100%}
+  .player{gap:24px}
+  .player .pv{--pw:min(220px,calc((100svh - 260px) * .44))}
   .gyms-grid{grid-template-columns:1fr;gap:80px}
   .gym-phones .phone{--pw:min(240px,42vw)}
   .f-grid{grid-template-columns:1fr 1fr}
@@ -293,7 +319,9 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
   .chapters b + span{transition:none}
 }
 @media (max-width:900px){
-  #team .gym-phones{position:static;padding-bottom:0}
+  #team .gym-phones{position:static;height:auto}
+  #team .role:last-child{min-height:0;display:block}
+  #team .role:last-child h3{margin-top:48px}
   .access.contact{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -438,18 +466,20 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
   <div class="wrap">
     <div class="eyebrow reveal">See it in action</div>
     <h2 class="d h2 reveal" style="margin-top:22px">One app. <span class="grad">Three ways in.</span></h2>
-    <p class="sub reveal">Short walkthroughs for members, trainers and gym owners. Pick yours.</p>
+    <p class="sub reveal">Step through the app as a member, a trainer or a gym owner. Pick yours.</p>
     <div class="tabs" role="tablist" aria-label="Walkthroughs">
       <button role="tab" id="tab-members" aria-selected="true" aria-controls="player" data-track="members">Members</button>
       <button role="tab" id="tab-trainers" aria-selected="false" aria-controls="player" data-track="trainers" tabindex="-1">Trainers</button>
       <button role="tab" id="tab-owners" aria-selected="false" aria-controls="player" data-track="owners" tabindex="-1">Owners</button>
     </div>
     <div class="player reveal" id="player" role="tabpanel" aria-labelledby="tab-members">
-      <div class="pv"><div class="phone"><div class="scr" id="vscr"></div></div><div class="bars" aria-hidden="true"></div></div>
+      <div class="pv"><div class="phone"><div class="scr" id="vscr"></div></div>
+        <div class="vnav"><button id="vprev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="count" id="vcount" aria-live="polite"></span><button id="vnext" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      </div>
       <div class="ch">
         <div class="ch-head">
-          <div><h3 id="vtitle">For members</h3><div class="meta" id="vmeta"></div></div>
-          <button class="play" id="vplay" aria-label="Pause walkthrough"></button>
+          <h3 id="vtitle">For members</h3>
+          <button class="play" id="vplay" aria-label="Play walkthrough"><svg class="ring" viewBox="0 0 66 66" aria-hidden="true"><circle cx="33" cy="33" r="32"/></svg><span id="vplayic"></span></button>
         </div>
         <ol class="chapters" id="vchapters"></ol>
         <p class="vnote">Walkthroughs use sample data from an example gym.</p>
@@ -544,13 +574,15 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
         <div class="eyebrow">For gym owners</div>
         <h3>Bring GymJody to your gym.</h3>
         <p>Personalised, trainer-approved workout guidance for every member of your gym.</p>
-        <div class="act"><a href="#" class="btn btn-l" data-contact>Contact us</a><span class="soon" data-contact-soon>Contact details to come</span></div>
+        <div class="act"><a href="#" class="btn btn-l" data-contact>Contact us</a></div>
       </div>
       <div class="box reveal" id="members">
         <div class="eyebrow">For members of partner gyms</div>
         <h3>Walk in with a plan.</h3>
         <p>GymJody comes through your gym. Ask at your gym's front desk whether they offer it.</p>
-        <div class="act stores" data-stores><span class="soon">Coming soon to Google Play and the App Store</span></div>
+        <div class="act stores" data-stores>
+          <div class="badges"><a class="badge gp" data-store="play" aria-disabled="true"><img src="assets/badges/google-play.png" width="646" height="250" alt="Get it on Google Play"></a><span class="badge-soon"><a class="badge as" data-store="appStore" aria-disabled="true"><img src="assets/badges/app-store.svg" width="120" height="40" alt="Download on the App Store, coming soon"></a><span class="soon" data-store-soon="appStore">Coming soon</span></span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -643,7 +675,7 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
   if ('IntersectionObserver' in window){ const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) showStep(+e.target.dataset.step); }), { rootMargin:'-45% 0px -45% 0px' }); steps.forEach(s => so.observe(s)); }
   showStep(0);
 
-  // walkthroughs: a video-style player made of real app screens. SRC is swapped for embedded images in the single-file share copy
+  // walkthroughs: one phone of real app screens, stepped by hand (‹ ›, a step in the list, a swipe or the arrow keys); no autoplay
   const SRC = shotSrc;
   const TRACKS = {
     members:{ title:'For members', steps:[
@@ -667,41 +699,51 @@ section{padding:clamp(72px,8.5vw,128px) 0;position:relative}
       ['66b', 'Move members', 'Reassign members between trainers in a few taps.'],
       ['72', 'Keep equipment up to date', 'Mark a station out of order so plans skip it.'] ] },
   };
+  const scr = document.getElementById('vscr'), list = document.getElementById('vchapters'), title = document.getElementById('vtitle'), panel = document.getElementById('player');
+  const prev = document.getElementById('vprev'), next = document.getElementById('vnext'), count = document.getElementById('vcount');
+  const play = document.getElementById('vplay'), playIc = document.getElementById('vplayic'), ring = play.querySelector('circle');
+  const ICON_PAUSE = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const ICON_PLAY = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+  // play: optional, off until pressed; moves on every STEP_MS (the ring fills), stops on the last step
   const STEP_MS = 4200;
-  const scr = document.getElementById('vscr'), bars = document.querySelector('.player .bars'), list = document.getElementById('vchapters'), title = document.getElementById('vtitle'), meta = document.getElementById('vmeta'), play = document.getElementById('vplay'), panel = document.getElementById('player');
-  const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
-  let track = 'members', idx = 0, playing = !reduce, inView = false, t0 = 0, elapsed = 0, raf = 0;
-  const fmt = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  let track = 'members', idx = 0, playing = false, inView = false, t0 = 0, elapsed = 0;
+  const setPlaying = p => { playing = p; playIc.innerHTML = p ? ICON_PAUSE : ICON_PLAY; play.classList.toggle('on', p); play.setAttribute('aria-label', p ? 'Pause walkthrough' : 'Play walkthrough'); elapsed = 0; t0 = performance.now(); ring.style.strokeDashoffset = 201; };
+  function tick(now){
+    if (playing && inView){
+      elapsed = now - t0; ring.style.strokeDashoffset = 201 * (1 - Math.min(1, elapsed / STEP_MS));
+      if (elapsed >= STEP_MS){ const n = TRACKS[track].steps.length; if (idx < n - 1) go(idx + 1); if (idx >= n - 1) setPlaying(false); }
+    } else t0 = now - elapsed;
+    requestAnimationFrame(tick);
+  }
   function load(name){
-    track = name; idx = 0; elapsed = 0; const T = TRACKS[name];
-    title.textContent = T.title; meta.textContent = `${T.steps.length} steps · ${fmt(T.steps.length * STEP_MS)}`;
+    track = name; const T = TRACKS[name];
+    title.textContent = T.title;
     scr.innerHTML = T.steps.map(([f, h], k) => `<img src="${SRC(f)}" data-k="${f}" width="390" height="844" alt="${h}" style="opacity:${k ? 0 : 1}" ${k ? 'loading="lazy"' : ''}>`).join('');
-    bars.innerHTML = T.steps.map(() => '<i><b></b></i>').join('');
     list.innerHTML = T.steps.map(([, h, p], k) => `<li><button data-i="${k}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span><b>${h}</b><span>${p}</span></span></button></li>`).join('');
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => { const on = b.dataset.track === name; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) panel.setAttribute('aria-labelledby', b.id); });
     go(0);
   }
   function go(i){
-    const T = TRACKS[track]; idx = (i + T.steps.length) % T.steps.length; elapsed = 0; t0 = performance.now();
-    [...scr.children].forEach((im, k) => im.style.opacity = k === idx ? 1 : 0);
-    [...bars.children].forEach((b, k) => { b.classList.toggle('done', k < idx); b.firstChild.style.width = k < idx ? '100%' : '0'; });
+    const n = TRACKS[track].steps.length; idx = Math.max(0, Math.min(n - 1, i));
+    [...scr.children].forEach((im, k) => { im.style.opacity = k === idx ? 1 : 0; if (Math.abs(k - idx) <= 1) im.loading = 'eager'; });
     [...list.children].forEach((li, k) => { li.classList.toggle('on', k === idx); li.firstChild.setAttribute('aria-current', k === idx ? 'step' : 'false'); });
+    count.innerHTML = `Step <b>${idx + 1}</b> of ${n}`;
+    prev.disabled = idx === 0; next.disabled = idx === n - 1;
+    elapsed = 0; t0 = performance.now(); ring.style.strokeDashoffset = 201;
   }
-  function tick(now){
-    if (playing && inView){
-      elapsed = now - t0; const b = bars.children[idx]; if (b) b.firstChild.style.width = Math.min(100, elapsed / STEP_MS * 100) + '%';
-      if (elapsed >= STEP_MS) go(idx + 1);
-    } else t0 = now - elapsed;
-    raf = requestAnimationFrame(tick);
-  }
-  const setPlaying = p => { playing = p; play.innerHTML = p ? ICON_PAUSE : ICON_PLAY; play.setAttribute('aria-label', p ? 'Pause walkthrough' : 'Play walkthrough'); };
-  play.addEventListener('click', () => setPlaying(!playing));
+  prev.addEventListener('click', () => go(idx - 1));
+  next.addEventListener('click', () => go(idx + 1));
   list.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); });
+  panel.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); } });
+  let sx = null;
+  scr.addEventListener('pointerdown', e => { sx = e.clientX; });
+  scr.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); });
+  scr.addEventListener('pointercancel', () => { sx = null; });
   document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-track]'); if (b) load(b.dataset.track); });
-  document.querySelector('.tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const tabs = [...document.querySelectorAll('.tabs [role="tab"]')], k = tabs.findIndex(b => b.dataset.track === track); const n = tabs[(k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; load(n.dataset.track); n.focus(); });
+  document.querySelector('.tabs').addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.stopPropagation(); const tabs = [...document.querySelectorAll('.tabs [role="tab"]')], k = tabs.findIndex(b => b.dataset.track === track); const n = tabs[(k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; load(n.dataset.track); n.focus(); });
+  play.addEventListener('click', () => { if (!playing && idx === TRACKS[track].steps.length - 1) go(0); setPlaying(!playing); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; }), { threshold:.35 }).observe(panel); else inView = true;
-  setPlaying(playing); load('members'); raf = requestAnimationFrame(tick);
+  setPlaying(false); load('members'); requestAnimationFrame(tick);
 })();
 </script>
 </body>

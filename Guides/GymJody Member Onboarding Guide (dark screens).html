@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GymJody · Member onboarding guide</title>
+<!-- Source of Guides/GymJody_Member_Onboarding_Guide_2026-12-28_dark-screens.pdf (A4, 5 pages; the same guide as the light-screens version, with the app in dark theme), rebuilt from the team's 4-page guide (Guides/source/).
+     Print with Chrome: background graphics on, margins none.
+     Screens are the app's own frames (App/GymJody.html via Website/assets/jody-live.html), dark theme, at 2x; sample data.
+     No blurred shadows or alpha gradients: macOS Preview draws them as boxes. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --paper: #FFFFFF; --paper-2: #F6F6F3; --ink: #141414; --body: #3C3C42; --mute: #6A6A72; --line: #E6E6E1; --orange: #FF6B35; --orange-ink: #D9480F; --tint: #FFF3EE; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #888; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: var(--paper); margin: 0 auto; padding: 14mm 18mm 0; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+@media screen { body { padding: 10mm 0; } .page { margin-bottom: 10mm; box-shadow: 0 4mm 14mm rgba(0,0,0,.25); } }
+
+.label { font-family: Jost, Inter, sans-serif; font-weight: 600; font-size: 7.8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--orange-ink); }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 2.6mm; }
+.brand .icon { width: 8mm; height: 8mm; border-radius: 1.9mm; display: block; }
+.brand .wm { height: 4.8mm; display: block; filter: brightness(0); }
+.top .doc { font-size: 8pt; color: var(--mute); }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: #9A9AA0; }
+
+.phone { border-radius: var(--r, 6mm); padding: .9mm; background: #1A1C17; border: .3mm solid #3A3D33; }
+.phone img { display: block; width: 100%; aspect-ratio: 390 / 844; border-radius: calc(var(--r, 6mm) - .9mm); }
+.cap { margin: 2.6mm 0 0; font-size: 8.4pt; line-height: 1.4; color: var(--mute); text-align: center; }
+
+.say { background: var(--tint); border-radius: 3.4mm; padding: 4.6mm 5.4mm 5mm; }
+.say .label { display: block; font-size: 7pt; margin-bottom: 2mm; }
+.say p { margin: 0; font-size: 11pt; line-height: 1.5; font-weight: 500; color: var(--ink); }
+
+/* ---------- cover ---------- */
+.cover h1 { margin: 22mm 0 0; font-weight: 600; font-size: 34pt; line-height: 1.08; letter-spacing: -.03em; }
+.cover h1 em { font-style: normal; color: var(--orange); }
+.cover .lede { margin: 7mm 0 0; font-size: 12.4pt; line-height: 1.5; color: var(--body); font-weight: 400; max-width: 150mm; }
+.cover .lede b { font-weight: 600; color: var(--ink); }
+.cover .say { margin-top: 9mm; }
+.trio { display: grid; grid-template-columns: repeat(3, 42mm); justify-content: space-between; margin-top: 14mm; }
+
+/* ---------- question pages ---------- */
+.head { margin-top: 12mm; }
+.head h2 { margin: 2.6mm 0 0; font-size: 22pt; font-weight: 600; letter-spacing: -.025em; line-height: 1.12; }
+.q { display: grid; grid-template-columns: 1fr 42mm; gap: 12mm; align-items: start; margin-top: 8mm; padding-top: 8mm; border-top: .25mm solid var(--line); }
+.head + .q { margin-top: 9mm; }
+.q .n { font-family: Jost, Inter, sans-serif; font-weight: 600; font-size: 12pt; color: var(--orange); letter-spacing: .08em; }
+.q h3 { margin: 2mm 0 0; font-size: 16pt; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.q .why { margin: 3mm 0 0; font-size: 10pt; color: var(--body); line-height: 1.55; }
+.q .say { margin-top: 6mm; }
+ul.asks { margin: 3.4mm 0 0; padding: 0; list-style: none; }
+ul.asks li { position: relative; padding-left: 4.4mm; font-size: 10pt; line-height: 1.5; color: var(--body); margin-bottom: 1.2mm; }
+ul.asks li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--orange); }
+
+.tips { margin-top: 8mm; padding-top: 8mm; border-top: .25mm solid var(--line); }
+.tips h3 { margin: 2mm 0 0; font-size: 16pt; font-weight: 600; letter-spacing: -.02em; }
+.tips .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; }
+.tips .c { background: var(--paper-2); border-radius: 3.4mm; padding: 5mm 5.4mm; }
+.tips h4 { margin: 0 0 1.8mm; font-size: 11pt; font-weight: 600; }
+.tips p { margin: 0; font-size: 9.6pt; line-height: 1.55; color: var(--body); }
+
+/* ---------- floor page ---------- */
+.steps { margin: 8mm 0 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; padding: 4.4mm 0; border-top: .25mm solid var(--line); }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps .k { font-family: Jost, Inter, sans-serif; font-weight: 600; font-size: 17pt; color: var(--orange); line-height: 1.1; }
+.steps h4 { margin: 0 0 1.2mm; font-size: 11.4pt; font-weight: 600; letter-spacing: -.01em; }
+.steps p { margin: 0; font-size: 9.8pt; line-height: 1.5; color: var(--body); }
+.gains { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 7mm; }
+.gains .c { background: var(--paper-2); border-radius: 3.4mm; padding: 5mm 5.4mm; }
+.gains h4 { margin: 0 0 2.6mm; font-size: 11pt; font-weight: 600; }
+.gains ul { margin: 0; padding: 0; list-style: none; }
+.gains li { position: relative; padding-left: 4.4mm; font-size: 9.6pt; line-height: 1.5; color: var(--body); margin-bottom: 1mm; }
+.gains li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--orange); }
+.close { margin-top: 8mm; text-align: center; }
+.close p { margin: 0; font-size: 15pt; font-weight: 500; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); }
+.close p em { font-style: normal; color: var(--orange-ink); }
+</style>
+</head>
+<body>
+
+<!-- =========================== 1 · COVER =========================== -->
+<section class="page cover">
+  <div class="top">
+    <div class="brand"><img class="icon" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="GymJody"></div>
+    <div class="doc">Member onboarding guide</div>
+  </div>
+
+  <h1><span class="label">For gym owners and trainers</span><br>Why should a member<br>install <em>GymJody?</em></h1>
+  <p class="lede">New members often wonder: <b>“What extra support do I get for the fee I’ve already paid?”</b> This guide gives you the answers, and the screens to show them.</p>
+
+  <div class="say"><span class="label">Say this at sign-up</span>
+    <p>“Your membership includes GymJody. It builds a workout around your goals and the equipment you see here. A trainer approves your plan, and you can ask for help right from the app. Let’s install it together and get your first workout ready.”</p>
+  </div>
+
+  <div class="trio">
+    <div><div class="phone"><img src="assets/s_13.jpg" alt=""></div><p class="cap">Today’s workout</p></div>
+    <div><div class="phone"><img src="assets/s_22.jpg" alt=""></div><p class="cap">Every set and weight</p></div>
+    <div><div class="phone"><img src="assets/s_29.jpg" alt=""></div><p class="cap">Help in one tap</p></div>
+  </div>
+  <div class="foot"><span>If the gym covers the subscription, say it’s included in their membership.</span><span>1 / 5</span></div>
+</section>
+
+<!-- =========================== 2 · Q01–02 =========================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand"><img class="icon" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="GymJody"></div>
+    <div class="doc">Member onboarding guide</div>
+  </div>
+  <div class="head"><span class="label">Questions members ask</span><h2>Who’s guiding me, and what do I do today?</h2></div>
+
+  <div class="q">
+    <div>
+      <div class="n">01</div>
+      <h3>Who is looking after my progress?</h3>
+      <p class="why">Day one gets plenty of attention. They want to know what happens after that.</p>
+      <ul class="asks"><li>Who checks I’m coming regularly?</li><li>Who notices if I’m struggling?</li><li>Who changes my plan when it needs to?</li></ul>
+      <div class="say"><span class="label">Say</span><p>“Your trainer approves every version of your plan. Every two weeks the app checks in on how it’s going, so the plan keeps up with you.”</p></div>
+    </div>
+    <div><div class="phone"><img src="assets/s_19.jpg" alt=""></div><p class="cap">The plan, approved by their trainer</p></div>
+  </div>
+
+  <div class="q">
+    <div>
+      <div class="n">02</div>
+      <h3>What do I do when I walk in?</h3>
+      <ul class="asks"><li>Which exercises, on which machines?</li><li>How much weight, and how many sets?</li><li>How do I do it properly?</li></ul>
+      <div class="say"><span class="label">Say</span><p>“Open today’s workout. It uses the equipment we have here, and each exercise shows the weight, sets and reps, with a video.”</p></div>
+    </div>
+    <div><div class="phone"><img src="assets/s_22.jpg" alt=""></div><p class="cap">Weight, sets and reps</p></div>
+  </div>
+  <div class="foot"><span>For gym owners and trainers · screens show sample data</span><span>2 / 5</span></div>
+</section>
+
+<!-- =========================== 3 · Q03–04 =========================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand"><img class="icon" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="GymJody"></div>
+    <div class="doc">Member onboarding guide</div>
+  </div>
+  <div class="head"><span class="label">Questions members ask</span><h2>Help and progress</h2></div>
+
+  <div class="q">
+    <div>
+      <div class="n">03</div>
+      <h3>What if I need help during a workout?</h3>
+      <p class="why">Beginners don’t like to interrupt a busy trainer. Show them the Trainer button before they need it.</p>
+      <div class="say"><span class="label">Say</span><p>“Need a spotter, unsure about a machine or feeling pain? Tap Trainer and it goes to the trainers on shift.”</p></div>
+    </div>
+    <div><div class="phone"><img src="assets/s_29.jpg" alt=""></div><p class="cap">Sent to the trainers on shift</p></div>
+  </div>
+
+  <div class="q">
+    <div>
+      <div class="n">04</div>
+      <h3>Am I getting results for my time and money?</h3>
+      <ul class="asks"><li>Am I stronger, or coming more regularly?</li><li>Am I closer to my goal?</li></ul>
+      <div class="say"><span class="label">Say</span><p>“Let’s look at your visits and workouts together, and agree what we’ll check at your next check-in.”</p></div>
+    </div>
+    <div><div class="phone"><img src="assets/s_38.jpg" alt=""></div><p class="cap">Visits and workouts</p></div>
+  </div>
+  <div class="foot"><span>For gym owners and trainers · screens show sample data</span><span>3 / 5</span></div>
+</section>
+
+<!-- =========================== 4 · Q05 + tips =========================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand"><img class="icon" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="GymJody"></div>
+    <div class="doc">Member onboarding guide</div>
+  </div>
+  <div class="head"><span class="label">Questions members ask</span><h2>Keeping them going</h2></div>
+
+  <div class="q">
+    <div>
+      <div class="n">05</div>
+      <h3>What will keep me motivated?</h3>
+      <p class="why">Notice regular visits, streaks and personal bests. When they reach a goal, ask what they’d like to work towards next.</p>
+      <div class="say"><span class="label">Say</span><p>“We’ll celebrate the milestones that matter to you. Once you reach a goal, we’ll pick the next one together.”</p></div>
+    </div>
+    <div><div class="phone"><img src="assets/s_42h.jpg" alt=""></div><p class="cap">Their workout streak</p></div>
+  </div>
+
+  <div class="tips">
+    <span class="label">Two habits</span>
+    <h3>In every first conversation</h3>
+    <div class="row">
+      <div class="c"><h4>Start with their goal</h4><p>Ask what brought them in. If they’re unsure about the machines, show a workout on your phone and point to the same equipment on the floor.</p></div>
+      <div class="c"><h4>Give them a reason to come back</h4><p>Before they leave, show where their workout appears, who approves their plan and how to call a trainer.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>For gym owners and trainers · screens show sample data</span><span>4 / 5</span></div>
+</section>
+
+<!-- =========================== 5 · On the floor =========================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand"><img class="icon" src="assets/icon.png" alt=""><img class="wm" src="assets/wordmark.png" alt="GymJody"></div>
+    <div class="doc">Member onboarding guide</div>
+  </div>
+  <div class="head"><span class="label">On the gym floor</span><h2>From install to the first workout</h2></div>
+
+  <ol class="steps">
+    <li><div class="k">01</div><div><h4>Install and sign in together</h4><p>Open the gym’s invite, install GymJody and sign in with their phone number. Check it shows your gym and branch.</p></div></li>
+    <li><div class="k">02</div><div><h4>Answer the questions</h4><p>Ask what success looks like. Help with goal, experience and schedule, then give them privacy for their health answers.</p></div></li>
+    <li><div class="k">03</div><div><h4>Explain the approval</h4><p>The plan appears once a trainer approves it. If it’s still in review, agree when the trainer will follow up.</p></div></li>
+    <li><div class="k">04</div><div><h4>Do the first exercise</h4><p>Match the video to the machine in front of you. Show how to tick off a set and where the Trainer button is.</p></div></li>
+    <li><div class="k">05</div><div><h4>Set up the next visit</h4><p>Ask them to find their next workout on their own, and agree what you’ll look at in their first check-in.</p></div></li>
+  </ol>
+
+  <div class="gains">
+    <div class="c"><h4>What the gym gains</h4><ul><li>A clearer view of member success</li><li>Trainer accountability</li><li>Better chances of keeping members</li><li>Personal training opportunities</li><li>Recognition for member results</li></ul></div>
+    <div class="c"><h4>What the member gets</h4><ul><li>A record of their own progress</li><li>Regular attention and follow-up</li><li>Support to keep going</li><li>Access to one-to-one coaching</li><li>Recognition for what they achieve</li></ul></div>
+  </div>
+
+  <div class="close"><p>“I joined a gym where <em>someone is looking out for my progress.</em>”</p></div>
+  <div class="foot"><span>For gym owners and trainers</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>

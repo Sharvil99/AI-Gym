@@ -1,11 +1,11 @@
 /* GymJody website v2 (27 Dec): what every page shares. Load at the end of <body>.
    Contact and store links: fill these in and every page follows. */
 window.GJ = {
-  // Where "Contact us" goes: 'mailto:…', 'tel:…' or a form's address. Empty: the button waits and says "Contact details to come".
+  // Where "Contact us" goes: 'mailto:…', 'tel:…' or a form's address. Empty: the button shows but does nothing yet.
   // The nav and the hero's "Bring GymJody to your gym" go to the contact section either way.
   CONTACT: '',
-  // The store listings, once the apps are live. Empty: "Coming soon to Google Play and the App Store".
-  // At launch, swap the text buttons below for the official store badges (Google's and Apple's artwork, linked to the listing).
+  // The store listings. The official badges (assets/badges/) always show and link once set.
+  // Google Play is live (28 Dec): put its listing address in play. The App Store is in review: it says "Coming soon" until appStore is set.
   STORES: { play: '', appStore: '' },
   themeHooks: [],   // the main page adds one: its app screens and live phones follow day / night
 };
@@ -42,12 +42,9 @@ window.GJ = {
     if (GJ.CONTACT) { a.href = GJ.CONTACT; a.removeAttribute('aria-disabled'); if (/^https?:/.test(GJ.CONTACT)) { a.target = '_blank'; a.rel = 'noopener'; } }
     else a.setAttribute('aria-disabled', 'true');
   });
-  if (GJ.CONTACT) document.querySelectorAll('[data-contact-soon]').forEach(s => s.remove());
-  // store links for members of partner gyms, once the apps are live
-  const stores = [['play', 'Get it on Google Play'], ['appStore', 'Download on the App Store']].filter(([k]) => GJ.STORES[k]);
-  if (stores.length) document.querySelectorAll('[data-stores]').forEach(box => {
-    box.innerHTML = stores.map(([k, label]) => `<a class="btn btn-o" href="${GJ.STORES[k]}" target="_blank" rel="noopener">${label}</a>`).join('');
-  });
+  // store badges for members of partner gyms: each links once its address is set, and its "Coming soon" goes
+  document.querySelectorAll('[data-store]').forEach(a => { const u = GJ.STORES[a.dataset.store]; if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled'); } });
+  document.querySelectorAll('[data-store-soon]').forEach(t => { if (GJ.STORES[t.dataset.storeSoon]) t.remove(); });
   // a link that isn't live yet goes nowhere
   document.addEventListener('click', e => { if (e.target.closest('a[aria-disabled="true"]')) e.preventDefault(); });
 
