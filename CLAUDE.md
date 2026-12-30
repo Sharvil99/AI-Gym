@@ -15,6 +15,7 @@ HTML mockups and prototypes for a B2B gym platform for independent gyms in India
 | `App/GymJody.html` | Beginner member app plus its trainer app: 208 frames (136 member, 72 trainer app incl. 24 owner/manager) and one prototype phone that switches between them | **Current app.** Most work happens here |
 | `App/Platform Admin Pilot.html` | Our team's console for onboarding gyms, the exercise library and handling reports: prototype, developer rules, 44 frames | **Build now** (pilot) |
 | `App/Owner Console.html` | The owner app on desktop (28 Dec): the owner's side of the trainer app in the admin pilot's style, plus a new Home page; Equipment has its own place in the sidebar. A working prototype and 38 reference screens. Self-contained: the admin's styles and icons are copied in | Draft for the user's review (28 Dec). The mobile owner app is unchanged until the user has discussed it (§3) |
+| `App/Trainer Console.html` | The trainer app on desktop (29 Dec): Plans with the plan review laid out for a laptop, Members, Messages, Equipment and Profile, in the admin pilot's style (its styles and icons copied in, like the owner console). Help requests stay on the phone. A working prototype and 40 reference screens | Draft for the user's review (29 Dec). The mobile trainer app is unchanged (§3) |
 | `App/Platform Admin.html` | Full admin for after the pilot | Reference only |
 | `App/Gym Companion.html` | Earlier member, trainer and owner app, built to the PRD | Previous version (Exploration in Figma) |
 | `Website/index.html` + `Website/assets/` | The GymJody master brand website (9 Dec), adapted from the Iron Temple concept page with the brand brief's copy and real app screens; the hero phones run the app live (`make-live-app.py` → `assets/jody-live.html`); `make-share-file.py` builds `gym-jody-website-share.html`, one file with everything embedded, for sending | **Version 1**, kept as it is (user, 28 Dec: "keep ours as it is"). Menu fixed 28 Dec (§3a) |
@@ -590,6 +591,57 @@ The ask (user, 28 Dec): "Next we need to make the owner app desktop version need
 - **Mobile owner app: not changed (user, 28 Dec):** "we should also update the owner app for the mobile next but I need to discuss that first. So I'll get approval on that." Don't touch the app's owner screens until the user comes back with a decision.
 - **Defaults to confirm** are in Open questions ("Owner console").
 
+### Trainer console on desktop (29 Dec, `App/Trainer Console.html`)
+
+The ask (user, 29 Dec): "Need to make desktop version of the trainer app now. I think the live call the coach to equipment won't make sense here. We can improve the plan viewing and editing pages."
+
+- **Left on the phone:** Help requests (a member calls a trainer to a station and the trainer walks over) and the alert settings.
+- **Kept, to confirm:** Equipment (out of order / back in order). The user named only the live calls (§2 rule 2).
+- **Same rules as the app:**
+  - Jod.ai builds every plan, weights included. The trainer approves it, or writes instructions (in Edit plan) and Jod.ai rebuilds. The trainer never types a weight.
+  - Trainers message only their own members.
+  - The trainer who adds a member becomes their trainer.
+- **The plan review (the main change):**
+  - **One column (user, 29 Dec: "Profile gets hidden when the AI chat comes, I think that should be visible to refer while typing. I don't think we need the 2 column view").**
+    - It scrolls, in this order: the hold or the rebuild; the **Profile** (moved to the top, user, 29 Dec: "Profile above … shift it"); the injury report or check-in answers; What Jod.ai changed (or Changes from vN) with the reasons; What to check; then Full Body A and B as tables. Minimize folds the Profile to one line when it isn't needed.
+    - **The Profile** is label-and-value rows like What to check (user, 29 Dec: "the profile card and the boxes inside are not required, simplify it, follow the What to check card format"; tiles were tried the same day). It holds the onboarding answers, plus Medical conditions, Injuries or pain and the note on injury and check-in plans. It's at the top of the page, so it's there while the trainer writes to Jod.ai. (It was a right-hand column until the same day, and the panel replaced it.)
+    - **Minimize** (user: "give minimize button for the profile card"): a chevron beside "From onboarding" folds the card to its heading. It stays folded from plan to plan until opened again (my default). Frame 12g.
+    - The Edit plan panel opens on the right, beside the column.
+  - **The tables:** #, the exercise with its tags (Warm-up, Supervised, On hold, the flagged area in orange) and its station and muscles, Sets, and Weight per set ("45 · 52.5 · 52.5 kg"). A changed row shows the "was" values under the new ones, with no tint.
+  - **A row opens** its **Swaps** (approved with the plan, with weights; the original, tagged Original, when Jod.ai swapped it) and its **Safety** tips. The phone's review shows neither.
+  - **Edit plan is a side panel (user, 29 Dec):** "The clicking on workout and it coming up on the Jod.ai box is not a straightforward UX. Also the box is in the corner. And why are the workouts highlighted like that … looks really bad", then "the AI chat/prompt should open like a side panel on the right. Top right corner near approve there should be an edit plan button that opens it, similar button on the workout cards."
+    - **Opening it:** **Edit plan** sits beside Approve plan. It opens the panel with Jod.ai on the right (360px), and the page beside it keeps the profile and the plan. ✕, Esc or Edit plan again closes it, and the button stays lit while it's open.
+    - **The conversation:** the panel starts with where the version under review came from ("Plan v1 · built from Karthik's answers"). Then each instruction sent, as a bubble with its time, and Jod.ai's reply in one line ("Plan v2 ready · 2 changes · Leg Press"). While Jod.ai works, it shows "Rebuilding the plan" with a spinner.
+    - **The box** sits at the bottom and grows with the text. Enter or **Rebuild plan** sends; Shift + Enter makes a new line. It's off while Jod.ai rebuilds.
+    - **One workout:** **Edit** on a workout card (Full Body A, Full Body B) opens the same panel for that workout. It puts a "Full Body B" chip in the box and the placeholder "What should change in Full Body B", and Jod.ai changes only that workout. × on the chip makes it the whole plan.
+    - **No repeats:** while the panel is open, the rebuild card and "Your instructions" leave the page. The changes stay on the page: Changes from vN and the "was" values. When a rebuild finishes, the page scrolls back to the top, to the changes. The "Plan vN ready" toast shows only once the trainer has left the page.
+    - **Approve plan with unsent instructions** asks first: "Approve without your instructions?", with the words quoted, then Keep editing (reopens the panel) or Approve plan.
+    - **Gone:** Change on each row and the instructions box in the corner under the profile (both from the first build that day), and the tint on changed rows. `FEATURE-BANK.md` #50.
+  - **Buttons:**
+    - **Approve plan** (the phone says Approve vN) returns to Plans.
+    - **Edit plan**, and **Rebuild plan** in its box (the phone says Regenerate).
+    - A held plan has Advise a doctor and Clear to train, as in the app. Edit plan appears once Jod.ai has built a version.
+  - **Tags:** a first build after Clear to train is **Building**, a rebuild **Rebuilding**. The status line doesn't repeat it.
+  - **An approved plan** (from Approved plans or the member record) is read only: **Health answers** in place of What to check, and no Edit plan.
+  - **Wording:** "from your instructions" (the phone says "from your notes").
+- **Plans:**
+  - The three groups as tables (Member · Report, Plan or Check-in · First or Next workout), held first, then by date. An empty group shows only its line.
+  - Approved plans is a row at the bottom. It opens a table with search: Member · Plan · Approved · Week N of 4, or Membership ended.
+- **Members:**
+  - Every member, with tabs All · Mine · In the gym · To review · Ending soon · Ended · Invited (a tab at 0 is hidden) and search.
+  - Add member is a pop-up with no trainer field.
+  - The record: Plan (Review plan for the trainer's own pending or held plans; the next check-in and Jod.ai update), Membership with Renew, Trainer (read only, "You"), Profile with the health answers, visits, attendance, body, workouts and help history. Message, for own members only.
+  - Invited members open their pop-up, with Edit and Remove.
+- **Messages:** the list (search, All / Unread) and the chat side by side. The photo button sits in the box, Enter sends, and View member opens the record.
+- **Profile** (from the account menu):
+  - the details: sign-in number, my members, degree, certificates, experience, at Iron Temple since
+  - this week: plans approved, help resolved, time to resolve, members trained, and workouts by your members per day
+- **Equipment:** the owner console's page, without Request equipment.
+- **Not changed:**
+  - the mobile trainer app, whose plan review stays as it is until the questions under "Plan review is being rethought" are answered
+  - the mobile owner app
+- **Defaults to confirm** are in Open questions ("Trainer console").
+
 ## 4. Sets & reps tracking is parked
 
 **Parked on 26 Nov 2026.** This covers Couldn't complete, the rep scroller, in-workout weight adjustment and feedback only after a full exercise.
@@ -650,6 +702,7 @@ The ask (user, 28 Dec): "Next we need to make the owner app desktop version need
 | Should the owner see Plans and Help? | Left out: approving plans and help requests stay with trainers. A manager who also coaches might want them |
 | Trainer chat on the trainer side | Built 4 Dec (Messages tab, own members only). Still open: can a trainer message another trainer's member (e.g. covering a shift)? Should the owner see or join chats? Voice notes and photos from the trainer side? |
 | Owner console (28 Dec) | Built on defaults, to confirm. **Home:** is it the right set (four counts, visits by day, trainers today, memberships ending with Renew, invited not signed in)? **Body values:** the owner sees them on the member record, as in the app, but not the scan files (the earlier rule: the member and their trainer only). **Equipment:** one click, with no confirmation. **Forms:** one pop-up instead of steps. **Theme:** it lives in the account menu. **Address:** `owner.gymjody.app` is a placeholder. **Equipment requests:** settled 28 Dec, they reach our team on the gym's Equipment tab in the admin. Still open: does the owner see Added / Declined, or does an added machine simply appear in the list? Should a request also show in the Gyms list or the sidebar, so our team sees it without opening the gym? **Managers:** do they get the same console? And should the mobile owner app take any of this (Home, Equipment out of More)? Waiting on the user's discussion |
+| Trainer console (29 Dec) | Built on defaults, to confirm: Help requests and the alert settings only on the phone; Equipment kept; the button names Approve plan and Rebuild plan (the phone says Approve vN and Regenerate) and "from your instructions"; swaps and safety tips in the review; the review in one column with the Profile before the plan; Edit plan as a side panel on the right, with Edit on each workout for that workout only (should the phone's Regenerate box get the same one-workout choice?). Profile's Help resolved and Time to resolve are sample numbers. Should the phone's review get the swaps and safety tips too? `trainer.gymjody.app` is a placeholder |
 
 ---
 
@@ -826,6 +879,7 @@ Figma file `Ymy4LJVsha2qGaSKvsyq3D` was built on 26 Nov 2026, synced with the HT
   - orange on light (11 Dec): the website's day pages and white sections, and the admin's input focus ring, which is still green in Figma
   - the website's version 2 (`Website-v2/`, 28 Dec) and its four document pages
   - the owner console on desktop (`App/Owner Console.html`, 28 Dec), and the admin's equipment requests (12c, 13d)
+  - the trainer console on desktop (`App/Trainer Console.html`, 29 Dec)
 
 | Page | Contents |
 |---|---|

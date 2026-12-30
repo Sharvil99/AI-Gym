@@ -206,6 +206,19 @@ The trainer's three jobs, one tab each:
 
 Not carried over from the Gym Companion trainer app: the Today queue, logging check-ins (attention coverage), and transfer or escalate on requests. They're recorded in the [Feature Bank](FEATURE-BANK.md).
 
+## Desktop consoles for the gym (28–29 Dec)
+
+The owner's and the trainer's sides of the GymJody trainer app, laid out for a laptop in the platform admin's style. Each is one self-contained file with a working prototype and reference screens, on the same sample data (Iron Temple Gym, Thu 19 Nov).
+
+- **`App/Owner Console.html` (28 Dec):** Home (new), Members, Trainers and Equipment, which has its own page instead of a row in More, with Request equipment. As in the app, the owner has no Plans or Help.
+- **`App/Trainer Console.html` (29 Dec):** Plans, Members, Messages, Equipment and Profile.
+  - **The plan review is laid out for a laptop.** What needs the trainer and the whole plan (every set's weight, each exercise's swaps and safety tips) are one column, with the member's profile on top.
+  - **Edit plan** (beside Approve plan, and Edit on each workout) opens a side panel with Jod.ai on the right, while the profile and the plan stay on the page. The trainer writes what should change, for the whole plan or one workout. Jod.ai rebuilds the plan and replies in the panel, and the changes show on the page.
+  - **Jod.ai still builds every plan, weights included.** The trainer approves it or writes what should change.
+  - **Help requests stay on the phone,** since a member calls a trainer to a station on the gym floor.
+
+The mobile trainer and owner screens in `App/GymJody.html` are unchanged.
+
 ## Feature Bank
 
 When a feature is cut or changed, usually after stakeholder feedback, it isn't thrown away:
@@ -334,6 +347,8 @@ App/
   GymJody.html             # beginner member app + trainer app: no logging, cardio-only timer, Jod.ai plans the trainer approves (self-contained)
   Platform Admin Pilot.html # our team's console, pilot version we build now (self-contained)
   Platform Admin.html       # our team's console, full version for after the pilot (self-contained)
+  Owner Console.html        # the owner app on desktop: Home, members, trainers, equipment (self-contained)
+  Trainer Console.html      # the trainer app on desktop: plans with the review laid out for a laptop, members, messages (self-contained)
   Feature Bank.html         # parked features: screens and working prototype, kept for later (self-contained)
 CASE-STUDY.md               # source pack for a UX case study, report or portfolio piece: problem, decisions and reasons, features, gaps to fill
 research/                   # research log: one dated findings file per study (written with the ux-research skill in .claude/skills/)

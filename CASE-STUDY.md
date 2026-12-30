@@ -33,9 +33,9 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | The idea | An AI coach (Jod.ai) builds each member's plan from the gym's own equipment. A trainer approves it. The member follows it on the gym floor, with a trainer one tap away |
 | First audience | Beginners: people new to the gym who don't know what to do on the floor |
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
-| Dates | 19 Nov – 9 Dec 2026, design and prototyping |
+| Dates | 19 Nov – 29 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | GymJody: 208 frames (136 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 49 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | GymJody: 208 frames (136 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 50 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Trainer console (desktop): 40 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -1225,6 +1225,113 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
   - Checked night and day at 1440 and on a phone; zip rebuilt.
 - **Headings the same size (user):** "why are both the titles different size". "Bring GymJody to your gym." was up to 48px (I had enlarged it as the owners' main card) beside "Walk in with a plan." at up to 30px. I explained, recommended one size, then asked which size; the user, angry: "then why are you asking … stop wasting time." Both now use the shared card heading size (up to 30px). Rule: when I recommend something clear, build it rather than ask.
 
+### Tue 29 Dec · The trainer app on desktop (built)
+- **The ask (user):** "Need to make desktop version of the trainer app now. I think the live call the coach to equipment won't make sense here. We can improve the plan viewing and editing pages."
+- **Built:** `App/Trainer Console.html`, a working prototype and 37 reference screens in the admin pilot's style. Like the owner console, it carries a copy of the admin's styles.
+  - **Sidebar:** Plans (with the number to review), Members, Messages (unread), Equipment (out of order). Ravi's account row at the bottom opens Profile, Theme, Report a problem and Log out.
+- **Left on the phone:** Help requests (spotting, pain, equipment), as the user said: a member calls from a station and a trainer walks over, so they belong to the phone on the floor. Notification settings stay on the phone too.
+- **Kept:** Equipment (mark a station out of order or back in order). The user named only the live calls, so I didn't take it out (rule 2).
+- **The plan review, laid out for a laptop (the main change):**
+  - **One page in two columns.** The left column scrolls and holds:
+    - what needs the trainer: the hold, the rebuild, the injury report or the check-in answers, then what changed and why
+    - What to check
+    - Full Body A and B as tables
+  - **The right column stays put.** It holds the member's profile and **Instructions for Jod.ai** with Rebuild plan, beside the plan while it's read.
+  - **The plan as tables:** each exercise has its station and muscles, sets × reps, every set's weight ("45 · 52.5 · 52.5 kg"), and tags: Warm-up, Supervised, On hold, or the flagged area (Knee, Shoulder). A changed exercise is tinted, with the old values under the new ones.
+  - **A row opens** its swaps and its safety tips. The swaps are the alternatives approved with the plan, with their weights, plus the original when Jod.ai swapped it. The phone's review shows neither.
+  - **Change** shows on a row on hover. It starts a line about that exercise in the instructions ("Leg Press (Full Body A): ") and puts the cursor after it, so several exercises go in one message. The workout is named only when both workouts have the exercise. The trainer still never types a weight: Jod.ai reads the words and rebuilds.
+  - **Rebuild plan** sends the instructions. The page shows Jod.ai rebuilding, with the words quoted. About 2.6 s later comes "Changes from v1": the instructions, then each change as was → now.
+  - **Approve plan** goes back to Plans.
+  - **Plans:** the three groups as tables (member; the report, plan or check-in; first or next workout), held plans first. Approved plans is a row at the bottom that opens a table with search.
+- **The rest of the trainer app:**
+  - **Members:**
+    - Every member of the gym in a table, with search and tabs: All, Mine, In the gym, To review, Ending soon, Ended, Invited.
+    - Add member has no trainer field: the trainer who adds becomes the trainer, as in the app.
+    - The record: the plan (Review plan for the trainer's own pending ones), the next check-in and Jod.ai update, membership with Renew, the trainer, the profile with the health answers, visits, attendance, body, workouts and help history.
+    - Message, for the trainer's own members only.
+  - **Messages:** the trainer's own members on the left (search, All / Unread), the chat on the right with a photo button and View member. Sending moves the conversation to the top.
+  - **Profile:** the details (sign-in number, members, degree, certificates, experience, at Iron Temple since), then this week's numbers (plans approved, help resolved, time to resolve, members trained) and workouts by the trainer's members per day.
+  - **Sign in:** mobile number and code.
+- **Fixed in self-review:**
+  - The admin's styles already used `.tips`, `.cb`, `.tm`, `.vt` and `.alt`, so the console's own classes were renamed.
+  - The check-in answers as five tiles wrapped in every tile ("57.4 → 56.8 / kg"). They're now rows, like the profile.
+  - A swap ran onto a second line mid-value. The swap now has its own line ("Seated Cable Row → Seated Row Machine"), with the new exercise's sets and weights under it.
+  - "Rebuilding" showed twice, as a tag and in the status line, and a first build was also called Rebuilding. Now only the tag shows it, and a first plan says Building.
+  - Plans said "from your notes" while the page says Instructions for Jod.ai. The console now says "from your instructions" everywhere.
+  - An approved plan was headed What to check. It's now Health answers, without the review checks.
+  - The profile in the right column was cut off on injury and check-in plans (10 rows). The instructions box is shorter, so it fits.
+  - Empty groups in Plans showed column titles over nothing.
+  - A long cardio swap squeezed the exercise name onto three lines.
+  - Approved plans had no search, which a list of 400 needs.
+- **Checked:** every screen in dark and light, with no "undefined", "null" or "NaN" anywhere. These flows clicked through:
+  - Change on two rows, instructions, Rebuild plan, v2 with its changes, Approve; back on Plans, Approved plans lists it first
+  - Advise a doctor, then Clear to train; v1 is built and opens for review
+  - search Approved plans
+  - send a message
+  - add a member
+- **Not changed:** the mobile trainer app, whose plan review questions are still open, and the mobile owner app.
+- **Defaults to confirm:**
+  - the button names "Approve plan" and "Rebuild plan" (the phone says Approve v2 and Regenerate)
+  - swaps and safety tips in the review
+  - the instructions beside the plan
+  - Equipment kept
+  - Help and notification settings on the phone only
+
+### Tue 29 Dec · Edit plan as a side panel (trainer console)
+- **The ask (user), with a screenshot of Lakshmi's plan (changed rows tinted, Change showing on row 1):** "The clicking on workout and it coming up on the Jod.ai box is not a straightforward UX. Also the box is in the corner. And why are the workouts highlighted like that in the screenshot, looks really bad." Then, before I replied: "I think the AI chat/prompt should open like a side panel on the right. Top right corner near approve there should be an edit plan button that opens it, similar button on the workout cards that have all exercises."
+- **Built:**
+  - **Edit plan** sits beside Approve plan. It opens a panel with Jod.ai in the Profile's place; the column widens from 320 to 360px. ✕, Esc or Edit plan again closes it and brings the Profile back. The button stays lit while the panel is open.
+  - **The panel is the conversation about this plan:**
+    - it opens on where the version under review came from ("Plan v1 · built from Karthik's answers")
+    - each instruction sent shows as a bubble with its time
+    - Jod.ai replies in one line ("Plan v2 ready · 2 changes · Leg Press")
+    - while Jod.ai works, it says "Rebuilding the plan · Plan v2" with a spinner
+    - the box sits at the bottom and grows with the text: Enter or Rebuild plan sends, Shift + Enter makes a new line
+  - **Edit on each workout card** (Full Body A, Full Body B) opens the same panel for that workout only:
+    - a "Full Body B" chip in the box, and the placeholder "What should change in Full Body B"
+    - the bubble is labelled Full Body B
+    - Jod.ai changes only that workout: "Leg press lighter" for Full Body B leaves Full Body A's leg press as it was
+    - × on the chip makes it the whole plan again
+  - **The page doesn't repeat the panel:**
+    - while the panel is open, the rebuild card and "Your instructions" leave the page
+    - the changes stay on the page: Changes from vN, and the "was" values in the tables
+    - when a rebuild finishes, the page scrolls back to the top, to the changes
+    - the "Plan v2 ready" toast shows only once the trainer has left the page
+  - **Approve plan with unsent instructions asks first:** "Approve without your instructions?", with the words quoted. Keep editing reopens the panel with them; Approve plan approves.
+  - **Removed:** Change on each row and the instructions box in the corner, both mine from the first build that day, and the tint on changed rows. A changed row keeps its "was" values. Recorded as `FEATURE-BANK.md` #50. No screens were kept, since the console wasn't committed yet; the user's screenshot shows it.
+- **Tried and changed in the same turn:** Jod.ai's first reply listed every change as was → now, the same list as the Changes card beside it. It's now one line, the count and the exercises, and the details stay on the page.
+- **Checked:**
+  - the review frames in dark and light, with no "undefined", "null" or "NaN"
+  - Edit plan opens with the cursor in the box
+  - Shift + Enter doesn't send; Enter does
+  - v2 comes back with the reply in the panel and the page at the top
+  - Edit on Full Body B scopes the next instruction (only Full Body B changed), and × clears the scope
+  - Esc closes the panel
+  - Approve with unsent text asks first, and Keep editing reopens the panel with it
+  - Approve returns to Plans
+  - a held plan has no Edit plan until Jod.ai has built it
+- **Frames:** 12b (Edit plan), 12e (one workout, new), 12c (rebuilding), 12d (v2 ready), 12f (approve with unsent instructions, new). The console has 39 frames.
+- **Not changed:** the phone's Regenerate box. Whether it should get the one-workout choice is in Open questions.
+
+### Tue 29 Dec · The plan review in one column (trainer console)
+- **The ask (user):** "Profile gets hidden when the AI chat comes, I think that should be visible to refer while typing. I don't think we need the 2 column view."
+- **Built:**
+  - **The review is one column.** In order: what needs the trainer (the hold, the rebuild, the injury report or check-in answers), what changed, What to check, the **Profile**, then Full Body A and B.
+  - **The Profile is tiles,** four to a row, and sits before the plan. On injury and check-in plans it adds Medical conditions, Injuries or pain and the member's note. It's on the page while the trainer writes to Jod.ai.
+  - **Edit plan opens beside the column** (360px on the right), so the profile and the plan stay readable while typing.
+- **My call:** the Profile goes after What to check, not at the end as on the phone. The review still opens on what needs the trainer (9 Dec), and the profile is right above the plan the trainer is writing about.
+- **Tried and changed in the same turn:** tiles that filled the width at least 200px each gave two to a row with the panel open, which was too tall. It's four to a row at every width now; long values wrap ("Mon, Tue, Thu, / Fri, Sat").
+- **Checked:** the review frames in dark and light, with no "undefined", "null" or "NaN". The Edit plan flow clicked through again with the profile on the page while the panel is open.
+
+### Tue 29 Dec · The Profile simplified, with Minimize (trainer console)
+- **The ask (user):** "The profile card and the boxes inside are not required, simplify it, follow the What to check card format. And also give a minimize button for the profile card."
+- **Built:**
+  - **The tiles are gone.** The Profile is label-and-value rows like What to check: the onboarding answers, plus Medical conditions, Injuries or pain and the note on injury and check-in plans.
+  - **Minimize:** a chevron beside "From onboarding" folds the card to its heading and opens it again. It stays folded from plan to plan until opened (my default, so a trainer who doesn't need it keeps it out of the way). New frame 12g; the console has 40 frames.
+- **Reverted:** the four-to-a-row tiles from earlier the same day.
+- **Checked:** dark and light; Minimize on Karthik's plan, still folded on Sneha's, opened again there.
+- **Then (user):** "Profile above … shift it." The Profile is now the first card, under only the hold or rebuild status, above the injury report, the check-in answers, the changes and What to check. This changes the 9 Dec order on desktop (the review opened on what needs the trainer, with the profile last); folded with Minimize it's one line, so what needs the trainer stays near the top. The phone keeps the 9 Dec order.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -1239,13 +1346,17 @@ One table per feature: every version, why it changed, and where the earlier vers
 | Version | Date | What it was | Why it changed | Where it lives |
 |---|---|---|---|---|
 | 1 | 26 Nov | Per exercise: Lighter / Heavier / Fewer reps / More reps / Shorter / Longer / Replace, plus a note; "Request changes · N" | One change at a time couldn't say "heavier but fewer reps", or anything about the whole plan | FB #30, Feature Bank F |
-| 2 | 3 Dec | Approve or Regenerate: one paragraph for Jod.ai; "Changes from v1" quotes it and lists every change | Current | 44, 46–49 |
+| 2 | 3 Dec | Approve or Regenerate: one paragraph for Jod.ai; "Changes from v1" quotes it and lists every change | Current on the phone | 44, 46–49 |
+| 3 | 29 Dec | On desktop (first build): Instructions for Jod.ai in a box under the profile; Change on a row starts a line about that exercise; changed rows tinted; Rebuild plan, then Changes from v1 | "The clicking on workout and it coming up on the Jod.ai box is not a straightforward UX. Also the box is in the corner"; the tint "looks really bad" | FB #50 (no screens kept) |
+| 4 | 29 Dec | On desktop: Edit plan (beside Approve plan, and on each workout) opens a side panel with Jod.ai on the right: the conversation, the box at the bottom, the whole plan or one workout; the changes and the profile stay on the page | Current on desktop | Trainer console 12b–12f |
 
 **The trainer's Plans list and review**
 | Version | Date | What it was | Why it changed | Where it lives |
 |---|---|---|---|---|
 | 1 | 26 Nov – 8 Dec | To review · Rebuilding · Approved chips, "Oldest first", the time waiting on each row; the review opened on the member's profile, then changes, then a Checks card with flags last, then the plan | "The flow to review plans is very unclear"; "onboarded new users separate, the check-in plan changes separate and one for reporting I am injured" | FB #48, Feature Bank K |
-| 2 | 9 Dec | One list in three groups (Injuries, New members, Check-ins) with counts; the next workout as each row's deadline; Rebuilding a tag, Approved a row at the bottom; each review opens on an injury's report, a check-in's answers or a new member's What to check, the profile last | Current | 43, 43a, 43c, 44, 44a, 44c, 44d, 44e |
+| 2 | 9 Dec | One list in three groups (Injuries, New members, Check-ins) with counts; the next workout as each row's deadline; Rebuilding a tag, Approved a row at the bottom; each review opens on an injury's report, a check-in's answers or a new member's What to check, the profile last | Current on the phone | 43, 43a, 43c, 44, 44a, 44c, 44d, 44e |
+| 3 | 29 Dec | On desktop: the three groups as tables, Approved plans with search; the review as one page in two columns: what needs the trainer, What to check, then Full Body A and B as tables with every set's weight, each row opening its swaps and safety tips; the profile in a column on the right, which the Edit plan panel replaced | "Profile gets hidden when the AI chat comes … I don't think we need the 2 column view" | This log |
+| 4 | 29 Dec | On desktop: the review in one column (the Profile on top, then what needs the trainer, What to check and the plan); Edit plan opens beside it. The Profile was tiles for an hour, then rows like What to check, with Minimize | Current on desktop | Trainer console 12–17, 12g |
 
 **Logging a workout**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -1502,6 +1613,12 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
 - **Trainers and a trainer's page:** Edit profile, certificates, Add members, Move members, Remove trainer.
 - **Equipment** on its own page, with Request equipment and a Requested tab; account menu with Profile, Theme, Report a problem, Log out; sign in by number and code.
 
+### Trainer console: desktop (40 frames, prototype)
+- **Plans:** Injuries, New members and Check-ins as tables, held plans first; Approved plans with search.
+- **The plan review:** what needs the trainer, What to check, Full Body A and B as tables with every set's weight, each row opening its swaps and safety tips, in one column with the profile (rows, with Minimize) on top; Edit plan (beside Approve plan, and on each workout) opening a side panel with Jod.ai: the conversation, the box, Rebuild plan, for the whole plan or one workout; Approve plan, which asks first when instructions weren't sent; a held plan's Advise a doctor and Clear to train.
+- **Members and the member record**, Add member, invites and Renew; **Messages** with the trainer's own members; **Equipment**; **Profile** with this week's numbers.
+- **Not on desktop:** Help requests and notification settings (phone only).
+
 ### Admin console: pilot (44 frames, prototype and developer rules)
 - **Sign in:** team email and a 6-digit code.
 - **Gyms:** the Gyms tab (every gym, filters, search) and the Brands tab (each brand, its branches, owner, members); a brand page.
@@ -1613,6 +1730,8 @@ Features weren't deleted. Each one is recorded in `FEATURE-BANK.md`, and its scr
 |---|---|
 | `App/GymJody.html` | The member app, trainer app and owner view: 178 frames plus the working prototype phone, dark and light, 162 automated checks |
 | `App/Platform Admin Pilot.html` | Admin console for the pilot: prototype, developer rules, reference screens |
+| `App/Owner Console.html` | The owner app on desktop (28 Dec): prototype and reference screens |
+| `App/Trainer Console.html` | The trainer app on desktop (29 Dec): prototype and reference screens |
 | `App/Platform Admin.html` | Admin after the pilot (reference) |
 | `App/Gym Companion.html` | The PRD version (reference) |
 | `App/Feature Bank.html` + `FEATURE-BANK.md` | Cut and changed features with screens and a working prototype |
