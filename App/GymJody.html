@@ -256,6 +256,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .fig .bm{fill:var(--body-muscle);stroke:var(--body-line);stroke-width:1.1;stroke-linejoin:round;transition:fill .3s}
 .fig .bb{fill:var(--body-base);stroke:var(--body-line);stroke-width:1.1}
 .fig .bm.on{fill:var(--accent)}
+.fig .bm.sup{fill:color-mix(in srgb,var(--accent) 40%,var(--body-muscle))}
+.fig .bm.l1{fill:var(--st1)}.fig .bm.l2{fill:var(--st2)}.fig .bm.l3{fill:var(--st3)}
+.fig.solid .sil{fill:var(--fig-sil);stroke:var(--fig-sil);stroke-width:5;stroke-linejoin:round}
+.fig.solid .bm,.fig.solid .bb{stroke:var(--fig-line);stroke-width:.9}.fig.solid .bm:not(.l1):not(.l2):not(.l3){fill:var(--fig-mus)}.fig.solid .bb{fill:var(--fig-sil)}
+.fig.solid .shade path,.fig.solid .shade ellipse{stroke:none}.fig.solid .fl{fill:#000;opacity:.28}.fig.solid .seam{stroke:var(--fig-line);stroke-width:.9}
+.theme-dark{--st1:#FFE08A;--st2:#FFAA33;--st3:#FF6A13;--fig-sil:#34343A;--fig-mus:#46464E;--fig-line:#1C1C20}
+.theme-light{--st1:#FFD466;--st2:#FF9A2A;--st3:#EE5A0A;--fig-sil:#D3D3DA;--fig-mus:#BDBDC7;--fig-line:#E6E6EC}
+
 .fig .seam{stroke:var(--body-line);stroke-width:1.1;fill:none}
 
 /* avatar */
@@ -576,6 +584,92 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .step.ok+.step::before,.step.ok+.step.now::before{background:var(--green)}
 
 /* complete */
+/* after the workout (30 Dec): workout sticker, streak sticker, feedback */
+.aft-wrap{position:relative;z-index:1;padding:72px 24px 0}
+.aft-h{text-align:center}
+.aft-h .h1{font-size:30px;line-height:36px}
+.stk{display:flex;margin:32px 2px 0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 5px #fff,0 24px 50px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.theme-light .stk{box-shadow:0 0 0 5px #fff,0 18px 44px rgba(20,20,30,.16)}
+#protoDevice .aft-wrap:not(.still) .stk{animation:stkIn .7s cubic-bezier(.3,1.4,.5,1) .1s both}
+@keyframes stkIn{from{transform:rotate(-9deg) scale(.6);opacity:0}}
+.stk-l{width:122px;flex:none;background:#0E0E10;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:20px 8px 18px;--accent:#D7F45B;--body-base:#2A2A2A;--body-muscle:#3B3B3B;--body-line:#0E0E10}
+.stk-hi{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:16px;color:rgba(255,255,255,.6)}
+.stk-hi b{display:block;color:#fff;font-size:19px;line-height:24px;letter-spacing:-.01em;font-weight:800;text-transform:none}
+.stk-r{flex:1;padding:18px 16px 20px;color:#111;min-width:0}
+.stk-gym{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#111}
+.stk-ey{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6B6B73;margin-top:8px;line-height:15px}
+.stk-g{display:grid;grid-template-columns:1.15fr .85fr;gap:18px 8px;margin-top:18px}
+.stk-s span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stk-s b{display:flex;align-items:baseline;font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums;color:#111;white-space:nowrap}
+.stk-s b small{font-size:12px;font-weight:600;color:#6B6B73;letter-spacing:0;margin-left:2px}
+.stk-fl{color:#FF7A1F;align-self:center;display:inline-flex;margin-right:3px}
+.sst{position:relative;width:244px;height:392px;margin:22px auto 0;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#1D1511 0%,#0D0B0A 55%,#2B1307 100%);box-shadow:0 0 0 5px #fff,0 24px 56px rgba(0,0,0,.4);color:#fff;text-align:center;padding:20px 20px 0;transform:rotate(2deg)}
+.theme-light .sst{box-shadow:0 0 0 5px #fff,0 18px 44px rgba(20,20,30,.2)}
+@keyframes sstIn{from{transform:rotate(10deg) scale(.6);opacity:0}}
+.sst-glow{position:absolute;left:50%;top:150px;width:380px;height:380px;margin:-190px 0 0 -190px;background:radial-gradient(closest-side,rgba(255,138,30,.4),rgba(255,138,30,0));pointer-events:none}
+.sst-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.sst-tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,138,30,.18);color:#FFB23E;letter-spacing:0;font-size:12px;font-weight:600}
+.sst .ci-fire{margin-top:18px}
+.sst .fo{animation:ciFlick 1.7s ease-in-out infinite alternate}.sst .fm{animation:ciFlick 1.25s ease-in-out -.5s infinite alternate-reverse}.sst .fc{animation:ciFlick .9s ease-in-out -.3s infinite alternate}
+.sst-n{position:relative;font-size:84px;line-height:88px;font-weight:800;letter-spacing:-.05em;margin-top:4px;background:linear-gradient(180deg,#fff 35%,#FFD07A);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.sst-l{position:relative;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFB23E;margin-top:2px}
+.sst-since{position:relative;font-size:13px;color:rgba(255,255,255,.6);margin-top:8px}
+.sst-foot{position:absolute;left:20px;right:20px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)}
+.sst-wm{font-weight:800;letter-spacing:-.02em;font-size:15px;color:#D7F45B}
+.aft-btns{position:absolute;left:24px;right:24px;bottom:34px;z-index:30;display:flex;flex-direction:column;gap:12px}
+.aft-btns .btn{height:56px;font-size:17px;width:100%}
+.aft-btns .btn.pri{box-shadow:var(--cta-shadow)}
+.theme-light .aft-btns .btn.sec{background:#fff;box-shadow:inset 0 0 0 1px #DCDCE1}
+/* the streak's entrance (prototype only): the card's content first, full screen, then it shrinks into the card */
+.sst-intro{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(170deg,#1D1511 0%,#0D0B0A 55%,#2B1307 100%);opacity:0}
+.aft-wrap.st{z-index:3}
+#protoDevice .aft-wrap.st:not(.still) .sst{animation:sstGrow 2.3s cubic-bezier(.6,0,.2,1) both}
+#protoDevice .aft-wrap.st:not(.still) ~ .sst-intro,#protoDevice .sst-intro:not(.still){animation:sstBg 2.3s ease both}
+#protoDevice .aft-wrap.st:not(.still) .aft-h{animation:sstUi .45s ease 1.95s both}
+#protoDevice .aft-wrap.st:not(.still) .sst-n{animation:sstNum .7s cubic-bezier(.3,1.5,.5,1) .45s both}
+#protoDevice .aft-wrap.st:not(.still) .sst-l,#protoDevice .aft-wrap.st:not(.still) .sst-since{animation:sstUi .4s ease .85s both}
+#protoDevice .aft-wrap.st:not(.still) .sst-top,#protoDevice .aft-wrap.st:not(.still) .sst-foot{animation:sstUi .4s ease 1.7s both}
+#protoDevice .aft-btns.st:not(.still){animation:sstUi .45s ease 2.05s both}
+@keyframes sstGrow{0%,62%{transform:translateY(-40px) scale(2.1);border-radius:0;box-shadow:0 0 0 0 #fff}100%{transform:rotate(2deg)}}
+@keyframes sstBg{0%,58%{opacity:1}100%{opacity:0}}
+@keyframes sstNum{from{transform:scale(.4);opacity:0}}
+@keyframes sstUi{from{opacity:0;transform:translateY(8px)}}
+.shr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 0 12px}
+.shr-b{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--text-2);text-align:center;line-height:16px}
+.shr-ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--raised);color:var(--text);transition:transform .15s}
+.shr-b:active .shr-ic{transform:scale(.94)}
+.theme-light .shr-ic{background:var(--card-2)}
+.shr-ic.wa{background:#25D366;color:#fff}
+.shr-ic.ig{background:linear-gradient(45deg,#F9A13A,#D6297A 55%,#7B3AB9);color:#fff}
+.fl-skip{height:36px;padding:0 16px;font-size:15px;font-weight:600}
+.fl{position:relative;margin-top:40px;text-align:center}
+.fl-glow{position:absolute;left:50%;top:130px;width:360px;height:360px;margin:-180px 0 0 -180px;pointer-events:none}
+.fl-glow i{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .45s}
+.fl-glow .easy{background:radial-gradient(closest-side,rgba(79,169,236,.34),rgba(79,169,236,0))}
+.fl-glow .right{background:radial-gradient(closest-side,rgba(61,220,132,.3),rgba(61,220,132,0))}
+.fl-glow .hard{background:radial-gradient(closest-side,rgba(255,138,30,.34),rgba(255,138,30,0))}
+.fl[data-k=easy] .fl-glow .easy,.fl[data-k=right] .fl-glow .right,.fl[data-k=hard] .fl-glow .hard{opacity:.35}
+.fl.picked[data-k=easy] .fl-glow .easy,.fl.picked[data-k=right] .fl-glow .right,.fl.picked[data-k=hard] .fl-glow .hard{opacity:1}
+.fl-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px calc(50% - 90px);scrollbar-width:none;overscroll-behavior-x:contain}
+.fl-track::-webkit-scrollbar{display:none}
+.fl-it{flex:none;width:180px;height:220px;scroll-snap-align:center;display:grid;place-items:center;background:none;transform:scale(calc(1 - .45 * var(--d,1)));opacity:calc(1 - .45 * var(--d,1))}
+.fl-face{width:176px;height:176px;overflow:visible;filter:saturate(.4);transition:filter .35s}
+.fl.picked .fl-it.on .fl-face{filter:none}
+.fl.pop .fl-it.on{animation:flPop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flPop{40%{scale:1.16}}
+#protoDevice .fl.picked .fl-it.on .fl-face{animation:flBob 2.6s ease-in-out infinite}
+@keyframes flBob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.fl-sweat{transform-box:fill-box;transform-origin:50% 0}
+#protoDevice .fl.picked .fl-it.on .fl-sweat{animation:flDrip 1.8s ease-in infinite}
+@keyframes flDrip{0%{transform:translateY(0) scale(.6);opacity:0}25%{transform:translateY(0) scale(1);opacity:1}80%{transform:translateY(26px);opacity:1}100%{transform:translateY(34px);opacity:0}}
+.fl-n{position:relative;font-size:22px;line-height:28px;font-weight:700;margin-top:4px;transition:color .3s}
+.fl-n.easy{color:#4FA9EC}.fl-n.right{color:var(--green)}.fl-n.hard{color:var(--orange)}
+.theme-light .fl-n.easy{color:#2F7FCB}.theme-light .fl-n.right{color:#1E9A55}.theme-light .fl-n.hard{color:#E8590C}
+.fl-l{position:relative;font-size:15px;line-height:20px;color:var(--text-2);margin-top:4px}
+.fl-dots{position:relative;display:flex;justify-content:center;gap:6px;margin-top:20px}
+.fl-dots i{width:6px;height:6px;border-radius:3px;background:var(--raised-2);transition:width .3s,background-color .3s}
+.fl-dots i.on{width:20px;background:var(--text)}
+@media (prefers-reduced-motion:reduce){#protoDevice .aft-wrap .sst,#protoDevice .aft-wrap *,#protoDevice .sst-intro,#protoDevice .aft-btns,#protoDevice .stk,#protoDevice .sst,.fl.pop .fl-it.on,#protoDevice .fl.picked .fl-it.on .fl-face,#protoDevice .fl.picked .fl-it.on .fl-sweat,.sst .fo,.sst .fm,.sst .fc{animation:none}}
 .confetti{position:absolute;inset:0 0 auto;height:340px;pointer-events:none;overflow:hidden;z-index:0}
 .confetti i{position:absolute;border-radius:2px;animation:drift 4s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateY(10px) rotate(var(--r2))}}
@@ -699,7 +793,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:default}
 .theme-light .wsum.stuck .card{box-shadow:var(--card-shadow)}
 .wsum .tile-ic{background:var(--wic);transition:background-color .28s ease}
 .wsum .grid2{gap:12px}
+.wk-chev{margin-left:auto;color:var(--text-3);display:flex}.wk-mus .wk-sc+.wk-chev{margin-left:8px}
+.mu-days{display:flex;gap:8px;margin-top:8px}.mu-day{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid transparent;text-align:left;color:var(--text)}
+.mu-day b{font-size:15px;font-weight:600}.mu-day span{font-size:13px;color:var(--text-2)}.mu-day.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.mu-body{margin:12px 16px 0;padding:20px}.mu-figs{display:flex;justify-content:center;gap:12px;margin-top:12px}.mu-figs>div{display:flex;flex-direction:column;align-items:center;gap:8px}.mu-figs>div>span{font-size:12px;color:var(--text-2)}
+.mu3d{position:relative;height:372px;margin:4px 0 10px}.mu3d .mu3d-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.mu3d .mu3d-cv:active{cursor:grabbing}
+.mu3d .mu-figs{margin-top:20px}.mu3d.gl .mu-figs{display:none}
+.mu3d-reset{position:absolute;top:0;right:-11px;z-index:2;width:40px;height:40px}.mu3d-reset:disabled{background:transparent;border-color:transparent;box-shadow:none;color:var(--text-3);cursor:default}.mu3d:not(.gl) .mu3d-reset{display:none}
+.mu3d:not(.gl){display:flex;flex-direction:column;justify-content:center}.mu3d:not(.gl) .mu-figs{margin-top:0}
+.mu3d-tip[hidden]{display:none}.mu3d-tip{position:absolute;z-index:3;transform:translateZ(0);will-change:transform;padding:6px 10px;border-radius:10px;background:var(--raised-2);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28);pointer-events:none;display:flex;align-items:center;gap:6px}
+.mu3d-tip i{width:8px;height:8px;border-radius:50%}.mu3d-tip span{font-weight:500;color:var(--text-2)}
+.theme-dark{--b3-skin:#47474F;--b3-mus:#62626D;--b3-line:#2A2A31;--b3-rim:#5C6640;--b3-sky:#B8B8C8;--b3-ground:#2E2E36;--b3-spec:#FFFFFF;--b3-ring:#D7F45B;--b3-shade:.55}
+.theme-light{--b3-skin:#ABABB8;--b3-mus:#C7C7D1;--b3-line:#8E8E9C;--b3-rim:#FFFFFF;--b3-sky:#FFFFFF;--b3-ground:#A8A8B6;--b3-spec:#FFFFFF;--b3-ring:#FF6B35;--b3-shade:.22;--b3-ringa:1.2}
+.mu-key{display:flex;justify-content:center;gap:20px;margin-top:14px;font-size:13px;color:var(--text-2)}.mu-key span{display:flex;align-items:center;gap:6px}.mu-key b{font-weight:600;color:var(--text)}.mu-key i{width:10px;height:10px;border-radius:3px}.mu-key i.l1,.mu-lv.l1 i{background:var(--st1)}.mu-key i.l2,.mu-lv.l2 i{background:var(--st2)}.mu-key i.l3,.mu-lv.l3 i{background:var(--st3)}
+.mu-lv{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text-2)}.mu-lv i{width:8px;height:8px;border-radius:50%}
+.mu-row{display:flex;gap:14px;align-items:center;padding:12px 0}.mu-row+.mu-row{border-top:1px solid var(--line)}.mu-row .mn{flex:1;min-width:0}.mu-row b{font-size:16px;font-weight:600}
+.mu-fig{width:52px;height:56px;--fig-mus:var(--body-muscle);flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--raised)}.mu-ex{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wk-tiles,.wk-mus{margin-top:12px}
+.hm-mus{padding:0 16px}.hm-mus .mu3d{height:340px;margin:0}
 .wk-sub{font-size:15px;line-height:20px;color:var(--text-2);margin-top:2px}
 .wk-link{display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--text-2)}
 .wsum .sbar>i>b{font-size:13px}
@@ -1970,6 +2081,8 @@ button.am-step{cursor:pointer}
 /* off until the step is answered: a solid grey pill that stays visible on the page (4 Dec: the faded one "almost merges with the bg") */
 .cta:disabled{background:var(--raised-2);color:color-mix(in srgb,var(--text-2) 70%,var(--raised-2));box-shadow:none;cursor:default;opacity:1}
 .theme-light .cta:disabled{background:#DCDCE1;color:#7A7A84}
+.aft-btns .btn.pri:disabled{background:var(--raised-2);color:color-mix(in srgb,var(--text-2) 70%,var(--raised-2));box-shadow:none;cursor:default}
+.theme-light .aft-btns .btn.pri:disabled{background:#DCDCE1;color:#7A7A84}
 /* Member added (1 Dec): big type like the steps; rows for the trainer, the membership (length + range) and the sign-in number */
 .amd{padding:28px 16px 0}
 .amd-ok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
@@ -2418,15 +2531,354 @@ const BODY = {
   }
 };
 const CROPS = { full:[0,0,120,252], upper:[14,4,92,124], lower:[16,112,88,132] };
-function bodyFig({ view = 'front', on = [], h = 160, crop = 'full', cls = '' } = {}){
+function bodyFig({ view = 'front', on = [], sup = [], lvl = null, h = 160, crop = 'full', cls = '', solid = false } = {}){
   const V = BODY[view], [x, y, w, hh] = CROPS[crop], wd = Math.round(h * w / hh);
-  const m = (id, d) => `<path class="bm ${on.includes(id) ? 'on' : ''}" d="${d}"/>`;
+  // lvl (30 Dec): strain per muscle, 1 light · 2 moderate · 3 high, coloured on a heat scale
+  const c = (id) => lvl ? (lvl[id] ? 'l' + lvl[id] : '') : on.includes(id) ? 'on' : sup.includes(id) ? 'sup' : '';
+  const m = (id, d) => `<path class="bm ${c(id)}" d="${d}"/>`;
   const left = Object.entries(V.left).map(([k, d]) => m(k, d)).join('') + Object.values(V.base).map(d => `<path class="bb" d="${d}"/>`).join('');
   const center = Object.entries(V.center).map(([k, d]) => m(k, d)).join('');
-  return `<svg class="fig ${cls}" width="${wd}" height="${h}" viewBox="${x} ${y} ${w} ${hh}">
+  if (!solid) return `<svg class="fig ${cls}" width="${wd}" height="${h}" viewBox="${x} ${y} ${w} ${hh}">
     ${BODY.head}${BODY.neck}<g>${left}</g><g transform="matrix(-1 0 0 1 120 0)">${left}</g>${center}<path class="seam" d="${V.seams}"/></svg>`;
+  // solid (30 Dec, "make the body design better"): one silhouette under the muscles, so the gaps read as definition lines, not holes;
+  // rounded shading from the centre line out (a gradient in user space, so the mirrored half shades the same way), a soft floor shadow
+  const g = uid(), all = Object.values(V.left).concat(Object.values(V.base)), allC = Object.values(V.center);
+  const sil = `${BODY.head}${BODY.neck}<g>${all.map(d => `<path d="${d}"/>`).join('')}</g><g transform="matrix(-1 0 0 1 120 0)">${all.map(d => `<path d="${d}"/>`).join('')}</g>${allC.map(d => `<path d="${d}"/>`).join('')}`;
+  return `<svg class="fig solid ${cls}" width="${wd}" height="${h}" viewBox="${x} ${y} ${w} ${hh}">
+    <defs><linearGradient id="${g}s" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="60" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".55" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".10"/></linearGradient>
+      <linearGradient id="${g}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+    <ellipse class="fl" cx="60" cy="248" rx="30" ry="3.2"/>
+    <g class="sil">${sil}</g>
+    <g>${BODY.head.replace('class="bb"', 'class="bb hd"')}${BODY.neck}<g>${left}</g><g transform="matrix(-1 0 0 1 120 0)">${left}</g>${center}</g>
+    <g class="shade" fill="url(#${g}s)"><g>${all.map(d => `<path d="${d}"/>`).join('')}</g><g transform="matrix(-1 0 0 1 120 0)">${all.map(d => `<path d="${d}"/>`).join('')}</g>${allC.map(d => `<path d="${d}"/>`).join('')}${BODY.head.replace('class="bb"', '')}${BODY.neck.replace('class="bb"', '')}</g>
+    <g fill="url(#${g}v)">${sil}</g><path class="seam" d="${V.seams}"/></svg>`;
 }
 
+
+/* ---------- 3D body (30 Dec): a neutral figure built in code ----------
+   The shape is a list of smooth shapes (ellipsoids and tapered capsules) blended together; a muscle is the shapes that bulge it out.
+   One list drives the mesh (JS) and the colouring (GLSL): a point on the surface takes the colour of the shape nearest to it,
+   so each muscle is coloured exactly where it bulges, with a groove where two shapes meet. Mirrored with |x|. */
+const B3D = (() => {
+  const MUS = ['chest','shoulders','biceps','triceps','forearms','abs','obliques','quads','hamstrings','glutes','calves','back','traps','lowerback'];
+  const M = (k) => MUS.indexOf(k);
+  // [type, muscle (-1 skin), mirrored, blend k into its group, ...params]; e = ellipsoid c(x,y,z) r(x,y,z); c = tapered capsule a(x,y,z) b(x,y,z) r1 r2
+  // E / C: the same, joined to the shape before it with no groove between them (one muscle made of several shapes)
+  // groups: [box x0 x1 y0 y1 z0 z1 (|x|), blend into the body, shapes]
+  const G = [
+    ['torso', [0, 27, 80, 160, -15, 15], 0, [
+      ['e', -1, 0, 0,   0, 130, -1,   15.8, 15, 10.4],      // ribcage
+      ['e', M('chest'), 1, 3,   8, 133.2, 5.6,   8.6, 6.6, 5],
+      ['e', M('chest'), 1, 2.5, 14, 136.2, 3.4,   4.8, 4.8, 4.4],
+      ['e', M('back'), 1, 4,   11.8, 131, -4.9,   6.9, 9.8, 5.4],
+      ['e', M('back'), 1, 4,   8.8, 119.5, -5.7,   6, 8.8, 4.8],
+      ['e', -1, 0, 6,   0, 112, 0.2,   13, 13, 8.7],         // waist
+      ['e', M('abs'), 0, 3,   0, 114, 5.7,   6.9, 11.4, 3.6],
+      ['e', M('obliques'), 1, 3.5,   10.8, 111, 2,   4.6, 9.6, 6.4],
+      ['e', M('lowerback'), 1, 3,   4.4, 107.5, -6.6,   4.2, 8.6, 3.6],
+      ['e', -1, 0, 6,   0, 96, -0.3,   14.8, 10.8, 9.7],     // pelvis
+      ['e', M('glutes'), 1, 3,   7, 93, -5.9,   8, 9, 6.6],
+      ['e', -1, 0, 3,   0, 144.4, 1.8,   7.2, 3.6, 4.4],                            // base of the neck
+      ['c', M('traps'), 1, 4,   3, 148.3, -3.8,   14, 146.1, -2.8,   5.2, 3.4],         // upper: neck to shoulder
+      ['E', M('traps'), 0, 3,   0, 141.6, -6.1,   9.4, 6.9, 4.3],                     // middle: between the shoulder blades
+      ['E', M('traps'), 0, 3,   0, 131.5, -7.6,   5.4, 9.6, 4.3],                     // lower: down the spine, sized to sit on the ribcage's curve
+    ]],
+    ['head', [0, 12, 137, 181, -12, 12], 4, [
+      ['c', -1, 0, 0,   0, 145, -0.8,   0, 158, 0,   6.4, 5.4],
+      ['e', -1, 0, 3,   0, 168.8, 0.3,   8.4, 10.8, 9.6],
+      ['e', -1, 0, 4,   0, 162.4, 0.6,   6.6, 6, 7],
+    ]],
+    ['arms', [12.5, 34, 72, 152, -12, 12], 2, [
+      ['c', M('shoulders'), 1, 0,   20.4, 143.4, 0,   23.6, 131.6, 0.8,   6.8, 3.4],
+      ['c', -1, 1, 3,   21.6, 139.5, 0,   24.8, 113.4, 0.6,   5, 3.9],
+      ['e', M('biceps'), 1, 2.5,   23.4, 125, 2.3,   4.9, 9.2, 4.4],
+      ['e', M('triceps'), 1, 2.5,   23, 128, -2.9,   5.1, 9.8, 4.6],
+      ['c', -1, 1, 2.5,   24.8, 112.8, 0.6,   27.9, 89.6, 3.2,   4.1, 2.8],
+      ['e', M('forearms'), 1, 2.5,   25.8, 104, 1.5,   5, 10, 4.7],
+      ['e', -1, 1, 2.5,   28.6, 82.2, 3.6,   2.7, 6.5, 4],      // hand
+    ]],
+    ['legs', [0, 21, -1, 102, -11, 14], 3, [
+      ['c', -1, 1, 0,   9.2, 91.5, 0.2,   10.6, 52, 1,   8.3, 5.5],
+      ['e', M('quads'), 1, 3,   12.4, 72, 2.2,   5.6, 16.5, 5.4],      // outer
+      ['e', M('quads'), 1, 3,   9.4, 74, 5.2,   5.2, 17, 4.5],        // middle
+      ['e', M('quads'), 1, 2.5,   7.2, 58.6, 3.9,   4.5, 6.8, 4.5],     // inner teardrop
+      ['e', M('hamstrings'), 1, 3,   11.9, 72.5, -3.2,   5.3, 15.5, 5.1],
+      ['e', M('hamstrings'), 1, 3,   7.8, 72.5, -3.4,   4.9, 15, 5.1],
+      ['e', -1, 1, 2.5,   10.7, 50.6, 1.8,   5.4, 5.6, 5.4],   // knee
+      ['c', -1, 1, 2.5,   10.7, 49, 0.5,   11.3, 9.5, -0.5,   5.1, 3.2],
+      ['e', M('calves'), 1, 2.5,   12.8, 38.4, -2.5,   3.7, 9.2, 4.2],
+      ['e', M('calves'), 1, 2.5,   9.5, 39.4, -2.9,   4, 9.8, 4.5],
+      ['c', -1, 1, 2.5,   11.3, 5.6, -2.3,   11.9, 3.2, 8.8,   3.6, 2.8],  // foot
+    ]],
+  ];
+  const PR = G.flatMap(g => g[3]);
+  // ---- JS: the field, generated from the list so it runs as fast as hand-written code
+  const H = {
+    smin:(a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; },
+    ell:(px, py, pz, cx, cy, cz, rx, ry, rz) => { const x = (px - cx) / rx, y = (py - cy) / ry, z = (pz - cz) / rz, k0 = Math.sqrt(x * x + y * y + z * z), k1 = Math.sqrt(x * x / (rx * rx) + y * y / (ry * ry) + z * z / (rz * rz)); return k1 > 1e-6 ? k0 * (k0 - 1) / k1 : -Math.min(rx, ry, rz); },
+    cap:(px, py, pz, ax, ay, az, bx, by, bz, r1, r2) => {
+      const bax = bx - ax, bay = by - ay, baz = bz - az, l2 = bax * bax + bay * bay + baz * baz, rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
+      const pax = px - ax, pay = py - ay, paz = pz - az, y = pax * bax + pay * bay + paz * baz, z = y - l2;
+      const qx = pax * l2 - bax * y, qy = pay * l2 - bay * y, qz = paz * l2 - baz * y, x2 = qx * qx + qy * qy + qz * qz, y2 = y * y * l2, z2 = z * z * l2, k = Math.sign(rr) * rr * rr * x2;
+      if (Math.sign(z) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
+      if (Math.sign(y) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
+      return (Math.sqrt(x2 * a2 * il2) + y * rr) * il2 - r1; },
+    box:(x, y, z, x0, x1, y0, y1, z0, z1) => { const dx = Math.max(x0 - x, x - x1, 0), dy = Math.max(y0 - y, y - y1, 0), dz = Math.max(z0 - z, z - z1, 0); return Math.sqrt(dx * dx + dy * dy + dz * dz); },
+  };
+  const isE = (p) => p[0] === 'e' || p[0] === 'E';
+  const call = (p, X) => isE(p) ? `ell(${X},y,z,${p.slice(4).join(',')})` : `cap(${X},y,z,${p.slice(4).join(',')})`;
+  let js = 'const ax=Math.abs(x);let d=1e9,g;\n';
+  G.forEach(([n, b, kj, ps]) => { const cut = Math.max(3, kj + Math.max(...ps.map(p => p[3])) / 4 + 0.6);
+    js += `g=box(ax,y,z,${b.join(',')});if(g<${cut}){` + ps.map((p, i) => i ? `g=smin(g,${call(p, p[2] ? 'ax' : 'x')},${p[3]});` : `g=${call(p, p[2] ? 'ax' : 'x')};`).join('') + `}\nd=smin(d,g,${kj});\n`;
+  });
+  js += 'return Math.max(d,-y);';
+  const sdf = new Function('H', `const {smin,ell,cap,box}=H;return function(x,y,z){${js}}`)(H);
+  // nearest shape at a point: its muscle (or -1)
+  function ownerAt(x, y, z){ const ax = Math.abs(x); let best = 1e9, id = -1;
+    PR.forEach(p => { const X = p[2] ? ax : x, d = isE(p) ? H.ell(X, y, z, ...p.slice(4)) : H.cap(X, y, z, ...p.slice(4)); if (d < best){ best = d; id = p[1]; } });
+    return id; }
+  // ---- GLSL: the same shapes, for the colouring
+  const f = (n) => (Number.isInteger(n) ? n.toFixed(1) : String(n));
+  const SEAM = []; PR.forEach((p, i) => { SEAM[i] = i && /[EC]/.test(p[0]) ? SEAM[i - 1] : i; });
+  const glsl = PR.map((p, i) => { const X = p[2] ? 'q' : 'p', a = p.slice(4).map(f), sm = f(SEAM[i]);
+    const d = isE(p) ? `sdE(${X},vec3(${a[0]},${a[1]},${a[2]}),vec3(${a[3]},${a[4]},${a[5]}))` : `sdC(${X},vec3(${a[0]},${a[1]},${a[2]}),vec3(${a[3]},${a[4]},${a[5]}),${a[6]},${a[7]})`;
+    return `d=${d};if(d<b1){b2=b1;i2=id;s2=s1;b1=d;id=${f(p[1])};s1=${sm};}else if(d<b2){b2=d;i2=${f(p[1])};s2=${sm};}`; }).join('\n');
+
+  // ---------- mesh: naive surface nets, each vertex pulled onto the surface, normals from the field, occlusion baked
+  let MESH = null;
+  function mesh(){
+    if (MESH) return MESH;
+    const st = 1, X0 = -35, Y0 = -1.5, Z0 = -15.5, nx = Math.ceil(70 / st) + 1, ny = Math.ceil(184 / st) + 1, nz = Math.ceil(31 / st) + 1;
+    const F = new Float32Array(nx * ny * nz), I = (i, j, k) => i + nx * (j + ny * k), B = 4, abs = Math.abs, min = Math.min;
+    for (let bk = 0; bk < nz; bk += B) for (let bj = 0; bj < ny; bj += B) for (let bi = 0; bi < nx; bi += B){
+      const ek = min(bk + B, nz), ej = min(bj + B, ny), ei = min(bi + B, nx);
+      const dc = sdf(X0 + (bi + (ei - bi - 1) / 2) * st, Y0 + (bj + (ej - bj - 1) / 2) * st, Z0 + (bk + (ek - bk - 1) / 2) * st);
+      const far = abs(dc) > (B - 1) * st * 0.866 + 1.6; // past the block's half-diagonal, with room for the field's approximations
+      for (let k = bk; k < ek; k++) for (let j = bj; j < ej; j++) for (let i = bi; i < ei; i++) F[I(i, j, k)] = far ? dc : sdf(X0 + i * st, Y0 + j * st, Z0 + k * st);
+    }
+    const cx = nx - 1, cy = ny - 1, cz = nz - 1, CV = new Int32Array(cx * cy * cz).fill(-1), C = (i, j, k) => i + cx * (j + cy * k);
+    const pos = [], E = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    const OFF = [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]], v = new Float32Array(8);
+    for (let k = 0; k < cz; k++) for (let j = 0; j < cy; j++) for (let i = 0; i < cx; i++){
+      let m = 0; for (let c = 0; c < 8; c++){ const o = OFF[c]; v[c] = F[I(i + o[0], j + o[1], k + o[2])]; if (v[c] < 0) m |= 1 << c; }
+      if (m === 0 || m === 255) continue;
+      let sx = 0, sy = 0, sz = 0, n = 0;
+      for (const [a, b] of E){ if ((v[a] < 0) === (v[b] < 0)) continue; const t = v[a] / (v[a] - v[b]), A = OFF[a], Bb = OFF[b];
+        sx += A[0] + (Bb[0] - A[0]) * t; sy += A[1] + (Bb[1] - A[1]) * t; sz += A[2] + (Bb[2] - A[2]) * t; n++; }
+      CV[C(i, j, k)] = pos.length / 3; pos.push(X0 + (i + sx / n) * st, Y0 + (j + sy / n) * st, Z0 + (k + sz / n) * st);
+    }
+    const idx = [];
+    const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (!flip) [b, d] = [d, b]; idx.push(a, b, c, a, c, d); };
+    for (let k = 1; k < cz; k++) for (let j = 1; j < cy; j++) for (let i = 0; i < cx; i++){ const a = F[I(i, j, k)] < 0; if (a === F[I(i + 1, j, k)] < 0) continue;
+      quad(CV[C(i, j - 1, k - 1)], CV[C(i, j, k - 1)], CV[C(i, j, k)], CV[C(i, j - 1, k)], a); }
+    for (let k = 1; k < cz; k++) for (let j = 0; j < cy; j++) for (let i = 1; i < cx; i++){ const a = F[I(i, j, k)] < 0; if (a === F[I(i, j + 1, k)] < 0) continue;
+      quad(CV[C(i - 1, j, k - 1)], CV[C(i - 1, j, k)], CV[C(i, j, k)], CV[C(i, j, k - 1)], a); }
+    for (let k = 0; k < cz; k++) for (let j = 1; j < cy; j++) for (let i = 1; i < cx; i++){ const a = F[I(i, j, k)] < 0; if (a === F[I(i, j, k + 1)] < 0) continue;
+      quad(CV[C(i - 1, j - 1, k)], CV[C(i, j - 1, k)], CV[C(i, j, k)], CV[C(i - 1, j, k)], a); }
+    const nv = pos.length / 3, P = new Float32Array(pos), N = new Float32Array(nv * 3), AO = new Float32Array(nv), e = 0.35;
+    for (let q = 0; q < nv; q++){
+      let x = P[q * 3], y = P[q * 3 + 1], z = P[q * 3 + 2];
+      const d = sdf(x, y, z); let gx = sdf(x + e, y, z) - d, gy = sdf(x, y + e, z) - d, gz = sdf(x, y, z + e) - d; const l = Math.hypot(gx, gy, gz) || 1;
+      gx /= l; gy /= l; gz /= l; x -= gx * d; y -= gy * d; z -= gz * d;
+      if (y < 0.05){ y = 0; gx = 0; gy = -1; gz = 0; }
+      P[q * 3] = x; P[q * 3 + 1] = y; P[q * 3 + 2] = z; N[q * 3] = gx; N[q * 3 + 1] = gy; N[q * 3 + 2] = gz;
+      let o = 0; [[1.6, .55], [4.5, .45]].forEach(([hh, w]) => { o += w * Math.max(0, hh - sdf(x + gx * hh, y + gy * hh, z + gz * hh)) / hh; });
+      AO[q] = Math.max(0.35, 1 - o * 1.35);
+    }
+    MESH = { P, N, AO, I:nv > 65535 ? new Uint32Array(idx) : new Uint16Array(idx), nv, ni:idx.length };
+    return MESH;
+  }
+  return { sdf, mesh, ownerAt, MUS, PR, glsl };
+})();
+
+/* ---------- the 3D body's view: WebGL, drawn only when something changes (open, turn, theme) ---------- */
+B3D.view = (() => {
+  const VS = `attribute vec3 aP; attribute vec3 aN; attribute float aAo; uniform mat4 uMVP; uniform float uYaw;
+    varying vec3 vP; varying vec3 vN; varying float vAo;
+    void main(){ vP = aP; float c = cos(uYaw), s = sin(uYaw); vN = vec3(c * aN.x + s * aN.z, aN.y, -s * aN.x + c * aN.z); vAo = aAo; gl_Position = uMVP * vec4(aP, 1.0); }`;
+  const FS = () => `precision highp float;
+    varying vec3 vP; varying vec3 vN; varying float vAo;
+    uniform float uLv[14]; uniform float uPick;
+    uniform vec3 uSkin, uMus, uLine, uS1, uS2, uS3, uRim, uSky, uGround, uSpec;
+    float sdE(vec3 p, vec3 c, vec3 r){ vec3 a = (p - c) / r; float k0 = length(a), k1 = length(a / r); return k0 * (k0 - 1.0) / k1; }
+    float sdC(vec3 p, vec3 a, vec3 b, float r1, float r2){ vec3 ba = b - a; float l2 = dot(ba, ba), rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1.0 / l2;
+      vec3 pa = p - a; float y = dot(pa, ba), z = y - l2; vec3 t = pa * l2 - ba * y; float x2 = dot(t, t), y2 = y * y * l2, z2 = z * z * l2, k = sign(rr) * rr * rr * x2;
+      if (sign(z) * a2 * z2 > k) return sqrt(x2 + z2) * il2 - r2; if (sign(y) * a2 * y2 < k) return sqrt(x2 + y2) * il2 - r1; return (sqrt(x2 * a2 * il2) + y * rr) * il2 - r1; }
+    void main(){
+      vec3 p = vP, q = vec3(abs(vP.x), vP.y, vP.z);
+      float d, b1 = 1e9, b2 = 1e9, id = -1.0, i2 = -1.0, s1 = -1.0, s2 = -1.0;
+      ${B3D.glsl}
+      vec3 alb = uSkin; float lv = 0.0;
+      if (id > -0.5){ for (int j = 0; j < 14; j++){ if (float(j) == id) lv = uLv[j]; } alb = lv > 2.5 ? uS3 : lv > 1.5 ? uS2 : lv > 0.5 ? uS1 : uMus; }
+      float line = ((id < -0.5 && i2 < -0.5) || s1 == s2) ? 0.0 : 1.0 - smoothstep(0.05, 0.55, b2 - b1);
+      if (id == 5.0){ line = max(line, 1.0 - smoothstep(0.2, 0.45, abs(vP.x)));
+        line = max(line, (1.0 - smoothstep(0.16, 0.4, abs(vP.y - 117.5))) * step(abs(vP.x), 5.4));
+        line = max(line, (1.0 - smoothstep(0.16, 0.4, abs(vP.y - 110.0))) * step(abs(vP.x), 5.8)); }
+      alb = mix(alb, uLine, line * (lv > 0.5 ? 0.35 : 0.55));
+      vec3 n = normalize(vN), L = normalize(vec3(-0.5, 0.62, 0.62)), V = vec3(0.0, 0.08, 1.0), H = normalize(L + V);
+      float wrap = max(dot(n, L) * 0.55 + 0.45, 0.0), dif = wrap * wrap;
+      float back = max(dot(n, normalize(vec3(0.7, 0.2, -0.6))), 0.0);
+      vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
+      float spec = pow(max(dot(n, H), 0.0), 36.0) * 0.26;
+      float fr = pow(1.0 - max(dot(n, normalize(V)), 0.0), 2.6);
+      vec3 col = alb * (amb * 0.62 + dif * 0.78 + back * 0.12) * vAo + uSpec * spec * vAo + uRim * fr * 0.5;
+      if (id == uPick && id > -0.5) col += vec3(0.05);
+      gl_FragColor = vec4(pow(max(col, 0.0), vec3(1.0 / 2.2)), 1.0);
+    }`;
+  const FVS = `attribute vec2 aQ; uniform mat4 uMVP; varying vec2 vQ; void main(){ vQ = aQ; gl_Position = uMVP * vec4(aQ.x * 46.0, 0.02, aQ.y * 46.0, 1.0); }`;
+  const FFS = `precision mediump float; varying vec2 vQ; uniform vec3 uRing; uniform float uShade, uRingA;
+    void main(){ float r = length(vQ); float sh = (1.0 - smoothstep(0.0, 0.5, length(vQ * vec2(1.0, 1.45)))) * uShade;
+      float ring = clamp((exp(-pow((r - 0.72) / 0.012, 2.0)) * 0.7 + exp(-pow((r - 0.72) / 0.09, 2.0)) * 0.14) * uRingA, 0.0, 1.0);
+      gl_FragColor = vec4(pow(uRing, vec3(1.0 / 2.2)) * ring, ring + sh * (1.0 - ring)); }`;
+  const hex = (h) => { h = h.trim().replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255].map(c => Math.pow(c, 2.2)); };
+  // matrices (column-major)
+  const persp = (f, a, n, fa) => { const t = 1 / Math.tan(f / 2); return [t / a,0,0,0, 0,t,0,0, 0,0,(fa + n) / (n - fa),-1, 0,0,2 * fa * n / (n - fa),0]; };
+  const mul = (a, b) => { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const CAM = { fov:0.34, dist:545, tilt:0.06, ty:88 };
+  function view(yaw, aspect){ // model: turn about the body's axis; camera a little above, looking slightly down
+    const c = Math.cos(yaw), s = Math.sin(yaw), ct = Math.cos(CAM.tilt), st = Math.sin(CAM.tilt);
+    const M = [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,-CAM.ty,0,1];
+    const V = [1,0,0,0, 0,ct,st,0, 0,-st,ct,0, 0,0,-CAM.dist,1];
+    return mul(persp(CAM.fov, aspect, 50, 800), mul(V, M));
+  }
+  // one WebGL context for every body on the page (a canvas of frames can hold more bodies than a browser allows contexts):
+  // each view draws through it at its own size and copies the picture into its own plain canvas
+  let R = null;
+  function renderer(){
+    if (R !== null) return R;
+    R = false;
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl', { antialias:true, alpha:true, premultipliedAlpha:true, preserveDrawingBuffer:true });
+    if (!gl) return R;
+    const ui = gl.getExtension('OES_element_index_uint');
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return p; };
+    const pb = prog(VS, FS()), pf = prog(FVS, FFS), m = B3D.mesh();
+    const buf = (data, t = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, data, gl.STATIC_DRAW); return b; };
+    const bP = buf(m.P), bN = buf(m.N), bA = buf(m.AO), bI = buf(m.I.length && m.I instanceof Uint32Array && !ui ? new Uint16Array(m.I) : m.I, gl.ELEMENT_ARRAY_BUFFER), bQ = buf(new Float32Array([-1,-1, 1,-1, -1,1, 1,1]));
+    const U = (p, n) => gl.getUniformLocation(p, n);
+    // st: { yaw, lv, pick }; W × H in device pixels; css: the element whose theme colours to use. Returns the canvas, picture at its top left
+    function draw(st, W, Hh, css){
+      if (canvas.width < W || canvas.height < Hh){ canvas.width = Math.max(canvas.width, W); canvas.height = Math.max(canvas.height, Hh); }
+      const y0 = canvas.height - Hh, cs = getComputedStyle(css), v = (n) => hex(cs.getPropertyValue(n) || '#888');
+      gl.viewport(0, y0, W, Hh); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y0, W, Hh);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const MVP = view(st.yaw, W / Hh);
+      // floor: soft shadow and the ring
+      gl.useProgram(pf); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniformMatrix4fv(U(pf, 'uMVP'), false, MVP); gl.uniform3fv(U(pf, 'uRing'), v('--b3-ring')); gl.uniform1f(U(pf, 'uShade'), +cs.getPropertyValue('--b3-shade') || .3); gl.uniform1f(U(pf, 'uRingA'), +cs.getPropertyValue('--b3-ringa') || 1);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bQ); const q = gl.getAttribLocation(pf, 'aQ'); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(q);
+      // body
+      gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.useProgram(pb);
+      gl.uniformMatrix4fv(U(pb, 'uMVP'), false, MVP); gl.uniform1f(U(pb, 'uYaw'), st.yaw); gl.uniform1f(U(pb, 'uPick'), st.pick);
+      gl.uniform1fv(U(pb, 'uLv'), B3D.MUS.map(k => st.lv[k] || 0));
+      [['uSkin','--b3-skin'],['uMus','--b3-mus'],['uLine','--b3-line'],['uS1','--st1'],['uS2','--st2'],['uS3','--st3'],['uRim','--b3-rim'],['uSky','--b3-sky'],['uGround','--b3-ground'],['uSpec','--b3-spec']].forEach(([u, c]) => gl.uniform3fv(U(pb, u), v(c)));
+      const ls = [[bP, 'aP', 3], [bN, 'aN', 3], [bA, 'aAo', 1]].map(([b, n, k]) => { const l = gl.getAttribLocation(pb, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 0, 0); return l; });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI); gl.drawElements(gl.TRIANGLES, m.ni, m.I instanceof Uint32Array && ui ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+      ls.forEach(l => gl.disableVertexAttribArray(l)); gl.disable(gl.SCISSOR_TEST);
+      return canvas;
+    }
+    R = { canvas, draw };
+    return R;
+  }
+  return { renderer, CAM, view };
+})();
+
+/* the 3D figure on Home and Muscles: one view per place it shows (each canvas frame, the prototype phone), kept across re-renders.
+   Drag to turn (it carries on a little), ↻ brings it back to the front, a tap names the muscle under the finger. */
+const B3V = {};
+const B3_RM = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+B3D.ui = function(){
+  let r = null; try { r = B3D.view.renderer(); } catch(e){ r = null; }
+  if (!r) return null;
+  const cv = document.createElement('canvas'); cv.className = 'mu3d-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '3D body. Drag to turn');
+  const ctx = cv.getContext('2d'), st = { yaw:0, lv:{}, pick:-1 }, I = { cv, v:{ st }, anim:0, side:null, host:null };
+  const draw = () => { if (!cv.isConnected) return; const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+    const g = r.draw(st, W, H, cv); ctx.clearRect(0, 0, W, H); ctx.drawImage(g, 0, 0, W, H, 0, 0, W, H); I.sync && I.sync(); };
+  I.draw = draw;
+  const stop = () => { cancelAnimationFrame(I.anim); I.anim = 0; I.homing = false; };
+  I.turn = (side, animate) => {
+    const want = side === 'back' ? Math.PI : 0, tgt = want + Math.round((st.yaw - want) / (2 * Math.PI)) * 2 * Math.PI;
+    stop(); if (!animate || B3_RM){ st.yaw = tgt; draw(); return; }
+    I.homing = want === 0;
+    const y0 = st.yaw, t0 = performance.now(), ms = 650 + Math.min(500, Math.abs(tgt - y0) * 200);
+    const step = (now) => { const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3); st.yaw = y0 + (tgt - y0) * e; draw(); I.anim = t < 1 ? requestAnimationFrame(step) : 0; };
+    I.anim = requestAnimationFrame(step);
+  };
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { stop(); drag = { x:e.clientX, last:e.clientX, t:performance.now(), moved:0, vel:0 }; try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+  cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.last, now = performance.now();
+    drag.moved += Math.abs(dx); drag.last = e.clientX; drag.vel = dx / Math.max(8, now - drag.t); drag.t = now;
+    if (drag.moved > 4){ st.yaw += dx * 0.012; tip(null); draw(); } });
+  const up = (e) => { const d = drag; drag = null; if (!d) return;
+    if (d.moved <= 4){ pick(e); return; }
+    let vel = Math.max(-0.11, Math.min(0.11, d.vel * 0.012 * 16)); if (B3_RM || performance.now() - d.t > 80) return;
+    const step = () => { vel *= 0.9; if (Math.abs(vel) < 0.0025){ I.anim = 0; return; } st.yaw += vel; draw(); I.anim = requestAnimationFrame(step); };
+    I.anim = requestAnimationFrame(step); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { drag = null; });
+  // a tap: a ray from the camera through the finger, marched through the body's field; the nearest shape names the muscle
+  function pick(e){
+    const r = cv.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width * 2 - 1, ny = 1 - (e.clientY - r.top) / r.height * 2;
+    const C = B3D.view.CAM, tf = Math.tan(C.fov / 2), asp = r.width / r.height;
+    let dx = nx * tf * asp, dy = ny * tf, dz = -1; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+    const ct = Math.cos(C.tilt), sn = Math.sin(C.tilt);
+    // camera → world (inverse of the view's tilt and pull-back), then world → body (inverse of the turn)
+    const ow = [0, sn * C.dist, ct * C.dist], dw = [dx, ct * dy + sn * dz, -sn * dy + ct * dz];
+    const c = Math.cos(st.yaw), s = Math.sin(st.yaw), toB = (x, y, z) => [c * x - s * z, y, s * x + c * z];
+    const o = toB(ow[0], ow[1] + C.ty, ow[2]), d = toB(dw[0], dw[1], dw[2]);
+    let t = 0, hit = null;
+    for (let i = 0; i < 160 && t < 900; i++){ const x = o[0] + d[0] * t, y = o[1] + d[1] * t, z = o[2] + d[2] * t, f = B3D.sdf(x, y, z);
+      if (f < 0.08){ hit = [x, y, z]; break; } t += Math.max(f * 0.85, 0.05); }
+    const id = hit ? B3D.ownerAt(hit[0], hit[1], hit[2]) : -1;
+    st.pick = id; draw();
+    tip(id >= 0 ? B3D.MUS[id] : null, e.clientX - r.left, e.clientY - r.top);
+  }
+  let tipT = 0;
+  function tip(k, x, y){
+    const el = I.host && I.host.querySelector('.mu3d-tip'); if (!el) return;
+    clearTimeout(tipT);
+    if (!k){ el.hidden = true; if (st.pick !== -1){ st.pick = -1; draw(); } return; }
+    el.innerHTML = typeof musTip === 'function' ? musTip(k, st.lv[k] || 0) : k; el.hidden = false;
+    const w = I.host.clientWidth; el.style.left = Math.max(8, Math.min(w - 8 - el.offsetWidth, x - el.offsetWidth / 2)) + 'px'; el.style.top = Math.max(4, y - 44) + 'px';
+    tipT = setTimeout(() => tip(null), 2600);
+  }
+  I.tip = tip;
+  return I;
+};
+// put each placeholder's view in place: `fresh` (a page just opened in the prototype) turns it in from the side
+function mount3D(root, key, fresh){
+  root.querySelectorAll('[data-mu3d]').forEach(el => {
+    if (!key && el.closest('#protoDevice')) return; // the prototype phone mounts its own
+    const k = key || ((el.closest('.frame') || {}).id) || 'x';
+    if (!(k in B3V)) B3V[k] = B3D.ui();
+    const I = B3V[k]; if (!I) return;
+    el.insertBefore(I.cv, el.firstChild); el.classList.add('gl'); I.host = el;
+    I.v.st.lv = JSON.parse(el.dataset.mu3d || '{}'); I.v.st.pick = -1;
+    const side = el.dataset.side || 'front';
+    const rb = el.querySelector('.mu3d-reset');
+    I.sync = () => { const home = I.homing || Math.cos(I.v.st.yaw) > 0.9995; if (rb && rb.disabled !== home) rb.disabled = home;
+      const b = Math.cos(I.v.st.yaw) < 0 ? 'back' : 'front'; if (b === I.side) return; I.side = b;
+      if (key === 'proto' && typeof P === 'object') P.musView = b; };
+    if (I.io){ I.io.disconnect(); I.io = null; }
+    const turnIn = () => { I.wait = false; I.side = null; I.v.st.yaw = (side === 'back' ? Math.PI : 0) - 1.15; I.turn(side, true); };
+    // a page just opened turns the body in, once it's in view (on Home the card starts below the fold);
+    // a re-render before then (a sheet closed, a day tapped) keeps it waiting
+    if ((fresh || I.wait) && key === 'proto' && !B3_RM){
+      if (inView3D(el) || typeof IntersectionObserver !== 'function') turnIn();
+      else { I.wait = true; I.turn(side, false); I.io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; I.io.disconnect(); I.io = null; turnIn(); }, { threshold:0.4 }); I.io.observe(el); }
+    }
+    else if (I.side !== side){ I.turn(side, false); }
+    else I.draw();
+    I.side = side;
+  });
+}
+// at least 40% of the body's box on screen, inside its scrolling page
+function inView3D(el){ const r = el.getBoundingClientRect(), sc = el.closest('.scroll'), b = sc ? sc.getBoundingClientRect() : { top:0, bottom:innerHeight };
+  const top = Math.max(b.top, 0), bot = Math.min(b.bottom, innerHeight); return Math.min(r.bottom, bot) - Math.max(r.top, top) >= r.height * 0.4; }
+if (typeof MutationObserver === 'function') new MutationObserver(() => Object.values(B3V).forEach(I => I && I.draw())).observe(document.body, { attributes:true, attributeFilter:['class'] });
 
 /* icons used across the screens */
 Object.assign(ICONS, {
@@ -2443,6 +2895,7 @@ Object.assign(ICONS, {
   ban:'<circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/>',
   cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
   mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  person:'<circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/>',
 });
 
 /* =========================================================
@@ -2624,7 +3077,7 @@ function freshState(){
     running:false, elapsed:0, ex:0, log:planLog(), exDone:{}, fb:{}, fbFor:null, shortFor:null, shortVal:null, cardioDone:{}, weighToday:null, weighVal:null,
     cardio:{ left:null, total:0, paused:false },
     sheet:null, holds:{}, overrides:{}, offline:false, pendingSync:0,
-    req:null, chips:{ sore:false, joint:false, tired:false }, completed:false,
+    req:null, chips:{ sore:false, joint:false, tired:false }, completed:false, aft:null, wkFeel:null, feelPicked:false,
     chat:CHAT_DEFAULT.slice(), ai:AI_DEFAULT.slice(), aiCapped:false,
     ev:{ w:'', bf:'', lean:'', fat:'', vat:'', feel:null, progress:null, support:null, sore:null, saved:false }, ciStep:1, ciFrom:null,
     toast:null,
@@ -2967,6 +3420,8 @@ S.home = (s) => {
       </div>${todayBlock}
     </div>`}
 
+    ${homeMus(s, wk)}
+
     ${(nx => nx ? `<div class="sec-title"><h3>Up next</h3><a data-act="go" data-arg="plan">Full week${icon('chev-r',16)}</a></div>
     <button class="card row gap12 upnext" data-act="upNext" data-arg="${nx.i}" style="margin:0 16px;padding:12px 16px 12px 12px;width:calc(100% - 32px);text-align:left">
       <div class="datebox"><span>${nx.dow}</span><b>${nx.n}</b></div>
@@ -2977,10 +3432,11 @@ S.home = (s) => {
     fixed:`${s.running && !s.completed ? C.miniBar(s) : ''}${C.tabBar('workout')}`,
     pb:0 };
 };
+const weekLabel = (wk) => weekName(wk) || (wk < TODAY_WK ? `${TODAY_WK - wk} weeks ago` : `In ${wk - TODAY_WK} weeks`);
 // the week summary panel (2 Dec): its own lighter surface below today's cards; follows the week shown in the strip
 function weekPanel(s, wk){
   const ws = weekSum(s, wk), first = calDay(wk * 7), mv = monthVisits(first.mon), monthName = AM_MONTHS[MON.indexOf(first.mon)];
-  const name = weekName(wk) || (wk < TODAY_WK ? `${TODAY_WK - wk} weeks ago` : `In ${wk - TODAY_WK} weeks`);
+  const name = weekLabel(wk);
   const ringDone = (m) => { if (wk === TODAY_WK){ const add = s.completed && m.today ? setsFor(s, m, true) : 0; return Math.min(m.plan, m.done + add); }
     return wk > TODAY_WK ? 0 : Math.round(m.plan * ws.done / Math.max(1, ws.plan)); };
   return `<div class="wsum" style="padding-bottom:${s.running ? 200 : 140}px">
@@ -3004,12 +3460,69 @@ function weekPanel(s, wk){
         <div class="ticks" style="height:6px">${Array.from({ length:mv.days }, (_, i) => `<i class="${mv.on.includes(i + 1) ? 'on' : ''}" style="${mv.on.includes(i + 1) ? 'background:var(--accent)' : ''}"></i>`).join('')}</div>
         <div class="bigstat"><b class="num">${mv.on.length}</b><span>visits</span></div></div>
     </div>
-    <div class="card wk-mus">
-      <div class="wk-th"><span class="tile-ic">${icon('dumbbell',20)}</span><span class="wk-tl">By muscle</span><span class="wk-sc">Sets done / planned</span></div>
+    <div class="card wk-mus" data-act="muscles" data-arg="${musDefault(s, wk)}">
+      <div class="wk-th"><span class="tile-ic">${icon('dumbbell',20)}</span><span class="wk-tl">By muscle</span><span class="wk-sc">Sets done / planned</span><span class="wk-chev">${icon('chev-r',18)}</span></div>
       <div class="rings">${WEEK_MUSCLES.map(m => { const d = ringDone(m);
         return C.muscleRing({ ...m, pct:d / m.plan * 100, label:`${d}/${m.plan}`, color: d >= m.plan ? 'var(--green)' : 'var(--accent)' }, 72); }).join('')}</div></div>
   </div>`;
 }
+
+/* ---------- Muscles (30 Dec, the product designer: "on clicking [By muscle] we should have a full-body image of the muscles used that day, with a bit of detailed breakdown") ----------
+   one workout day of the week at a time: the whole body front and back, main muscles in the accent, supporting ones lighter, then each muscle with its sets and exercises */
+const MUS_L = { quads:'Quads', glutes:'Glutes', hamstrings:'Hamstrings', calves:'Calves', chest:'Chest', back:'Lats', traps:'Upper back', shoulders:'Shoulders',
+  biceps:'Biceps', triceps:'Triceps', abs:'Abs', obliques:'Obliques', lowerback:'Lower back', forearms:'Forearms' };
+const MUS_BACK = ['back','traps','triceps','glutes','hamstrings','lowerback'], MUS_LOW = ['quads','glutes','hamstrings','calves'];
+const weekWorkouts = (wk) => Array.from({ length:7 }, (_, j) => calDay(wk * 7 + j)).filter(d => d.w);
+const musDefault = (s, wk) => { const ds = weekWorkouts(wk), sel = s.calDate ?? CAL.today;
+  return (ds.find(d => d.i === sel) || ds.find(d => d.i === CAL.today) || ds.find(d => d.i > CAL.today) || ds[ds.length - 1] || { i:sel }).i; };
+const musList = (s, d) => d.i === CAL.today ? EX.map((_, i) => liveEx(s, i)) : dayEx(s, d);
+// per muscle: sets where it's the main muscle (first in the exercise's list), sets where it supports, cardio minutes, and the exercises
+function musBreak(list, hi = 5, mid = 2.5){
+  const M = {};
+  list.forEach(e => e.mus.forEach((k, j) => { const r = M[k] || (M[k] = { k, main:0, sup:0, mins:0, ex:[] });
+    if (e.kind === 'cardio') r.mins += e.mins; else if (j === 0) r.main += e.plan.length; else r.sup += e.plan.length;
+    if (!r.ex.includes(e.name)) r.ex.push(e.name); }));
+  // strain (30 Dec): a main set counts 1, a supporting set ½, 10 min of cardio ½; in one workout 5 or more is high, 2.5 or more moderate
+  Object.values(M).forEach(r => { r.score = r.main + r.sup / 2 + r.mins / 20; r.lv = r.score >= hi ? 3 : r.score >= mid ? 2 : 1; });
+  return Object.values(M).sort((a, b) => b.score - a.score || b.main - a.main);
+}
+// the week's buildup (30 Dec, the product designer: "we need it [on] the home page, not inside and not per day … the soreness buildup for the week"):
+// strain added up over the workouts done that week (today's once it's finished); in a week 10 or more is high, 5 or more moderate
+const weekLoad = (s, wk) => { const ds = weekWorkouts(wk), done = ds.filter(d => d.st === 'done' || (d.st === 'today' && s.completed));
+  const R = musBreak(done.flatMap(d => musList(s, d)), 10, 5);
+  return { n:done.length, of:ds.length, R, lvl:Object.fromEntries(R.map(r => [r.k, r.lv])) }; };
+// the body (30 Dec): drag turns it, a tap names a muscle, ↻ at the top right brings it back to the front (off while it's there)
+const body3D = (lvl, side, h) => `<div class="mu3d" data-mu3d='${JSON.stringify(lvl)}' data-side="${side}">
+  <div class="mu-figs"><div>${bodyFig({ view:'front', lvl, h, solid:true })}<span>Front</span></div><div>${bodyFig({ view:'back', lvl, h, solid:true })}<span>Back</span></div></div>
+  <span class="mu3d-tip" hidden></span>
+  <button class="btn-ic mu3d-reset" data-act="musReset" aria-label="Reset view" title="Reset view" ${side === 'front' ? 'disabled' : ''}>${icon('rotate',18)}</button></div>`;
+const MU_KEY = `<div class="mu-key"><b>Strain</b><span><i class="l1"></i>Light</span><span><i class="l2"></i>Moderate</span><span><i class="l3"></i>High</span></div>`;
+// Home, right below today's card (30 Dec): the week's buildup on the body, no card around it; follows the week shown in the strip
+const homeMus = (s, wk) => { const wl = weekLoad(s, wk);
+  return `<div class="sec-title"><h3>Muscles worked</h3><a>${weekLabel(wk)} · ${wl.n} of ${wl.of} workout${wl.of === 1 ? '' : 's'}</a></div>
+    <div class="hm-mus">${body3D(wl.lvl, s.musView === 'back' ? 'back' : 'front', 250)}${MU_KEY}</div>`; };
+// the label a tap on the 3D body shows: the muscle, and its strain when this workout works it
+const musTip = (k, lv) => `${lv ? `<i style="background:var(--st${lv})"></i>` : ''}${MUS_L[k] || k}${lv ? `<span>${['', 'Light', 'Moderate', 'High'][lv]}</span>` : ''}`;
+S.muscles = (s) => {
+  const d = calDay(s.musDay ?? CAL.today), days = weekWorkouts(d.wk), list = musList(s, d), R = musBreak(list);
+  const lvl = Object.fromEntries(R.map(r => [r.k, r.lv])), LV = ['', 'Light', 'Moderate', 'High'], side = s.musView === 'back' ? 'back' : 'front';
+  const sets = list.reduce((a, e) => e.kind === 'cardio' ? a : a + e.plan.length, 0), mins = list.reduce((a, e) => e.kind === 'cardio' ? a + e.mins : a, 0);
+  const st = { done:'Done', today:'Today', next:'Planned', missed:'Missed' }[d.st];
+  const chip = (x) => `<button class="mu-day ${x.i === d.i ? 'on' : ''}" data-act="musDay" data-arg="${x.i}"><b>${x.dow} ${x.n}</b><span>${x.w.title.replace('Full Body ', 'Body ')}</span></button>`;
+  const row = (r) => { const fv = MUS_BACK.includes(r.k) ? 'back' : 'front', crop = MUS_LOW.includes(r.k) ? 'lower' : 'upper';
+    const what = [r.main ? `${r.main} main set${r.main === 1 ? '' : 's'}` : '', r.sup ? `${r.sup} supporting` : '', r.mins ? `${r.mins} min cardio` : ''].filter(Boolean).join(' · ');
+    const ex = r.ex.length > 2 ? `${r.ex.slice(0, 2).join(', ')} +${r.ex.length - 2}` : r.ex.join(', ');
+    return `<div class="mu-row"><span class="mu-fig">${bodyFig({ view:fv, crop, lvl:{ [r.k]:r.lv }, h:52 })}</span>
+      <div class="mn"><div class="row gap8"><b>${MUS_L[r.k] || r.k}</b><span class="mu-lv l${r.lv}"><i></i>${LV[r.lv]}</span></div>
+      <div class="t13 muted">${what}</div><div class="t13 muted mu-ex">${ex}</div></div></div>`; };
+  return { pb:60, body:`${C.nav({ leftAct:'musBack', title:'Muscles', sub:`${d.label} · ${d.w.title}`, right:null })}
+    ${days.length > 1 ? `<div class="mu-days px">${days.map(chip).join('')}</div>` : ''}
+    <div class="card mu-body"><div class="row between"><span class="eyebrow">${d.w.title}</span><span class="tag ${d.st === 'done' ? 'good' : d.st === 'missed' ? '' : 'acc'}">${st}</span></div>
+      ${body3D(lvl, side, 300)}${MU_KEY}</div>
+    <div class="stats3"><div><span>MUSCLES</span><b>${R.length}</b></div><div><span>SETS</span><b>${sets}</b></div><div><span>CARDIO</span><b>${mins} <small>min</small></b></div></div>
+    <div class="sec-title" style="margin-top:24px"><h3>Breakdown</h3><a>Most strain first</a></div>
+    <div class="card" style="margin:0 16px;padding:4px 16px">${R.map(row).join('')}</div>` };
+};
 
 /* ---------- Calendar: the Home week strip. Tap a day to see it; swipe for the other weeks of the program ---------- */
 const isSlot = (i) => (i < 0 ? CAL.prevSlots : CAL.slots).includes(((i % 7) + 7) % 7);
@@ -3126,7 +3639,7 @@ S.day = (s) => {
   }
   return { pb:48, body:`${nav}
     <div class="stats3"><div><span>EXERCISES</span><b>${n}</b></div><div><span>TARGET</span><b>${d.w.mins} <small>min</small></b></div><div><span>PLAN</span><b>v${d.i < CAL.today ? 1 : s.planVer}</b></div></div>
-    <div class="sec-title" style="margin-top:28px"><h3>Target muscles</h3><a>Share of ${total} sets</a></div>
+    <div class="sec-title" style="margin-top:28px"><h3>Target muscles</h3><a data-act="muscles" data-arg="${d.i}">Breakdown${icon('chev-r',16)}</a></div>
     <div class="rings px">${MUSCLES.map(m => { const k = daySets(list, m); return C.muscleRing({ ...m, pct:k / total * 100, label:`${k} sets` }, 76); }).join('')}</div>
     <div class="sec-title"><h3>${n} exercises</h3><a style="color:var(--green)">${icon('badge',15)}Approved</a></div>
     <div class="px">${list.map((e, i) => `<div class="ex-card">${C.thumb(e.mus, e.view)}<div style="flex:1;min-width:0">
@@ -3220,7 +3733,7 @@ S.detail = (s) => {
     fixed:`<div class="fade-b"></div><button class="cta" data-act="ordSave">Done</button>` };
   return { body:`${C.nav({ title:TODAY.title, sub:TODAY.sub, rightAct:'wkMenu' })}
   <div class="stats3"><div><span>EXERCISES</span><b>${EX.length}</b></div><div><span>TARGET</span><b>${TODAY.mins} <small>min</small></b></div><div><span>PLAN</span><b>v${s.planVer}</b></div></div>
-  <div class="sec-title" style="margin-top:28px"><h3>Target muscles</h3><a>Share of ${metrics(s).total} sets</a></div>
+  <div class="sec-title" style="margin-top:28px"><h3>Target muscles</h3><a data-act="muscles" data-arg="${CAL.today}">Breakdown${icon('chev-r',16)}</a></div>
   <div class="rings px">${MUSCLES.map(m => { const n = setsFor(s, m); return C.muscleRing({ ...m, pct:n / metrics(s).total * 100, label:`${n} sets` }, 76); }).join('')}</div>
   <div class="px mt24"><div class="ai-note"><span class="ico">${icon('building',17)}</span><div class="t13" style="line-height:19px"><b style="font-weight:600">Built for ${BRAND.short}.</b> <span class="muted">Every exercise uses equipment at your gym. ${AI_NAME} set the weights and reps; Coach ${COACH.first} approved them.</span></div></div></div>
   <div class="sec-title"><h3>${EX.length} exercises</h3><span class="sec-links"><a style="color:var(--green)">${icon('badge',15)}Approved</a>${s.completed ? '' : `<a class="ro-edit" data-act="ordEdit">${icon('order',15)}Edit order</a>`}</span></div>
@@ -3233,7 +3746,7 @@ S.detail = (s) => {
    GYM JODY · ACTIVE WORKOUT (MEM-10)
    Strength: the plan's sets × reps × weight, tap each set
    when done (no typing, no rest timer). Cardio: countdown timer.
-   After each exercise: optional "How did it feel?" (MEM-11).
+   No question after each exercise (since 30 Dec); one score at the end.
    ========================================================= */
 const FEEL_CARDIO = { easy:'Could go much longer', right:'Breathing hard, but OK', hard:'Struggled to keep the pace' };
 const feelLabel = k => (FEEL.find(f => f[0] === k) || [])[1];
@@ -3474,6 +3987,84 @@ S.complete = (s) => {
     </div>`,
     fixed:`<div class="fade-b" style="height:120px"></div><button class="cta" data-act="done">Done</button>` };
 };
+
+/* ---------- After the workout (30 Dec, the product designer's spec): Finish workout → Workout sticker → Streak sticker (only when a streak
+   milestone is reached) → Feedback → Home. "Workout complete! 💪" with the workout's own numbers ("info based on the workout, not just calories,
+   make it pretty looking", after a split card the product designer showed); the streak sticker can be shared (WhatsApp status, Instagram story);
+   the feedback is one score, Too easy · Just right · Hard, picked by swiping or tapping a face ("no need for the text box … make it fun, it can be
+   scroll as well … interactive, a skip button"). The summary page (S.complete) stays, opened from View summary on Home. */
+ICONS.share = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>';
+ICONS.download = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>';
+// the streak once today's workout counts; mile: 'best' on the workout that beats the best, 'mile' at 3, 5, 7, 10 and every 5 after
+const aftStreak = (s) => { const H = stHist({ ...s, completed:true }).filter(x => x.d <= calDate(CAL.today)), e = stEngine(H.map(x => x.st));
+  const best0 = Math.max(0, ...e.runs.filter(r => !r.live).map(r => r.n)), live = e.runs.find(r => r.live), n = e.run;
+  const mile = n && n === best0 + 1 ? 'best' : [3, 5, 7, 10].includes(n) || (n > 10 && n % 5 === 0) ? 'mile' : null;
+  return { n, best:Math.max(best0, n), newBest:n > best0, from:live ? H[Math.max(0, live.from)].d : null, mile }; };
+// weight moved in the sets done: weight × reps (a pair of dumbbells counts twice)
+const liftedOf = (s) => { const kg = EX.reduce((a, _, i) => { const e = liveEx(s, i); if (e.kind === 'cardio' || !e.unit) return a; const k = /each/.test(e.unit) ? 2 : 1;
+  return a + s.log[i].reduce((b, x) => b + (x.done ? x.w * (x.got ?? x.r) * k : 0), 0); }, 0);
+  return s.units.w === 'lb' ? [Math.round(kg * 2.20462), 'lb'] : [Math.round(kg), 'kg']; };
+const nf = (n) => n.toLocaleString('en-IN');
+const dayD = (d) => `${DOW[(d.getDay() + 6) % 7]} ${d.getDate()} ${MON[d.getMonth()]}`;
+const aftConf = () => { const conf = [[30,90,'var(--accent)',8,4,20],[70,60,'#fff',6,6,-30],[110,120,'var(--green)',5,10,45],[300,80,'var(--accent)',10,4,-20],[340,140,'var(--orange)',6,6,15],[260,50,'#fff',4,10,60],[50,180,'var(--orange)',8,3,-40],[330,210,'var(--accent)',5,5,30],[160,40,'var(--accent)',4,4,10],[230,110,'var(--green)',8,3,-60]];
+  return `<div class="confetti">${conf.map(([x, y, c, w, h, r], i) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};transform:rotate(${r}deg);--r2:${r + 30}deg;opacity:${c === '#fff' ? .35 : .9};animation-delay:${i * .2}s"></i>`).join('')}</div>`; };
+// the three faces: cool (sunglasses), grinning, sweating; drawn, never red
+const WKF = [
+  { k:'easy', n:'Too easy', l:'Barely broke a sweat' },
+  { k:'right', n:'Just right', l:'Right in the zone' },
+  { k:'hard', n:'Hard', l:'Gave it everything' } ];
+const feelFace = (k) => `<svg class="fl-face" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="52" fill="url(#flG${k})"/><ellipse cx="44" cy="30" rx="16" ry="8" fill="#fff" opacity=".28" transform="rotate(-24 44 30)"/>${{
+  easy:'<path d="M20 46h80v5c0 10-7 17-17 17h-5c-8 0-13-5-14-12h-8c-1 7-6 12-14 12h-5c-10 0-17-7-17-17z" fill="#13202C"/><path d="M28 52l8-4M78 52l8-4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><path class="fl-mouth" d="M46 88c9 5 21 4 30-4" stroke="#13202C" stroke-width="5.5" fill="none" stroke-linecap="round"/>',
+  right:'<path class="fl-eye" d="M32 54q9-11 18 0M70 54q9-11 18 0" stroke="#1D2A0E" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="70" r="7" fill="#FF9F8A" opacity=".45"/><circle cx="92" cy="70" r="7" fill="#FF9F8A" opacity=".45"/><path d="M36 70h48c0 15-10 25-24 25S36 85 36 70z" fill="#1D2A0E"/><path d="M48 87c6-5 18-5 24 0-4 5-8 7-12 7s-8-2-12-7z" fill="#FFB199"/>',
+  hard:'<path d="M30 44l15 9-15 9M90 44l-15 9 15 9" stroke="#2B1607" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="74" width="48" height="20" rx="10" fill="#fff" stroke="#2B1607" stroke-width="5"/><path d="M38 84h44M52 76v16M68 76v16" stroke="#2B1607" stroke-width="3"/><path class="fl-sweat" d="M100 14c6 9 9 15 9 19a9 9 0 0 1-18 0c0-4 3-10 9-19z" fill="#8FD0FA"/>' }[k]}</svg>`;
+// the workout sticker: a split card, dark with the muscles lit, light with the numbers; the same in both themes
+const wkSticker = (s) => { const m = metrics(s), st = aftStreak(s), [lf, lu] = liftedOf(s), mins = Math.max(1, Math.round(m.duration / 60));
+  const on = [...new Set(EX.flatMap((_, i) => { const e = liveEx(s, i); return e.kind === 'cardio' || !s.log[i].some(x => x.done) ? [] : e.mus.slice(0, 1); }))];
+  const sup = [...new Set(EX.flatMap((_, i) => { const e = liveEx(s, i); return e.kind === 'cardio' || !s.log[i].some(x => x.done) ? [] : e.mus.slice(1); }))].filter(x => !on.includes(x));
+  const stat = (c, l, v, u = '') => `<div class="stk-s"><span style="color:${c}">${l}</span><b>${v}${u ? `<small>${u}</small>` : ''}</b></div>`;
+  return `<div class="stk"><div class="stk-l">${bodyFig({ view:'front', on, sup, h:196 })}<div class="stk-hi">Nice work,<b>${ME.first}</b></div></div>
+    <div class="stk-r"><div class="stk-gym">${BRAND.logo(16)}${BRAND.short}</div><div class="stk-ey">${TODAY.date} · ${TODAY.title}</div>
+      <div class="stk-g">${stat('#E8590C', 'Time', mins, ' min')}${stat('#0F7F63', 'Exercises', m.exDone, `/${m.exTotal}`)}${stat('#3A6FD8', 'Sets', m.sets)}${stat('#8A4FD8', 'Lifted', nf(lf), ' ' + lu)}${stat('#0F7F63', 'Cardio', m.cardioMin, ' min')}${stat('#E8590C', 'Streak', `<span class="stk-fl">${icon('flame', 18)}</span>${st.n}`)}</div></div></div>`; };
+// the streak sticker: story-shaped, to post as a status or a story
+const stSticker = (s) => { const st = aftStreak(s);
+  return `<div class="sst"><i class="sst-glow"></i><div class="sst-top"><span>${ME.name.toUpperCase()}</span><span class="sst-tag">${icon('flame', 13)}${st.newBest ? 'New best!' : `Best ${st.best}`}</span></div>
+    ${ciFlame('fire')}<div class="sst-n">${st.n}</div><div class="sst-l">workout streak</div>${st.from ? `<div class="sst-since">Since ${dayD(st.from)}</div>` : ''}
+    <div class="sst-foot"><span class="row gap8">${BRAND.logo(16)}${BRAND.short}</span><span class="sst-wm">gymjody</span></div></div>`; };
+const shareSheet = (s) => C.sheet(`<div class="sheet-head"><div class="h2">Share</div>${C.closeBtn()}</div>
+  <div class="shr">${[['wa', 'WhatsApp status', 'chat'], ['ig', 'Instagram story', 'camera'], ['save', 'Save image', 'download'], ['more', 'More', 'more']].map(([k, l, ic]) => `<button class="shr-b" data-act="shareTo" data-arg="${k}"><span class="shr-ic ${k}">${icon(ic, 24)}</span>${l}</button>`).join('')}</div>`);
+S.after = (s) => { const m = metrics(s), partial = m.exDone < m.exTotal, st = aftStreak(s);
+  if (s.aft === 'streak') return { pb:180, body:`
+    <i class="sst-intro"></i><div class="aft-wrap st" style="padding-top:60px"><div class="aft-h"><div class="h1">${st.newBest ? 'New best streak!' : `${st.n} in a row!`}</div><div class="muted" style="margin-top:6px;font-size:15px">Keep the fire going, ${ME.first}</div></div>${stSticker(s)}</div>`,
+    fixed:`<div class="aft-btns st"><button class="btn pri" data-act="aftNext">Continue</button><button class="btn sec" data-act="sheetOpen" data-arg="share">${icon('share', 18)}Share</button></div>` };
+  if (s.aft === 'feel'){ const k = s.wkFeel || 'right', ix = WKF.findIndex(f => f.k === k), F = WKF[ix];
+    return { pb:140, body:`
+    <div class="aft-h" style="padding-top:72px"><div class="h1">How was your workout?</div><div class="muted" style="margin-top:6px;font-size:15px">${TODAY.title} · ${Math.max(1, Math.round(m.duration / 60))} min</div></div>
+    <div class="fl ${s.feelPicked ? 'picked' : ''}" data-k="${k}">
+      <div class="fl-glow">${WKF.map(f => `<i class="${f.k}"></i>`).join('')}</div>
+      <div class="fl-track" data-fl="${ix}">${WKF.map((f, i) => `<button class="fl-it${i === ix ? ' on' : ''}" data-act="feelPick" data-arg="${f.k}" style="--d:${Math.min(1, Math.abs(i - ix))}" aria-label="${f.n}">${feelFace(f.k)}</button>`).join('')}</div>
+      <div class="fl-n ${F.k}">${F.n}</div><div class="fl-l">${s.feelPicked ? F.l : 'Swipe or tap'}</div>
+      <div class="fl-dots">${WKF.map(f => `<i class="${f.k === k ? 'on' : ''}"></i>`).join('')}</div></div>`,
+    fixed:`<div class="aft-btns"><button class="btn pri" data-act="feelSave" ${s.feelPicked ? '' : 'disabled'}>Save</button><button class="btn sec" data-act="feelSkip">Skip</button></div>` }; }
+  return { pb:140, body:`${partial ? '' : aftConf()}
+    <div class="aft-wrap" style="padding-top:104px"><div class="aft-h"><div class="h1">${partial ? 'Workout saved' : 'Workout complete! 💪'}</div><div class="muted" style="margin-top:6px;font-size:15px">${TODAY.title} · ${TODAY.sub}</div></div>${wkSticker(s)}</div>`,
+    fixed:`<div class="aft-btns"><button class="btn pri" data-act="aftNext">Continue</button><button class="btn sec" data-act="sheetOpen" data-arg="share">${icon('share', 18)}Share</button></div>` };
+};
+// the carousel: neighbours shrink and fade by their distance from the centre; what lands in the centre after a swipe is the pick
+function bindFeel(root, canvasPass){
+  root.querySelectorAll('.fl-track').forEach(tr => { const fl = tr.closest('.fl'), its = [...tr.children], live = !!tr.closest('#protoDevice');
+    if (canvasPass && live) return;
+    const near = () => { const c = tr.scrollLeft + tr.clientWidth / 2; let b = 0, bd = 1e9;
+      its.forEach((it, i) => { const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - c); it.style.setProperty('--d', Math.min(1, d / it.offsetWidth).toFixed(3)); if (d < bd){ bd = d; b = i; } }); return b; };
+    tr.scrollLeft = its[+tr.dataset.fl].offsetLeft + its[0].offsetWidth / 2 - tr.clientWidth / 2; near();
+    if (!live) return;
+    let user = false, t = 0; ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => tr.addEventListener(ev, () => { user = true; }, { passive:true }));
+    tr.addEventListener('scroll', () => { const i = near(); its.forEach((it, j) => it.classList.toggle('on', j === i)); feelShow(fl, WKF[i].k, P.feelPicked && P.wkFeel === WKF[i].k);
+      clearTimeout(t); t = setTimeout(() => { if (!user) return; P.wkFeel = WKF[near()].k; P.feelPicked = true; feelShow(fl, P.wkFeel, true); }, 140); }, { passive:true }); }); }
+const feelShow = (fl, k, picked) => { const F = WKF.find(f => f.k === k), was = fl.classList.contains('picked') && fl.dataset.k === k;
+  fl.dataset.k = k; fl.classList.toggle('picked', picked); fl.querySelector('.fl-n').textContent = F.n; fl.querySelector('.fl-n').className = 'fl-n ' + F.k;
+  fl.querySelector('.fl-l').textContent = picked ? F.l : 'Swipe or tap'; fl.querySelectorAll('.fl-dots i').forEach((d, i) => d.classList.toggle('on', WKF[i].k === k));
+  if (picked && !was){ fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop'); }
+  const b = document.querySelector('#protoDevice [data-act="feelSave"]'); if (b) b.disabled = !picked; };
 
 /* ---------- Jod.ai, the AI coach (MEM-15) ---------- */
 function aiMsg(m){
@@ -3816,7 +4407,10 @@ if (!document.getElementById('ciDefs')) document.body.insertAdjacentHTML('afterb
   <linearGradient id="ciFc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset="1" stop-color="#FFD54A"/></linearGradient>
   <linearGradient id="ciIo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFFF"/><stop offset=".55" stop-color="#7CC4F5"/><stop offset="1" stop-color="#4A90D9"/></linearGradient>
   <linearGradient id="ciIm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF8FF"/><stop offset="1" stop-color="#9AD3FA"/></linearGradient>
-  <linearGradient id="ciIc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4EEFF"/></linearGradient></defs></svg>`);
+  <linearGradient id="ciIc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4EEFF"/></linearGradient>
+  <linearGradient id="flGeasy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#3D8FDB"/></linearGradient>
+  <linearGradient id="flGright" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F77A"/><stop offset="1" stop-color="#6CCB46"/></linearGradient>
+  <linearGradient id="flGhard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC75A"/><stop offset="1" stop-color="#FF7A1F"/></linearGradient></defs></svg>`);
 ICONS.snow = '<path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>';
 // o.compact (the Workout streak page, 8 Dec, the product designer: "this line should be placed above or should be modified, taking too much vertical space"):
 // the headline and its line become one short paragraph under the best-streak tag, above the six workouts
@@ -5088,7 +5682,14 @@ const IDX_FEAT = {
   '14a':'Tap a past day on the week strip: Done, time, exercises and ratings; View summary',
   '14b':'Rest day: the plan’s suggestion for the day and the next workout (tap it to open that day)',
   '14c':'Upcoming workout: what’s planned and View workout; Start only on the day itself',
+  '14o':'Tapping By muscle on Home opens Muscles for a workout day of that week: the whole body front and back, each muscle coloured by strain (light, moderate, high: a main set counts 1, a supporting set ½, 10 min of cardio ½); the week’s workout days switch at the top',
+  '14p':'The breakdown lists each muscle with its strain, its main and supporting sets and cardio minutes, and the exercises that work it, most strain first',
+  '14q':'Another workout day of the week, here Mon 16 (Full Body B, done)',
+  '14r':'The body is 3D: a drag turns it any way (it carries on a little), ↻ at the top right brings it back to the front (grey while it’s there), and a tap names the muscle under the finger with its strain',
   '14k':'The week summary sits in its own lighter panel below today’s card and Up next: training program, workouts, visits and sets by muscle, following the week picked in the strip',
+  '14s':'Muscles worked sits right below today’s card, with no card around it: the week’s workouts built up on one 3D body, each muscle coloured by strain (a main set counts 1, a supporting set ½, 10 min of cardio ½; over a week 10 or more is high, 5 or more moderate). Only workouts done count, and it follows the week picked in the strip. Drag to turn it, ↻ brings it back to the front, a tap names a muscle',
+  '14t':'Finishing today’s workout adds it to the week: Mon 16 and Thu 19 together, so the muscles both worked turn moderate',
+  '14u':'Picking a day in another week shows that week: 2 weeks ago (the previous program) had three workouts done, so the lats and quads are high',
   '14l':'Scrolled up, the panel’s title pins under the greeting row and the week strip folds away; the arrows beside the dates switch weeks. The panel loses its rounded top and shadow and takes the screen’s background, so header and title read as one bar',
   '14d':'Week label (This week / Last week + dates) with arrows; drag the strip and the previous 7 days slide in',
   '14e':'A missed workout: Missed tag, ring on the strip, dimmed figure; Today jumps back',
@@ -5107,7 +5708,7 @@ const IDX_FEAT = {
   '21':'Countdown timer with pause and done; target speed or level',
   '22':`Current set’s reps and weight in large type (weights change per set); tap a set when done, small Undo; Couldn’t complete always visible; How to and Swap on the card; Report pain and Finish workout in the ••• menu; no timers`,
   '22a':'Workout left with ✕: In progress on today’s card, Resume, and a bar back to the exercise on every tab',
-  '23':`Asked only after a fully completed exercise: too easy, just right, hard; optional`,
+  '23':`Not asked during the workout (30 Dec): an exercise can be rated from View summary, optional`,
   '24':`Couldn’t complete: number scroller (selected number on a lens, neighbours fade; drag or tap; 0 = not done) and Save`,
   '25':`Missed by 1–2 reps → same weight; missed by 3+ → remaining sets ~10% lighter (“was 40”); Undo restores the plan`,
   '26':'Gym-filmed demo and technique cues',
@@ -5125,9 +5726,15 @@ const IDX_FEAT = {
   '32b':'Kept on hold today (or medical help advised): the exercise stays on hold and the sheet says so',
   '33':'Progress and ratings saved on the phone and synced later',
   '33a':'Answered No at Start: “Not at Iron Temple” tag; no Trainer button; not counted as a visit',
-  '34':`Time, exercises done, cardio minutes, muscles worked; short exercises show reps and “Next time: same weights”; rate any completed exercise`,
+  '34':`From View summary on Home: time, exercises done, cardio minutes, muscles worked; short exercises show reps and “Next time: same weights”; rate any completed exercise`,
   '34a':'Today’s card after the workout: Done, completed time, exercises and ratings, View summary; this week’s rings include today',
   '34b':'Finished early: Workout saved; a part-done exercise shows sets done, untouched ones Skipped',
+  '34c':'After Finish workout: a sticker with the muscles worked and the workout’s numbers (time, exercises, sets, weight lifted, cardio, streak); Continue, or Share',
+  '34d':'Finished early: Workout saved, the same sticker with only what was done; no confetti',
+  '34e':'Only when the streak reaches a milestone (3, 5, 7, 10, then every 5) or beats the best: its content shows full screen first, then shrinks into a story-shaped card to post; Continue, or Share',
+  '34f':'Share: WhatsApp status, Instagram story, Save image, More (the phone’s share options)',
+  '34g':'Last step: one score for the whole workout; swipe or tap a face (Too easy, Just right, Hard); Save stays off until one is picked; Skip, under Save, goes Home',
+  '34h':'Hard picked: the face comes alive with its colour and glow; Save goes Home',
   '35':'Gym-specific answers with source labels, quick questions, hand-off to trainer',
   '36':'Daily-limit banner; quick answers and trainer help still work',
   '37':'Messages, voice notes, weekly summary from feedback. Opens over the tabs (8 Dec): no tab bar; a frosted top bar that stays put with back (to where the member came from), Ravi’s photo (green dot on shift) and name, and ⓘ (or the photo and name), which opens Ravi’s profile; back returns to the chat',
@@ -5247,9 +5854,9 @@ const MODULES = [
   ['M03','Fitness assessment','Body on one screen (an InBody report fills it, or pick date of birth, height and weight); goal, experience, schedule and diet on one screen; health: conditions and injuries; then Before you start: a note for the coach and the consent to share',['07','07a','07b','08','08a','08b','08c','08d','08e','09','09a','09b','09c','09d','10','10a','10b','10c','10d','10e','10f']],
   ['M04',`${AI_NAME} plan + trainer approval`,`${AI_NAME} builds the plan on day one and restructures it every 4 weeks, weights included; the trainer approves each version or writes what should change and ${AI_NAME} regenerates it`,['11','12','12a','19','19a','19b','42','43','43a','43c','44','44a','44b','44c','44d','44e','46','47','48','49']],
   ['M05','Location-aware start','Location checked once at Start against the gym’s pin; prompt when the app opens at the gym; no QR, no background tracking',['15','16','16a','33a']],
-  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14m','14n','14i','14j','14k','14l','17','18','20','20a','20c','20b','22a','34a','13a','13b','13c']],
-  ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','22b','30b','30c','30d','30e','33','34','34b']],
-  ['New','Exercise feedback',`Optional rating after each exercise, reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
+  ['M06','Today’s workout','Only approved plans start; readiness check and holds; an ended membership stops Start',['13','14','14a','14b','14c','14d','14e','14f','14g','14h','14m','14n','14i','14j','14k','14l','14s','14t','14u','14o','14p','14q','14r','17','18','20','20a','20c','20b','22a','34a','13a','13b','13c']],
+  ['M07','Guided workout','Sets, reps and weights from the approved plan; tap sets done; timer only on cardio; works offline',['21','22','22b','30b','30c','30d','30e','33','34c','34d','34e','34f','34g','34h','34','34b']],
+  ['New','Exercise feedback',`One score for the whole workout at the end (an exercise can be rated from View summary), reps per set when a set can’t be completed (the next sets adjust); ${AI_NAME} uses it for the next 4-week plan; the trainer sees it`,['23','24','34','37']],
   ['M01','Equipment & technique','How-to videos and cues; instant swaps to pre-approved alternatives on the gym’s equipment',['26','27']],
   ['M08','Trainer help requests','Waiting → resolved (the trainer or the member resolves it; no Accept or On my way since 4 Dec), pain holds and their outcomes',['28','28a','29','29b','30a','31','32','32a','32b','50','50a','50b','51','52','53','54b']],
   ['M10','Trainer tools','All members with search and filters; member record with profile, plan, body scans, workouts and help history; trainers and managers add new members by name, phone and membership dates; ending soon and ended memberships, Renew',['54','54a','54c','55','55a','55b','55c','55d','56','57','57b','57c','57a','57d','57e','58','59','60','61']],
@@ -5273,21 +5880,21 @@ const FX = [
     { k:'plan', t:'AI plan', d:'Jod.ai builds the plan from the gym’s own equipment, weights included; a trainer approves it before the first workout.',
       s:[['11','Being built'],['12','In review'],['12a','Held for a trainer'],['13a','Plan ready'],['19','Weekly plan'],['19a','Plan history'],['19b','Weeks 3 and 4']] },
     { k:'home', t:'Home & calendar', d:'Today’s workout, the week strip (tap a day, or swipe for other weeks) and the week’s summary.',
-      s:[['13','Today'],['14','Scrolled'],['14k','Week summary'],['14l','Summary title pinned'],['14a','Past day'],['14f','Past workout'],['14b','Rest day'],['14h','Rest day today'],['14c','Next workout'],['14g','Another day’s workout'],['14d','Swiping back'],['13b','Notifications'],['13c','Notifications · read']] },
+      s:[['13','Today'],['14','Scrolled'],['14k','Week summary'],['14l','Summary title pinned'],['14s','Muscles worked'],['14t','Muscles worked · after today'],['14u','Muscles worked · full week'],['14o','Muscles'],['14p','Muscles · breakdown'],['14q','Muscles · another day'],['14r','Muscles · back'],['14a','Past day'],['14f','Past workout'],['14b','Rest day'],['14h','Rest day today'],['14c','Next workout'],['14g','Another day’s workout'],['14d','Swiping back'],['13b','Notifications'],['13c','Notifications · read']] },
     { k:'missed', t:'Missed days & membership', d:'A missed workout is done at the next visit and the rest move back one. Membership ending soon, or ended.',
       s:[['14e','Missed workout'],['14m','Missed · next visit'],['14n','Missed · next workout day'],['14i','Membership ending'],['14j','Membership ended']] },
     { k:'start', t:'Start workout', d:'Start checks the phone is at the gym (no QR codes), asks how the body feels today, then shows the workout.',
       s:[['15','At the gym'],['16','Are you at the gym?'],['16a','Location off'],['33a','Not at the gym'],['17','Body check'],['18','Body check · on hold'],['20','Workout preview'],['20c','Workout menu'],['20a','In progress'],['20b','Edit order']] },
     { k:'workout', t:'Guided workout', d:'One exercise at a time with the plan’s sets and weights. A timer only on cardio; How to and an instant Swap.',
       s:[['21','Cardio timer'],['22','Strength sets'],['22b','Supervised'],['26','How to'],['27','Swap'],['30b','Exercise menu'],['30d','After Do later'],['30e','Mark all done'],['30c','Finish early'],['22a','Running in the background'],['33','No signal']] },
-    { k:'sets', t:'Sets & feedback', d:'Couldn’t complete lowers the next sets; how it felt is asked after a full exercise. Parked for the next phase.',
-      s:[['24','Couldn’t complete'],['25','Next set lighter'],['23','How did it feel?']] },
+    { k:'sets', t:'Sets & feedback', d:'Couldn’t complete lowers the next sets. Parked for the next phase. An exercise can be rated from View summary.',
+      s:[['24','Couldn’t complete'],['25','Next set lighter'],['23','Rate an exercise']] },
     { k:'help', t:'Trainer help', d:'One tap reaches the trainers on shift; the member sees honest status until someone resolves it.',
       s:[['28','Get help'],['28a','No trainer on shift'],['29','Waiting'],['29b','Still waiting'],['30a','Resolved']] },
     { k:'pain', t:'Pain', d:'Reporting pain stops that exercise, not the workout, until a trainer checks in person.',
       s:[['31','Pain reported'],['32','On hold'],['32a','Cleared'],['32b','On hold today']] },
-    { k:'done', t:'Workout done', d:'A summary of the workout, then Home shows the day as done.',
-      s:[['34','Summary'],['34b','Finished early'],['34a','Home after']] },
+    { k:'done', t:'Workout done', d:'A workout sticker, a streak sticker to share at a milestone, one score for the workout, then Home. The summary opens from View summary.',
+      s:[['34c','Workout sticker'],['34d','Finished early'],['34e','Streak sticker'],['34f','Share'],['34g','How was it?'],['34h','Hard picked'],['34a','Home after'],['34','Summary'],['34b','Summary · finished early']] },
     { k:'chat', t:'Trainer chat & Jod.ai', d:'Chat with Coach Ravi, whose profile is one tap away; Jod.ai answers questions in its own tab.',
       s:[['37','Trainer chat'],['37a','Photo'],['35','Jod.ai'],['35a','About Jod.ai'],['36','Jod.ai · daily limit']] },
     { k:'checkin', t:'2-week check-in', d:'A pop-up every two weeks: the streak, then the weight and three questions Jod.ai uses to rebuild the plan.',
@@ -5387,7 +5994,7 @@ function openFrame(n){
 
 /* ---------- Router: member app, or the trainer app (j5) ---------- */
 const ONB = [S.invite, S.consent, S.onbBody, S.onbGoal, S.onbLimits, S.onbSigns, S.onbBuild];
-const SHEETS = { trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, sched:schedSheet, planHist:planHistSheet, wkMenu:wkMenuSheet, aiInfo:aiInfoSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
+const SHEETS = { share:shareSheet, trCerts:trCertsSheetM, bodyPick:bodyPickSheet, allDone:allDoneSheet, report:reportSheet, pick:bodyPickSheet, help:helpSheet, called:calledSheet, swap:swapSheet, fb:fbSheet, pain:painSheet, demo:demoSheet, atgym:atGymSheet, where:whereSheet, short:shortSheet, menu:menuSheet, endWk:endWkSheet, logout:logoutSheet, delAcct:delAcctSheet, units:unitsSheet, theme:themeSheet, diet:dietSheet, sched:schedSheet, planHist:planHistSheet, wkMenu:wkMenuSheet, aiInfo:aiInfoSheet, notif:notifSheet, gym:gymSheet, weigh:weighSheet, scan:scanSheet, scanUp:scanUpSheet };
 function build(s){
   // s.asOf poses a frame on another day (e.g. a rest day as today); the prototype itself always runs on Thu 19 Nov
   // a frame posed after today counts today's workout as missed unless it was completed
@@ -5424,7 +6031,7 @@ const SPOT = { status:'sent', type:'spotting', station:'Leg press', ex:1 };
 const PAIN = { status:'sent', type:'discomfort', station:'Leg press', ex:1 };
 const SCAN_BAD = { file:'IMG_2093.jpg', type:'Photo', d:'19 Nov', size:'1.4 MB' };
 const cardioState = () => Object.assign(freshState(), { route:'active', running:true, elapsed:118, ex:0, where:'gym', readiness:'ready', cardio:{ left:182, total:300, paused:false } });
-const feedbackState = () => { const s = activeState({ sheet:'fb', fbFor:1 }); s.log[1].forEach(x => { x.done = true; }); return s; };
+const feedbackState = () => Object.assign(completedState(), { route:'complete', sheet:'fb', fbFor:2 });
 const shortState = () => activeState({ sheet:'short', shortFor:1, shortVal:8 });
 // trainer frames: same prototype state, seen from Coach Ravi's phone
 const tr = (o = {}) => () => Object.assign(freshState(), { role:'trainer', trn:'plans' }, o);
@@ -5473,8 +6080,15 @@ const FRAMES = [
     ['13b','Notifications','MEM-06', ph({ route:'notifs' }), 'the bell on Home · rows open what they’re about'],
     ['13c','Notifications · all read','MEM-06', ph({ route:'notifs', notifRead:['msg1', 'help1', 'mem1', 'ci1'] }), 'Mark all read'],
     ['14','Home · scrolled','MEM-06', ph(), 'sticky header', 560],
-    ['14k','Home · week summary','MEM-06', ph(), 'its own panel · follows the week in the strip', 430],
-    ['14l','Home · week summary, title pinned','MEM-06', ph(), 'title pins under the greeting · strip folds away · ‹ › switch weeks', 900],
+    ['14k','Home · week summary','MEM-06', ph(), 'its own panel · follows the week in the strip', 859],
+    ['14l','Home · week summary, title pinned','MEM-06', ph(), 'title pins under the greeting · strip folds away · ‹ › switch weeks', 969],
+    ['14s','Home · muscles worked','MEM-06', ph(), 'below today’s card · the week’s workouts on one 3D body · Mon 16 done, so far light', 300],
+    ['14t','Home · muscles worked, after today','MEM-06', () => Object.assign(completedState(), { route:'home', completed:true }), 'today’s workout adds to the week · 2 of 3, moderate', 345],
+    ['14u','Home · muscles worked, a full week','MEM-06', ph({ calDate:-7 }), 'tap Mon 2 · 2 weeks ago, 3 of 3 workouts: lats and quads high', 345],
+    ['14o','Muscles · today','MEM-06', ph({ route:'muscles', musDay:10, musFrom:'home' }), 'from By muscle · a 3D body, muscles coloured by strain: light, moderate, high'],
+    ['14p','Muscles · breakdown','MEM-06', ph({ route:'muscles', musDay:10, musFrom:'home' }), 'each muscle with its strain, sets and exercises', 600],
+    ['14q','Muscles · another day','MEM-06', ph({ route:'muscles', musDay:7, musFrom:'home' }), 'Mon 16 · Full Body B, done'],
+    ['14r','Muscles · back','MEM-06', ph({ route:'muscles', musDay:10, musFrom:'home', musView:'back' }), 'dragged round to the back · ↻ brings it back to the front'],
     ['14a','Home · past day','MEM-06', ph({ calDate:7 }), 'tap Mon 16 · done'],
     ['14b','Home · rest day','MEM-06', ph({ calDate:8 }), 'tap Tue 17'],
     ['14c','Home · next workout','MEM-06', ph({ calDate:12 }), 'tap Sat 21 · no Start'],
@@ -5505,7 +6119,7 @@ const FRAMES = [
     ['22','Strength exercise','MEM-10', act(), 'tap a set'],
     ['22b','Exercise · supervised','MEM-10', act({ ex:5 }), 'Supervised tag · safety tip'],
     ['22a','Home · workout running','MEM-06', () => Object.assign(activeState(), { route:'home' }), 'mini bar'],
-    ['23','How did it feel?','MEM-11', feedbackState, 'optional · after each exercise'],
+    ['23','Rate an exercise','MEM-11', feedbackState, 'optional · from View summary'],
     ['24','Couldn’t complete','MEM-11', shortState, 'drag or tap a number'],
     ['25','Next set lighter','MEM-10', lighterState, 'missed 3+ reps → ~10% lighter'],
     ['26','How to','MEM-12', act({ sheet:'demo' })],
@@ -5528,6 +6142,12 @@ const FRAMES = [
     ['34','Workout complete','MEM-14', () => completedState(), 'scroll ↓'],
     ['34a','Home · workout done','MEM-06', () => Object.assign(completedState(), { route:'home', completed:true }), 'after Done'],
     ['34b','Workout saved','MEM-14', () => Object.assign(activeState(), { route:'complete', running:false }), 'finished early'],
+    ['34c','Workout sticker','MEM-14', () => Object.assign(completedState(), { route:'after', aft:'sticker' }), 'after Finish workout'],
+    ['34d','Workout sticker · finished early','MEM-14', () => Object.assign(activeState(), { route:'after', aft:'sticker', running:false }), 'finished early'],
+    ['34e','Streak sticker','MEM-14', () => Object.assign(completedState(), { route:'after', aft:'streak' }), 'a streak milestone'],
+    ['34f','Share the streak','MEM-14', () => Object.assign(completedState(), { route:'after', aft:'streak', sheet:'share' }), 'Share'],
+    ['34g','How was your workout?','MEM-14', () => Object.assign(completedState(), { route:'after', aft:'feel' }), 'nothing picked'],
+    ['34h','How was your workout? · Hard','MEM-14', () => Object.assign(completedState(), { route:'after', aft:'feel', wkFeel:'hard', feelPicked:true }), 'Hard picked'],
   ]},
   { section:`${AI_NAME}, trainer & progress`, items:[
     ['35',AI_NAME,'MEM-15', ph({ tab:'ai' })],
@@ -5662,7 +6282,7 @@ function renderCanvas(){
   const n = FRAMES.reduce((a, s) => a + s.items.length, 0);
   let html = `
   <header class="cv-head"><div class="cv-title"><div class="lg">${BRAND.logo(24)}</div><div><h1>${BRAND.name} · ${APP}</h1><p>Beginner member app + trainer app · ${n} screens + interactive prototype</p></div></div></header>
-  <p class="cv-sub">Beginner version of the member app. ${AI_NAME}, the AI coach, builds the plan (sets, reps and weights) on day one and restructures it every 4 weeks; the trainer approves each version. Members don’t log weights or reps. Timer only on cardio. The trainer app approves plans (or sends notes so ${AI_NAME} rebuilds them), answers help requests, looks up members and adds new ones (name and phone; the member signs in with that number). Optional feedback after each exercise. Sample data. <a href="#index" class="ix-jump">See all screens and features ↓</a></p>
+  <p class="cv-sub">Beginner version of the member app. ${AI_NAME}, the AI coach, builds the plan (sets, reps and weights) on day one and restructures it every 4 weeks; the trainer approves each version. Members don’t log weights or reps. Timer only on cardio. The trainer app approves plans (or sends notes so ${AI_NAME} rebuilds them), answers help requests, looks up members and adds new ones (name and phone; the member signs in with that number). One optional score for the workout at the end. Sample data. <a href="#index" class="ix-jump">See all screens and features ↓</a></p>
   <section class="cv-section"><h2>00 · Prototype</h2>
     <div class="proto-wrap fx">
       <div class="fx-nav panel-card">
@@ -5684,7 +6304,7 @@ function renderCanvas(){
             <li><span>Tap a day on the Home <b>week strip</b>: a done day, a rest day or the next workout. <b>Drag the strip</b> right (or swipe on a trackpad, or use the arrows) for the previous 7 days: Thu 12 was missed.</span></li>
             <li><span>The warm-up walk has a <b>timer</b>. Pause it, or tap Done to finish early.</span></li>
             <li><span>On strength exercises, tap each <b>set</b> when it’s done. Try <b>Couldn’t complete</b> on set 2 with 8 reps: set 3 gets lighter.</span></li>
-            <li><span>After a fully completed exercise, say <b>how it felt</b>, or skip.</span></li>
+            <li><span>Finish the workout (<b>•••</b> → Mark all done is quickest): the <b>workout sticker</b> comes first, then the <b>streak sticker</b> (today makes 7 in a row) with <b>Share</b>, then <b>How was your workout?</b>: swipe the faces or tap one, then Save or Skip.</span></li>
             <li><span><b>Swap</b> before starting an exercise: it switches instantly. Tap <b>Trainer</b> to call a trainer.</span></li>
             <li><span>Call a trainer from an exercise, then switch the phone to <b>Trainer</b> (the switch above the feature list keeps what you did): the request is waiting under Help. Resolve it and switch back to <b>Member</b>: it shows Resolved.</span></li>
             <li><span>In Profile, the <b>gear</b> opens Settings; every row opens. <b>Log out</b> asks first; during a workout it says you’re in the middle of one.</span></li>
@@ -5709,6 +6329,8 @@ function renderCanvas(){
     document.querySelectorAll('#canvas .frame:not(.is-proto) .scroll[data-end]').forEach(el => el.scrollTop = el.scrollHeight);
     document.querySelectorAll('#canvas .frame[data-scrollto]').forEach(f => { const sc = f.querySelector('.scroll'); sc.scrollTop = +f.dataset.scrollto; syncNow(sc); });
     chipsShowOn(document.getElementById('canvas'));
+    bindFeel(document.getElementById('canvas'), true);
+    mount3D(document.getElementById('canvas'));
   });
   renderSwatches();
 }
@@ -5725,7 +6347,7 @@ function renderSwatches(){
    ========================================================= */
 let P = freshState();
 let lastKey = '', lastSheet = null, toastTimer = null, lastCal = null, lastStep = null;
-const protoKey = () => `${P.role}|${P.staff}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}|${P.route === 'evaluation' ? P.ciStep : ''}`;
+const protoKey = () => `${P.role}|${P.staff}|${P.route}|${P.tab}|${P.onb}|${P.ex}|${P.trn}|${P.route === 'evaluation' ? P.ciStep : P.route === 'after' ? P.aft : ''}`;
 function renderProto(){
   const host = document.getElementById('protoDevice');
   if (!host.firstChild) host.innerHTML = C.device('', { proto:true });
@@ -5744,7 +6366,7 @@ function renderProto(){
   if (stp && sk === lastStep) stp.classList.add('still');   // typing or a toggle re-renders the step: no replay
   lastKey = key; lastSheet = sheetKey; lastStep = sk;
   P.log.forEach(l => l.forEach(x => delete x.pop));
-  bindRepRuler(screen); bindWheels(screen); bindScSwipe(screen);
+  bindRepRuler(screen); bindWheels(screen); bindScSwipe(screen); bindFeel(screen); if (same) screen.querySelectorAll('.aft-wrap,.sst-intro,.aft-btns').forEach(e => e.classList.add('still')); mount3D(screen, 'proto', !same);
   bindCalSwipe(screen);
   if (same && P.calDate !== lastCal){ const c = screen.querySelector('.today-card'); if (c && c.animate) c.animate([{ opacity:.3, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:240, easing:'cubic-bezier(.2,.8,.2,1)' }); }
   if (same && P.calDate !== lastCal && keepW != null) screen.querySelectorAll('.wsum > .card, .wsum > .grid2').forEach(c => c.animate && c.animate([{ opacity:.35, transform:'translateY(6px)' }, { opacity:1, transform:'none' }], { duration:220, easing:'cubic-bezier(.2,.8,.2,1)' }));
@@ -5769,6 +6391,10 @@ const A = {
   /* Home week strip: pick a day; swipe for the previous or next week of the program */
   calDay(i){ P.calDate = +i === CAL.today ? null : +i; },
   // Up next opens that day's workout (read-only, no Start), the same page as View workout on that day
+  muscles(i){ P.musFrom = P.route; P.musDay = +i; P.musView = 'front'; P.tab = 'workout'; P.route = 'muscles'; P.sheet = null; },
+  musDay(i){ P.musDay = +i; },
+  musReset(){ P.musView = 'front'; const I = B3V.proto; if (I && I.host && I.host.isConnected){ I.tip(null); I.turn('front', true); return 'noRender'; } },
+  musBack(){ P.route = P.musFrom || 'home'; P.musFrom = null; },
   upNext(i){ P.calDate = +i; P.tab = 'workout'; P.route = 'day'; P.fromUpNext = true; },
   calWeek(dir){ const n = (P.calDate ?? CAL.today) + 7 * dir; if (n < CAL.min || n >= CAL.days) return 'noRender'; P.calDate = n === CAL.today ? null : n; },
   back(){ if (P.route === 'day' && P.fromUpNext){ P.calDate = null; P.fromUpNext = false; } P.route = 'home'; P.sheet = null; },
@@ -5908,13 +6534,14 @@ const A = {
     Object.assign(x, P.shortVal > 0 ? { done:true, got:P.shortVal, skip:false } : { done:false, got:null, skip:true }); replan(log);
     P.sheet = null; P.shortFor = null; P.shortVal = null; if (P.offline) P.pendingSync++; },
   // Finish: ask how it felt only if every set was completed in full; otherwise the reps already tell us
-  finishEx(){ if (repsOf(P.log[P.ex]).short) return A._completeEx(); P.sheet = 'fb'; P.fbFor = P.ex; },
+  // no question after each exercise (30 Dec, the product designer: "remove friction after every exercise, no need to ask the question"); the workout gets one score at the end
+  finishEx(){ return A._completeEx(); },
   nextDone(){ A._completeEx(); },
   menu(){ P.sheet = 'menu'; },
   /* cardio timer */
   cardioStart(){ const t = liveEx(P).mins * 60; P.cardio = { left:t, total:t, paused:false }; },
   cardioPause(){ P.cardio.paused = !P.cardio.paused; },
-  cardioDone(){ const c = P.cardio; c.paused = true; if (c.left > 0){ P.cardioDone[P.ex] = Math.round((c.total - c.left) / 60); return A._completeEx(); } P.sheet = 'fb'; P.fbFor = P.ex; }, // stopped early → no question
+  cardioDone(){ const c = P.cardio; c.paused = true; if (c.left > 0) P.cardioDone[P.ex] = Math.round((c.total - c.left) / 60); return A._completeEx(); },
   /* feedback: optional, per exercise */
   fbAnswer(k){ const i = P.fbFor == null ? P.ex : P.fbFor;
     P.fb[i] = k; P.sheet = null; if (P.offline) P.pendingSync++;
@@ -5931,9 +6558,18 @@ const A = {
     P.log[P.ex] = (o.plan || []).map(([w, r]) => ({ w, r, pw:w, pr:r, done:false })); P.sheet = null; toast(`Swapped to ${o.name}`); },
   swapBack(){ const base = baseEx(P); delete P.overrides[P.ex]; P.log[P.ex] = base.plan.map(([w, r]) => ({ w, r, pw:w, pr:r, done:false })); P.sheet = null; toast(`Back to ${base.name}`); },
   nextEx(){ P.sheet = null; P.fbFor = null; A._advance(); },
-  finish(){ Object.assign(P, { route:'complete', running:false, sheet:null, fbFor:null, tab:'workout', cardio:{ left:null, total:0, paused:false } }); },
+  finish(){ Object.assign(P, { route:'after', aft:'sticker', wkFeel:null, feelPicked:false, running:false, sheet:null, fbFor:null, tab:'workout', cardio:{ left:null, total:0, paused:false } }); },
   chip(k){ P.chips[k] = !P.chips[k]; },
   done(){ Object.assign(P, { route:'home', completed:true, running:false }); },
+  // after the workout: sticker → streak sticker (only at a milestone) → feedback → Home
+  aftNext(){ P.sheet = null; P.aft = P.aft === 'sticker' && aftStreak(P).mile ? 'streak' : 'feel'; },
+  feelPick(k){ P.wkFeel = k; P.feelPicked = true; const fl = document.querySelector('#protoDevice .fl'); if (!fl) return;
+    const tr = fl.querySelector('.fl-track'), it = tr.children[WKF.findIndex(f => f.k === k)];
+    fl.querySelectorAll('.fl-it').forEach(x => x.classList.toggle('on', x === it)); feelShow(fl, k, true);
+    tr.scrollTo({ left:it.offsetLeft + it.offsetWidth / 2 - tr.clientWidth / 2, behavior:B3_RM ? 'auto' : 'smooth' }); return 'noRender'; },
+  feelSave(){ if (!P.feelPicked) return 'noRender'; A.done(); toast(`Saved · ${WKF.find(f => f.k === P.wkFeel).n}`); },
+  feelSkip(){ P.wkFeel = null; P.feelPicked = false; A.done(); },
+  shareTo(k){ P.sheet = null; toast({ wa:'Opening WhatsApp', ig:'Opening Instagram', save:'Saved to Photos', more:'Opening share options' }[k]); },
   /* help */
   help(){ P.sheet = 'help'; },
   showReq(){ P.sheet = 'called'; },
@@ -6160,7 +6796,7 @@ setInterval(() => {
     c.left = Math.max(0, c.left - 1);
     host.querySelectorAll('[data-tick="cardio"]').forEach(el => el.textContent = fmt(c.left));
     const pr = host.querySelector('.cprog'); if (pr) pr.setAttribute('stroke-dashoffset', (ringC * c.left / c.total).toFixed(1));
-    if (c.left === 0){ c.paused = true; if (P.route === 'active' && P.tab === 'workout'){ P.sheet = 'fb'; P.fbFor = P.ex; } renderProto(); }
+    if (c.left === 0){ c.paused = true; if (P.route === 'active' && P.tab === 'workout' && !P.sheet) A._completeEx(); renderProto(); }
   }
 }, 1000);
 

@@ -5,6 +5,7 @@ Use this file to write a UX case study, a report or a portfolio piece about the 
 - **Last updated:** 11 Dec 2026.
 - **Built from:** `CLAUDE.md` (decisions, with the product designer's words), `README.md` (what each screen does), `FEATURE-BANK.md` (what was cut and why), `ROADMAP.md` (planned features), `research/`, the HTML prototypes in `App/`, and the git history.
 - **Keep it current:** every iteration goes into the [Design log](#design-log-every-iteration-day-by-day) the same day: the ask, what was built, the pushback, and what was kept, cut or reverted. A feature's [Redesign history](#redesign-histories) gains a row whenever it changes. Settled decisions also update the sections above the log.
+- **Scope (product designer, 30 Dec):** the case study covers the work up to 29 Dec, and everything before 30 Dec counts. The 30 Dec muscle work (the Muscles page, the 3D body, Muscles worked on Home) is disliked and stays out: "these new changes are something I don't like". The app it shows is the version on GitHub at commit `ec97163` (the trainer console, the last commit before that work), pulled from git with `git show ec97163:App/GymJody.html`, not the working copy. **30 Dec is the day the 3D feature started** (the Muscles page and its 3D body, then Muscles worked on Home); it stays in the app, and the case study ends the day before.
 - **Before anything goes public,** read [Before you publish](#before-you-publish).
 
 **How this file is organised**
@@ -33,9 +34,9 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | The idea | An AI coach (Jod.ai) builds each member's plan from the gym's own equipment. A trainer approves it. The member follows it on the gym floor, with a trainer one tap away |
 | First audience | Beginners: people new to the gym who don't know what to do on the floor |
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
-| Dates | 19 Nov – 29 Dec 2026, design and prototyping |
+| Dates | 19 Nov – 30 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | GymJody: 208 frames (136 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 50 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Trainer console (desktop): 40 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | GymJody: 221 frames (149 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 50 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Trainer console (desktop): 40 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -1332,6 +1333,148 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Checked:** dark and light; Minimize on Karthik's plan, still folded on Sneha's, opened again there.
 - **Then (user):** "Profile above … shift it." The Profile is now the first card, under only the hold or rebuild status, above the injury report, the check-in answers, the changes and What to check. This changes the 9 Dec order on desktop (the review opened on what needs the trainer, with the profile last); folded with Minimize it's one line, so what needs the trainer stays near the top. The phone keeps the 9 Dec order.
 
+### Wed 30 Dec · Member avatars, first look (GYM-356)
+- **The ask (a ticket passed to the product designer):** members get avatars instead of photos; 12–16 in the GymJody style, not tied to gender, skin tone or body shape, clear at small sizes (chat, member lists), on dark and light; a first look at 3 or 4 before the full set. The product designer asked what it meant and how they'd be drawn and shared.
+- **Explained in chat:** a fixed set members pick from, shown wherever a photo shows now; it follows the 25 Nov call that dropped body photos for privacy. Faces and bodies are out, so the characters are gym objects.
+- **Format:** SVG, one file per avatar (`assets/avatars/avatar-*.svg`, 64 × 64, a full square colour tile that the app crops to a circle; under 1 KB each). Vector, so it's sharp at any size, opens in Figma, Android imports it as a vector drawable and iOS as a vector asset; PNGs at 1×/2×/3× can be exported from it if a developer wants them. `assets/avatars/make-avatars.py` writes the files and the preview page from one place.
+- **Built:** four, in two directions: **objects** (kettlebell on lime, dumbbell on ice blue) and **objects with faces** (kettlebell on orange, stopwatch on green). One ink colour (#121212) on a solid tile from the app's palette, so each reads the same on dark and light. Preview `App/Avatars.html`: each at 96, the set at 24 / 32 / 40 / 64, in a member list and a chat, dark and light.
+- **Self-review:** a faint highlight on the plain kettlebell read as a smudge and was removed. At 24px the faces' eyes are barely there; at 32 and up they read.
+- **Waiting on:** which direction, then the other 8–12.
+- **Pushback (product designer, 30 Dec):** "these are looking icons, needs to be a bit fun … we'll have to do image generation." The four SVGs read as icons, not characters. Next: image-generation prompts (given in chat), with gym objects as cartoon characters with faces and stubby limbs in a 3D vinyl-toy style, one shared style block, palette backgrounds, and nothing that hints at gender, skin tone or body shape. The SVG first look stays in the repo as the rejected round. Output becomes PNG or WebP (raster) rather than SVG.
+
+### Wed 30 Dec · Muscles page from By muscle (member app)
+- **The ask (the manager, through the product designer):** "the app should look better, have a 3D person in the workout page that will show which muscles are used or sore."
+- **Discussed first, not built:** what's used is in the plan; what's sore isn't recorded per muscle (only "A bit sore or tired" and a Sore chip), and estimating it would bring back muscle recovery %, which the PRD rules out (FB #12). A realistic person would clash with the avatar ticket's rule, so a neutral mannequin was suggested. Real 3D (a rotatable model) against rendered 3D (front and back renders); recommended rendered. Asked where it goes, whether members tap where they're sore, and mannequin or person.
+- **Then (product designer):** "first we have the by muscle card in the workout page right, on clicking on it we should have a full-body image of the muscles used that day, with a bit of detailed breakdown … add this page first."
+- **Built:** By muscle (Home's week panel) opens **Muscles** for a workout day of that week, with the week's workout days as tiles on top; the whole body front and back on the existing 2D figure, main muscles in the accent and supporting ones lighter (new: the figure had only on / off), a key; Muscles · Sets · Cardio; a Breakdown of every muscle, most sets first, with Main / Supporting, sets, cardio minutes and the exercises. The workout list's and a day view's Target muscles got a Breakdown link to it. Frames 14o, 14p, 14q.
+- **Self-review:** both themes checked; clicks tested (By muscle → page, switching to Sat 21, back to Home; workout list → Breakdown → back to the list).
+- **Then (product designer):** "make the body design better" and "give a color coding based on strain". The big figure became one solid shaded silhouette (it was separate flat pieces with holes between them) with a floor shadow; muscles are coloured by strain on a heat scale, Light · Moderate · High (pale yellow, amber, deep orange; no red, which is for pain), from the plan: a main set 1, a supporting set ½, 10 min of cardio ½. Main / Supporting tags gave way to the strain level; the sets line keeps main and supporting counts. Both themes checked.
+- **Open:** the 3D figure, soreness per muscle, and the strain thresholds (coach / physio review).
+- **Discussed (product designer: "How do we make a 3D model"):** answered in chat. Three ways to get the model: buy or download an anatomy model with separate muscles (check the licence: Z-Anatomy and BodyParts3D are CC BY-SA), have a 3D artist build a stylised mannequin in Blender with one piece per muscle group, or generate one with an AI 3D tool (Meshy, Tripo, Rodin) and split it into muscles in Blender. Deliverable: one GLB file, each muscle a named mesh so the app can colour it, kept small for low-end Android. Two ways to show it: live 3D in the app, or turntable renders from Blender (images, no 3D engine). Recommended: a stylised mannequin, then try both on a cheap Android phone. Nothing built.
+- **No artist or budget (product designer):** "We don't have any artist or budget for all that, how can I make it?" Answered: Claude builds it in code (a stylised mannequin from smooth shapes in Three.js, each muscle its own named piece, exported to GLB for the developers), free; or free tools by hand (MakeHuman's CC0 body plus Blender, days of learning); or free AI credits (check the licence) plus Blender. Recommended the coded mannequin. Nothing built yet.
+- **Built in code (product designer):** "Make it on code. For my personal website I made a 3D-looking mini game … can't we make a high quality one like that?" Their site (an isometric studio room drawn in SVG) was looked at as the quality bar and not changed. The figure was built in the app, as a real 3D body drawn with WebGL in the page, written from scratch: no library, no model file, no cost.
+  - **How it's made:** about 40 rounded shapes (ellipsoids and tapered capsules) blended into one surface. The mesh is worked out from them the first time Muscles opens: about 25,000 points, in about 0.6 s on a laptop. Shading is baked into the creases. The shader colours each point by the shape nearest to it, so the strain colours and the grooves follow each muscle's own shape. Lighting is a soft studio light with a rim and a highlight, over a floor shadow and an accent ring.
+  - **Using it:** it turns in when the page opens. Drag turns it, with a little carry-on; **Front / Back** turn it round, and the switch follows a drag; a tap names the muscle under the finger with its strain ("Chest · Moderate").
+  - **Fallbacks:** with reduced motion nothing animates. Without WebGL the 2D figures show and the switch is hidden.
+  - **New frame:** 14r, turned to the back.
+- **Iterations, each found on screenshots and fixed the same day:**
+  - The first mesh showed the inside of the far side: the triangles faced the wrong way.
+  - The figure was thin, with a coat-hanger trapezius and a mask-like head. It got athletic proportions, a plain egg head and lower traps.
+  - Muscle colours sat on the body as painted ovals. They now come from the shapes that make each muscle, with no grooves between two skin shapes.
+  - Quads looked like blocks and calves like pills. Both were split into heads, and the limbs slimmed.
+  - The floor ring vanished on a redraw: face culling was left on.
+  - The ring looked salmon on light, then red. The floor shader skipped the colour conversion, so #FF6B35 showed as near-pure red (red is for pain only). Fixed.
+  - The tap label seemed to be missing, but it was the screenshot method (a capture beyond the viewport). The label was on the page.
+  - A slit at the base of the neck. The neck's bounding box cut through the neck, so the surface stepped there. Each box now holds its shapes, with a margin that matches its blend.
+  - The traps read as a pillow across the shoulders. Thin rods from the neck then made them look like bones, and the lower part like a tooth. They're now one shape with no grooves inside it (a new rule: shapes of one muscle can join without a seam), across the shoulders and down the spine, sized to sit on the ribcage's curve.
+  - The deltoids were balls. They're now caps that taper into the upper arm.
+  - Build time went to 1.2 s after the box fix, then down to 0.57 s once the "far from the surface" test was tightened (the same mesh, point for point).
+- **Checks:**
+  - The canvas: all 212 frames sit in exactly one feature, no frame shows null, undefined or NaN, every action has a handler, and the Muscles frames have no dead buttons.
+  - The prototype: open, the turn-in, a tap (Chest · Moderate), Back, a drag, a day change and back all work.
+  - Reduced motion and no WebGL both checked. Every frame in both themes, from five angles.
+- **Open:** does the manager accept a mannequin? How does the live app get it: this code in a WebGL view, or a model file (GLB) for the developers? Is the first build fast enough on a low-end Android phone?
+
+### Wed 30 Dec · Today's muscle work disliked; the case study stops at 29 Dec
+- **The product designer:** "these new changes are something I dont like so Mark that in my casestudy record that everything before today is included also that version of the app should be pulled from github to showcase on the case study make a note of this."
+- **Recorded:** the case study covers everything before 30 Dec. The app it showcases is GitHub's `ec97163` (pulled with `git show ec97163:App/GymJody.html`; `Portfolio/build.py` must take its screens and live app from that version, not the working copy). The two 30 Dec entries below (the Muscles page and the week's body on Home) are kept as raw log, but they're out of the story.
+- **Not changed:** the muscle work is still in the app's working copy; taking it out was asked separately.
+- **Then (product designer, asked whether to take it out):** "No just mark that today was the day we started adding this 3d feature dont change anything on the app." Recorded: **30 Dec is the day the 3D feature started**. The app keeps it; the case study stops at 29 Dec (`ec97163`).
+
+### Wed 30 Dec · The week's body on Home (member app)
+- **The ask (product designer):** "we need it the home page not inside and not per day we need the soreness buildup for the week. in the workout home page."
+- **Built:**
+  - **The card:** **Muscles worked**, in Home's week panel between the Workouts / November tiles and By muscle, holding the 3D body. Nothing else on Home moved.
+  - **What it adds up:** the strain of every workout done in the week picked in the strip. Today's counts once it's finished; missed and upcoming workouts never do.
+  - **Scoring:** as on Muscles (a main set 1, a supporting set ½, 10 min of cardio ½), with weekly thresholds: High at 10 or more, Moderate at 5 or more.
+  - **Heading:** its right side gives the count ("1 of 3 workouts"). Drag, Front / Back and a tap work as on Muscles.
+  - **Frames:**
+    - 14s, this week: only Mon 16 so far, so everything is light
+    - 14t, after today's workout: 2 of 3, moderate
+    - 14u, 2 weeks ago: 3 of 3, lats and quads high
+- **Named Muscles worked, not Soreness (my call, offered back):** the app records the sets done, not how sore anyone is. A "soreness" card would be an estimate, which is the recovery idea the PRD ruled out (FB #12). It's one word to change if the product designer wants Soreness.
+- **Asked, not done:** does the per-day Muscles page go? "Not inside and not per day" may mean it should, but rule 2 needs its own yes. It stays for now, with By muscle's link to it.
+- **Found while building:**
+  - **Too many WebGL contexts:** Home appears in about 20 frames, and a browser allows about 16 WebGL contexts, so bodies would have started to vanish. All of them now draw through one shared context and copy their picture into their own canvas.
+  - **Two bodies on the phone:** the prototype phone sits inside the canvas, so its Home card got two bodies stacked, one from the canvas pass and one from the phone. The canvas pass now skips the phone.
+  - **The turn-in never played:** the body waits to turn in until the card scrolls into view. The prototype opens with the "You're at Iron Temple" sheet; closing it re-rendered Home and cancelled the wait. A wait now carries across re-renders.
+  - **A repeated frame:** 14l (title pinned, scroll 900) showed nearly the same view as the new 14s. It now scrolls to the end of the page, as it did before the card was there.
+  - **A gap in the fallback:** without WebGL, the 2D figures sat at the top of the body's box, leaving a gap above the key. They're centred now, on Home and on Muscles.
+- **Checks:**
+  - **The canvas:**
+    - one WebGL context for all 25 bodies, none of them blank
+    - all 215 frames sit in exactly one feature
+    - no null, undefined or NaN anywhere
+    - every action has a handler, and 14s–14u have no dead buttons
+  - **The prototype, step by step:**
+    - the body waits below the fold, then turns in on scroll
+    - a tap names Quads · Light; Back and a drag work
+    - switching weeks (Last week 2 of 3, 2 weeks ago 3 of 3) recolours it without a new turn-in
+    - finishing today makes it 2 of 3
+    - By muscle still opens Muscles
+  - **Fallbacks:** reduced motion (no turn-in, Back snaps) and no WebGL (2D figures, switch hidden).
+  - **Themes:** dark and light both checked.
+- **Then (product designer, while the first version was being checked):** "No need for front back button also no need to put that model inside a card I think outside will look better I mean no card surrounding it. just have reload button on the top right corner of that space to bring it to starting position. Also I think we should shift this section above right below the todays workout card."
+  - **Moved:** the section left the week panel and sits right below today's workout card, above Up next. It's a section title ("Muscles worked", with "This week · 1 of 3 workouts" on the right) over the body, which now stands on the page with no card around it, then the strain key.
+  - **↻ for Front / Back:** a round reset button at the top right of the body's space turns it back to the front. It's grey while the body faces front (the app's Reset pattern from Edit order), including during the turn-in, and lights up once the body is dragged. Its icon lines up with the count above it.
+  - **The same on Muscles:** the Muscles page's body got the same button in place of its Front / Back switch, so one widget behaves one way (the "fix the whole class" rule). Frame 14r's hint now says the body was dragged round.
+  - **Frames:** 14s–14u re-scrolled to the new place; 14k and 14l scrolled further so they still show the panel at rest and pinned, as they did before.
+  - **Checked:** grey at the start and during the turn-in, lit after a drag, a tap on ↻ turns the body back and greys at once. A week switch keeps the body where it was. On Muscles too. Reduced motion: ↻ snaps the body back. No WebGL: ↻ hidden, the 2D figures centred. Both themes.
+- **Open:** Muscles worked or Soreness? Does the Muscles page stay? Are 10 and 5 the right weekly thresholds (coach / physio review)?
+
+### Wed 30 Dec · After the workout: stickers and one score (member app)
+- **The ask (product designer, a pasted spec):** "Workout sticker: shown after every workout. Workout complete! 💪, the workout name, time, exercises done and current streak. Only a Continue button, no sharing. Streak sticker: shown only when a member completes a streak. It has Share and Continue buttons, so they can post it as a WhatsApp status, Instagram story, etc. Feedback screen: comes last and is optional. How was your workout? with Too easy / Just right / Hard. Flow: Finish workout → Workout sticker → Streak sticker (only if a streak is completed) → Feedback → Home."
+- **With two references (cult.fit):**
+  - a "How did this workout make you feel?" screen: an emoji row, mood chips, a text box, Skip for Now / Log & Continue
+  - a split "Weekly report" card: a black side with "Kudos", a white side with coloured labels and big numbers (classes attended, calories burnt)
+  - The product designer: "no need for the text box just a feedback score with our parameters make it fun it can be scroll as well to select easily make it interactive. a skip button and also in the other card we can have info based on the workout. not just calories make it pretty looking."
+- **Built (frames 34c–34h):**
+  - **Workout sticker:** "Workout complete! 💪" over confetti ("Workout saved" when finished early, without it). The card is split like the reference and tilted like a sticker.
+    - **The dark side:** the body with the muscles worked lit, and "Nice work, Arjun".
+    - **The white side:** the gym, the date and workout, and six numbers with coloured labels: Time 41 min, Exercises 7/7, Sets 14, Lifted 3,640 kg, Cardio 15 min, Streak 7.
+    - **Buttons:** Continue only.
+  - **Streak sticker:** a story-shaped dark card: the name, the flame from the check-in, 7, "workout streak", "Since Mon 2 Nov", Best 15, the gym and the gymjody wordmark. **Share** opens WhatsApp status, Instagram story, Save image and More; Continue moves on.
+  - **How was your workout?:** three drawn faces in a carousel: cool with sunglasses (Too easy, blue), grinning (Just right, green) and sweating (Hard, orange).
+    - **Picking:** swipe to a face or tap one. The centre one is big, its neighbours shrink and fade, and a glow takes its colour. Muted until picked ("Swipe or tap"), then the face gets its colour, bounces, and shows its line ("Gave it everything").
+    - **Buttons:** Save stays off until a face is picked; Skip at the top right goes Home. No text box.
+  - **The summary page** is off the finishing path now; it opens from View summary on Home.
+- **My defaults (offered back):**
+  - **Which streaks:** a milestone at 3, 5, 7, 10, then every 5, or the workout that first beats the best. Arjun's today makes 7, so his flow shows it.
+  - **Lifted:** I added it as the workout's own number in place of calories, which nothing measures. It's weight × reps over the sets done, from the plan's weights, and it goes against README's "no volume, since members don't log weights".
+  - **The carousel:** it starts on Just right only as a position. Nothing is picked until the member swipes or taps (the 4 Dec "can't assume" rule).
+- **Found while building:**
+  - The name `FEEL` was already the exercise feedback list, so the page wouldn't load; the faces are `WKF`.
+  - The share sheet was registered before the sheet list existed.
+  - In light mode, the green and orange face names were too pale on white; they're darker there.
+  - The sticker and the faces sat high, with empty space above the buttons; they're centred lower now.
+- **Checks:**
+  - **The prototype:** Finish → sticker → Continue → streak (7) → Share → Instagram (toast) → Continue → faces.
+    - Save is off, then a tap on the half-hidden Hard face picks it, and a swipe to Too easy picks that.
+    - Save goes Home with "Saved · Too easy"; Skip goes Home.
+    - A non-milestone streak (the 4-a-week sample, 13 → 14) skips the streak sticker.
+  - **The canvas:** 221 frames, each in one feature; no null or NaN; every action has a handler; no dead buttons on 34–34h.
+  - **Themes:** dark and light both checked.
+- **Flagged, not changed:**
+  - the per-exercise "How did it feel?" sheet is still asked after each exercise
+  - the summary's Joint pain chip, which tells the coach, is now off the default path
+- **Open:** the streak milestones, Lifted, the per-exercise sheet, Joint pain, whether the trainer or Jod.ai sees the score, and the shared image's real size.
+
+### Wed 30 Dec · No question after each exercise (member app)
+- **The ask (product designer):** "need to remove friction after every exercise no need to ask the question."
+- **Built:** finishing an exercise (its last set, the cardio's Done, or the timer reaching zero) goes straight to the next one; the last one goes to the workout sticker. "How did it feel?" is no longer asked during the workout. The workout gets one score at the end (How was your workout?).
+- **Kept:** an exercise can still be rated from View summary (Rate on each row); frame 23 now shows that ("Rate an exercise"). The tip "After a fully completed exercise, say how it felt" is gone from Things to try.
+- **Recorded:** `FEATURE-BANK.md` #51; its screens and a working prototype are already in `App/Feature Bank.html` section A (the 26 Nov copy asks after each exercise).
+- **Checked:** a strength exercise, cardio stopped early and cardio run to the end all move on with no sheet; Rate on View summary opens the sheet; 221 frames, each in one feature; every action has a handler; no null or NaN.
+
+### Wed 30 Dec · After the workout, refined (member app)
+- **The product designer:** "I like the 3 pages after the workout add share option to the workout card and the streak card whatever is in the card should load first and then turn into that small card that should have option to share. the continue button and share are too close to each other." Then: "the skip button should be below the save button for the scroll thing too right why is the design different there."
+- **Built:**
+  - **Share on the workout sticker,** with the same share sheet as the streak.
+  - **The streak's entrance:** the card's content opens full screen (flame, number, label), then shrinks into the tilted card while the headline and buttons fade in. It plays once; the share sheet or a toast doesn't replay it.
+  - **One button layout on all three pages:** the main button on top (Continue / Continue / Save), the second under it (Share / Share / Skip), full width, 12px apart. Skip was a pill at the top right of the feedback page. The streak card is a little smaller so both buttons fit.
+- **Found:** in light theme the second button was almost white on white; it has a hairline now.
+- **Checked:** the entrance frozen at 1.0 s, 1.8 s and the end; all six frames in both themes; 221 frames, each in one feature; every action has a handler; no dead buttons.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -1365,6 +1508,14 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 2 | 25 Nov | Tap a set when it's done; cardio countdown only | Current core | 22 |
 | 3 | 25–26 Nov | Sets & reps tracking on top: Couldn't complete, rep scroller, lighter next sets | Parked: asks too much of members (manager) | FB #1, Feature Bank A (still in the app until the next phase) |
 | + | 4 Dec | Mark all done; Do later; Edit order with Reset top right | Client list | 20a, 20b, 30b, 30d, 30e |
+
+**After the workout**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 25 Nov | A summary page: time, exercises, cardio, muscles worked, each exercise's rating, Anything else? chips, Done | Current until 30 Dec | 34, 34b (now from View summary) |
+| 2 | 30 Dec | Workout sticker → streak sticker with Share (at a milestone) → How was your workout? (three faces to swipe or tap, Skip) → Home | The product designer's spec, after cult.fit references: "make it fun … interactive … not just calories" | 34c–34h |
+| + | 30 Dec | Share on the workout sticker; the streak's content opens full screen, then shrinks into its card; one stacked button layout (Skip under Save) | "add share option to the workout card", "the continue button and share are too close", "why is the design different there" | 34c–34h |
+| + | 30 Dec | No "How did it feel?" after each exercise; the workout's one score at the end replaces it (rating an exercise stays on View summary) | "remove friction after every exercise, no need to ask the question" | 23 (from View summary), FB #51 |
 
 **Help on the floor**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -1419,6 +1570,16 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 3 | 1 Dec | Single-letter weekdays in the shrunk header | Kept | 14 |
 | 4 | 2 Dec | Today on top, a week summary panel below with a sticky title and week arrows; trainer card removed | Current | 14k, 14l; FB #26 |
 | + | 4 Dec | Workout name 22/600 on the day card; missed workouts done on the next visit | Current | 13, 14m, 14n |
+| + | 30 Dec | Muscles worked: the 3D body with the week's buildup, first a card in the week panel, then a section right below today's card with no card around it | Current | 14s–14u |
+
+**The muscle figure (Muscles page, then Home)**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 30 Dec | The existing 2D figure, front and back: main muscles in the accent, supporting ones lighter | "make the body design better", "give a color coding based on strain" | Replaced the same day |
+| 2 | 30 Dec | One solid, shaded 2D silhouette, muscles coloured by strain (Light · Moderate · High) | The manager asked for a 3D person; with no artist or budget, "make it on code" | The fallback without WebGL |
+| 3 | 30 Dec | A 3D mannequin drawn with WebGL on the Muscles page, one workout day at a time: drag, Front / Back, tap a muscle for its strain | "we need it the home page not inside and not per day … the soreness buildup for the week" | 14o–14r (whether the page stays is asked) |
+| 4 | 30 Dec | The same body in a **Muscles worked** card in Home's week panel, with Front / Back: the strain of the week's workouts done, added up (High at 10, Moderate at 5) | "No need for front back button … no card surrounding it … shift this section above right below the todays workout card" | Replaced within the hour |
+| 5 | 30 Dec | Muscles worked right below today's card, no card around the body; ↻ at the top right brings it back to the front (on Muscles too, in place of Front / Back) | Current | 14s–14u, 14r |
 
 **Profile and Settings**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -1561,6 +1722,7 @@ From 30 Nov, studies are logged in `research/` (see `research/README.md`) by the
   - pain report and hold, cleared and kept-on-hold outcomes
   - offline saving
   - ••• menu, Finish workout, the summary (complete or saved early)
+  - after the workout (30 Dec): the workout sticker, the streak sticker with Share (at a milestone), and How was your workout? (three faces to swipe or tap, Skip)
 - **In the workout (4 Dec):** a Supervised tag and safety tips on the exercise, Mark all done, Do later, Edit order with Reset, a missed workout done on the next visit; the workout header stays pinned (7 Dec).
 - **Help:** get help (and the no-trainer-on-shift version), Waiting with Message, Resolve and a small Cancel, still waiting after 3 minutes, resolved with "Did you get the help you needed?"; pain requests resolved only by a trainer
 - **Jod.ai and trainer chat:** gym-specific answers with sources, a daily-limit fallback, chat with the trainer.
