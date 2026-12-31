@@ -2,7 +2,7 @@
 
 Use this file to write a UX case study, a report or a portfolio piece about the product. It is the full record of the work: what was designed and why, how every feature changed from one iteration to the next, what the product designer pushed back on, what was tried and reverted, what was discussed and decided, and what is still missing. It doesn't read like a finished case study; it's the material one is written from.
 
-- **Last updated:** 11 Dec 2026.
+- **Last updated:** 31 Dec 2026.
 - **Built from:** `CLAUDE.md` (decisions, with the product designer's words), `README.md` (what each screen does), `FEATURE-BANK.md` (what was cut and why), `ROADMAP.md` (planned features), `research/`, the HTML prototypes in `App/`, and the git history.
 - **Keep it current:** every iteration goes into the [Design log](#design-log-every-iteration-day-by-day) the same day: the ask, what was built, the pushback, and what was kept, cut or reverted. A feature's [Redesign history](#redesign-histories) gains a row whenever it changes. Settled decisions also update the sections above the log.
 - **Scope (product designer, 30 Dec):** the case study covers the work up to 29 Dec, and everything before 30 Dec counts. The 30 Dec muscle work (the Muscles page, the 3D body, Muscles worked on Home) is disliked and stays out: "these new changes are something I don't like". The app it shows is the version on GitHub at commit `ec97163` (the trainer console, the last commit before that work), pulled from git with `git show ec97163:App/GymJody.html`, not the working copy. **30 Dec is the day the 3D feature started** (the Muscles page and its 3D body, then Muscles worked on Home); it stays in the app, and the case study ends the day before.
@@ -34,9 +34,9 @@ All names in the product (Arjun Reddy, Coach Ravi Kumar, Iron Temple Gym, Banjar
 | The idea | An AI coach (Jod.ai) builds each member's plan from the gym's own equipment. A trainer approves it. The member follows it on the gym floor, with a trainer one tap away |
 | First audience | Beginners: people new to the gym who don't know what to do on the floor |
 | Built by | Devpixel. Product design: [designer name]. Brief: the Director of Engineering's PRD |
-| Dates | 19 Nov – 30 Dec 2026, design and prototyping |
+| Dates | 19 Nov – 31 Dec 2026, design and prototyping |
 | Status | Interactive prototypes and a Figma design system. Not yet piloted |
-| Size of work | GymJody: 221 frames (149 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 50 cut or changed features recorded, 12 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Trainer console (desktop): 40 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
+| Size of work | GymJody: 250 frames (178 member, 48 trainer, 24 owner and manager) plus a working prototype phone with a feature navigator and 175 automated checks. Feature Bank: 56 cut, changed or parked features recorded, 15 sections with screens or prototypes. Admin pilot: 44 frames, prototype and developer rules. Owner console (desktop): 38 frames and a prototype. Trainer console (desktop): 40 frames and a prototype. Earlier PRD version: 43 frames. Figma: 155 variables, 76 components, 71 icons |
 
 ---
 
@@ -592,7 +592,151 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Exercise video: one link field:** "Save this in feature bank and then in the main pilot admin remove the option for youtube and to upload video, we will buy an API or a library, only a link field is required, not upload." Saved first: Feature Bank #44 and section I (a 4-frame screenshot of Link / Upload and a working copy of the admin as it was). Then the live admin: one optional Video link field with Open; no Link / Upload switch, YouTube / Vimeo check, player preview or upload; the pop-up became one column; rows lost the video length and source line (a library link carries neither until we know the API). A helper name clashed in the prototype (two functions called exOpen) and was renamed before showing.
 - **Call contact questioned:** "why do you keep adding call contact to the gym details page, how will a person call the gym using their laptop." It came from the first admin draft (24 Nov) and only showed a number in a toast. Asked which Call buttons go (both, show the number instead, or the gym page only); the user picked **gym page only**: the header holds View alone; the numbers stay as text on Overview → Contacts and Details; the Issues report keeps Call. FB #45.
 - **Photo in Report a problem:** "you have given the screenshot in the feedback of the pilot admin so we should have upload photo in the mobile app feedback form." It existed as a small "Add a screenshot" row that was easy to miss → an Add photo tile, and the attached photo as a row with ✕, in both apps; disabled sheet buttons became the same solid grey as the bottom button.
+### Thu 31 Dec · The gym map, the session length and a camera height measure (member app)
+
+**The ask.** The product designer brought five image-generated concept screens and one HTML screen ("Kapil Towers gym in 3D"): "Need to change the flow of the whole thing. So we give an experience that is highly personalised, it's the map of the gym." The concepts: Home as an isometric 3D gym with today's stations ringed and a "20 min session" − / + over the plan; Building your plan with the map lighting up; Almost there with only goal and experience; a camera body scan ("Stand still for 3 seconds", "stays fully offline on your phone"); Your gym is mapped with a station label cycling over the drawing.
+
+**Asked first (four questions), and the answers:**
+- Where the map shows: **Home, the exercise screen and the workout list** (not onboarding).
+- Onboarding: "Goal will be taken only on onboarding, incorporate this in our onboarding flow; basically there we have many questions, here the examples have few, so you can park it for later." Read as: keep our four steps (Main goal already has the concept's four goals), park the short onboarding.
+- The camera scan (I'd flagged the 25 Nov privacy call on body photos, and that the app sets no machine settings): **"Optional, on the phone."**
+- The session stepper (I'd flagged that the plan is built for the onboarding length): **"Add it."**
+
+**Built:**
+- **The gym map** from the concept's own drawing and station positions, cut out so it stands on the page in both themes, its glows recoloured to the app's accent (lime on dark, orange on light; the concept's green isn't ours). Labelled in the code as sample art (another gym's floor, placed as Iron Temple's). Each of the plan's stations is placed on a drawn machine.
+- **Home:** Today's stations, below Muscles worked: today's stations lit and numbered in today's order (done ones turn to a grey check); a tap on a number names the exercise and station; "7 stops ›" opens the workout. Frames 14v, 14w.
+- **Session length on today's card:** Session − 40 min +, 20–60 in 5-minute steps, before Start only. Jod.ai fits the day from the approved plan: longer runs the cool-down cardio longer (60 min: Upright Bike 30 min); shorter first trims the cool-down to 5 min, then takes strength exercises out of today's list, a muscle another exercise already works first (Seated Cable Row, after Lat Pulldown), then from the end. Each strength exercise counts 5 minutes. 30 min leaves 6 exercises, 25 leaves 5, 20 leaves 4. The card, the workout list, "Exercise N of M", Mark all done and the sticker's numbers all follow it; the workout list shows the left-out ones under **Not today**. Frames 13d, 13e, 20e.
+- **Workout list:** a Stations map above the list with the same numbers; every row now opens **Find** (the station alone on the map). Frames 20d, 20f.
+- **Exercise screen:** the station line gains "· Find", which opens the same sheet. Frame 22c.
+- **Measure with camera** on Your body, under Height & weight: a camera screen with the body outline ("Whole body in the frame", Start), a 3-second "Stand still" countdown (the outline turns accent), then Height 178 cm with Use and Retake; "Stays on your phone" throughout. Use puts it on the Height tile and the row reads "Measured with camera · Height about 178 cm". Height only: a phone camera can't give weight, and "used to fit stance and machine settings" is a promise the app can't keep, so it isn't made. Frames 08f–08i.
+- **Parked:** the concept's short onboarding, as Feature Bank section M and `FEATURE-BANK.md` #52, with the concept's HTML screen kept in `App/feature-bank/`.
+
+**Fixed while checking:** the camera footer was pushed off screen by the outline; the Find sheet repeated the exercise and station in a label on the map under the same title (the label went).
+
+**My calls, to confirm:** Today's stations sits below Muscles worked (the 30 Dec placement right under today's card stays; moving the map up would be a separate yes); the trimming rule and its 5-minute estimate; 20–60 min as the range; whether the trainer sees a changed session.
+
+**Checked:** 233 frames, each in one feature; every action has a handler; no null, undefined or NaN; 32 3D views, none blank; the new frames in dark and light.
+
+**Same day, the pushback: a Home of its own.** "Okay now the page is cluttered and has too many things going on, should we make a separate home page where the users land; this calendar view can just be the workout page. In the home we can have the gym on top, body model below. And also the are-you-in-the-gym pop-up could have the gym layout model there too … we can show their avatar (just face) added to assets folder, like how maps have it; use more space if the current pop-up card is not enough." Mid-build: "In the reference image (white green one) and the html file as well, look how well it is presented, I want that type of clarity."
+- **Built:** a Home tab (Home · Workout · Jod.ai · Trainer · Profile) with the greeting, Today's stations (the map, wider than the page margins) and Muscles worked (with ‹ › for earlier weeks, since the week strip it followed is on the Workout tab now). The calendar page became the Workout tab, its header reading Workout; Muscles worked and the map left it. Sign-in lands on Home.
+- **Clarity, taken from the concept:** one machine lit at a time and one label card (icon in a soft accent circle, exercise, "Treadmill 3 · 1 of 7"); on Home it steps through today's stations every 2.6 s until a tap holds one. The numbered pins and seven glows at once, built that morning, are gone.
+- **You're at Iron Temple:** a taller sheet with the gym across it, Arjun's avatar face (the dumbbell's, cropped from the avatar set the product designer added) as a maps-style pin with a pulsing halo at the entrance, and the first station lit, "Treadmill 3 · start here".
+- **Fixed while checking:** the pop-up's label blended into the sheet in dark and covered the pin's halo (it now sits under the machine, on a raised fill); the label crowded the title (more space above it); the week panel's frames (14k, 14l) went back to their scroll positions from before the 3D work.
+- **My calls, to confirm:** the dumbbell as Arjun's avatar; the bell on both Home and Workout; no Start on Home at first (it was on the Workout tab and the at-gym pop-up; added on Home later the same day, below, at the user's ask).
+
+**Pushback on the pop-up:** "why is the treadmill highlighted in the pop-up? Also like I said you are not even able to fit the gym properly and the avatar also is not visible, please do a check." Checked in the live prototype phone: the map ran past the sheet's edges (I had widened it to "use more space"), the treadmill's "start here" label covered the bottom of the gym, and the 46px grey dumbbell face sank into the dark floor. Now: nothing is lit in the pop-up; the whole gym sits inside the sheet; the avatar is cropped tight on its face, 56px, ringed white and accent, on the open floor inside the entrance with a stronger halo. Home's map also came in from the screen's edges (its walls touched them). Lesson: check the prototype phone itself, not only the canvas frames.
+
+**Then:** "now we need a start workout play button, shift the 'Full Body A · 7 stops' below today's stations and in its place have that start workout thing. I think horizontal padding can be reduced next to the gym a bit." Built: Start workout (play icon, primary pill) at the right of the Today's stations title, doing what today's card does (Resume during a workout, Done after, off when the membership has ended); "Full Body A · 7 stops ›" as a grey line under the title; the map's side margins from 10px to 2px.
+
 ---
+
+### Thu 31 Dec · Before you start: five sliders, sick or injured; then bars, no timer; then coloured sliders with a handle; then grey until touched (member app)
+
+**The ask:** "Next let's improve the workout flow. We don't ask the user the time they want to work out until they get it btw. Anyway first thing would be how are you feeling, how was your sleep, soreness, energy, 5–6 parameters like that that are helpful to tweak the workout. Also ask are you sick and are you injured below, optional of course. Instead of buttons for the first question use a scroll bar so they can set by feel, not exact yes / no for everything."
+
+**How I read it:** "until they get it" as until they get in (to the gym), so the session length belongs in the check after Start. Before you start was one question with three tiles (Ready to train · A bit sore or tired · Pain or unusual symptoms), and only the pain answer changed anything.
+
+**Built:**
+- **How are you today?** Five sliders in one card: Feeling, Sleep, Energy, Soreness, Stress (the user named four; Stress is the fifth item of the usual wellness questionnaire). No numbers: the word on the right follows the thumb in five bands ("Barely slept", "Okay", "Great"), with the two ends labelled under the track. Untouched, the thumb is a hollow ring in the middle and the word reads Slide; Start waits for all five.
+- **Are you sick?** and **Are you injured?**, optional, as No / Yes tiles (a second tap clears). Sick: Cold or cough · Fever · Body aches · Upset stomach · Dizzy or chest pain · Other. Injured: How bad? (Mild · Moderate · Severe, needed) and Where? (optional, the onboarding areas). This is the member's injury report from the 9 Dec plan ("body part optional, severity required").
+- **Time today:** the session − / + with the exercise count, moved into the check. It's still on today's card too: asked whether to remove it there.
+- **What Jod.ai changes,** under it, once the five are set: As planned (approved by Coach Ravi); Lighter today (weights about 10% down on a low day or when sick; "was 40" on the exercise screen); Rest today for a fever, body aches or an upset stomach (Rest today, or Start a lighter workout); the workout on hold for dizziness, chest pain or a severe injury (the old pain hold: Ask a trainer to come over); an injured area's exercises on hold today and the ones that use it lighter ("Adjusted for your shoulder · On hold: Dumbbell Shoulder Press · Lighter: Chest Press Machine", "Coach Ravi gets your injury report").
+- **My defaults, to confirm:** the thresholds (an average under 40, or one at its worst word), 10% lighter, which illnesses offer rest, the area-to-muscle map; never heavier than the plan.
+- **Kept:** the safety intent of the old check (dizziness and chest pain still hold the workout). The three tiles went to the Feature Bank first (FB #53, section N).
+- **Fixed while checking:** in the live prototype, a knee injury held the warm-up treadmill and the workout opened on it; it now opens on the first exercise that isn't held, and a held exercise says On hold in the list even when it's the current one. "Cold or sore throat" wrapped in its tile, so it's "Cold or cough".
+
+**Checked:** 240 frames, each in one feature; every action has a handler; no null, undefined or NaN; the new frames in dark and light; in the live phone: dragging sets the word, letting go keeps the scroll and turns Start on, an injury holds and lightens the right exercises, Rest today returns to Home, Back returns to the tab Start was pressed on.
+
+**Pushback, the same day:** "It looks really bad and old school, make the design sleek and modern, reduce the sizes of things. Also why is slide written everywhere and why have you fit the timer here."
+- **What was wrong:** each slider was a row of three lines (name and word, the track with a big thumb, the two end labels under it), so five of them filled the screen; "Slide" sat on every untouched one; and Time today was my reading of "until they get it", not something asked for.
+- **Second pass:**
+  - **Bars:** each question is one 44px bar, icon and name on the left, the word on the right. A drag or a tap fills it from the left with a soft accent gradient and a rounded end, like the phone's brightness control. Untouched, it's an empty dashed outline with no word. No thumb, no end labels, no "Slide".
+  - **Anything else? (optional):** Are you sick? and Are you injured? are one row each with a small No / Yes switch, in place of two tiles each. The follow-up tiles are smaller (44px, 14px text), and Dizzy or chest pain became two tiles (Dizziness, Chest pain).
+  - **Time today is gone** from the check. The session − / + stays on today's card, so the question of removing it there is dropped.
+- **Tried and changed while building it:** the bar's fill first ended in a 2px accent line, which ran through the name on a low value ("S|leep") and read as a text cursor: replaced by the rounded end. The No / Yes switch first came out white on dark and black on light, because an older `.seg` class won over the new one: renamed `.yn`. A bandage icon for Are you injured? read as a battery: now a bone.
+- **Checked:** 240 frames, no errors; the six check frames in both themes; in the live phone, a drag fills the bar and names the band before letting go, the switch takes the accent in both themes, dizziness and chest pain each hold the workout, a moderate shoulder holds the shoulder press and lightens four, and Rest today returns to Home.
+
+**Pushback on the bars:** "how does the user know it's a slide, we need to have a picker there to make it clear. I like the smooth colour and feeling, just add red for negative and green for positive and in between yellow to bluish to green, something like that. The text inside the slide bar looks cool but not practical, put it above the bar and make the bars slightly thinner. We can add score there maybe on the pick, or that could be inside? Or would that be overkill because we are giving labels already from good to bad?"
+- **Third pass:**
+  - **A handle:** each bar is 30px (was 44) with a white round handle, so it reads as a slider. The name and icon sit on a line above, the word on the right of that line.
+  - **Colour:** the fill takes the answer's colour, red at the worst through yellow to green at the best, soft at its start like the bar before. Soreness and Stress run green to red, since less is better. Behind it, the whole range shows faintly, so the good end is visible before a touch.
+  - **Untouched:** a hollow handle in the middle, no fill, no word.
+  - **No score:** asked whether a number on the handle was overkill. My answer: yes, the word already says it and a number asks for the exactness the user wanted to avoid. Not built.
+  - **Red:** this is a colour scale, so it's recorded as an exception to "red is for pain only", at the user's request.
+  - "Yellow to bluish to green" I read as yellowish: red, yellow, green, with no blue.
+- **Tried and changed while building it:** the fill first started see-through, so the faint red range showed through its soft start and turned it brown on dark; the fill is now mixed with the bar's own colour. The taller page cut the Feeling label under the header in the scrolled frames (17b, 17c): the rows are 2px closer.
+- **Checked:** 240 frames, no errors; 17, 17a, 17c, 17e in both themes; in the live phone, a drag moves the handle, recolours the fill and names the band before letting go, and the rest of the flow (switch, holds, injury, Rest today) still works.
+
+**Pushback on the third pass:** "the slide bars are already colors why? and the slider is barely visible? why? the colors should only come after we slide or touch the bar. have No preselected for the sick and injured and they don't need to have their individual box / card there"
+- **Fourth pass:** the faint range behind each bar is gone, so an untouched bar is plain grey and colour comes only with a touch; the handle is solid white from the start (it was a hollow ring, which barely showed on the grey); Are you sick? and Are you injured? start on No (the user's call, overriding the 4 Dec "nothing pre-selected" rule for these two) and sit as plain rows, with no card round each.
+- **Checked:** 17 and 17e dark, 17 and 17a light; the live phone still holds the workout for dizziness and chest pain and lightens for a shoulder injury.
+
+**Pushback, later the same day:** "for the slider I think it's obvious that everyone's positive should be on the same side, the right."
+- **Fifth pass:** Soreness now runs Very sore … None and Stress Very stressed … Calm, so all five bars have the best answer, and green, on the right. The rule reads every bar the same way; the sample answers in the frames were turned round with them, so the outcomes (as planned, lighter, rest) don't change.
+
+### Thu 31 Dec · The exercise screen: the machine on the map, the demo, recording a set with live rep counting (member app)
+
+**The ask:** "After that we need to improve the workout flow like the example I shared, even in the workouts the gym map is present. We need to somehow improve the flow. Like highlight the location of the machine (I thought you already made it but it's not there) and then when we start the demonstration video of the exercise should be there; we should also have an option to record ourself doing the exercise, our app will scan the video and give points", then, mid-build: "on how to improve and do it better, it will also automatically count the reps."
+
+**How I read it:** the example is the concept's "Kapil Towers" screen and images. The map was on the workout list and behind Find, but not on the exercise screen itself, which is what the user meant by "it's not there".
+
+**Built:**
+- **A stage at the top of the exercise screen:** before Start, the gym map cropped to the machine, lit, with its label; the bottom button reads "Start Chest Press Machine". After Start, the demo: a looping placeholder (a drawn figure doing the movement, eight motions) with pause, a progress line and its length. A Station / Demo switch flips between them.
+- **Record set N:** a camera screen (corner marks, "Side on, whole body in the frame"), then the reps counted live over pose lines, stopping on its own at the plan's reps (or on Stop), "Checking your form", then the result: the count (green in full, orange short), what went well, what to work on, Retake and Save set N. Save marks the set done with the counted reps; a short count lightens the next sets like Couldn't complete. "The video stays on your phone" throughout. Frames 22e–22i.
+- **Fixed while checking:** the pause icon disappeared (the demo's figure style caught every svg inside it); the result screen showed an empty camera (it now keeps the paused video and pose lines above the card); the status bar went dark over the camera in light theme; the "went well" ticks were orange like the fixes (now green). And a bug the new sick / injured default exposed in the trainer's plan review: "How bad undefined" on five frames, because the member's own "No" was read as an injury report.
+
+**Pushback, the same day:** "if the demo video is there the 2d body structure image with muscle highlighted is not required, we are using the MoveIt library so they have videos with highlighted muscle groups", then: "Find good place for record set button and improve the overall fonts and design and placement of the exercise card, it has become cluttered so let's focus on arranging things well and making it modern and sleek."
+- **What was wrong:** the screen stacked the stage, two muscle figures, and a card that held the name, station, safety tip, three boxed tiles, the sets and the action row: boxes inside a box. Record sat on the stage's top right, fighting the Station / Demo switch, and far from the set it records.
+- **Second pass:**
+  - **The figures are gone** (FB #54, section O). The demo lights the worked limb in lime, standing in for MoveIt's highlighted muscles.
+  - **No card round everything:** the name, the station with a Find chip, the safety tip and Supervised sit on the page; the current set is one panel with three columns split by hairlines (no tiles); the sets follow; How to · Swap · Trainer is its own card.
+  - **Record moved to the current set's row,** a small pill beside its done circle, shown once the exercise has started. On the current row the "was" note moves to the panel above, so the row doesn't wrap.
+  - **The stage** is a little taller (236px), the demo figure sits below the switch (the treadmill walker's head was under it), and the map's label sits under the machine, clear of the switch.
+- **Checked:** 245 frames, each in one feature; every action has a handler; no null, undefined or NaN; 22e, 22, 21 in dark and light, 22d and 22b dark; in the live phone, Record on the row opens the camera, counts, and a short save lightens the next sets.
+
+**Pushback, again the same day:** "did you even check the workout page, the scrolling behaviour is messed up. The two tabs need to be designed better, the demo and station. We don't need Find button when the map is right there above us, just have a full screen option on clicking on the map. And where is the timer to set how much time you have for the workout? Where will we fit it, let's discuss, give me options. And also you missed the video recording step fully?" and "recording is hidden, people won't even know the best feature of the whole app is buried."
+- **The scrolling:** on the Workout tab, the week panel was short once Muscles worked and the map moved to Home. When its title pinned, the week strip folded away, the page got shorter, the scroll clamped, the title let go, and the bottom of the page jumped (the scroll's end moved from 644 to 592). I hadn't scrolled that page after moving things off it. The panel is now at least a screen tall; scrolling to the end pins the title and stays.
+- **Station / Demo:** one centred pill, two equal halves, a white thumb under the one showing (was a small dark switch at the top left).
+- **No Find on the exercise screen:** a tap on the map opens it full screen (an expand button at its top right), the floor larger, dragged sideways, opening on the machine. Frame 22c, which was the Find sheet from the station line. The workout list's rows still open Find.
+- **Record is the main button:** once the exercise starts, the bottom is Record set N ("reps counted for you") with Couldn't complete and Set N done under it. The pill on the set row is gone.
+- **The session timer:** discussed, not built (options in the reply).
+- **Checked:** 245 frames, no errors; 22, 22c, 22e in dark and light; in the live phone: the Workout tab scrolled to its end in 60px steps stays pinned, the map opens and closes, the switch flips, Record opens the camera and a short count lightens the next sets.
+
+**Pushback, a third time the same day** (with a screenshot of the exercise screen): "in the cardio when we hit play I think the timer thing should cover the whole screen focusing on just pause stop button there, no need to start the demo video directly, we should also have restart button. Other issue I have is when we scroll the indicator bars on the top showing which number of exercise we are on gets scrolled up out of focus. The tabs are covering the map and the demo video, I already told you that is the main focus of our app, the maps and the demo video which are 3rd party are pretty good, we need to give space for them. I AM STILL NOT HAPPY WITH THE FONT sizing and placement of the section … the exercise machine name and instruction all stacked together looks weird and old school, the right is empty there, it took me a minute to realise that is the record button, and even those things are taking so much space. You need to put effort and improve that".
+- **The cardio timer covers the screen:** Start timer opens the timer full screen: the ring at 280px with the time, the target speed, and Restart, Pause (large, the accent) and Stop, renamed **Done** the same day ("cardio stop should also mean done right? call it done"). ⌄ goes back to the exercise, where the map stays (the demo no longer starts on its own for cardio) and a tap on the ring opens the timer again. Frame 21 is the full screen, new frame 21a the exercise behind it.
+- **The progress bars pin:** the seven segments moved inside the sticky header, under "Exercise N of 7". They were below it and scrolled away.
+- **Nothing on the media:** the switch, renamed **Map / Demo**, left the stage for the right of the exercise name. Only the expand button sits on the map. The stage grew to 256px. The station label on the map was running off its right edge for long names (Dumbbell Shoulder Press); it's now kept inside.
+- **Name and details:** the name on the left, Map / Demo on the right of it, so the right side isn't empty. Under it one row of chips: Supervised (orange, first so it can't be out of view), the station, the safety tip with +N. First built to cut the words ("Supervis…"), then to wrap (three rows, the stacking again), then a single row at full length that scrolls sideways to the screen edge.
+- **Record:** inside the current set's panel, a full-width accent button with a camera icon, "Record set 2" and "Counts your reps · checks your form", so it reads as a button and as the feature. The bottom went back to one row (Couldn't complete, Set N done), instead of three stacked buttons.
+- **The session timer:** still waiting on the user's pick from the four options.
+- **Checked (third pass):** 246 frames, each in one feature; every action has a handler; no null, undefined or NaN. 21, 21a, 22, 22b, 22d, 22e in dark and light. In the live phone: Start timer opens the full screen and the map stays behind it; Pause shows Resume; Restart goes back to the full time; ⌄ closes it and the ring reopens it; Done (was Stop) finishes the exercise; scrolled 400px, the bars stay in the header; recording still counts and a short count lightens the next sets; the Workout tab still pins at its end.
+
+**Pushback, a fourth time the same day:** "remove the instruction 1 liner it is cluttering everything. [Set 1 of 3 · Reps 12 · Weight 30 kg · was 35] improve the size of these. How to, Swap and Trainer buttons should be shifted above, below the exercise name and everything, but make it modern and sleek. The app still feels old, can we use a better font". And, while it was being built: "in the record page we should have a notification if the position isn't right, on the top right corner an i button to give proper angle instruction". And: "cardio stop should also mean done right? call it done".
+- **Cardio:** Stop on the full-screen timer is **Done** (a check), and does the same.
+- **The safety tip chip is gone** (`FEATURE-BANK.md` #55); How to keeps every tip.
+- **How to · Swap · Trainer** moved from a card under the sets to three slim pills right under the name and the station. Trainer was solid lime at first and fought Record for attention; it's now lime-tinted with a lime edge and its ripple.
+- **The current set:** numbers 40px (were 30), the weight column wider, "was 35" beside the Weight label.
+- **Recording:** a line under the title says whether the framing is right: green, or orange with what to change, and the outline turns orange; ⓘ at the top right opens Set up the camera (side on, phone at hip height 2–3 m away, head to feet, light on you). Frames 22j, 22k. The phone tip first used the call-handset icon; it's a phone outline now.
+- **Font:** asked, not changed. The exercise screen rendered in Inter (now), Geist, Plus Jakarta Sans, Manrope and Outfit, side by side, for the user to pick.
+- **Checked:** 248 frames, each in one feature; every action has a handler; no null, undefined or NaN. 22, 22b, 22d, 22e, 22f, 22g, 22j, 22k in dark and light. In the live phone: Record opens with the orange line, which turns green; ⓘ opens and Got it closes the setup; recording still counts and a short count lightens the next sets.
+
+**Pushback, a fifth time the same day:** "the set reps and weight fonts are way too big and thick, and I told you the record button is hidden, only comes up when we hit start, it's like a 2 click process unnecessarily. Do you think it should be record button and start button side by side or up and down, but we make the buttons sleeker". And: "I want fullscreen mode for the demo too".
+- **The current set:** numbers 28/600 (from 40/700), the unit 13, so the panel is calmer and shorter.
+- **Record from the start:** I recommended side by side (up and down was the earlier version the user found took too much room). Before Start: Start and Record set 1, two equal 52px pills, Record in the accent with a record dot; Record starts the exercise too, so one tap. After Start: Set N done and Record set N, with Couldn't complete as a small frosted pill above them (first plain text, which read as broken over the set list). Record left the set panel.
+- **Demo full screen:** the expand button the map has, on the demo too; full screen on black, tap to pause, ✕ back. Frame 22l.
+- **Checked:** 249 frames, no errors; 22, 22d, 22e, 22l in dark and light; in the live phone, Record before Start opens the camera and starts the exercise, the bar then shows Set 2 done and Record set 2, the demo opens full screen, pauses and closes, Couldn't complete opens its sheet; the record flow and the Workout tab scroll still pass.
+
+**The font, and a sixth pushback the same day:** I had shown the exercise screen in five fonts (Inter, Geist, Plus Jakarta Sans, Manrope, Outfit). The user, with a screenshot of the Set · Reps · Weight panel: "use Plus Jakarta Sans / also wtf is this ?? uneven un aligned weird ass placement".
+- **The panel:** the columns were .8 · .8 · 1.4 wide (to fit 52.5 kg) with left-aligned numbers, so the three read as uneven. Now three equal columns, each centred, the label over the number and "was 35" under the weight.
+- **The font:** Plus Jakarta Sans across the member and trainer app. It sets wider than Inter, so the tight tracking (negative letter-spacing on every heading) was halved and words got a little more space. Sizes and weights stay on the type scale. Only the app file changed; the websites, admin and consoles stay on Inter for now.
+- **Found while checking:** the streak calendar's Sundays (8 and 15) had dropped below their row. The cause was the recording result's new `.rr` class, which the calendar already used; renamed. Up next's "40 min · 6 exercises" now keeps each number with its word when it wraps.
+- **Checked:** text overflow compared frame by frame between the Inter and Plus Jakarta copies (nothing new but one chip row, which the canvas scrolls into view); 249 frames, no errors; the record flow, the Workout tab scroll, Record before Start and the demo full screen in the live phone; screenshots of member, trainer and owner frames in both themes.
+
+**The session length moves to the workout page:** the user, with a screenshot of the Built for Iron Temple note: "what about the duration of the workout? It's only present in the workout page workout card, I don't like that either. [The] screenshot card I share, why is that even required, remove that. I think the whole workout details page where this screenshot is from should come up when we start a workout, that's where the duration of workout should be able to be edited."
+- **The flow:** Start → the location check → Before you start (its button now says Continue) → the workout page → Start. My call on the order: the check comes first, so the page already shows today's holds and lighter weights when the member picks the time. Answered once: a second Start goes straight to the page.
+- **The time:** − 40 min + beside Start in the bottom bar, the Target tile following it; locked once the workout runs. Off today's card on the Workout tab (frames 13d and 13e went; 20h, 20i and 20j are new).
+- **Removed:** the Built for Iron Temple note (`FEATURE-BANK.md` #56). The Approved badge over the list stays.
+- **Checked:** in the live phone, Start from Home → Before you start → Continue → the workout page; − twice gives 30 min and Target 30; back returns to Home; Start again opens the page directly with 30 min kept; Start begins "of 6"; today's card has no session row. 250 frames, no errors; 13, 17b, 20h, 20i, 20e in dark and light; the record, scroll and exercise tests still pass.
 
 ### Tue 8 Dec · Trainer profile details, More icon, trainer chat
 - **Trainer degree:** "Also the trainer degree is mentioned in their profile right, I think we need to add that field in the onboarding forms and admin screen as well." Built without questions, Degree only (as asked) and optional (not every trainer has one):
@@ -1475,6 +1619,81 @@ Each entry reads: **what it's about** → the ask → what was built → what ch
 - **Found:** in light theme the second button was almost white on white; it has a hairline now.
 - **Checked:** the entrance frozen at 1.0 s, 1.8 s and the end; all six frames in both themes; 221 frames, each in one feature; every action has a handler; no dead buttons.
 
+### Thu 31 Dec · The 3D body: proportions and fibres from a reference (member app)
+- **The ask (product designer):** "Can you keep improving the 3d image its looking disproportionate and weird now." Then, during the first pass, with a screenshot of a "Weekly Muscle Heat Map" (grey écorché front and back figures, fine fibres on every muscle, heat colours on the muscles worked): "You can focus on making the muscle fibre and proportions look like these next."
+- **Taken from the reference:** the build and the fibres. **Not taken:**
+  - its colours: ours stay Light · Moderate · High, and red stays for pain
+  - its face: ours stays a faceless mannequin, with no skin tone or sex
+- **Iterations, in order:**
+  1. **Looked first:** big studio renders from six angles (front, three-quarter, side, back, close-ups) to see what was off.
+  2. **A new shape list from landmarks:** 8 heads tall for a 180-unit figure (chin 156, shoulders 147, nipples 135, navel 108, crotch 90, knee 51, ankle 8). A probe printed the widths and depths at every height, so the shapes could be tuned by numbers between renders.
+  3. **Smoother:** a smoother base, gentler muscles, tilted pecs, fuller legs and arms closer to the body.
+     - **Better:** the glutes read as a normal shape, the feet as feet, and the head was smoother.
+     - **Still wrong:** two big ovals on the upper back, and a crumpled ridge on the neck.
+  4. **The back rebuilt** as deeper forms that follow the body's curve. A step in the surface and a ring round the head were fixed on the way.
+  5. **Speed:** the finer body took 2.3–4.8 s to build in Node, far too slow.
+     - **Part of the cause was outside the code:** three headless Chromes left behind by timed-out captures from this session. I stopped those three, and the capture script now always closes Chrome.
+     - **The engine:** normals from four samples instead of six; work skipped only where it can't change the surface (one skip moved the surface by 0.26 and was rejected); the shapes written out as plain code; and a warm-up run, so the browser doesn't throw its optimised code away mid-build.
+     - **Result:** the first build back level with the old body (592–792 ms against 617–906 ms on a loaded machine).
+  6. **Fibres (after the reference arrived):** lines on every muscle that tilt the shading and darken their grooves, fading where they'd be finer than the screen shows. They run three ways:
+     - **along the muscle:** biceps, calves, thigh
+     - **a fan to where it attaches:** chest at the arm, lats at the armpit, traps at the shoulder, glutes at the hip
+     - **parallel:** abs, lower back
+  7. **Proportions by measurement:** the chest overhung like a shelf in the side view, and the top of the lower back left a line across the back.
+     - **The shoulders were already right:** 2.47 heads across against the reference's 2.39.
+     - **The rest:** with no imaging library on the machine, the reference's outline was read from its pixels in headless Chrome, row by row, and compared with the body's widths at every height.
+     - **Moved:** the shoulders, chest and glutes went higher, the arms angle out from the elbow, the legs sit a little wider apart, and the waist tapers over the hips.
+     - **Result:** within about 1 unit of the reference almost everywhere.
+  8. **The chest as a fan of three shapes,** not a disc: the main plate rising to the armpit, the upper part along the collarbone, and the band into the arm. In light theme the skin is now lighter than the muscles, like the reference's pale tendons. Lighter skin in dark theme was tried and dropped: it looked flat.
+  9. **The back's colours:**
+     - **The bug:** two humps on the upper back led to a real problem. Where the body's rounding sits over the muscles, a worked back or lower back barely showed its strain colour.
+     - **The fix:** a muscle now colours a point when it's nearer than the skin, not only at the surface. A strain test then landed on every muscle in both themes.
+  10. **Checked in the app:** Home's Muscles worked and the Muscles page in both themes. Up close, though, the back was a cluster of yellow ovals with grey gaps: the traps in three pieces, the lats in two, the lower back as two sausages ending in balls.
+  11. **Paint (colour-only shapes):** they colour the surface without changing its shape, so colour regions can follow the reference's outlines.
+      - **The back:**
+        - the trap is one kite from the skull to a point on the spine at mid-back
+        - the lats are one sheet from the armpit to the lower back, up to the trap's edge
+        - the shoulder colours all round its cap, rear delts included (a pale patch on top is gone)
+        - the lower back is one column each side, with the spine left as a line
+      - **The front:** the abs are one sheet, the rows shown by their grooves (the grey diamonds between them are gone).
+      - **Colour only now:** the middle-of-the-back shape (the old "pillow") and the lower back's two shapes give the body its form but no colour.
+      - **Shape:** the outer quad ends a little higher above the knee.
+- **Found while building:** after the lower back's shapes became colour-only, its paint had no seam to join. The shader got an `undefined`, and every body fell back to the 2D figures. Paint now takes its own seam when its muscle has no shapes.
+- **Checks:**
+  - **The 3D frames:** every frame with a body (14k, 14l, 14o–14u), in both themes.
+  - **Taps:** 17 points front and back, each naming the right muscle (the spine and the top of the hip name nothing, as they should).
+  - **WebGL:** one context for all 28 views, none blank.
+  - **The canvas:** 221 frames, each in one feature; 238 actions, all with handlers; no null, undefined or NaN.
+  - **Build time:** unchanged at about 0.5 s on a loaded laptop.
+- **Left for later (my list):** the knees still read a little like balls up close; the neck is slightly wide at 151–154.
+- **The floor ring cut off (product designer, the same day):** "Can you shift the guy a bit up because that lime ring below that person is getting cut off." The ring's front edge sat just past the bottom of the body's space. The camera now looks a little lower and stands a little further back (`CAM` ty 88 → 86, distance 545 → 575), so the body sits higher with room for the whole ring below and the head still clear above. Checked on Home (14s–14u) and Muscles (14o–14r) in both themes; ↻ and the tap label unchanged.
+- **Separation (product designer, the same day):** "Now focus on the seration of the muscle."
+  - **How I read it:** as separation, the grooves that set each muscle apart in the reference. I added the serratus as well (the saw-tooth muscle on the ribs), in case "serration" was meant, and said so in the reply.
+  - **What was built:**
+    - **Grooves, worked out per pixel:**
+      - between two muscles
+      - between the heads of one muscle: the quads' three, the hamstrings' two, the calves' two heads and the soleus, the abs' rows
+      - round a muscle's edge where it meets skin
+      - down the middle of the chest, abs and glutes
+      - Each is a soft V that darkens (keeping the muscle's colour) and tilts the light. It's never finer than about 2 screen pixels.
+    - **Three muscles the strain doesn't track:** the serratus (four slips on the ribs), the adductors (inner thigh) and the tibialis (front of the shin). They're drawn and outlined in the plain muscle grey, and a tap names nothing.
+  - **Iterations, in order:**
+    1. The first grooves looked carved, with a bright lip on one side: the tilt of the light was halved, and the edge and middle lines made lighter.
+    2. The edge lines came out sawtoothed, since the distance to the skin is only smooth within each triangle: they're now worked out from the muscle's own distance.
+    3. A notch at the top of the breastbone, where the middle line jumped from one part to the next: it now fades where they meet.
+    4. The serratus: first a ladder of round tubes, then glossy claws, then flatter slips touching each other with sunk tips, then shorter ones.
+    5. **Found by probing the side of the torso:** the serratus's outer ends hid the strip of worked lats at the sides in the front view (14o). The slips moved forward and the strip came back.
+    6. Up close the slips still read as a ladder. They now slope down to the abs, longer and slimmer, like the reference's.
+    7. The cords at the front of the neck as muscle made no visible change: back to skin.
+  - **Checks:**
+    - **Taps:** 20 points, the 17 before plus the serratus, adductors and tibialis, which name nothing.
+    - **WebGL:** 28 views, none blank.
+    - **The canvas:** 221 frames, each in one feature; 238 actions with handlers; no null, undefined or NaN.
+    - **Without the derivatives extension:** the shader compiles and draws plain lines.
+  - **Speed:**
+    - **Build time:** unchanged (best 330 ms against 358 ms).
+    - **Redraws:** about 1.6× slower (8.6 against 5.3 ms for a 600 px view), which is felt only while dragging. Not yet tried on a low-end phone.
+
 ## Redesign histories
 
 One table per feature: every version, why it changed, and where the earlier version lives. Read with the Design log for the full words.
@@ -1571,6 +1790,7 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 4 | 2 Dec | Today on top, a week summary panel below with a sticky title and week arrows; trainer card removed | Current | 14k, 14l; FB #26 |
 | + | 4 Dec | Workout name 22/600 on the day card; missed workouts done on the next visit | Current | 13, 14m, 14n |
 | + | 30 Dec | Muscles worked: the 3D body with the week's buildup, first a card in the week panel, then a section right below today's card with no card around it | Current | 14s–14u |
+| + | 31 Dec | Session − / + on today's card; Today's stations (the gym map) below Muscles worked | Built | 13d, 13e, 14v, 14w |
 
 **The muscle figure (Muscles page, then Home)**
 | Version | Date | What it was | Why it changed | Where it lives |
@@ -1579,7 +1799,39 @@ One table per feature: every version, why it changed, and where the earlier vers
 | 2 | 30 Dec | One solid, shaded 2D silhouette, muscles coloured by strain (Light · Moderate · High) | The manager asked for a 3D person; with no artist or budget, "make it on code" | The fallback without WebGL |
 | 3 | 30 Dec | A 3D mannequin drawn with WebGL on the Muscles page, one workout day at a time: drag, Front / Back, tap a muscle for its strain | "we need it the home page not inside and not per day … the soreness buildup for the week" | 14o–14r (whether the page stays is asked) |
 | 4 | 30 Dec | The same body in a **Muscles worked** card in Home's week panel, with Front / Back: the strain of the week's workouts done, added up (High at 10, Moderate at 5) | "No need for front back button … no card surrounding it … shift this section above right below the todays workout card" | Replaced within the hour |
-| 5 | 30 Dec | Muscles worked right below today's card, no card around the body; ↻ at the top right brings it back to the front (on Muscles too, in place of Front / Back) | Current | 14s–14u, 14r |
+| 5 | 30 Dec | Muscles worked right below today's card, no card around the body; ↻ at the top right brings it back to the front (on Muscles too, in place of Front / Back) | "keep improving the 3d image its looking disproportionate and weird now"; "focus on making the muscle fibre and proportions look like these" (an écorché heat-map reference) | Git `da8b300` |
+| 6 | 31 Dec | The same places, a new body: proportions measured against the reference, fibres on every muscle (along, fanned, parallel), the chest as a fan, pale tendons in light theme, the back's muscles coloured; then colour-only paint so the trap is one kite, the lats one sheet, the abs one block | "Now focus on the seration of the muscle" (read as separation) | Became 7 the same day (never committed) |
+| 7 | 31 Dec | The same body set apart by grooves: between muscles, between the heads of one muscle, round each muscle's edge, and down the middle of the chest, abs and glutes; the serratus, adductors and tibialis drawn but not tracked | Current | 14s–14u, 14o–14r |
+
+**The gym map and the session length**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 0 | 31 Dec | The product designer's concept: a 3D gym map with today's stations, a session stepper, a short onboarding and a camera body scan | The brief for this round | Concept images in chat; one screen in `App/feature-bank/gym-mapped-intro.html` |
+| 1 | 31 Dec | The map on Home (below Muscles worked), above the workout list and in a Find sheet; Session − / + on today's card with Jod.ai fitting the day; Measure with camera (height only) on Your body | Built from the answers: map in Home, exercise screen and workout list; scan optional on the phone; stepper added; short onboarding parked | App, frames 14v, 14w, 20d–20f, 22c, 08f–08i (13d, 13e until later the same day); Feature Bank M |
+| 2 | 31 Dec | A Home tab: the map on top, one station at a time with a label card (stepping through), Muscles worked below; the calendar page became Workout; the at-gym pop-up with the avatar face as a you-are-here pin | "the page is cluttered … make a separate home page"; "I want that type of clarity" (the concept) | App, frames 14v, 14w, 14s–14u, 15 |
+| 3 | 31 Dec | The session length off today's card, onto the workout page beside Start, which opens after Before you start; the Built for Iron Temple note removed | "that's where the duration of workout should be able to be edited"; "why is that even required, remove that" | App, frames 20h, 20i, 20j, 20e; FB #56 |
+
+**Before you start (the check after Start)**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 25 Nov | How's your body today? as three tiles: Ready to train, A bit sore or tired, Pain or unusual symptoms (holds the workout) | Replaced: "use a scroll bar so they can set by feel, not exact yes / no for everything" | FB #53, Feature Bank section N |
+| 2 | 31 Dec | How are you today? on five sliders (a track with a thumb and end labels, "Slide" until touched) in a card; Are you sick? and Are you injured? as No / Yes tiles; Time today; what Jod.ai changes for today | "looks really bad and old school … why is slide written everywhere and why have you fit the timer here" | Replaced the same day; not kept as screens |
+| 3 | 31 Dec | Five 44px bars with the name and word inside, filled with a soft accent by drag or tap (dashed when empty, no "Slide"); Anything else? as two rows with a No / Yes switch; no Time today | "how does the user know it's a slide … add red for negative and green for positive … put [the text] above the bar and make the bars slightly thinner" | Replaced the same day; not kept as screens |
+| 4 | 31 Dec | Each question a label line over a 30px bar with a white handle; the fill red → yellow → green by how good the answer is (reversed for soreness and stress), the range faint behind it; no score | Replaced: "the colors should only come after we slide or touch the bar … have No preselected for the sick and injured and they don't need to have their individual box / card there" | Built, then changed |
+| 5 | 31 Dec | The same bars, grey until touched, with a solid white handle; Are you sick? and Are you injured? start on No, plain rows with no card | Replaced: "it's obvious that everyone's positive should be on the same side, the right" | Built, then changed |
+| 6 | 31 Dec | Soreness (Very sore … None) and Stress (Very stressed … Calm) turned round, so every bar runs worst to best, left to right | Current | 17, 17a–17e, 18, 20g, 22d |
+
+**The exercise screen**
+| Version | Date | What it was | Why it changed | Where it lives |
+|---|---|---|---|---|
+| 1 | 25 Nov | Front and back muscle figures, then one card: name, station, safety tip, three boxed tiles (Set · Reps · Weight), the sets, How to · Swap · Trainer | The workout flow, after the gym map concept: "highlight the location of the machine … the demonstration video … record ourself" | `git show da8b300:App/GymJody.html`, frame 22; Feature Bank section O |
+| 2 | 31 Dec | A stage on top (the map with the machine lit before Start, the demo after, Station / Demo), Record set N on the stage, the figures and the card below it; recording with live rep counting and form points | Replaced: "the 2d body structure image … is not required, we are using the MoveIt library", "find good place for record set button … it has become cluttered" | Built, then changed |
+| 3 | 31 Dec | The stage, then the name and station on the page, the current set as one panel split by hairlines, the sets with Record on the current row, the actions as their own card; no figures | Replaced: "recording is hidden … the best feature of the whole app is buried", "the two tabs need to be designed better", "we don't need Find button when the map is right there" | Built, then changed |
+| 4 | 31 Dec | Record set N as the main button (Couldn't complete and Set done under it); Station / Demo as a centred pill with a white thumb; the map opens full screen on a tap; no Find | Replaced: "the tabs are covering the map and the demo video", "the indicator bars … get scrolled up", "the right is empty there, it took me a minute to realise that is the record button" | Built, then changed |
+| 5 | 31 Dec | Map / Demo beside the name, nothing on the media; the progress bars in the sticky header; one sideways row of chips; Record set N inside the current set's panel, the bottom one row; cardio's timer full screen with Restart, Pause and Done | Replaced: "remove the instruction 1 liner", "improve the size of these", "How to, Swap and Trainer … below the exercise name" | Built, then changed |
+| 6 | 31 Dec | No safety chip; How to · Swap · Trainer as slim pills under the name; the current set at 40px with "was" by its label; the camera's framing line and ⓘ setup | Replaced: "way too big and thick", "the record button is hidden, only comes up when we hit start" | Built, then changed |
+| 7 | 31 Dec | The current set at 28/600; Record set N at the bottom from the start, beside Start and then beside Set N done; the demo full screen | Replaced: "uneven un aligned weird ass placement" (the panel's columns) | Built, then changed |
+| 8 | 31 Dec | The panel in three equal, centred columns; Plus Jakarta Sans app-wide | Current | 21, 21a, 22, 22b, 22c, 22d, 22e–22l |
 
 **Profile and Settings**
 | Version | Date | What it was | Why it changed | Where it lives |

@@ -3150,6 +3150,51 @@ function renderCanvas(){
     </div>
   </section>
 
+  <section class="cv-section" id="bank-m"><h2>M · A short, map-first onboarding · GymJody</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Parked</span>31 Dec 2026</div>
+        <h4>The concept</h4>
+        <p>The product designer’s concept (31 Dec, five image-generated screens and one HTML screen): onboarding opens on <b>Your gym is mapped</b>, the gym drawn in 3D with its stations cycling through a label; then an optional camera body scan or typed details; then <b>Almost there</b> with only Your goal (Strength · Muscle · Fat loss · General fitness) and Your experience (Beginner · Intermediate · Advanced); then Building your plan with the map lighting up stations. Four screens to a plan, against our four steps of questions.</p>
+        <h4>Why it’s parked</h4>
+        <p>The product designer (31 Dec): “Goal will be taken only on onboarding, incorporate this in our onboarding flow; basically there we have many questions, here the examples have few, so you can park it for later.” Our onboarding keeps its four steps: Main goal already has the same four goals (Get stronger · Build muscle · Lose weight · General fitness), and Your health and the consent can’t be dropped (a heart condition holds the plan). From the concept, the app took the gym map (Home, the workout list, Find on the exercise screen), the camera, as an optional height measure on Your body, and the session length on today’s card.</p>
+        <h4>To bring it back</h4>
+        <p>Decide where schedule, diet, the health answers and the consent go if onboarding is four screens (after the first workout? on the first check-in?), and what holds the plan when a member hasn’t answered the health questions yet. The concept’s copy promises things the app doesn’t do (“used to fit stance and machine settings”); keep only what the camera really gives. The working screen is <a href="feature-bank/gym-mapped-intro.html">gym-mapped-intro.html</a> (another gym’s floor, sample art).</p>
+        <img class="bk-shot" src="feature-bank/map-first-onboarding.jpg" alt="One phone frame, light: an isometric 3D drawing of a gym with a Pec deck · Chest label over a green-lit machine, the heading Your Kapil gym is mapped., a line about building the plan around the machines, a green Scan body for better fit button, Skip scan and enter details, and Your scan stays on your phone.">
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="bank-n"><h2>N · How's your body today? as three options · GymJody</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>31 Dec 2026</div>
+        <h4>What it was</h4>
+        <p>Before you start, right after Start (frames 17 and 18, from 25 Nov): one question, <b>How’s your body today?</b>, with three tiles. <b>Ready to train</b> (no pain, normal energy); <b>A bit sore or tired</b> (“Your plan stays the same”, with a note to tell Ravi if anything feels sharp); <b>Pain or unusual symptoms</b> (sharp pain, dizziness, chest pain), which held the workout and turned Start into Ask a trainer to come over. Start waited for a pick. Only the pain answer changed anything.</p>
+        <h4>Why it changed</h4>
+        <p>The product designer (31 Dec): “first thing would be how are you feeling, how was your sleep, soreness, energy, 5–6 parameters like that that are helpful to tweak the workout. Also ask are you sick and are you injured below, optional of course. Instead of buttons for the first question use a scroll bar so they can set by feel, not exact yes / no for everything.” Now five bars set by feel (Feeling, Sleep, Energy, Soreness, Stress), then Are you sick? and Are you injured? (optional), with what Jod.ai changes for today. The pain hold stays: dizziness or chest pain, or a severe injury, holds the workout the same way.</p>
+        <h4>To bring it back</h4>
+        <p>Three taps is faster than five sliders. If members find the sliders too much before every workout, the three tiles could come back as a quick mode, with the sliders only when the member picks “A bit sore or tired”.</p>
+        <img class="bk-shot" src="feature-bank/body-check-three-options.jpg" alt="Two phone frames, dark: Before you start, Full Body A, the question How’s your body today? with three tiles: Ready to train (No pain, normal energy, picked), A bit sore or tired (Your plan stays the same) and Pain or unusual symptoms (Sharp pain, dizziness, chest pain). In the second frame Pain is picked in red, a card says Today’s workout is on hold, and the button reads Ask a trainer to come over.">
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="bank-o"><h2>O · Muscle figures on the exercise screen · GymJody</h2>
+    <div class="bk-grid">
+      <div class="panel-card bk" style="grid-column:1 / -1">
+        <div class="bk-status"><span class="bk-pill alt">Replaced</span>31 Dec 2026</div>
+        <h4>What it was</h4>
+        <p>From 25 Nov, every exercise screen opened with two small bodies, front and back, the muscles the exercise works lit in the accent on a soft glow, above the exercise card.</p>
+        <h4>Why it changed</h4>
+        <p>The product designer (31 Dec): “if the demo video is there the 2d body structure image with muscle highlighted is not required, we are using the MoveIt library so they have videos with highlighted muscle groups.” The top of the screen is now the stage: the gym map with the machine lit before Start, then the demo. The prototype’s placeholder demo lights the worked limb in lime, as the library’s videos do.</p>
+        <h4>To bring it back</h4>
+        <p>Only where a video doesn’t show the muscles (a gym’s own filmed video) or can’t load (no signal), and then in place of the video, not as well as it.</p>
+        <img class="bk-shot" src="feature-bank/exercise-muscle-figures.jpg" alt="One phone frame, dark: Exercise 2 of 7, Full Body A. Two small body figures, front and back, with the thighs and glutes lit lime, above a card with Leg Press, the station, a safety tip, Set 2 of 3, 12 reps, 40 kg, the three sets, and How to, Swap and Trainer.">
+      </div>
+    </div>
+  </section>
+
   <section class="cv-section" id="elsewhere"><h2>Parked in other files</h2>
     <div class="idx"><div class="idx-h"><h3>Screens kept elsewhere</h3><span>${ELSEWHERE.length} features · links open the file at the frame</span></div>
       <table><tr><th style="width:250px">Feature</th><th style="width:180px">Where</th><th>Replaced by</th><th>Why</th><th style="width:110px"></th></tr>${rows}</table></div>
